@@ -1,4 +1,4 @@
-import { test, expect } from './fixtures';
+import { test, expect, fillLarge } from './fixtures';
 
 const CSV = 'file,artist,album,track,title\ntrack01.mp3,Tame Impala,Currents,1,Let It Happen\ntrack02.mp3,Tame Impala,Currents,2,Nangs';
 const TSV = 'file\tartist\talbum\ttrack\ttitle\na.flac\tSigur Rós\tÁgætis byrjun\t3\tSvefn-g-englar';
@@ -97,7 +97,7 @@ test('music-file-renamer exact max tracks boundary errors above 5000', async ({ 
     lines.push(`t${i}.mp3,A,B,${i},Song ${i}`);
   }
   await page.goto('/tools/music-file-renamer/');
-  await page.fill('#in-tracks', lines.join('\n'));
+  await fillLarge(page, '#in-tracks', lines.join('\n'));
   await page.selectOption('#in-input_format', 'csv');
   await page.fill('#in-pattern', '{artist}/{album}/{track} {title}');
 

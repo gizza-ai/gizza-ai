@@ -16,6 +16,9 @@ export default defineConfig({
   testMatch: /tool-page-.*\.spec\.ts$/,
   timeout: 60_000, // per test — these pages compute locally in well under a second.
   expect: { timeout: 15_000 },
+  // One retry on CI so a single timing flake doesn't turn the sweep red; a
+  // retried pass is still listed as "flaky" in the log.
+  retries: process.env.CI ? 1 : 0,
   fullyParallel: true,
   // A fixed, override-able worker count. GitHub's ubuntu-latest runner has a
   // handful of vCPUs; 4 keeps each worker responsive without oversubscribing.

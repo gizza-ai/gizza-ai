@@ -25,7 +25,7 @@ test('video-scene-split page detects and cuts a three-shot fixture', async ({ pa
 
   await waitForSplit(page);
   const src = await page.locator('#tool-output-media').getAttribute('src');
-  expect((await readResult(page, src)).mime).toMatch(/^video\/mp4;base64,/);
+  expect((await readResult(page, src)).mime).toBe('video/mp4');
 });
 
 test('video-scene-split deep-link prefills threshold and copy mode', async ({ page }) => {
