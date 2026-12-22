@@ -110,6 +110,7 @@ truth (no separate CLI re-implementation). Tool schemas come from each block's
 gizza tool calculator "2*2"                          # → 4
 gizza tool web-fetch url=https://example.com
 gizza tool image-resize url=https://…/cat.png width=640 --out thumb.png
+gizza tool image-resize url=./cat.png width=640      # local files work too
 gizza tool calculator --json '{"expr":"sqrt(16)"}'
 
 # discover tools

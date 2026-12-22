@@ -3,12 +3,15 @@
 //!
 //! Computes the duration between two dates/datetimes, broken down into a calendar
 //! breakdown (years, months, days, hours, minutes, seconds) and as a flat total in
-//! each unit (total weeks, days, hours, minutes, seconds). All math is in naive
-//! (timezone-free) civil time — the inputs are interpreted as-is. The breakdown
+//! each unit (total weeks, days, hours, minutes, seconds). When both inputs carry a
+//! UTC offset they are compared as real instants; otherwise the math is in naive
+//! (timezone-free) civil time and the inputs are interpreted as-is. The breakdown
 //! handles variable month lengths and leap years correctly by stepping the
 //! calendar, not by dividing seconds.
 
-use chrono::{Datelike, Duration, NaiveDate, NaiveDateTime, NaiveTime, Timelike};
+use chrono::{
+    DateTime, Datelike, Duration, FixedOffset, NaiveDate, NaiveDateTime, NaiveTime, Timelike,
+};
 use serde::Serialize;
 
 /// Structured result of a date difference.
@@ -42,8 +45,8 @@ pub struct DateDiff {
 /// Parse a flexible date or datetime string into a naive datetime.
 ///
 /// Accepts (in order):
-/// - RFC-3339 with offset/Z (`2024-01-02T03:04:05Z`, `...+02:00`) — offset is
-///   dropped, the wall-clock value is kept.
+/// - RFC-3339 with offset/Z (`2024-01-02T03:04:05Z`, `...+02:00`) — the
+///   wall-clock value is kept; `diff` handles two offsets that differ.
 /// - `YYYY-MM-DDTHH:MM:SS` / `YYYY-MM-DD HH:MM:SS`
 /// - `YYYY-MM-DDTHH:MM` / `YYYY-MM-DD HH:MM`
 /// - `YYYY-MM-DD`, `YYYY/MM/DD`, `MM/DD/YYYY`, `DD.MM.YYYY` (midnight)
@@ -53,7 +56,7 @@ fn parse_datetime(s: &str) -> Result<NaiveDateTime, String> {
         return Err("empty date".into());
     }
 
-    // RFC-3339 / ISO-8601 with timezone: keep the wall-clock, drop the offset.
+    // RFC-3339 / ISO-8601 with timezone: the wall-clock value.
     if let Ok(dt) = chrono::DateTime::parse_from_rfc3339(t) {
         return Ok(dt.naive_local());
     }
@@ -113,7 +116,23 @@ fn last_day_of_month(year: i32, month: u32) -> u32 {
 /// Compute the difference between two date/datetime strings.
 pub fn diff(start: &str, end: &str) -> Result<DateDiff, String> {
     let a = parse_datetime(start)?;
-    let b = parse_datetime(end)?;
+    let mut b = parse_datetime(end)?;
+    // Two offsets make both inputs real instants: express the end on the
+    // start's clock so equal instants compare equal whatever their offsets.
+    let mut shown_offset: Option<FixedOffset> = None;
+    if let (Ok(sa), Ok(sb)) = (
+        DateTime::parse_from_rfc3339(start.trim()),
+        DateTime::parse_from_rfc3339(end.trim()),
+    ) {
+        if sa.offset() != sb.offset() {
+            b = sb.with_timezone(sa.offset()).naive_local();
+            shown_offset = Some(*sa.offset());
+        }
+    }
+    let label = |dt: NaiveDateTime| match shown_offset {
+        Some(off) => format!("{}{off}", dt.format("%Y-%m-%dT%H:%M:%S")),
+        None => fmt_dt(dt),
+    };
 
     let negative = a > b;
     let (lo, hi) = if a <= b { (a, b) } else { (b, a) };
@@ -149,8 +168,8 @@ pub fn diff(start: &str, end: &str) -> Result<DateDiff, String> {
     let summary = build_summary(years, months, days, hours, minutes, seconds, negative);
 
     Ok(DateDiff {
-        from: fmt_dt(lo),
-        to: fmt_dt(hi),
+        from: label(lo),
+        to: label(hi),
         negative,
         years,
         months,
@@ -325,5 +344,25 @@ mod tests {
     fn summary_grammar_singular_plural() {
         let d = diff("2024-01-01", "2025-02-02").unwrap();
         assert_eq!(d.summary, "1 year, 1 month and 1 day");
+    }
+
+    #[test]
+    fn differing_offsets_compare_as_instants() {
+        // 12:00-07:00 is 19:00Z and 12:00+02:00 is 10:00Z: 9 hours apart.
+        let d = diff("2024-06-01T12:00:00-07:00", "2024-06-01T12:00:00+02:00").unwrap();
+        assert_eq!(d.total_seconds, 9 * 3600);
+        assert!(d.negative);
+        assert_eq!(d.to, "2024-06-01T12:00:00-07:00");
+        assert_eq!(d.from, "2024-06-01T03:00:00-07:00");
+        // The same instant written two ways.
+        let d = diff("2024-06-01T12:00:00Z", "2024-06-01T14:00:00+02:00").unwrap();
+        assert_eq!(d.total_seconds, 0);
+    }
+
+    #[test]
+    fn one_offset_is_still_wall_clock() {
+        let d = diff("2024-06-01T12:00:00+02:00", "2024-06-01T13:00:00").unwrap();
+        assert_eq!(d.total_seconds, 3600);
+        assert_eq!(d.from, "2024-06-01T12:00:00");
     }
 }

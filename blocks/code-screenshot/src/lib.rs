@@ -64,6 +64,9 @@ fn map_render_err(e: RenderError) -> SkillError {
         RenderError::EmptyCode => {
             SkillError::InvalidArgs("invalid code-screenshot args: `code` is empty".into())
         }
+        RenderError::TooLong(_) => {
+            SkillError::InvalidArgs(format!("invalid code-screenshot args: {e}"))
+        }
     }
 }
 

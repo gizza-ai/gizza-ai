@@ -223,7 +223,7 @@ fn describe_decode_error(side: &str, e: DecodeError) -> String {
 
 fn strip_data_uri(s: &str) -> (&str, bool) {
     let t = s.trim();
-    if t.len() > 5 && t[..5].eq_ignore_ascii_case("data:") {
+    if t.get(..5).is_some_and(|p| p.eq_ignore_ascii_case("data:")) {
         if let Some(pos) = t.to_ascii_lowercase().find(";base64,") {
             return (&t[pos + ";base64,".len()..], true);
         }
@@ -1227,5 +1227,11 @@ mod tests {
         let big = "A".repeat(MAX_INPUT_CHARS + 4);
         let err = diff_base64(&big, HELLO_LOWER, &opts(Output::Summary)).unwrap_err();
         assert!(err.contains("over the"), "got {err}");
+    }
+
+    #[test]
+    fn multibyte_input_does_not_panic() {
+        assert_eq!(strip_data_uri("é😀x"), ("é😀x", false));
+        assert_eq!(strip_data_uri("data:x;base64,QQ=="), ("QQ==", true));
     }
 }

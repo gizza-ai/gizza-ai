@@ -36,13 +36,13 @@ you use.
 </details>
 
 <details>
-<summary>Why does "P@ssw0rd123" score better than it should?</summary>
+<summary>Why does "P@ssw0rd123!" score so low?</summary>
 
-The bit count uses the ideal `length × log2(alphabet)` model, which assumes
-every character is random and independent — it can't tell a mangled dictionary
-word from true randomness. That's exactly what the weakness flags are for: a
-common-password or pattern warning means the real-world guessability is far
-worse than the bits suggest.
+Crackers try common passwords and their usual variations (capitals, `@` for `a`,
+`0` for `o`) first, so a known word counts as one guess from a wordlist rather
+than eight random characters. Runs such as `1234`, `qwerty` or `aaaa` are treated
+the same way. The built-in wordlist is short, so a low score is reliable but a
+high score still assumes you did not pick a dictionary word or a personal detail.
 
 </details>
 

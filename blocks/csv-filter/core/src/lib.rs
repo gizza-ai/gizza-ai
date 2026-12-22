@@ -40,13 +40,14 @@ fn parse_condition(c: &str) -> Result<Cond, String> {
     // Symbolic ops: scan for the first position that starts a 2-char op, else 1-char.
     let bytes = c.as_bytes();
     for i in 0..bytes.len() {
-        let two = if i + 2 <= bytes.len() { &c[i..i + 2] } else { "" };
+        // `get` yields None inside a multi-byte character, which is never an op.
+        let two = c.get(i..i + 2).unwrap_or("");
         let op = match two {
             "==" => Some((Op::Eq, 2)),
             "!=" => Some((Op::Ne, 2)),
             "<=" => Some((Op::Le, 2)),
             ">=" => Some((Op::Ge, 2)),
-            _ => match &c[i..i + 1] {
+            _ => match c.get(i..i + 1).unwrap_or("") {
                 ">" => Some((Op::Gt, 1)),
                 "<" => Some((Op::Lt, 1)),
                 "=" => Some((Op::Eq, 1)),

@@ -31,37 +31,93 @@ fn round1(v: f64) -> f64 {
     (v * 10.0).round() / 10.0
 }
 
+/// Chinese characters and Japanese kana, which are written without spaces.
+fn is_cjk(c: char) -> bool {
+    matches!(c as u32, 0x3040..=0x30FF | 0x3400..=0x4DBF | 0x4E00..=0x9FFF | 0xF900..=0xFAFF | 0x20000..=0x3FFFF)
+}
+
+/// Words in one whitespace-separated token: each CJK character counts as a word
+/// (the word-processor convention), and so does each other run between them.
+fn words_in_token(token: &str) -> usize {
+    if !token.chars().any(is_cjk) {
+        return 1;
+    }
+    let mut n = 0;
+    let mut in_run = false;
+    for c in token.chars() {
+        if is_cjk(c) {
+            n += 1;
+            in_run = false;
+        } else if c.is_alphanumeric() && !in_run {
+            n += 1;
+            in_run = true;
+        }
+    }
+    n
+}
+
+/// Abbreviations whose period does not end a sentence.
+const ABBREVIATIONS: &[&str] = &[
+    "mr", "mrs", "ms", "dr", "prof", "sr", "jr", "st", "vs", "etc", "no", "fig", "approx", "dept",
+    "inc", "ltd", "co", "jan", "feb", "mar", "apr", "jun", "jul", "aug", "sep", "sept", "oct",
+    "nov", "dec",
+];
+
+/// Count sentences: runs of `.`, `!`, `?` (or `。！？`) that end a word. A period
+/// inside a token (`3.50`, `e.g`) or after an abbreviation or initial (`Jan.`,
+/// `p.m.`) only counts when nothing but a capitalised word follows it, and never
+/// for titles like `Dr.`. Trailing text without a terminator still counts.
+fn count_sentences(text: &str) -> usize {
+    let full_stop = |c: char| matches!(c, '。' | '！' | '？');
+    let mut count = 0;
+    let mut open = false; // text seen since the last sentence end
+    let tokens: Vec<&str> = text.split_whitespace().collect();
+    for (i, token) in tokens.iter().enumerate() {
+        let mut prev_stop = false;
+        for c in token.chars() {
+            if full_stop(c) {
+                if open && !prev_stop {
+                    count += 1;
+                }
+                open = false;
+                prev_stop = true;
+            } else {
+                open |= c.is_alphanumeric();
+                prev_stop = false;
+            }
+        }
+        let body = token.trim_end_matches(['"', '\'', ')', ']', '”', '’', '»']);
+        let word = body.trim_end_matches(['.', '!', '?']);
+        let end = &body[word.len()..];
+        if end.is_empty() || !open {
+            continue;
+        }
+        if end == "." {
+            let w = word.trim_start_matches(|c: char| !c.is_alphanumeric());
+            let next_upper = tokens
+                .get(i + 1)
+                .and_then(|t| t.chars().find(|c| c.is_alphanumeric()))
+                .is_none_or(char::is_uppercase);
+            let listed = ABBREVIATIONS.contains(&w.to_lowercase().as_str()) && i + 1 < tokens.len();
+            let initials = w.split('.').all(|p| p.chars().count() == 1 && p.chars().all(char::is_alphabetic));
+            if listed || (initials && (!next_upper || (!w.contains('.') && i + 1 < tokens.len()))) {
+                continue;
+            }
+        }
+        count += 1;
+        open = false;
+    }
+    count + usize::from(open)
+}
+
 /// Analyze `text` and return its statistics.
 pub fn analyze(text: &str) -> Stats {
     let characters = text.chars().count();
     let characters_no_spaces = text.chars().filter(|c| !c.is_whitespace()).count();
 
     let words_vec: Vec<&str> = text.split_whitespace().collect();
-    let words = words_vec.len();
-
-    // Sentences: runs ending in . ! ? (collapsing consecutive terminators like
-    // "?!" or "..."). A trailing sentence without a terminator still counts.
-    let mut sentences = 0usize;
-    let mut prev_was_terminator = false;
-    let mut seen_text_since_terminator = false;
-    for c in text.chars() {
-        if matches!(c, '.' | '!' | '?') {
-            if !prev_was_terminator && seen_text_since_terminator {
-                sentences += 1;
-            }
-            prev_was_terminator = true;
-            seen_text_since_terminator = false;
-        } else {
-            if !c.is_whitespace() {
-                seen_text_since_terminator = true;
-            }
-            prev_was_terminator = false;
-        }
-    }
-    // Count a final terminator-less sentence (e.g. "hello world").
-    if seen_text_since_terminator {
-        sentences += 1;
-    }
+    let words: usize = words_vec.iter().map(|w| words_in_token(w)).sum();
+    let sentences = count_sentences(text);
 
     // Paragraphs: blocks separated by one or more blank lines.
     let paragraphs = text
@@ -192,5 +248,21 @@ mod tests {
         let out = summary("Hello world.");
         assert!(out.contains("Words: 2"));
         assert!(out.contains("Reading time:"));
+    }
+
+    #[test]
+    fn decimals_and_abbreviations_do_not_end_sentences() {
+        let n = |t: &str| analyze(t).sentences;
+        assert_eq!(n("I paid $3.50 at 5 p.m. on Jan. 3rd. Really?! Yes... OK."), 4);
+        assert_eq!(n("Dr. Smith met J. Doe. They left at 5 p.m. Nobody saw."), 3);
+        assert_eq!(n("He said \"stop.\" Then left!"), 2);
+        assert_eq!(n("你好。今天天气很好！是吗？"), 3);
+    }
+
+    #[test]
+    fn cjk_characters_count_as_words() {
+        assert_eq!(analyze("你好世界").words, 4);
+        assert_eq!(analyze("使用Rust编程").words, 5);
+        assert_eq!(analyze("don't stop-gap it").words, 3);
     }
 }

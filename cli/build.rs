@@ -4,9 +4,29 @@ fn main() {
     let out_dir = env::var("OUT_DIR").expect("OUT_DIR");
     let blocks_dir = PathBuf::from(&manifest_dir).parent().unwrap().join("blocks");
     let mut wasm_paths: Vec<PathBuf> = Vec::new();
+    // GIZZA_BLOCKS="slug-a slug-b" embeds only those tools. The full catalogue
+    // takes minutes to link and tens of seconds to boot, which is far too slow
+    // for checking the one tool being worked on (scripts/smoke-tools.py).
+    println!("cargo:rerun-if-env-changed=GIZZA_BLOCKS");
+    let only: Option<Vec<String>> = env::var("GIZZA_BLOCKS")
+        .ok()
+        .map(|v| v.split_whitespace().map(str::to_string).collect::<Vec<_>>())
+        .filter(|v| !v.is_empty());
+    for slug in only.iter().flatten() {
+        assert!(
+            blocks_dir.join(slug).join("target/block.wasm").is_file(),
+            "GIZZA_BLOCKS: blocks/{slug}/target/block.wasm not found"
+        );
+    }
     if blocks_dir.is_dir() {
         for entry in fs::read_dir(&blocks_dir).expect("read blocks/") {
-            let wasm = entry.expect("entry").path().join("target/block.wasm");
+            let entry = entry.expect("entry");
+            if let Some(only) = &only {
+                if !only.iter().any(|s| entry.file_name() == s.as_str()) {
+                    continue;
+                }
+            }
+            let wasm = entry.path().join("target/block.wasm");
             if wasm.is_file() {
                 println!("cargo:rerun-if-changed={}", wasm.display());
                 wasm_paths.push(wasm);

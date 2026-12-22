@@ -44,7 +44,7 @@ fn descriptor() -> ToolDescriptor {
         .param(
             Param::integer("cost")
                 .min(4.0)
-                .max(31.0)
+                .max(16.0)
                 .describe("Cost / work factor (hash mode; default 12). Each +1 doubles the work."),
         )
 }
@@ -108,7 +108,7 @@ mod tests {
                     "password": { "type": "string", "description": "The password to hash, or to verify." },
                     "mode": { "type": "string", "enum": ["hash", "verify"], "default": "hash", "description": "hash (default) produces a bcrypt hash string; verify checks the password against the `hash` string." },
                     "hash": { "type": "string", "description": "The bcrypt hash string to verify against (verify mode only)." },
-                    "cost": { "type": "integer", "minimum": 4, "maximum": 31, "description": "Cost / work factor (hash mode; default 12). Each +1 doubles the work." }
+                    "cost": { "type": "integer", "minimum": 4, "maximum": 16, "description": "Cost / work factor (hash mode; default 12). Each +1 doubles the work." }
                 },
                 "required": ["password"],
                 "additionalProperties": false

@@ -1,7 +1,7 @@
 use std::path::PathBuf;
 
 use clap::{Parser, Subcommand};
-use gizza_cli::{args, mcp, render, runtime};
+use gizza_cli::{args, local_files, mcp, render, runtime};
 
 #[derive(Parser)]
 #[command(name = "gizza", version)]
@@ -19,7 +19,8 @@ enum Commands {
         /// Positional arguments: bare values (matched to required schema fields
         /// in order) or key=value pairs. Flags (--json-out, --out, --json) may
         /// appear anywhere. For a value that begins with '-', put `--` first
-        /// (e.g. `gizza tool calculator -- -5+3`).
+        /// (e.g. `gizza tool calculator -- -5+3`). Tools that take a file
+        /// accept a local path as `url` (e.g. `url=./photo.png`).
         tool_args: Vec<String>,
         /// JSON input body (mutually exclusive with positional args)
         #[arg(long = "json")]
@@ -47,7 +48,12 @@ enum Commands {
         json_out: bool,
     },
     /// Run an MCP server on stdio (newline-delimited JSON-RPC) exposing every tool
-    Mcp,
+    Mcp {
+        /// Let tools read local files inside this directory when a client
+        /// passes a path as `url`. Off by default.
+        #[arg(long, value_name = "DIR")]
+        allow_files: Option<PathBuf>,
+    },
 }
 
 #[tokio::main]
@@ -97,9 +103,9 @@ async fn main() {
                 );
             }
         }
-        Commands::Mcp => {
+        Commands::Mcp { allow_files } => {
             let rt = boot_or_die().await;
-            if let Err(e) = mcp::serve(rt).await {
+            if let Err(e) = mcp::serve(rt, allow_files).await {
                 eprintln!("MCP server error: {e}");
                 std::process::exit(1);
             }
@@ -116,7 +122,7 @@ async fn main() {
                 eprintln!("Unknown tool: {name}");
                 std::process::exit(2);
             });
-            let body_json =
+            let mut body_json =
                 match args::map_args(&meta.parameters, &tool_args, json.as_deref()) {
                     Ok(v) => v,
                     Err(e) => {
@@ -124,6 +130,10 @@ async fn main() {
                         std::process::exit(2);
                     }
                 };
+            if let Err(e) = local_files::resolve(&meta.parameters, &mut body_json, None) {
+                eprintln!("{e:#}");
+                std::process::exit(2);
+            }
             let full_name = meta.name.clone();
             let body = match rt.run_tool(&full_name, body_json).await {
                 Ok(b) => b,

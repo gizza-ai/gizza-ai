@@ -7,6 +7,10 @@ use hmac::Hmac;
 use sha1::Sha1;
 use sha2::{Sha256, Sha512};
 
+/// Upper bound on the work factor: well above OWASP's highest recommendation
+/// (1.3M for SHA-1), low enough that a call always finishes.
+pub const MAX_ITERATIONS: u32 = 2_000_000;
+
 /// Supported HMAC pseudorandom functions for PBKDF2.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum Prf {
@@ -66,6 +70,9 @@ fn decode_salt(salt: &str, salt_encoding: &str) -> Result<Vec<u8>, String> {
 
 fn decode_hex(s: &str) -> Result<Vec<u8>, String> {
     let s: String = s.split_whitespace().collect();
+    if !s.is_ascii() {
+        return Err("hex salt may only contain the digits 0-9 and a-f".into());
+    }
     if s.len() % 2 != 0 {
         return Err("hex salt must have an even number of digits".into());
     }
@@ -157,6 +164,11 @@ pub fn derive_bytes(
 ) -> Result<Vec<u8>, String> {
     if iterations == 0 {
         return Err("iterations must be at least 1".into());
+    }
+    if iterations > MAX_ITERATIONS {
+        return Err(format!(
+            "iterations must be at most {MAX_ITERATIONS} (got {iterations}) — higher counts would run for minutes"
+        ));
     }
     if dk_len == 0 {
         return Err("output length (bytes) must be at least 1".into());
@@ -376,5 +388,12 @@ mod tests {
         assert!(derive("pw", "salt", "utf8", 1, "md5", 16, "hex").is_err()); // bad hash
         assert!(derive("pw", "salt", "utf8", 1, "sha256", 2000, "hex").is_err()); // len too big
         assert!(derive("pw", "zz", "hex", 1, "sha256", 16, "hex").is_err()); // bad hex salt
+    }
+
+    #[test]
+    fn rejects_runaway_iterations_and_non_ascii_hex() {
+        let e = derive("p", "s", "utf8", MAX_ITERATIONS + 1, "sha256", 32, "hex").unwrap_err();
+        assert!(e.contains("at most"), "{e}");
+        assert!(derive("p", "aé😀", "hex", 1, "sha256", 32, "hex").is_err());
     }
 }

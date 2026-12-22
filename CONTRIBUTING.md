@@ -125,6 +125,11 @@ into the new block's `Cargo.toml`.
    scripts/build-block-wasm.sh <slug>
    wasm-pack build blocks/<slug>/web --target web --release --out-dir pkg  # if page-backed
    ```
+   Take expected values from outside your own code (a standard, a published
+   table, a reference implementation) and name the source; a round-trip test
+   cannot tell a wrong algorithm from a right one. Then run
+   `scripts/smoke-tools.py <slug>`, which calls the tool with hostile input
+   (empty, huge, non-ASCII) and fails if it crashes, hangs or emits bad JSON.
    Add a CLI smoke check (`gizza tool <slug> …`) and, if the tool renders a
    page, a Playwright spec under `tests/tool-page-<slug>.spec.ts`.
 

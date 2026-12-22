@@ -5,6 +5,10 @@
 //! arbitrary-precision non-negative integer. Pure compute, no wafer/wasm-bindgen
 //! deps — shared by the chat skill block and the web page.
 
+/// Largest accepted input. Base62 converts the whole input as one big number, so
+/// the work grows with the square of its length.
+pub const MAX_INPUT_BYTES: usize = 16 * 1024;
+
 /// The supported Base62 alphabets. Both hold all 62 characters (digits, upper,
 /// lower) and differ only in whether uppercase or lowercase comes first.
 ///
@@ -75,6 +79,9 @@ fn parse_hex(s: &str) -> Result<Vec<u8>, String> {
         .chars()
         .filter(|c| !c.is_ascii_whitespace())
         .collect();
+    if !cleaned.is_ascii() {
+        return Err("hex input may only contain the digits 0-9 and a-f".into());
+    }
     if cleaned.len() % 2 != 0 {
         return Err(format!(
             "hex input has an odd number of digits ({}); each byte needs two",
@@ -251,6 +258,12 @@ fn decode_str(s: &str, alphabet: &[u8; 62]) -> Result<Vec<u8>, String> {
 /// `mode`/`variant`/`format`, malformed hex or decimal input, an undecodable
 /// Base62 string, or decoded bytes that aren't valid UTF-8 (when `format = "text"`).
 pub fn convert(input: &str, mode: &str, variant: &str, format: &str) -> Result<String, String> {
+    if input.len() > MAX_INPUT_BYTES {
+        return Err(format!(
+            "input is {} bytes, the maximum is {MAX_INPUT_BYTES} — Base62 is for short values such as keys, hashes and IDs; use Base64 for larger data",
+            input.len()
+        ));
+    }
     let variant = Variant::parse(variant)?;
     let fmt = DataFormat::parse(format)?;
     let alphabet = variant.alphabet();
@@ -483,5 +496,13 @@ mod tests {
         // '+' and '/' are not part of the Base62 alphabet.
         let err = convert("ab+cd", "decode", "standard", "text").unwrap_err();
         assert!(err.contains("invalid Base62 character"), "got: {err}");
+    }
+
+    #[test]
+    fn oversized_and_non_ascii_input_is_an_error() {
+        let e = convert(&"a".repeat(MAX_INPUT_BYTES + 1), "encode", "", "text").unwrap_err();
+        assert!(e.contains("maximum"), "{e}");
+        assert!(convert(&"a".repeat(MAX_INPUT_BYTES), "encode", "", "text").is_ok());
+        assert!(convert("aé😀", "encode", "", "hex").is_err());
     }
 }

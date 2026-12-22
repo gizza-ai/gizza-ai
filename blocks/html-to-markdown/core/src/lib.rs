@@ -9,7 +9,11 @@ pub fn convert(html: &str) -> Result<String, String> {
     if html.trim().is_empty() {
         return Err("input is empty".into());
     }
-    htmd::convert(html)
+    htmd::HtmlToMarkdown::builder()
+        // Not content: without this their source text lands in the Markdown.
+        .skip_tags(vec!["script", "style", "noscript", "template"])
+        .build()
+        .convert(html)
         .map(|md| md.trim().to_string())
         .map_err(|e| format!("HTML conversion failed: {e}"))
 }
@@ -55,5 +59,11 @@ mod tests {
     #[test]
     fn empty_input_errors() {
         assert!(convert("   ").is_err());
+    }
+
+    #[test]
+    fn drops_script_and_style_source() {
+        let md = convert("<style>p{color:red}</style><h1>Hi</h1><p>x</p><script>var a=1;</script>").unwrap();
+        assert_eq!(md, "# Hi\n\nx");
     }
 }

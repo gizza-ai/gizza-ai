@@ -1,29 +1,82 @@
 //! gizza-ai/json-beautify core — pretty-print (or minify) JSON with configurable
-//! indentation, validating it in the process. Key order is preserved
-//! (serde_json `preserve_order`). Pure-Rust.
+//! indentation, validating it in the process. Keys, numbers and strings are
+//! kept exactly as written. Pure-Rust.
 
-use serde::Serialize;
-use serde_json::Value;
+use serde::de::IgnoredAny;
 
 /// Format `json`. `indent` spaces per level (clamped 0..=8); `indent == 0`
 /// produces compact single-line output (minify). Returns a validation error with
 /// line/column if the input isn't valid JSON.
+///
+/// Only the whitespace between tokens changes. Going through a parsed value
+/// instead would rewrite large and high-precision numbers (`1.10`, 20-digit
+/// IDs) and silently drop repeated keys.
 pub fn format(json: &str, indent: usize) -> Result<String, String> {
     if json.trim().is_empty() {
         return Err("no JSON input".into());
     }
-    let value: Value = serde_json::from_str(json).map_err(|e| format!("invalid JSON: {e}"))?;
-    let n = indent.min(8);
+    serde_json::from_str::<IgnoredAny>(json).map_err(|e| format!("invalid JSON: {e}"))?;
+    Ok(respace(json, indent.min(8)))
+}
 
-    if n == 0 {
-        return serde_json::to_string(&value).map_err(|e| format!("serialize failed: {e}"));
+/// Re-space already validated JSON.
+fn respace(json: &str, indent: usize) -> String {
+    let mut out = String::with_capacity(json.len());
+    let mut depth = 0usize;
+    let newline = |out: &mut String, depth: usize| {
+        if indent > 0 {
+            out.push('\n');
+            out.extend(std::iter::repeat_n(' ', indent * depth));
+        }
+    };
+    let mut chars = json.chars().filter(|c| !matches!(c, '\r')).peekable();
+    let mut in_string = false;
+    while let Some(c) = chars.next() {
+        if in_string {
+            out.push(c);
+            match c {
+                '\\' => out.extend(chars.next()),
+                '"' => in_string = false,
+                _ => {}
+            }
+            continue;
+        }
+        match c {
+            ' ' | '\t' | '\n' => {}
+            '"' => {
+                in_string = true;
+                out.push(c);
+            }
+            '{' | '[' => {
+                out.push(c);
+                while chars.next_if(|c| c.is_ascii_whitespace()).is_some() {}
+                // An empty container stays on one line.
+                if let Some(close) = chars.next_if(|c| matches!(c, '}' | ']')) {
+                    out.push(close);
+                } else {
+                    depth += 1;
+                    newline(&mut out, depth);
+                }
+            }
+            '}' | ']' => {
+                depth -= 1;
+                newline(&mut out, depth);
+                out.push(c);
+            }
+            ',' => {
+                out.push(c);
+                newline(&mut out, depth);
+            }
+            ':' => {
+                out.push(c);
+                if indent > 0 {
+                    out.push(' ');
+                }
+            }
+            c => out.push(c),
+        }
     }
-    let pad = vec![b' '; n];
-    let mut buf = Vec::new();
-    let fmt = serde_json::ser::PrettyFormatter::with_indent(&pad);
-    let mut ser = serde_json::Serializer::with_formatter(&mut buf, fmt);
-    value.serialize(&mut ser).map_err(|e| format!("serialize failed: {e}"))?;
-    String::from_utf8(buf).map_err(|e| format!("utf8: {e}"))
+    out
 }
 
 #[cfg(test)]
@@ -67,5 +120,21 @@ mod tests {
         assert_eq!(format("42", 2).unwrap(), "42");
         let out = format(r#"{"x":{"y":[true,null,"z"]}}"#, 2).unwrap();
         assert!(out.contains("\"y\": [") && out.contains("null"));
+    }
+
+    #[test]
+    fn repeated_keys_strings_and_empty_containers_survive() {
+        let src = r#"{"a":1,"a":2,"s":"x, {y}: \"[z]\" \\","e":[ ],"o":{ }}"#;
+        assert_eq!(
+            format(src, 2).unwrap(),
+            "{\n  \"a\": 1,\n  \"a\": 2,\n  \"s\": \"x, {y}: \\\"[z]\\\" \\\\\",\n  \"e\": [],\n  \"o\": {}\n}"
+        );
+        assert!(format("[1,2", 2).is_err() && format("[1] x", 2).is_err());
+    }
+
+    #[test]
+    fn number_literals_survive() {
+        let out = format(r#"{"b":100000000000000000000000.5,"c":-0,"d":1.10,"e":12345678901234567890123}"#, 0).unwrap();
+        assert_eq!(out, r#"{"b":100000000000000000000000.5,"c":-0,"d":1.10,"e":12345678901234567890123}"#);
     }
 }

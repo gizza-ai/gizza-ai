@@ -193,7 +193,7 @@ pub async fn boot() -> Result<ToolRuntime> {
         .register_block(
             "wafer-run/network",
             Arc::new(wafer_core::service_blocks::network::NetworkBlock::new(
-                Arc::new(network_service),
+                Arc::new(crate::local_files::LocalFiles(network_service)),
             )),
         )
         .map_err(|e| anyhow::anyhow!("register network: {e}"))?;

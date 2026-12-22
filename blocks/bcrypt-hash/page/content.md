@@ -10,7 +10,7 @@ $2b$12$<22-char-salt><31-char-hash>
 ```
 
 - **Hash** mode generates a fresh random salt and returns the hash string. Tune the
-  **cost** (work factor, 4–31; default 12). Each step up *doubles* the time it takes
+  **cost** (work factor, 4–16; default 12). Each step up *doubles* the time it takes
   to compute — and to crack.
 - **Verify** mode checks a password against a bcrypt hash you paste. The variant and
   cost are read from the string itself, so it accepts `$2a$`, `$2b$`, `$2x$` and the
@@ -43,7 +43,7 @@ out of the hash string and recomputes it.
 <details>
 <summary>What cost (work factor) should I pick?</summary>
 
-The cost can be 4–31 and defaults to **12**. Each +1 doubles the computation time —
+The cost can be 4–16 and defaults to **12**. Each +1 doubles the computation time —
 for hashing and for an attacker cracking it. 10–12 is typical for web logins today;
 values above ~15 can take seconds per hash in the browser, so raise it gradually.
 

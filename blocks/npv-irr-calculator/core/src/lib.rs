@@ -126,8 +126,7 @@ fn timing_kind(timing: &str) -> Result<&'static str, String> {
 }
 
 /// Is every comma in `s` a valid thousands separator (a 1–3 digit lead group
-/// followed by groups of exactly 3 digits)? Keeps `1,234` a single number while
-/// `100,200` still splits into two cash flows.
+/// followed by groups of exactly 3 digits)?
 fn commas_are_thousands(s: &str) -> bool {
     let b: Vec<char> = s.chars().collect();
     let first = match b.iter().position(|c| *c == ',') {
@@ -197,59 +196,92 @@ pub fn parse_number(raw: &str) -> Option<f64> {
     Some(if negate { -v } else { v })
 }
 
-/// Split the pasted series into raw tokens. Newlines, semicolons, tabs and
-/// spaces always separate; a comma separates unless it is a thousands
-/// separator inside one number.
-fn tokenize(raw: &str) -> Vec<String> {
-    let mut tokens: Vec<String> = Vec::new();
-    for chunk in raw.split(['\n', '\r', ';', '\t', ' ']) {
-        let chunk = chunk.trim();
-        if chunk.is_empty() {
-            continue;
-        }
-        if !chunk.contains(',') || commas_are_thousands(chunk) {
-            tokens.push(chunk.to_string());
-            continue;
-        }
-        // Split on the commas that are NOT thousands separators: a comma is a
-        // thousands separator only when exactly three digits follow it and a
-        // digit precedes it.
-        let chars: Vec<char> = chunk.chars().collect();
-        let mut cur = String::new();
-        for (i, c) in chars.iter().enumerate() {
-            if *c == ',' {
-                let prev_digit = i > 0 && chars[i - 1].is_ascii_digit();
-                let after: Vec<char> = chars[i + 1..].iter().take(4).copied().collect();
-                let thousands = prev_digit
-                    && after.len() >= 3
-                    && after[..3].iter().all(|d| d.is_ascii_digit())
-                    && (after.len() < 4 || !after[3].is_ascii_digit());
-                if thousands {
-                    cur.push(',');
-                    continue;
-                }
-                let t = cur.trim().to_string();
-                if !t.is_empty() {
-                    tokens.push(t);
-                }
-                cur.clear();
-                continue;
-            }
-            cur.push(*c);
-        }
-        let t = cur.trim().to_string();
-        if !t.is_empty() {
-            tokens.push(t);
+/// Is `group` a 3-digit group no one would type as a cash flow of its own
+/// (`000`, `050`)? Its comma can only be a thousands separator.
+fn is_zero_led_group(group: &str) -> bool {
+    let int = group.split('.').next().unwrap_or("");
+    int.len() == 3 && int.starts_with('0') && int.bytes().all(|b| b.is_ascii_digit())
+}
+
+fn ambiguous(chunk: &str) -> String {
+    format!(
+        "the commas in '{chunk}' could be thousands separators or could separate cash flows — put a space, semicolon or new line between flows, e.g. -500000; 120000; 120000"
+    )
+}
+
+/// Split one whitespace-free chunk on the commas that separate cash flows.
+/// `only_commas` means nothing else in the series separates flows, so its commas
+/// have to; with spaces or newlines around, a well-formed `1,234` is one number.
+fn split_chunk(chunk: &str, only_commas: bool, tokens: &mut Vec<String>) -> Result<(), String> {
+    let chunk = chunk.trim_matches(',');
+    if chunk.is_empty() {
+        return Ok(());
+    }
+    // A currency symbol or a sign after a comma starts a new flow, and marks
+    // the other commas as thousands separators (`1,000,-2,000`).
+    let mut parts: Vec<&str> = Vec::new();
+    let mut from = 0;
+    for (i, _) in chunk.match_indices(',') {
+        let next = chunk[i + 1..].chars().next();
+        if next.is_some_and(|c| !c.is_ascii_digit() && c != '.' && c != ',') {
+            parts.push(&chunk[from..i]);
+            from = i + 1;
         }
     }
-    tokens
+    parts.push(&chunk[from..]);
+    let marked = parts.len() > 1 || !only_commas;
+
+    for part in parts {
+        let part = part.trim_matches(',');
+        let digits: String = part
+            .chars()
+            .filter(|c| c.is_ascii_digit() || matches!(c, ',' | '.' | '+' | '-'))
+            .collect();
+        let groups: Vec<&str> = digits.split(',').skip(1).collect();
+        let zero_led = groups.iter().filter(|g| is_zero_led_group(g)).count();
+        let symbol = part.chars().any(|c| !c.is_ascii() || matches!(c, '$' | '(' | '"' | '\''));
+        if groups.is_empty() {
+            tokens.push(part.to_string());
+        } else if commas_are_thousands(&digits) {
+            if marked || symbol || zero_led == groups.len() {
+                tokens.push(part.to_string());
+            } else if zero_led > 0 {
+                return Err(ambiguous(part));
+            } else {
+                tokens.extend(part.split(',').map(str::to_string));
+            }
+        } else if zero_led > 0 {
+            return Err(ambiguous(part));
+        } else {
+            tokens.extend(
+                part.split(',')
+                    .filter(|t| !t.is_empty())
+                    .map(str::to_string),
+            );
+        }
+    }
+    Ok(())
+}
+
+/// Split the pasted series into raw tokens. Newlines, semicolons, tabs and
+/// spaces always separate; see [`split_chunk`] for commas.
+fn tokenize(raw: &str) -> Result<Vec<String>, String> {
+    let chunks: Vec<&str> = raw
+        .split(['\n', '\r', ';', '\t', ' '])
+        .filter(|c| !c.is_empty())
+        .collect();
+    let mut tokens = Vec::new();
+    for chunk in &chunks {
+        split_chunk(chunk, chunks.len() == 1, &mut tokens)?;
+    }
+    Ok(tokens)
 }
 
 /// Parse the pasted cash-flow series into flows, expanding the `Nx<value>`
 /// repeat shorthand (`12x2500` = twelve flows of 2,500; `*` works too).
 pub fn parse_flows(raw: &str) -> Result<Vec<f64>, String> {
     let mut flows: Vec<f64> = Vec::new();
-    for token in tokenize(raw) {
+    for token in tokenize(raw)? {
         if let Some((count, value)) = split_repeat(&token) {
             if count == 0 {
                 return Err(format!(
@@ -435,6 +467,12 @@ pub fn analyze(
 
     let mut flows = parse_flows(cash_flows)?;
     if initial_investment != 0.0 {
+        // With the period-0 cost given separately, `1,234` alone could be one
+        // flow or two, and both would compute. Ask instead of guessing.
+        let series = cash_flows.trim();
+        if flows.len() > 1 && commas_are_thousands(series) {
+            return Err(ambiguous(series));
+        }
         if flows.len() + 1 > MAX_FLOWS {
             return Err(too_many(flows.len() + 1));
         }
@@ -1104,5 +1142,37 @@ mod tests {
             m > 0.08 && m < a.irr_period.unwrap(),
             "MIRR {m} out of range"
         );
+    }
+
+    #[test]
+    fn commas_alone_separate_flows() {
+        assert_eq!(parse_flows("-100,200").unwrap(), vec![-100.0, 200.0]);
+        assert_eq!(
+            parse_flows("-1000,500,500,500").unwrap(),
+            vec![-1000.0, 500.0, 500.0, 500.0]
+        );
+        assert_eq!(parse_flows("-1000,12x250").unwrap().len(), 13);
+        assert_eq!(parse_flows("-100.5,20.25").unwrap(), vec![-100.5, 20.25]);
+        // Checked against numpy_financial: npv 243.4260, irr 23.3752%.
+        let a = analyze("-1000,500,500,500", 0.0, 10.0, "annual", "end").unwrap();
+        assert!((a.npv - 243.425995).abs() < 1e-5, "{}", a.npv);
+        assert!((a.irr_period.unwrap() - 0.233752).abs() < 1e-5);
+    }
+
+    #[test]
+    fn thousands_separators_survive_next_to_real_separators() {
+        for raw in ["-500,000, 120,000, 120,000", "-500,000;120,000;120,000", "-500,000\n120,000\n120,000"] {
+            assert_eq!(parse_flows(raw).unwrap(), vec![-500000.0, 120000.0, 120000.0], "{raw}");
+        }
+        assert_eq!(parse_flows("$1,234").unwrap(), vec![1234.0]);
+        assert_eq!(parse_flows("500,000").unwrap(), vec![500000.0]);
+    }
+
+    #[test]
+    fn ambiguous_commas_are_an_error_not_a_guess() {
+        assert!(parse_flows("-1,000,500,500").unwrap_err().contains("thousands"));
+        assert!(parse_flows("100,000,1200").unwrap_err().contains("thousands"));
+        assert!(analyze("100,200", 50.0, 10.0, "annual", "end").unwrap_err().contains("thousands"));
+        assert_eq!(analyze("100, 200", 50.0, 10.0, "annual", "end").unwrap().count, 3);
     }
 }

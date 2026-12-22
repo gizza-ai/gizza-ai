@@ -7,22 +7,22 @@
   "tool": {
     "description": "Compute the duration between two dates or datetimes. Returns a calendar breakdown (years, months, days, hours, minutes, seconds), flat totals (weeks, days, hours, minutes, seconds), and a human-readable summary.",
     "parameters": {
-      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "end": {
+          "description": "The end date or datetime, in the same accepted formats as `start`.",
+          "type": "string"
+        },
+        "start": {
+          "description": "The start date or datetime. Accepts YYYY-MM-DD, YYYY-MM-DDTHH:MM:SS, RFC-3339 (with Z/offset; compared as instants when both dates have an offset, as wall-clock times otherwise), and common variants like YYYY/MM/DD, MM/DD/YYYY, DD.MM.YYYY.",
+          "type": "string"
+        }
+      },
       "required": [
         "start",
         "end"
       ],
-      "properties": {
-        "start": {
-          "type": "string",
-          "description": "The start date or datetime. Accepts YYYY-MM-DD, YYYY-MM-DDTHH:MM:SS, RFC-3339 (with Z/offset), and common variants like YYYY/MM/DD, MM/DD/YYYY, DD.MM.YYYY."
-        },
-        "end": {
-          "type": "string",
-          "description": "The end date or datetime, in the same accepted formats as `start`."
-        }
-      },
-      "additionalProperties": false
+      "type": "object"
     }
   }
 }

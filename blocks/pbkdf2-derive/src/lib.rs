@@ -78,7 +78,7 @@ fn descriptor() -> ToolDescriptor {
         .param(
             Param::integer("iterations")
                 .min(1.0)
-                .max(10000000.0)
+                .max(2000000.0)
                 .describe("Iteration count (default 100000). Higher is slower and more brute-force resistant; OWASP suggests 600000 for PBKDF2-HMAC-SHA256."),
         )
         .param(
@@ -195,7 +195,7 @@ mod tests {
                     "mode": { "type": "string", "enum": ["derive", "verify"], "default": "derive", "description": "derive (default) produces a key; verify checks the password+params against the `expected` key." },
                     "salt": { "type": "string", "description": "The salt. Defaults to empty; for real key derivation use a unique random salt per key." },
                     "salt_encoding": { "type": "string", "enum": ["utf8", "hex", "base64"], "default": "utf8", "description": "How to interpret the salt string: utf8 text (default), hex, or base64." },
-                    "iterations": { "type": "integer", "minimum": 1, "maximum": 10000000, "description": "Iteration count (default 100000). Higher is slower and more brute-force resistant; OWASP suggests 600000 for PBKDF2-HMAC-SHA256." },
+                    "iterations": { "type": "integer", "minimum": 1, "maximum": 2000000, "description": "Iteration count (default 100000). Higher is slower and more brute-force resistant; OWASP suggests 600000 for PBKDF2-HMAC-SHA256." },
                     "hash": { "type": "string", "enum": ["sha1", "sha256", "sha512"], "default": "sha256", "description": "HMAC pseudorandom function (default sha256). sha1 is for legacy compatibility only." },
                     "length": { "type": "integer", "minimum": 1, "maximum": 1024, "description": "Derived key length in bytes (default 32)." },
                     "encoding": { "type": "string", "enum": ["hex", "base64"], "default": "hex", "description": "Output encoding of the derived key (derive mode): hex (default) or base64." },

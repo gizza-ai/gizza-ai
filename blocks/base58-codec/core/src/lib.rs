@@ -3,6 +3,10 @@
 //! preserving leading-zero bytes. Pure compute, no wafer/wasm-bindgen deps —
 //! shared by the chat skill block and the web page.
 
+/// Largest accepted input. Base58 converts the whole input as one big number, so
+/// the work grows with the square of its length.
+pub const MAX_INPUT_BYTES: usize = 16 * 1024;
+
 /// The supported Base58 alphabets (all 58 characters, differing only in order).
 ///
 /// - `bitcoin`: the original Satoshi alphabet, also used by IPFS, Monero, and
@@ -92,6 +96,9 @@ fn parse_hex(s: &str) -> Result<Vec<u8>, String> {
         .chars()
         .filter(|c| !c.is_ascii_whitespace())
         .collect();
+    if !cleaned.is_ascii() {
+        return Err("hex input may only contain the digits 0-9 and a-f".into());
+    }
     if cleaned.len() % 2 != 0 {
         return Err(format!(
             "hex input has an odd number of digits ({}); each byte needs two",
@@ -213,6 +220,12 @@ fn decode_str(s: &str, alphabet: &[u8; 58]) -> Result<Vec<u8>, String> {
 /// malformed hex input, an undecodable Base58 string, or decoded bytes that
 /// aren't valid UTF-8 (when `format = "text"`).
 pub fn convert(input: &str, mode: &str, variant: &str, format: &str) -> Result<String, String> {
+    if input.len() > MAX_INPUT_BYTES {
+        return Err(format!(
+            "input is {} bytes, the maximum is {MAX_INPUT_BYTES} — Base58 is for short values such as keys, hashes and IDs; use Base64 for larger data",
+            input.len()
+        ));
+    }
     let variant = Variant::parse(variant)?;
     let fmt = DataFormat::parse(format)?;
     let alphabet = variant.alphabet();
@@ -391,5 +404,13 @@ mod tests {
         // '0', 'O', 'I', 'l' are excluded from the Bitcoin alphabet.
         let err = convert("0OIl", "decode", "bitcoin", "text").unwrap_err();
         assert!(err.contains("invalid Base58 character"), "got: {err}");
+    }
+
+    #[test]
+    fn oversized_and_non_ascii_input_is_an_error() {
+        let e = convert(&"a".repeat(MAX_INPUT_BYTES + 1), "encode", "", "text").unwrap_err();
+        assert!(e.contains("maximum"), "{e}");
+        assert!(convert(&"a".repeat(MAX_INPUT_BYTES), "encode", "", "text").is_ok());
+        assert!(convert("aé😀", "encode", "", "hex").is_err());
     }
 }

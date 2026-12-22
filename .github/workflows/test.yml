@@ -420,6 +420,17 @@ jobs:
             echo "::endgroup::"
           done
 
+      - name: Smoke-test changed tools
+        # Calls each tool with hostile input through a CLI embedding only these
+        # tools; fails on wasm traps, hangs and invalid JSON.
+        shell: bash
+        run: |
+          set -euo pipefail
+          slugs="${{ steps.shard.outputs.slugs }}"
+          if [ -n "$slugs" ]; then
+            python3 scripts/smoke-tools.py $slugs
+          fi
+
       - name: Changed block Cargo tests
         shell: bash
         run: |

@@ -731,10 +731,19 @@ fn format_json(issues: &[Issue]) -> String {
 }
 
 fn esc(s: &str) -> String {
-    s.replace('\\', "\\\\")
-        .replace('"', "\\\"")
-        .replace('\n', "\\n")
-        .replace('\r', "\\r")
+    let mut out = String::with_capacity(s.len());
+    for c in s.chars() {
+        match c {
+            '\\' => out.push_str("\\\\"),
+            '"' => out.push_str("\\\""),
+            '\n' => out.push_str("\\n"),
+            '\r' => out.push_str("\\r"),
+            '\t' => out.push_str("\\t"),
+            c if (c as u32) < 0x20 => out.push_str(&format!("\\u{:04x}", c as u32)),
+            c => out.push(c),
+        }
+    }
+    out
 }
 
 #[cfg(test)]
@@ -794,5 +803,10 @@ mod tests {
         assert!(
             run_with_options("x", "bad", "latest", "browser", "auto", "all", "", "text").is_err()
         );
+    }
+
+    #[test]
+    fn json_strings_escape_control_characters() {
+        assert_eq!(esc("a\u{0}\tb\"\\"), "a\\u0000\\tb\\\"\\\\");
     }
 }
