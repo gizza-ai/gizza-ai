@@ -56,3 +56,17 @@ export async function readResult(
   }, url);
   return { mime, bytes: Buffer.from(b64, 'base64') };
 }
+
+// Set a textarea to a large multi-line value. Playwright's `fill` slows down
+// quadratically with line count (1,000 lines take ~25 s), so boundary specs
+// that paste thousands of lines must use this to fit the 60 s nightly timeout.
+export async function fillLarge(
+  page: import('@playwright/test').Page,
+  selector: string,
+  value: string,
+): Promise<void> {
+  await page.locator(selector).evaluate((el, v) => {
+    (el as HTMLTextAreaElement).value = v;
+    el.dispatchEvent(new Event('input', { bubbles: true }));
+  }, value);
+}
