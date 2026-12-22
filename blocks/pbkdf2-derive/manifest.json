@@ -7,75 +7,75 @@
   "tool": {
     "description": "Derive a cryptographic key from a password using PBKDF2 (RFC 2898 / RFC 8018) with HMAC, or verify a password reproduces a key. mode=derive (default) produces a key; mode=verify checks the password+params against the `expected` key. Choose the hash (sha1, sha256 default, sha512), iteration count (default 100000), salt (with salt_encoding utf8/hex/base64), output length in bytes (default 32), and output encoding (hex default or base64). Deterministic — the same inputs always produce the same key. Runs locally; the password never leaves the device.",
     "parameters": {
-      "type": "object",
+      "additionalProperties": false,
       "properties": {
-        "password": {
-          "type": "string",
-          "description": "The password (passphrase) to derive a key from, or to verify."
-        },
-        "mode": {
-          "type": "string",
+        "encoding": {
+          "default": "hex",
+          "description": "Output encoding of the derived key (derive mode): hex (default) or base64.",
           "enum": [
-            "derive",
-            "verify"
-          ],
-          "default": "derive",
-          "description": "derive (default) produces a key; verify checks the password+params against the `expected` key."
-        },
-        "salt": {
-          "type": "string",
-          "description": "The salt. Defaults to empty; for real key derivation use a unique random salt per key."
-        },
-        "salt_encoding": {
-          "type": "string",
-          "enum": [
-            "utf8",
             "hex",
             "base64"
           ],
-          "default": "utf8",
-          "description": "How to interpret the salt string: utf8 text (default), hex, or base64."
+          "type": "string"
         },
-        "iterations": {
-          "type": "integer",
-          "minimum": 1,
-          "maximum": 10000000,
-          "description": "Iteration count (default 100000). Higher is slower and more brute-force resistant; OWASP suggests 600000 for PBKDF2-HMAC-SHA256."
+        "expected": {
+          "description": "The expected derived key (hex or base64, auto-detected) to check against (verify mode only). Its byte length sets the derived length.",
+          "type": "string"
         },
         "hash": {
-          "type": "string",
+          "default": "sha256",
+          "description": "HMAC pseudorandom function (default sha256). sha1 is for legacy compatibility only.",
           "enum": [
             "sha1",
             "sha256",
             "sha512"
           ],
-          "default": "sha256",
-          "description": "HMAC pseudorandom function (default sha256). sha1 is for legacy compatibility only."
+          "type": "string"
+        },
+        "iterations": {
+          "description": "Iteration count (default 100000). Higher is slower and more brute-force resistant; OWASP suggests 600000 for PBKDF2-HMAC-SHA256.",
+          "maximum": 2000000,
+          "minimum": 1,
+          "type": "integer"
         },
         "length": {
-          "type": "integer",
-          "minimum": 1,
+          "description": "Derived key length in bytes (default 32).",
           "maximum": 1024,
-          "description": "Derived key length in bytes (default 32)."
+          "minimum": 1,
+          "type": "integer"
         },
-        "encoding": {
-          "type": "string",
+        "mode": {
+          "default": "derive",
+          "description": "derive (default) produces a key; verify checks the password+params against the `expected` key.",
           "enum": [
+            "derive",
+            "verify"
+          ],
+          "type": "string"
+        },
+        "password": {
+          "description": "The password (passphrase) to derive a key from, or to verify.",
+          "type": "string"
+        },
+        "salt": {
+          "description": "The salt. Defaults to empty; for real key derivation use a unique random salt per key.",
+          "type": "string"
+        },
+        "salt_encoding": {
+          "default": "utf8",
+          "description": "How to interpret the salt string: utf8 text (default), hex, or base64.",
+          "enum": [
+            "utf8",
             "hex",
             "base64"
           ],
-          "default": "hex",
-          "description": "Output encoding of the derived key (derive mode): hex (default) or base64."
-        },
-        "expected": {
-          "type": "string",
-          "description": "The expected derived key (hex or base64, auto-detected) to check against (verify mode only). Its byte length sets the derived length."
+          "type": "string"
         }
       },
       "required": [
         "password"
       ],
-      "additionalProperties": false
+      "type": "object"
     }
   }
 }

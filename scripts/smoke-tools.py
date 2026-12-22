@@ -182,9 +182,10 @@ def smoke(gizza, tool):
 def build(slugs):
     env = {**os.environ, "GIZZA_BLOCKS": " ".join(slugs)}
     target = Path(os.environ.get("CARGO_TARGET_DIR", ROOT / "cli/target"))
+    # Release: an unoptimised interpreter is slow enough to look like a hang.
     print(f"building a CLI with {len(slugs)} tool(s)...", flush=True)
-    subprocess.run(["cargo", "build", "-q", "--manifest-path", str(ROOT / "cli/Cargo.toml")], env=env, check=True)
-    return target / "debug/gizza"
+    subprocess.run(["cargo", "build", "-q", "--release", "--manifest-path", str(ROOT / "cli/Cargo.toml")], env=env, check=True)
+    return target / "release/gizza"
 
 
 def main():

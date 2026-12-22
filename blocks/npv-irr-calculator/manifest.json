@@ -10,7 +10,7 @@
       "additionalProperties": false,
       "properties": {
         "cash_flows": {
-          "description": "The cash-flow series, money in as positive numbers and money out as negative, separated by newlines, commas, semicolons, tabs or spaces — for example `-500000, 120000, 180000, 260000`. The first value is period 0 (today, never discounted) unless you fill in initial_investment, in which case the series starts at period 1. Pasted spreadsheet values are tolerated: currency symbols ($ € £ ¥ ₹ ₽), thousands separators (`1,234`), and accounting negatives (`(1,234)` means -1234). Write `12x2500` (or `12*2500`) to repeat a flow twelve times instead of typing it out. Up to 1200 periods including period 0.",
+          "description": "The cash-flow series, money in as positive numbers and money out as negative, separated by newlines, commas, semicolons, tabs or spaces — for example `-500000, 120000, 180000, 260000`. The first value is period 0 (today, never discounted) unless you fill in initial_investment, in which case the series starts at period 1. Pasted spreadsheet values are tolerated: currency symbols ($ € £ ¥ ₹ ₽), thousands separators (`1,234`, when flows are separated by spaces, semicolons or newlines), and accounting negatives (`(1,234)` means -1234). Write `12x2500` (or `12*2500`) to repeat a flow twelve times instead of typing it out. Up to 1200 periods including period 0.",
           "type": "string"
         },
         "currency": {

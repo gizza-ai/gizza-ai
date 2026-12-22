@@ -500,33 +500,38 @@ fn mode_severity(mode: FindingMode) -> Option<&'static str> {
     }
 }
 
-fn line_col(s: &str, off: usize) -> (usize, usize) {
-    let mut line = 1usize;
-    let mut col = 1usize;
-    // By index, not by slice: `off` may fall inside a multi-byte character.
-    for (_, ch) in s.char_indices().take_while(|(i, _)| *i < off) {
-        if ch == '\n' {
-            line += 1;
-            col = 1;
-        } else {
-            col += 1;
+/// Turn the byte offsets [`push_issue`] left in `line` into line and column, in
+/// one pass: counting from the start for every issue is quadratic, and a long
+/// file with an issue per line took minutes.
+fn resolve_positions(css: &str, issues: &mut [Issue]) {
+    issues.sort_by_key(|i| i.line);
+    let mut chars = css.char_indices().peekable();
+    let (mut line, mut column) = (1usize, 1usize);
+    for issue in issues {
+        // `<`, not a slice: an offset may fall inside a multi-byte character.
+        while let Some((_, ch)) = chars.next_if(|(i, _)| *i < issue.line) {
+            if ch == '\n' {
+                line += 1;
+                column = 1;
+            } else {
+                column += 1;
+            }
         }
+        (issue.line, issue.column) = (line, column);
     }
-    (line, col)
 }
 
 fn push_issue(
     issues: &mut Vec<Issue>,
-    css: &str,
+    _css: &str,
     off: usize,
     severity: &'static str,
     msg: impl Into<String>,
 ) {
-    let (line, column) = line_col(css, off);
     issues.push(Issue {
         severity,
-        line,
-        column,
+        line: off, // see resolve_positions
+        column: 0,
         message: msg.into(),
     });
 }
@@ -1063,6 +1068,7 @@ pub fn validate(css: &str, options: &Options) -> Result<Report, String> {
     top.sort_by(|a, b| b.1.cmp(&a.1).then_with(|| a.0.cmp(&b.0)));
     top.truncate(5);
     stats.top_properties = top;
+    resolve_positions(css, &mut issues);
     issues.sort_by_key(|i| (i.line, i.column, if i.severity == "error" { 0 } else { 1 }));
     let valid = !issues.iter().any(|i| i.severity == "error");
     Ok(Report {
@@ -1294,7 +1300,10 @@ mod tests {
 
     #[test]
     fn multibyte_input_does_not_panic() {
-        assert_eq!(line_col("é😀\nx", 1), (1, 2));
-        assert_eq!(line_col("é😀\nx", 99), (2, 2));
+let at = |off| Issue { severity: "error", line: off, column: 0, message: String::new() };
+        let mut issues = vec![at(99), at(1), at(7)];
+        resolve_positions("é😀\nx", &mut issues);
+        let got: Vec<_> = issues.iter().map(|i| (i.line, i.column)).collect();
+        assert_eq!(got, vec![(1, 2), (2, 1), (2, 2)]);
     }
 }

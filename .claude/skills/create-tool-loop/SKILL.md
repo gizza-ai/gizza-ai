@@ -119,7 +119,7 @@ here or nowhere (a second copy WILL drift — it did once, re-introducing banned
 >    stay GENERIC/brand-free — this repo renders unbranded, the private site repo injects branding
 >    at ITS build time) (per-slug strict mode also enforces placeholders, FAQ count, and meta
 >    description length).
-> 8. **Honesty gate:** can't build+verify in ≤3 fix attempts → `git clean -fd blocks/<slug>`,
+> 8. **Honesty gate:** can't build+verify in ≤3 fix attempts → `git clean -fdx blocks/<slug>` (`-x`: a leftover ignored `target/` or `Cargo.lock` makes the scaffold refuse the slug),
 >    skiplist or report FAILED. NEVER commit broken.
 > 9. **Cleanup:** `for d in blocks/*/target; do find "$d" -mindepth 1 -maxdepth 1 ! -name
 >    block.wasm -exec rm -rf {} + ; done`. Keep `web/pkg` as a local generator cache during the
@@ -179,7 +179,7 @@ one legit build took ~58 min; don't mistake slow for stalled.
 builder dies mid-build. The partial scaffold is uncommitted — clean it before retrying:
 ```bash
 cd <REPO>
-git clean -fd blocks/<slug>; rm -rf blocks/<slug> tests/tool-page-<slug>.spec.ts
+git clean -fdxq blocks/<slug>; rm -rf blocks/<slug> tests/tool-page-<slug>.spec.ts
 git status -sb   # confirm working tree clean + branch in sync
 ```
 Then back off with a longer `ScheduleWakeup` (1800–3600s) and re-dispatch; the picker returns the
@@ -207,11 +207,6 @@ inspection — e.g. `toml-to-json` IS a legit dup of `json-yaml-convert` (that b
 JSON/YAML/TOML any direction; it has a `toml_to_json` test). When a skiplist reason looks shaky,
 `grep` the named existing block's `core/src/lib.rs` to confirm before trusting it; don't reflexively
 un-skiplist.
-
-**Picker wraps the alphabet; backlog is large (2026-06-22).** After the alphabetical tail, the
-picker loops back to earlier deferred entries. As of 2026-06-22 the backlog was ~1675 total /
-~205 built / ~1231 buildable — months of runway. Don't assume "near done" from the prompt's tool
-count.
 
 **Pacing / cache note.** `ScheduleWakeup ~3000s` is the fallback; the completion notification wakes
 you sooner. Don't poll for the builder — it's harness-tracked and re-invokes you on completion.

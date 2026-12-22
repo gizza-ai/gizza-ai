@@ -99,7 +99,7 @@ Follow these steps in order:
    pin is bumped past this commit (a PR there, not here).
 
 **Honesty + cleanup gate:** if the build (step 2) or verification (step 3 Phase 1) fails
-unrecoverably (≤3 fix attempts per the sibling skills), **STOP, run `git clean -fd blocks/<slug>` to
+unrecoverably (≤3 fix attempts per the sibling skills), **STOP, run `git clean -fdx blocks/<slug>` to
 remove the partial scaffold, and report the failure with the error.** NEVER commit a broken tool — a
 committed broken tool's `blocks/<slug>/` would make the next run skip it forever. If a surface can't
 be headlessly verified (gpu has no page; chat-ffmpeg can't run in a Service Worker — page + CLI only),
