@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "confidence-interval-calculator"
+version = "0.1.0"
+abi = 1
+summary = "Confidence interval for a mean or a proportion, from summary statistics or raw data"

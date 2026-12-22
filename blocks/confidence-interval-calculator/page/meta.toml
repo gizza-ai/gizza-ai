@@ -1,0 +1,116 @@
+slug          = "confidence-interval-calculator"
+title         = "Confidence Interval Calculator for Means and Proportions"
+description   = "Calculate a confidence interval for a mean (t or z) or a proportion (Wilson, exact, Wald and more) from summary statistics or raw data, in your browser."
+tags          = ["confidence interval", "margin of error", "t interval", "z interval", "wilson score interval", "clopper-pearson", "proportion", "statistics"]
+h1            = "Confidence Interval Calculator"
+hero_subtitle = "Paste raw data, or fill in the statistics for a mean or a proportion. The calculation runs in your browser."
+wasm          = "gizza_ai_confidence_interval_calculator_web"
+export        = "run"
+live          = false
+output_label  = "Result"
+format        = "text"
+wide          = true
+
+[[input]]
+name        = "data"
+label       = "Raw data (or leave empty and fill in the statistics below)"
+placeholder = "12.1, 14.3, 11.8, 13.5, 12.9"
+source      = "field"
+multiline   = true
+
+[[input]]
+name   = "type"
+label  = "Interval for"
+source = "field"
+
+[input.labels]
+auto       = "Detect from the fields filled in"
+mean       = "A mean (average)"
+proportion = "A proportion (percentage)"
+
+[[input]]
+name        = "n"
+label       = "Sample size (n)"
+placeholder = "e.g. 100"
+source      = "field"
+
+[[input]]
+name        = "mean"
+label       = "Mean: sample mean (mean)"
+placeholder = "e.g. 72.5"
+source      = "field"
+
+[[input]]
+name        = "sd"
+label       = "Mean: sample standard deviation (sd)"
+placeholder = "e.g. 8.4"
+source      = "field"
+
+[[input]]
+name        = "population_sd"
+label       = "Mean: population standard deviation, only if known (population_sd)"
+placeholder = "usually empty"
+source      = "field"
+
+[[input]]
+name        = "successes"
+label       = "Proportion: number of successes (successes)"
+placeholder = "e.g. 45"
+source      = "field"
+
+[[input]]
+name        = "percent"
+label       = "Proportion: or the percentage, if the count is not known (percent)"
+placeholder = "e.g. 45"
+source      = "field"
+
+[[input]]
+name        = "confidence"
+label       = "Confidence level (%)"
+placeholder = "95"
+source      = "field"
+
+[[input]]
+name   = "side"
+label  = "Sides"
+source = "field"
+
+[input.labels]
+two-sided = "Two-sided interval"
+lower     = "Lower bound only (at least)"
+upper     = "Upper bound only (at most)"
+
+[[input]]
+name   = "proportion_method"
+label  = "Method for a proportion"
+source = "field"
+
+[input.labels]
+wilson          = "Wilson score (recommended)"
+wilson-cc       = "Wilson with continuity correction"
+clopper-pearson = "Clopper-Pearson (exact)"
+agresti-coull   = "Agresti-Coull"
+jeffreys        = "Jeffreys"
+wald            = "Wald (textbook normal approximation)"
+
+[[input]]
+name        = "decimals"
+label       = "Decimal places (empty: automatic)"
+placeholder = "automatic"
+source      = "field"
+
+[[example]]
+label  = "Mean from statistics"
+params = { type = "auto", data = "", n = "25", mean = "72.5", sd = "8.4", population_sd = "", successes = "", percent = "", confidence = "95", side = "two-sided", proportion_method = "wilson", decimals = "" }
+
+[[example]]
+label  = "Mean from raw data"
+params = { type = "auto", data = "12.1, 14.3, 11.8, 13.5, 12.9, 15.2, 13.1, 12.4, 14.0, 13.7", n = "", mean = "", sd = "", population_sd = "", successes = "", percent = "", confidence = "95", side = "two-sided", proportion_method = "wilson", decimals = "" }
+
+[[example]]
+label  = "45 of 100 people"
+params = { type = "auto", data = "", n = "100", mean = "", sd = "", population_sd = "", successes = "45", percent = "", confidence = "95", side = "two-sided", proportion_method = "wilson", decimals = "" }
+
+[[example]]
+label  = "0 failures in 20 tests, upper bound"
+params = { type = "auto", data = "", n = "20", mean = "", sd = "", population_sd = "", successes = "0", percent = "", confidence = "95", side = "upper", proportion_method = "clopper-pearson", decimals = "" }

@@ -1,0 +1,98 @@
+{
+  "name": "gizza-ai/confidence-interval-calculator",
+  "version": "0.1.0",
+  "interface": "handler@v1",
+  "summary": "Confidence interval for a mean or a proportion, from summary statistics or raw data",
+  "role": "skill",
+  "tool": {
+    "description": "Calculate a confidence interval for one mean or one proportion, from summary statistics or raw data. Mean: give data, or mean, sd and n, for a t interval; give population_sd instead of sd for a z interval. Proportion: give successes and n, or percent and n, or yes/no data; the default is the Wilson score interval, and the limits by all six methods (Wilson, Wilson with continuity correction, Clopper-Pearson exact, Agresti-Coull, Jeffreys, Wald) are listed in all_methods. Any confidence level from 50 to 99.9999 percent, two-sided or a one-sided bound. Returns lower, upper, estimate and an interpretation sentence, plus standard_error, critical_value and margin_of_error where the method has them (margin_of_error is null for proportion methods other than wald, because their limits are not the same distance from the estimate). Proportions are returned as decimals: 0.45 is 45%. Assumes a simple random sample that is small compared with the population; no survey weights, clustering or finite population correction. It does not compare two groups: t-test-calculator gives the interval for a difference between two means.",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "confidence": {
+          "default": 95.0,
+          "description": "Confidence level in percent, from 50 to 99.9999. Default 95. Write 95, not 0.95.",
+          "maximum": 99.9999,
+          "minimum": 50,
+          "type": "number"
+        },
+        "data": {
+          "description": "Raw sample, instead of summary statistics. For a mean: numbers separated by spaces, commas, semicolons or line breaks, e.g. \"12.1, 14.3, 11.8\"; use a decimal point and no thousands separators (values like \"1,234 2,345\" are rejected as unclear), and leave out headers, units and NA markers. For a proportion: one outcome per item, written 1/0, yes/no, y/n, true/false, success/failure or pass/fail in any case; the first of each pair counts as a success. At most 100000 values and 2000000 characters. Do not combine with n, mean, sd, successes or percent.",
+          "type": "string"
+        },
+        "decimals": {
+          "description": "Decimal places, 0 to 10, for the estimate, limits and margin of error. For a proportion this counts places of the decimal form: 4 shows 0.4500 and 45.00%. Leave out to choose automatically from the width of the interval (JSON results are then not rounded).",
+          "maximum": 10,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "mean": {
+          "description": "Sample mean, for the interval of a mean from summary statistics. Needs n, and sd or population_sd.",
+          "type": "number"
+        },
+        "n": {
+          "description": "Sample size: the number of observations, trials or people asked, a whole number from 1 to 1000000000. Required with summary statistics; leave out with data. A t interval needs at least 2.",
+          "maximum": 1000000000,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "percent": {
+          "description": "Sample proportion as a percentage from 0 to 100, for when the count is not known: 52 means 52%. Needs n. Values between 0 and 1 are rejected as unclear, so for 0.52 write 52, and for a rate below 1% give successes. A rounded percentage is used as given, but rejected if no whole count out of n comes near it.",
+          "maximum": 100,
+          "minimum": 0,
+          "type": "number"
+        },
+        "population_sd": {
+          "description": "Population standard deviation (sigma), only if it is known independently of this sample. Gives a z interval. Can be combined with data, whose own standard deviation is then not used.",
+          "minimum": 0,
+          "type": "number"
+        },
+        "proportion_method": {
+          "default": "wilson",
+          "description": "Formula for a proportion; ignored for a mean. wilson (default) suits nearly all cases. wilson-cc adds a continuity correction. clopper-pearson is the exact binomial interval, which is wider than needed. agresti-coull and jeffreys are close to Wilson. wald is the textbook p ± z·sqrt(p(1-p)/n), unreliable with fewer than about 10 successes or failures. The result lists the limits by all six.",
+          "enum": [
+            "wilson",
+            "wilson-cc",
+            "clopper-pearson",
+            "agresti-coull",
+            "jeffreys",
+            "wald"
+          ],
+          "type": "string"
+        },
+        "sd": {
+          "description": "Sample standard deviation (the n - 1 version), not the variance or standard error. Gives a t interval with n - 1 degrees of freedom at every sample size. Do not combine with population_sd.",
+          "minimum": 0,
+          "type": "number"
+        },
+        "side": {
+          "default": "two-sided",
+          "description": "two-sided (default) gives a lower and an upper limit. lower gives only a lower bound (\"at least\"), upper only an upper bound (\"at most\"), each with the full confidence level on that one side; the other limit is then null for a mean and 0 or 1 for a proportion.",
+          "enum": [
+            "two-sided",
+            "lower",
+            "upper"
+          ],
+          "type": "string"
+        },
+        "successes": {
+          "description": "For a proportion: how many of the n had the outcome, a whole number from 0 to n, e.g. 45 with n 100.",
+          "maximum": 1000000000,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "type": {
+          "default": "auto",
+          "description": "What the interval is for. auto (default) decides from the fields you fill in: mean, sd or population_sd means a mean; successes or percent means a proportion; data is read as yes/no outcomes if it contains only such words, otherwise as numbers. Set it to mean or proportion when data contains only 0s and 1s, because auto rejects that as unclear.",
+          "enum": [
+            "auto",
+            "mean",
+            "proportion"
+          ],
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  }
+}
