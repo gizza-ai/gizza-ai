@@ -115,6 +115,7 @@ gizza tool calculator --json '{"expr":"sqrt(16)"}'
 
 # discover tools
 gizza list                  # name + description for every tool
+gizza tool calculator --help   # one tool's options
 gizza describe calculator   # the tool's JSON-Schema parameters
 
 # machine-readable output for scripts / agents

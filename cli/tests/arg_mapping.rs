@@ -69,3 +69,31 @@ fn positional_and_json_is_error() {
 fn missing_required_is_error() {
     assert!(map_args(&calc_schema(), &[], None).is_err());
 }
+
+#[test]
+fn a_mistyped_option_is_named_and_never_replaces_a_value() {
+    let schema = serde_json::json!({"type":"object","properties":{"vin":{"type":"string"},"digits":{"type":"integer"}},"required":["vin"]});
+    let err = map_args(&schema, &["vin=1HG".into(), "digit=3".into()], None).unwrap_err();
+    assert_eq!(err.to_string(), "unknown option `digit`; this tool takes: digits, vin");
+    let err = map_args(&schema, &["1HG".into(), "digit=3".into()], None).unwrap_err();
+    assert!(err.to_string().contains("`digit`"), "{err}");
+}
+
+#[test]
+fn bare_values_fill_only_the_fields_not_given_by_key() {
+    let schema = serde_json::json!({"type":"object","properties":{"a":{"type":"string"},"b":{"type":"string"}},"required":["a","b"]});
+    let v = map_args(&schema, &["a=1".into(), "2".into()], None).unwrap();
+    assert_eq!(v, serde_json::json!({"a":"1","b":"2"}));
+}
+
+#[test]
+fn tool_help_lists_every_option() {
+    let schema = serde_json::json!({"type":"object","properties":{
+        "vin":{"type":"string","description":"The VIN."},
+        "mode":{"type":"string","enum":["x","y"],"default":"x"},
+        "n":{"type":"integer","minimum":1,"maximum":9}},"required":["vin"]});
+    let help = gizza_cli::args::tool_help("vin-decode", "Decodes.", &schema);
+    for line in ["vin  (string; required)\n      The VIN.", "mode  (string; one of: x, y; default x)", "n  (integer; min 1; max 9)"] {
+        assert!(help.contains(line), "{line} missing from:\n{help}");
+    }
+}
