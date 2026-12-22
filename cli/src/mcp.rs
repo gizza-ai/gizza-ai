@@ -20,11 +20,16 @@ const LATEST_PROTOCOL_VERSION: &str = "2025-06-18";
 /// JSON-RPC dispatch for one MCP session over a booted [`ToolRuntime`].
 pub struct McpServer {
     rt: ToolRuntime,
+    /// Directory whose files tools may read; `None` refuses local paths.
+    allow_files: Option<std::path::PathBuf>,
 }
 
 impl McpServer {
     pub fn new(rt: ToolRuntime) -> Self {
-        Self { rt }
+        Self {
+            rt,
+            allow_files: None,
+        }
     }
 
     /// Handle one raw line from the client. Returns the serialized response for
@@ -117,10 +122,15 @@ impl McpServer {
             .rt
             .tool(name)
             .ok_or_else(|| (-32602, format!("Unknown tool: {name}")))?;
-        let args = params
+        let mut args = params
             .get("arguments")
             .cloned()
             .unwrap_or_else(|| json!({}));
+        if let Some(dir) = &self.allow_files {
+            if let Err(e) = crate::local_files::resolve(&meta.parameters, &mut args, Some(dir)) {
+                return Ok(tool_result(format!("{e:#}"), true));
+            }
+        }
         let full_name = meta.name.clone();
         let body = match self.rt.run_tool(&full_name, args).await {
             Ok(b) => b,
@@ -173,8 +183,11 @@ fn error_response(id: Value, code: i64, message: &str) -> Value {
 
 /// Run the stdio server: read newline-delimited JSON-RPC from stdin, write one
 /// response per line to stdout. Returns cleanly on stdin EOF.
-pub async fn serve(rt: ToolRuntime) -> Result<()> {
-    let server = McpServer::new(rt);
+pub async fn serve(rt: ToolRuntime, allow_files: Option<std::path::PathBuf>) -> Result<()> {
+    let server = McpServer {
+        allow_files,
+        ..McpServer::new(rt)
+    };
     let mut lines = tokio::io::BufReader::new(tokio::io::stdin()).lines();
     while let Some(line) = lines.next_line().await? {
         if let Some(resp) = server.handle_line(&line).await {
