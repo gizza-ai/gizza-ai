@@ -462,9 +462,9 @@ fn push(
     severity: Severity,
     message: &str,
 ) {
-    let line = original[..byte.min(original.len())]
-        .bytes()
-        .filter(|&b| b == b'\n')
+    let line = original.as_bytes()[..byte.min(original.len())]
+        .iter()
+        .filter(|&&b| b == b'\n')
         .count()
         + 1;
     let snippet = original

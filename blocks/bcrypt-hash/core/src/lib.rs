@@ -6,7 +6,11 @@
 /// silently truncated by the algorithm; we surface a clear error instead.
 const BCRYPT_MAX_BYTES: usize = 72;
 
-/// Hash `password` with bcrypt at the given `cost` (work factor, 4..=31) and
+/// Highest accepted cost. bcrypt allows 31, but every step doubles the work: 16
+/// is already 16x the default of 12, and 31 would run for days.
+pub const MAX_COST: u32 = 16;
+
+/// Hash `password` with bcrypt at the given `cost` (work factor, 4..=16) and
 /// return a modular-crypt-format string (`$2b$<cost>$<22-char-salt><31-char-hash>`).
 /// A fresh random salt is generated.
 pub fn hash(password: &str, cost: u32) -> Result<String, String> {
@@ -20,8 +24,8 @@ pub fn hash(password: &str, cost: u32) -> Result<String, String> {
             password.len()
         ));
     }
-    if !(4..=31).contains(&cost) {
-        return Err(format!("cost must be between 4 and 31 (got {cost})"));
+    if !(4..=MAX_COST).contains(&cost) {
+        return Err(format!("cost must be between 4 and {MAX_COST} (got {cost})"));
     }
     bcrypt::hash(password, cost).map_err(|e| format!("hashing failed: {e}"))
 }
@@ -29,6 +33,14 @@ pub fn hash(password: &str, cost: u32) -> Result<String, String> {
 /// Verify `password` against an existing bcrypt `hash` string. Returns true on
 /// a match. Accepts the `$2a$`, `$2b$`, `$2x$`, `$2y$` variants.
 pub fn verify(password: &str, hash: &str) -> Result<bool, String> {
+    // `$2b$<cost>$...` — verifying repeats the work the hash was made with.
+    if let Some(cost) = hash.trim().split('$').nth(2).and_then(|c| c.parse::<u32>().ok()) {
+        if cost > MAX_COST {
+            return Err(format!(
+                "this hash has cost {cost}; verifying is limited to cost {MAX_COST}"
+            ));
+        }
+    }
     bcrypt::verify(password, hash.trim())
         .map_err(|e| format!("not a valid bcrypt hash (or verify error): {e}"))
 }
@@ -85,5 +97,12 @@ mod tests {
         assert!(hash("pw", 32).is_err()); // cost too high
         assert!(hash(&"x".repeat(73), COST).is_err()); // > 72 bytes
         assert!(verify("pw", "not a bcrypt string").is_err());
+    }
+
+    #[test]
+    fn refuses_costs_that_would_never_finish() {
+        assert!(hash("x", 31).unwrap_err().contains("between 4 and 16"));
+        let h = "$2b$31$abcdefghijklmnopqrstuuABCDEFGHIJKLMNOPQRSTUVWXYZ01234";
+        assert!(verify("x", h).unwrap_err().contains("cost 31"));
     }
 }

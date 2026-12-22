@@ -1,8 +1,9 @@
 //! gizza-ai/password-entropy core — estimate a password's strength in bits from
 //! its character set and length, with a crack-time estimate and weakness flags
 //! (too short, single character class, common password, repeated/sequential
-//! patterns). No deps; pure. The entropy model is the standard
-//! length × log2(pool-size) approximation (uniform-independent characters).
+//! patterns). No deps; pure. Random characters count log2(pool-size) bits each;
+//! common passwords and runs (`1234`, `qwerty`, `aaaa`) count only as much as it
+//! takes to guess the pattern, because crackers try those first.
 
 /// Result of analyzing a password.
 #[derive(Debug, Clone, PartialEq)]
@@ -80,6 +81,84 @@ fn has_sequential_run(s: &str) -> bool {
     false
 }
 
+/// Bits to pick one entry from a cracking wordlist's top ~10,000 passwords,
+/// plus one for a simple case/leet variation.
+const COMMON_WORD_BITS: f64 = 14.3;
+
+const KEYBOARD_ROWS: &[&str] = &["qwertyuiop", "asdfghjkl", "zxcvbnm", "1234567890"];
+
+/// Undo the usual leet substitutions (`P@ssw0rd` → `password`).
+fn unleet(c: char) -> char {
+    match c {
+        '@' | '4' => 'a',
+        '0' => 'o',
+        '3' => 'e',
+        '1' | '!' => 'i',
+        '$' | '5' => 's',
+        '7' => 't',
+        c => c,
+    }
+}
+
+/// Length of the guessable run starting at `chars[0]`: a repeated character, a
+/// codepoint sequence, or neighbours on a keyboard row, in either direction.
+fn run_len(chars: &[char]) -> usize {
+    let step = |a: char, b: char| b as i32 - a as i32;
+    let same_step = |want: i32| {
+        1 + chars
+            .windows(2)
+            .take_while(|w| step(w[0], w[1]) == want)
+            .count()
+    };
+    let mut best = same_step(0).max(same_step(1)).max(same_step(-1));
+    for row in KEYBOARD_ROWS {
+        let row: Vec<char> = row.chars().collect();
+        let pos = |c: &char| row.iter().position(|r| r == c).map(|i| i as i32);
+        for dir in [1, -1] {
+            let n = chars
+                .windows(2)
+                .take_while(|w| matches!((pos(&w[0]), pos(&w[1])), (Some(a), Some(b)) if b - a == dir))
+                .count();
+            best = best.max(1 + n);
+        }
+    }
+    best
+}
+
+/// Entropy after replacing guessable stretches with the cost of guessing them.
+fn effective_bits(password: &str, pool: u32) -> f64 {
+    let char_bits = (pool as f64).log2();
+    let lower: Vec<char> = password.chars().flat_map(char::to_lowercase).collect();
+    let plain: Vec<char> = lower.iter().map(|&c| unleet(c)).collect();
+    let mut bits = 0.0;
+    let mut i = 0;
+    while i < lower.len() {
+        let word = COMMON
+            .iter()
+            .filter(|w| {
+                let w: Vec<char> = w.chars().collect();
+                lower[i..].starts_with(&w) || plain[i..].starts_with(&w)
+            })
+            .map(|w| w.len())
+            .max()
+            .unwrap_or(0);
+        let run = run_len(&lower[i..]);
+        let run = if run >= 4 { run } else { 0 };
+        let (len, cost) = if word > 0 && word >= run {
+            (word, COMMON_WORD_BITS)
+        } else if run > 0 {
+            // Where it starts, how long it is, and which kind of run.
+            (run, char_bits + (run as f64).log2() + 2.0)
+        } else {
+            (1, char_bits)
+        };
+        // Never credit a pattern with more than its characters are worth.
+        bits += cost.min(len as f64 * char_bits);
+        i += len;
+    }
+    bits
+}
+
 /// Analyze `password`.
 pub fn analyze(password: &str) -> Result<Strength, String> {
     if password.is_empty() {
@@ -129,7 +208,7 @@ pub fn analyze(password: &str) -> Result<Strength, String> {
     }
     let pool = pool.max(1);
 
-    let bits = length as f64 * (pool as f64).log2();
+    let bits = effective_bits(password, pool);
 
     // Crack time: 2^bits guesses at 1e10/sec, average case = half.
     let crack_time = if bits >= 200.0 {
@@ -151,9 +230,12 @@ pub fn analyze(password: &str) -> Result<Strength, String> {
         warnings.push("uses only one type of character".to_string());
     }
     let lower = password.to_lowercase();
-    if COMMON.contains(&lower.as_str()) {
+    let plain: String = lower.chars().map(unleet).collect();
+    if COMMON.contains(&lower.as_str()) || COMMON.contains(&plain.as_str()) {
         warnings.push("is a very common password".to_string());
-    } else if COMMON.iter().any(|c| lower.contains(c)) {
+    } else if COMMON
+        .iter()
+        .any(|c| lower.contains(c) || plain.contains(c)) {
         warnings.push("contains a very common password".to_string());
     }
     if length >= 3 && password.chars().all(|c| Some(c) == password.chars().next()) {
@@ -226,5 +308,31 @@ mod tests {
     #[test]
     fn errors_on_empty() {
         assert!(analyze("").is_err());
+    }
+
+    #[test]
+    fn guessable_passwords_never_rate_strong() {
+        for p in [
+            "Password123!",
+            "P@ssw0rd123!",
+            "qwertyuiopasdfgh",
+            "aaaaaaaaaaaaaaaaaaaaaaaa",
+            "abcdefghijklmnopqrstuvwxyz",
+            "1234567890987654321",
+            "iloveyou2024",
+        ] {
+            let s = analyze(p).unwrap();
+            assert!(!s.rating.contains("trong"), "{p}: {s:?}");
+            assert!(!s.warnings.is_empty(), "{p}: {s:?}");
+        }
+    }
+
+    #[test]
+    fn random_passwords_keep_full_entropy() {
+        // No pattern: exactly length * log2(pool).
+        let s = analyze("8#kQ!v2pL@9zR4nW").unwrap();
+        assert!((s.bits - 16.0 * 95f64.log2()).abs() < 0.01, "{}", s.bits);
+        let s = analyze("mzqkfvtw").unwrap();
+        assert!((s.bits - 8.0 * 26f64.log2()).abs() < 0.01, "{}", s.bits);
     }
 }

@@ -76,10 +76,19 @@ fn analyze(c: char) -> CharInfo {
     }
 }
 
+/// Largest accepted input: each character expands to a row of about 100 bytes.
+pub const MAX_CHARS: usize = 20_000;
+
 /// Analyze `text` and render it in the chosen `format`.
 pub fn to_unicode(text: &str, format: Format) -> Result<String, String> {
     if text.is_empty() {
         return Err("input text is empty".into());
+    }
+    let count = text.chars().count();
+    if count > MAX_CHARS {
+        return Err(format!(
+            "input is {count} characters, the maximum is {MAX_CHARS} — every character becomes its own row"
+        ));
     }
     let rows: Vec<CharInfo> = text.chars().map(analyze).collect();
     match format {

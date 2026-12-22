@@ -174,18 +174,16 @@ pub fn age_at(birth: NaiveDate, as_of: NaiveDate) -> Result<Age, String> {
     }
 
     // Calendar breakdown: count whole years, then whole months, then days.
-    let mut years = (as_of.year() - birth.year()) as i64;
-    if (as_of.month(), as_of.day()) < (birth.month(), birth.day()) {
-        years -= 1;
+    // Every step is clamped from the birthdate itself, so a Feb-29 birthday
+    // falls on Feb 28 in common years, exactly like `next_birthday`.
+    let mut whole_months = (as_of.year() - birth.year()) as i64 * 12
+        + (as_of.month() as i64 - birth.month() as i64);
+    if add_months(birth, whole_months) > as_of {
+        whole_months -= 1;
     }
-    let after_years = add_months(birth, years * 12);
-
-    let mut months = 0i64;
-    while add_months(after_years, months + 1) <= as_of {
-        months += 1;
-    }
-    let after_months = add_months(after_years, months);
-    let days = (as_of - after_months).num_days();
+    let years = whole_months / 12;
+    let months = whole_months % 12;
+    let days = (as_of - add_months(birth, whole_months)).num_days();
 
     // Flat totals.
     let total_days = (as_of - birth).num_days();
@@ -390,5 +388,29 @@ mod tests {
         let v: serde_json::Value = serde_json::from_str(&s).unwrap();
         assert_eq!(v["years"], 26);
         assert_eq!(v["zodiac_sign"], "Cancer");
+    }
+
+    #[test]
+    fn leap_day_birthday_completes_a_year_on_feb_28() {
+        let at = |b: &str, a: &str| {
+            let r = age_at(parse_date(b).unwrap(), parse_date(a).unwrap()).unwrap();
+            (r.years, r.months, r.days, r.days_until_next_birthday)
+        };
+        assert_eq!(at("2000-02-29", "2025-02-28"), (25, 0, 0, 0));
+        assert_eq!(at("2000-02-29", "2025-02-27"), (24, 11, 29, 1));
+        assert_eq!(at("2000-02-29", "2024-02-28"), (23, 11, 30, 1));
+        assert_eq!(at("2000-02-29", "2024-02-29"), (24, 0, 0, 0));
+        // Months keep counting from the 29th, not from the clamped 28th.
+        assert_eq!(at("2000-02-29", "2025-03-28").1, 0);
+        assert_eq!(at("2000-02-29", "2025-03-29").1, 1);
+    }
+
+    #[test]
+    fn months_never_reach_twelve() {
+        let birth = parse_date("2000-02-29").unwrap();
+        for n in 0..3000 {
+            let r = age_at(birth, birth + chrono::Duration::days(n)).unwrap();
+            assert!((0..12).contains(&r.months) && (0..31).contains(&r.days), "{r:?}");
+        }
     }
 }

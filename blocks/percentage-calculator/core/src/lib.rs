@@ -144,7 +144,9 @@ pub fn compute(mode: &str, i: &Inputs) -> Result<Percentage, String> {
             require_nonzero("from", from)?;
             require_finite("to", to)?;
             let abs_change = to - from;
-            let result = abs_change / from * 100.0;
+            // Relative to the size of the base, so a rise from -50 to -25 is +50%.
+            let result = abs_change / from.abs() * 100.0;
+            require_finite("the change", result)?;
             let direction = if abs_change > 0.0 {
                 "increase"
             } else if abs_change < 0.0 {

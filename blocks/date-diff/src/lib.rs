@@ -22,7 +22,7 @@ fn descriptor() -> ToolDescriptor {
         .param(
             Param::string("start").required().describe(
                 "The start date or datetime. Accepts YYYY-MM-DD, \
-                 YYYY-MM-DDTHH:MM:SS, RFC-3339 (with Z/offset), and common \
+                 YYYY-MM-DDTHH:MM:SS, RFC-3339 (with Z/offset; compared as instants when both dates have an offset, as wall-clock times otherwise), and common \
                  variants like YYYY/MM/DD, MM/DD/YYYY, DD.MM.YYYY.",
             ),
         )
@@ -73,7 +73,7 @@ mod tests {
             r#"{
                 "type": "object",
                 "properties": {
-                    "start": { "type": "string", "description": "The start date or datetime. Accepts YYYY-MM-DD, YYYY-MM-DDTHH:MM:SS, RFC-3339 (with Z/offset), and common variants like YYYY/MM/DD, MM/DD/YYYY, DD.MM.YYYY." },
+                    "start": { "type": "string", "description": "The start date or datetime. Accepts YYYY-MM-DD, YYYY-MM-DDTHH:MM:SS, RFC-3339 (with Z/offset; compared as instants when both dates have an offset, as wall-clock times otherwise), and common variants like YYYY/MM/DD, MM/DD/YYYY, DD.MM.YYYY." },
                     "end": { "type": "string", "description": "The end date or datetime, in the same accepted formats as `start`." }
                 },
                 "required": ["start", "end"],

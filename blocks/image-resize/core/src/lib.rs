@@ -20,6 +20,10 @@ pub fn build_argv(in_name: &str, out_name: &str, w: Option<u32>, h: Option<u32>,
         h.map(|v| v.to_string()).unwrap_or_else(|| "-1".to_string()),
     );
     let vf = match fit {
+        // One side given: `-1` already keeps the aspect ratio. Adding
+        // force_original_aspect_ratio would round that side down again, so a
+        // 100-wide request on 350x208 came out 99 wide.
+        Fit::Contain if w.is_none() || h.is_none() => format!("scale={sw}:{sh}"),
         Fit::Stretch => format!("scale={sw}:{sh}"),
         Fit::Contain => format!("scale={sw}:{sh}:force_original_aspect_ratio=decrease"),
         Fit::Cover   => format!("scale={sw}:{sh}:force_original_aspect_ratio=increase,crop={sw}:{sh}"),
@@ -60,13 +64,13 @@ mod tests {
     #[test]
     fn argv_contain_width_only_uses_minus_one_height() {
         let argv = build_argv("in.png", "out.png", Some(640), None, Fit::Contain);
-        assert!(argv.iter().any(|a| a == "scale=640:-1:force_original_aspect_ratio=decrease"));
+        assert!(argv.iter().any(|a| a == "scale=640:-1"));
     }
 
     #[test]
     fn argv_contain_height_only_uses_minus_one_width() {
         let argv = build_argv("in.png", "out.png", None, Some(480), Fit::Contain);
-        assert!(argv.iter().any(|a| a == "scale=-1:480:force_original_aspect_ratio=decrease"));
+        assert!(argv.iter().any(|a| a == "scale=-1:480"));
     }
 
     #[test]
@@ -96,7 +100,7 @@ mod tests {
     fn plan_resize_keeps_extension_and_validates() {
         let (argv, out) = plan_resize("in.jpg", Some(320), None, Fit::Contain).unwrap();
         assert_eq!(out, "out.jpg");
-        assert!(argv.iter().any(|a| a == "scale=320:-1:force_original_aspect_ratio=decrease"));
+        assert!(argv.iter().any(|a| a == "scale=320:-1"));
         assert!(plan_resize("in.png", None, None, Fit::Contain).is_err());
         assert!(plan_resize("in.png", Some(0), Some(10), Fit::Stretch).is_err());
         assert!(plan_resize("in.png", Some(10), None, Fit::Cover).is_err());

@@ -385,7 +385,7 @@ fn is_hex_separator(c: char) -> bool {
 /// Strip the `data:<mime>;base64,` wrapper a data URI carries, if present.
 fn strip_data_uri(s: &str) -> &str {
     let t = s.trim_start();
-    if t.len() >= 5 && t[..5].eq_ignore_ascii_case("data:") {
+    if t.get(..5).is_some_and(|p| p.eq_ignore_ascii_case("data:")) {
         if let Some(i) = t.find(";base64,") {
             return &t[i + ";base64,".len()..];
         }
@@ -1190,5 +1190,11 @@ mod tests {
         assert!(InputFormat::parse("morse").is_err());
         assert!(Output::parse("yaml").is_err());
         assert!(Errors::parse("ignore").is_err());
+    }
+
+    #[test]
+    fn multibyte_input_does_not_panic() {
+        let _ = strip_data_uri("é😀x");
+        assert_eq!(strip_data_uri("DATA:x;base64,QQ=="), "QQ==");
     }
 }

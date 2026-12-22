@@ -104,9 +104,19 @@ fn svg_data_url(svg: &str) -> String {
     )
 }
 
+/// Largest accepted payload. Beyond this the sheet runs to dozens of pages and
+/// the SVG no longer fits in memory.
+pub const MAX_BYTES: usize = 32 * 1024;
+
 pub fn build_lines(data: &[u8], chunk_bytes: usize) -> Result<Vec<String>, String> {
     if data.is_empty() {
         return Err("input is empty".into());
+    }
+    if data.len() > MAX_BYTES {
+        return Err(format!(
+            "input is {} bytes, the maximum is {MAX_BYTES} — paper backup suits keys, seeds and short documents",
+            data.len()
+        ));
     }
     let chunk_bytes = chunk_bytes.clamp(50, 1200);
     let mut hasher = Sha256::new();

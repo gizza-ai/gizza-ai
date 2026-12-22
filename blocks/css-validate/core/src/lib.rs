@@ -503,7 +503,8 @@ fn mode_severity(mode: FindingMode) -> Option<&'static str> {
 fn line_col(s: &str, off: usize) -> (usize, usize) {
     let mut line = 1usize;
     let mut col = 1usize;
-    for ch in s[..off.min(s.len())].chars() {
+    // By index, not by slice: `off` may fall inside a multi-byte character.
+    for (_, ch) in s.char_indices().take_while(|(i, _)| *i < off) {
         if ch == '\n' {
             line += 1;
             col = 1;
@@ -1289,5 +1290,11 @@ mod tests {
         assert!(run("  ", "report", "all", "warn", "ignore", "true").is_err());
         assert!(run(".x{color:red}", "xml", "all", "warn", "ignore", "true").is_err());
         assert!(run(".x{color:red}", "report", "fatal", "warn", "ignore", "true").is_err());
+    }
+
+    #[test]
+    fn multibyte_input_does_not_panic() {
+        assert_eq!(line_col("é😀\nx", 1), (1, 2));
+        assert_eq!(line_col("é😀\nx", 99), (2, 2));
     }
 }

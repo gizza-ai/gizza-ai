@@ -88,7 +88,36 @@ fn leading_number(s: &str) -> Option<f64> {
     if !seen_digit {
         return None;
     }
-    t[..end].parse::<f64>().ok()
+    let mut number = t[..end].to_string();
+    // Thousands groups: `1,000` and `-12,345.6`, but not the list `1,2`.
+    let int_digits = number.trim_start_matches(['-', '+']).len();
+    if !seen_dot && (1..=3).contains(&int_digits) {
+        while bytes.get(end) == Some(&b',')
+            && bytes.len() >= end + 4
+            && bytes[end + 1..end + 4].iter().all(u8::is_ascii_digit)
+            && !bytes.get(end + 4).is_some_and(u8::is_ascii_digit)
+        {
+            number.push_str(&t[end + 1..end + 4]);
+            end += 4;
+        }
+        if number.len() > int_digits + 1 && bytes.get(end) == Some(&b'.') {
+            let frac = bytes[end + 1..].iter().take_while(|b| b.is_ascii_digit()).count();
+            number.push_str(&t[end..end + 1 + frac]);
+            end += 1 + frac;
+        }
+    }
+    // Exponent: `1e3`, `2.5E-4`.
+    if matches!(bytes.get(end), Some(b'e' | b'E')) {
+        let sign = usize::from(matches!(bytes.get(end + 1), Some(b'-' | b'+')));
+        let digits = bytes[(end + 1 + sign).min(bytes.len())..]
+            .iter()
+            .take_while(|b| b.is_ascii_digit())
+            .count();
+        if digits > 0 {
+            number.push_str(&t[end..end + 1 + sign + digits]);
+        }
+    }
+    number.parse::<f64>().ok()
 }
 
 /// Compare two digit-runs / non-digit-runs for a natural ordering.
@@ -345,5 +374,15 @@ mod tests {
         assert_eq!(leading_number("42"), Some(42.0));
         assert_eq!(leading_number("foo"), None);
         assert_eq!(leading_number(""), None);
+    }
+
+    #[test]
+    fn leading_number_reads_thousands_and_exponents() {
+        for (s, want) in [
+            ("1,000", 1000.0), ("-12,345.6 kg", -12345.6), ("1e3", 1000.0), ("2.5E-1", 0.25),
+            ("1,2", 1.0), ("1,0000", 1.0), ("10 eggs", 10.0), ("3e", 3.0), ("5é", 5.0),
+        ] {
+            assert_eq!(leading_number(s), Some(want), "{s}");
+        }
     }
 }

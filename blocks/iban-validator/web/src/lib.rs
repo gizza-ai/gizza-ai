@@ -18,6 +18,9 @@ pub fn run(iban: &str) -> Result<String, JsValue> {
     }
     out.push_str(&format!("\nCheck digits: {}", r.check_digits));
     out.push_str(&format!("\nBBAN: {}", r.bban));
+    if let Some(reason) = &r.reason {
+        out.push_str(&format!("\nReason: {reason}"));
+    }
     if let Some(b) = &r.bank_code {
         out.push_str(&format!("\nBank code: {b}"));
     }

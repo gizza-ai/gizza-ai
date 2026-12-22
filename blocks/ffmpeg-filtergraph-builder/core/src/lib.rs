@@ -275,7 +275,7 @@ fn split_then(chunk: &str) -> Vec<String> {
     let bytes = lower.as_bytes();
     while i < bytes.len() {
         // Only split on a whole word "then" that is not inside a quoted string.
-        if lower[i..].starts_with("then")
+        if bytes[i..].starts_with(b"then")
             && (i == 0 || !bytes[i - 1].is_ascii_alphanumeric())
             && (i + 4 == bytes.len() || !bytes[i + 4].is_ascii_alphanumeric())
             && !inside_quotes(&chunk[..i])
@@ -1540,5 +1540,10 @@ mod tests {
         let e = build_from_strs("scale 720p", "sideways", "command", "", "", "", "", false)
             .unwrap_err();
         assert!(e.contains("expected 'video' or 'audio'"), "{e}");
+    }
+
+    #[test]
+    fn multibyte_input_does_not_panic() {
+        assert_eq!(split_then("é😀 then x"), vec!["é😀 ".to_string(), " x".to_string()]);
     }
 }

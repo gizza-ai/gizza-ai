@@ -9,7 +9,16 @@ pub fn evaluate(expr: &str) -> Result<f64, String> {
     if !v.is_finite() {
         return Err(format!("eval failed: non-finite result ({v})"));
     }
-    Ok(v)
+    Ok(tidy(v))
+}
+
+/// Drop binary floating-point noise: 0.1 + 0.2 is 0.3, not 0.30000000000000004.
+/// f64 carries 15 reliable decimal digits; whole numbers are left exact.
+fn tidy(v: f64) -> f64 {
+    if v.fract() == 0.0 {
+        return v;
+    }
+    format!("{v:.14e}").parse().unwrap_or(v)
 }
 
 #[cfg(test)]
@@ -39,5 +48,14 @@ mod tests {
     fn rejects_invalid_syntax() {
         let err = evaluate("nonsense === ===").unwrap_err();
         assert!(err.contains("eval failed"), "got: {err}");
+    }
+
+    #[test]
+    fn hides_binary_rounding_noise() {
+        assert_eq!(evaluate("0.1+0.2").unwrap().to_string(), "0.3");
+        assert_eq!(evaluate("1.1+2.2").unwrap().to_string(), "3.3");
+        assert_eq!(evaluate("0.07*100").unwrap().to_string(), "7");
+        assert_eq!(evaluate("2^53-1").unwrap(), 9007199254740991.0);
+        assert_eq!(evaluate("1/3").unwrap().to_string(), "0.333333333333333");
     }
 }

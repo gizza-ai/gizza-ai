@@ -9,6 +9,8 @@ pub struct IbanResult {
     /// True if the IBAN is well-formed, has the correct length for its country,
     /// and passes the mod-97 checksum.
     pub valid: bool,
+    /// Why the IBAN is invalid; `None` when it is valid.
+    pub reason: Option<String>,
     /// The normalized IBAN (spaces removed, upper-cased).
     pub normalized: String,
     /// The IBAN grouped in 4-character blocks for display, e.g. "GB82 WEST …".
@@ -228,6 +230,19 @@ pub fn validate(input: &str) -> Result<IbanResult, String> {
     let checksum_ok = mod97(&rearranged) == 1;
 
     let valid = length_ok && checksum_ok;
+    let reason = match expected_len {
+        Some(l) if !length_ok => Some(format!(
+            "{} IBANs have {l} characters, this one has {length}",
+            country.as_deref().unwrap_or(&country_code)
+        )),
+        None if !checksum_ok => Some(format!(
+            "the checksum does not match, and {country_code} is not a country that uses IBANs"
+        )),
+        _ if !checksum_ok => {
+            Some("the checksum does not match — check for a mistyped character".to_string())
+        }
+        _ => None,
+    };
 
     let (bank_code, branch_code, account_number) = if valid {
         split_bban(&country_code, &bban)
@@ -237,6 +252,7 @@ pub fn validate(input: &str) -> Result<IbanResult, String> {
 
     Ok(IbanResult {
         valid,
+        reason,
         normalized: normalized.clone(),
         formatted: group4(&normalized),
         country_code,
@@ -316,5 +332,14 @@ mod tests {
         assert!(validate("1234567890").is_err()); // no country letters
         assert!(validate("GBXXWEST12345698765432").is_err()); // check digits not numeric
         assert!(validate("GB82WEST1234569876543$").is_err()); // bad char
+    }
+
+    #[test]
+    fn invalid_ibans_say_why() {
+        let why = |s: &str| validate(s).unwrap().reason;
+        assert_eq!(why("GB82 WEST 1234 5698 7654 32"), None);
+        assert!(why("GB82 WEST 1234 5698 7654 33").unwrap().contains("checksum"));
+        assert!(why("GB82 WEST 1234 5698 7654 3").unwrap().contains("22 characters, this one has 21"));
+        assert!(why("ZZ82 WEST 1234 5698 7654 33").unwrap().contains("ZZ"));
     }
 }

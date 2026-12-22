@@ -24,6 +24,9 @@ const LINE_HEIGHT: u32 = 34; // baseline-to-baseline spacing
 const PAD: u32 = 36; // padding between the code and the window edge
 const MARGIN: u32 = 28; // outer padded background around the window card
 const CHROME_BAR: u32 = 44; // height of the title-bar with traffic-light dots
+/// Largest accepted input. A full 400 x 240 image holds 96,000 characters, so
+/// anything longer could not be shown anyway.
+pub const MAX_CODE_BYTES: usize = 100_000;
 const MAX_LINES: usize = 400; // guard against pathological inputs
 const MAX_COLS: usize = 240; // truncate absurdly long lines
 
@@ -32,12 +35,18 @@ const MAX_COLS: usize = 240; // truncate absurdly long lines
 pub enum RenderError {
     /// `code` was empty (or only whitespace).
     EmptyCode,
+    /// `code` was longer than [`MAX_CODE_BYTES`]; carries its size.
+    TooLong(usize),
 }
 
 impl std::fmt::Display for RenderError {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
             RenderError::EmptyCode => write!(f, "code is empty"),
+            RenderError::TooLong(n) => write!(
+                f,
+                "code is {n} bytes, the maximum is {MAX_CODE_BYTES} — paste only the part to show"
+            ),
         }
     }
 }
@@ -164,6 +173,9 @@ pub fn render_png(
 ) -> Result<(Vec<u8>, u32, u32), RenderError> {
     if code.trim().is_empty() {
         return Err(RenderError::EmptyCode);
+    }
+    if code.len() > MAX_CODE_BYTES {
+        return Err(RenderError::TooLong(code.len()));
     }
 
     let ss = SyntaxSet::load_defaults_newlines();
@@ -385,5 +397,11 @@ mod tests {
         assert_eq!(resolve_syntax(&ss, Some("zzz")).name, "Plain Text");
         // None → plaintext.
         assert_eq!(resolve_syntax(&ss, None).name, "Plain Text");
+    }
+
+    #[test]
+    fn oversized_code_is_an_error() {
+        let e = render_png(&"a".repeat(MAX_CODE_BYTES + 1), None, None).unwrap_err();
+        assert!(e.to_string().contains("maximum"), "{e}");
     }
 }

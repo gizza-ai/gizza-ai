@@ -123,6 +123,23 @@ fn to_title_case(s: &str) -> String {
         .join(" ")
 }
 
+/// Escape for a JSON string literal, control characters included.
+fn json_escape(s: &str) -> String {
+    let mut out = String::with_capacity(s.len());
+    for c in s.chars() {
+        match c {
+            '\\' => out.push_str("\\\\"),
+            '"' => out.push_str("\\\""),
+            '\n' => out.push_str("\\n"),
+            '\r' => out.push_str("\\r"),
+            '\t' => out.push_str("\\t"),
+            c if (c as u32) < 0x20 => out.push_str(&format!("\\u{:04x}", c as u32)),
+            c => out.push(c),
+        }
+    }
+    out
+}
+
 fn html_escape(s: &str) -> String {
     s.replace('&', "&amp;")
         .replace('<', "&lt;")
@@ -263,7 +280,7 @@ pub fn convert(
         OutFormat::JSON => {
             let escaped: Vec<String> = items
                 .iter()
-                .map(|i| format!("\"{}\"", i.replace('\\', "\\\\").replace('"', "\\\"").replace('\n', "\\n").replace('\r', "\\r").replace('\t', "\\t")))
+                .map(|i| format!("\"{}\"", json_escape(i)))
                 .collect();
             format!("[{}]", escaped.join(", "))
         }
@@ -340,5 +357,10 @@ mod tests {
 
         let out = convert("a<b, c", InSep::Comma, "", OutFormat::XML, "", SortMode::None, false, CaseTransform::None, "", "", 0).unwrap();
         assert_eq!(out, "<item>a&lt;b</item>\n<item>c</item>");
+    }
+
+    #[test]
+    fn json_escape_covers_control_characters() {
+        assert_eq!(json_escape("a\u{0}\tb\""), "a\\u0000\\tb\\\"");
     }
 }

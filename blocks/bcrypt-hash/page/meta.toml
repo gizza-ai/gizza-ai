@@ -30,6 +30,6 @@ source      = "field"
 
 [[input]]
 name        = "cost"
-label       = "Cost (4–31)"
+label       = "Cost (4–16)"
 placeholder = "12"
 source      = "field"

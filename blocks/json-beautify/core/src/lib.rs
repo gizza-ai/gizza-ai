@@ -68,4 +68,10 @@ mod tests {
         let out = format(r#"{"x":{"y":[true,null,"z"]}}"#, 2).unwrap();
         assert!(out.contains("\"y\": [") && out.contains("null"));
     }
+
+    #[test]
+    fn number_literals_survive() {
+        let out = format(r#"{"b":100000000000000000000000.5,"c":-0,"d":1.10,"e":12345678901234567890123}"#, 0).unwrap();
+        assert_eq!(out, r#"{"b":100000000000000000000000.5,"c":-0,"d":1.10,"e":12345678901234567890123}"#);
+    }
 }

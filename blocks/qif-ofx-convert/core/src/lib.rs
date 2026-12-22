@@ -173,7 +173,7 @@ fn parse_qif(data: &str, date_format: DateFormat, invert: bool) -> Vec<Txn> {
         if line.starts_with('!') {
             continue;
         }
-        let (code, val) = line.split_at(1);
+        let (code, val) = line.split_at(line.chars().next().map_or(0, char::len_utf8));
         let val = val.trim();
         match code {
             "^" => {

@@ -96,6 +96,19 @@ jobs:
           done
           echo "Shard ${SHARD_INDEX} tested ${ran} block(s)."
 
+      - name: Smoke-test tools (shard ${{ matrix.shard }}/10)
+        if: ${{ !cancelled() }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mapfile -t slugs < <(find blocks -mindepth 1 -maxdepth 1 -type d -printf '%f\n' | sort \
+            | awk -v s="$SHARD_INDEX" -v n="$SHARD_TOTAL" '(NR - 1) % n == s')
+          built=()
+          for slug in "${slugs[@]}"; do
+            if [ -f "blocks/$slug/target/block.wasm" ]; then built+=("$slug"); fi
+          done
+          python3 scripts/smoke-tools.py "${built[@]}"
+
   # ---------------------------------------------------------------------------
   # Full standalone tool-page Playwright sweep, sharded. Each shard builds the
   # web wasm for its slice of blocks, regenerates the tool pages, and runs that

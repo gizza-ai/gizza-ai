@@ -19,8 +19,8 @@ You can mix and match these on either field:
 
 - `2024-01-31` (date only — treated as midnight)
 - `2024-01-31T08:30:00` or `2024-01-31 08:30:00` (date and time)
-- `2024-01-31T08:30:00Z` or `...+02:00` (RFC-3339 — the offset is dropped and
-  the wall-clock value is used)
+- `2024-01-31T08:30:00Z` or `...+02:00` (RFC-3339 — when both dates have
+  an offset they are compared as real instants)
 - `2024/01/31`, `01/31/2024` (US month/day/year), and `31.01.2024`
 
 ### How the breakdown is computed
@@ -35,9 +35,9 @@ leap year counts that extra day correctly.
 <details>
 <summary>Does it handle time zones?</summary>
 
-Dates are compared as wall-clock values. If you
-paste a timestamp with an offset (`Z` or `+02:00`), the offset is dropped and the
-local clock value is kept — so compare two timestamps in the same zone.
+Yes, when both timestamps carry an offset (`Z` or `+02:00`): `12:00-07:00` and
+`12:00+02:00` on the same day are 9 hours apart. If only one has an offset, there
+is nothing to convert the other from, so both are compared as wall-clock values.
 
 </details>
 

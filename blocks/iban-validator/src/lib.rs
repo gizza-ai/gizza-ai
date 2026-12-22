@@ -25,6 +25,8 @@ struct Resp {
     bban: String,
     length: usize,
     #[serde(skip_serializing_if = "Option::is_none")]
+    reason: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
     bank_code: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
     branch_code: Option<String>,
@@ -69,6 +71,7 @@ impl IbanValidator {
                 country_code: r.country_code,
                 country: r.country,
                 check_digits: r.check_digits,
+                reason: r.reason,
                 bban: r.bban,
                 length: r.length,
                 bank_code: r.bank_code,

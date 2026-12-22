@@ -256,7 +256,10 @@ pub fn render(data: &str, filename: &str, format: &str, strict: bool) -> Result<
 /// bytes decide the real type).
 fn strip_data_uri(data: &str) -> Result<(&str, Option<String>), String> {
     let trimmed = unquote(data.trim());
-    if trimmed.len() < 5 || !trimmed[..5].eq_ignore_ascii_case("data:") {
+    if !trimmed
+        .get(..5)
+        .is_some_and(|p| p.eq_ignore_ascii_case("data:"))
+    {
         return Ok((trimmed, None));
     }
     let rest = &trimmed[5..];
@@ -665,5 +668,10 @@ mod tests {
         assert!(url.starts_with("data:audio/wav;base64,"), "{url}");
         let payload = url.split_once(',').unwrap().1;
         assert_eq!(B64.decode(payload).unwrap(), wav());
+    }
+
+    #[test]
+    fn multibyte_input_does_not_panic() {
+        assert_eq!(strip_data_uri("é😀x").unwrap().0, "é😀x");
     }
 }
