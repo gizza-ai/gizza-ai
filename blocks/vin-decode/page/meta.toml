@@ -1,0 +1,30 @@
+slug          = "vin-decode"
+title         = "VIN Decoder: Year, Country, Maker and Check Digit"
+description   = "Decode a 17-character VIN into model year, country, manufacturer and serial number, and verify its check digit. Free, private, and runs in your browser."
+tags          = ["vin decoder", "vin check digit", "vehicle identification number", "wmi lookup", "model year", "vin validator"]
+h1            = "VIN Decoder"
+hero_subtitle = "Enter a 17-character VIN to see its model year, country and manufacturer, and whether its check digit is right. The VIN never leaves your browser."
+wasm          = "gizza_ai_vin_decode_web"
+export        = "run"
+live          = false
+output_label  = "Result"
+format        = "text"
+wide          = true
+
+[[input]]
+name        = "vin"
+label       = "VIN (17 characters)"
+placeholder = "1HGCM82633A004352"
+source      = "field"
+
+[[example]]
+label  = "Honda, 2003"
+params = { vin = "1HGCM82633A004352" }
+
+[[example]]
+label  = "Heavy truck, two possible years"
+params = { vin = "1XKYDP9XXGJ000001" }
+
+[[example]]
+label  = "European Porsche, no check digit"
+params = { vin = "WP0ZZZ99ZTS392124" }
