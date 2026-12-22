@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "excel-serial-date-converter"
+version = "0.1.0"
+abi = 1
+summary = "Convert Excel and Google Sheets serial numbers to dates and dates to serial numbers"

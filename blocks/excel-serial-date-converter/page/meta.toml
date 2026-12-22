@@ -1,0 +1,58 @@
+slug          = "excel-serial-date-converter"
+title         = "Excel Serial Date Converter: Number to Date and Back"
+description   = "Convert Excel and Google Sheets serial numbers such as 45292 to dates, and dates to serial numbers. Handles times, lists, the 1904 system and the 1900 leap-year bug."
+tags          = ["excel serial date", "excel date converter", "serial number to date", "date to serial number", "excel 45292", "1904 date system", "1900 leap year bug", "google sheets date number", "spreadsheet"]
+h1            = "Excel Serial Date Converter"
+hero_subtitle = "Enter a serial number to get the date, or a date to get the serial number. The conversion runs in your browser."
+wasm          = "gizza_ai_excel_serial_date_converter_web"
+export        = "run"
+live          = false
+output_label  = "Result"
+format        = "text"
+
+[[input]]
+name        = "input"
+label       = "Serial number or date, or a list with one per line"
+placeholder = "45292.5"
+source      = "field"
+multiline   = true
+
+[[input]]
+name   = "date_system"
+label  = "Date system"
+source = "field"
+
+[input.labels]
+excel-1900    = "Excel (1900 system, the default)"
+excel-1904    = "Excel with the 1904 option (old Mac files)"
+google-sheets = "Google Sheets"
+
+[[input]]
+name   = "date_order"
+label  = "Order in dates such as 03/04/2024"
+source = "field"
+
+[input.labels]
+auto = "Ask if it is not clear"
+mdy  = "Month first (March 4)"
+dmy  = "Day first (3 April)"
+
+[[example]]
+label  = "45292.5"
+params = { input = "45292.5", date_system = "excel-1900", date_order = "auto" }
+
+[[example]]
+label  = "2024-01-31 14:30"
+params = { input = "2024-01-31 14:30", date_system = "excel-1900", date_order = "auto" }
+
+[[example]]
+label  = "1904 system: 39267"
+params = { input = "39267", date_system = "excel-1904", date_order = "auto" }
+
+[[example]]
+label  = "Leap-year bug: 59, 60, 61"
+params = { input = "59\n60\n61", date_system = "excel-1900", date_order = "auto" }
+
+[[example]]
+label  = "Google Sheets: 33.625"
+params = { input = "33.625", date_system = "google-sheets", date_order = "auto" }

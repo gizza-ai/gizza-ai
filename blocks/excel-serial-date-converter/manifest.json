@@ -1,0 +1,43 @@
+{
+  "name": "gizza-ai/excel-serial-date-converter",
+  "version": "0.1.0",
+  "interface": "handler@v1",
+  "summary": "Convert Excel and Google Sheets serial numbers to dates and dates to serial numbers",
+  "role": "skill",
+  "tool": {
+    "description": "Convert Excel or Google Sheets serial date numbers to calendar dates, and dates to serial numbers, one value or a list, with times of day. Handles Excel's false leap day in 1900 and the 1904 date system. Returns results, one per value in the order given, each with input, serial (calculated ones have up to 15 significant digits), date (YYYY-MM-DD), time (HH:MM:SS, with .mmm if it is not a whole second), weekday (the real one, in English) and note. date and weekday are missing for a time without a date and for serial 60 in excel-1900, which is not a real day; time is missing for a date at midnight, unless a time was entered. Read the note if there is one: it explains a special case or a doubtful reading. Does not read spreadsheet files.",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "date_order": {
+          "default": "auto",
+          "description": "How to read dates that end with the year, such as 03/04/2024 or 3.4.2024. auto (default) accepts them only if one reading is possible, as in 31/1/2024, and otherwise gives an error. mdy: month first, as in the US. dmy: day first. No effect on serial numbers, on dates that start with the year, or on month names.",
+          "enum": [
+            "auto",
+            "mdy",
+            "dmy"
+          ],
+          "type": "string"
+        },
+        "date_system": {
+          "default": "excel-1900",
+          "description": "How the spreadsheet counts days. excel-1900 (default): Excel on Windows and current Excel for Mac; 1 is 1900-01-01 and 2958465 is 9999-12-31. It counts a 1900-02-29 that never existed as 60, so 60 has no real date, and earlier numbers are one lower than in Google Sheets. excel-1904: workbooks with the 1904 option on, often from old Mac versions; 0 is 1904-01-01, 2957003 is 9999-12-31, and numbers are 1462 lower than in excel-1900. google-sheets: 0 is 1899-12-30, there is no false leap day, and negative whole numbers are earlier dates, back to 1582-10-15 (-115858); negative numbers with a time are rejected. From 1900-03-01 on, google-sheets and excel-1900 are the same. The number itself does not show its system: if dates are 4 years and 1 day off, use the other Excel system.",
+          "enum": [
+            "excel-1900",
+            "excel-1904",
+            "google-sheets"
+          ],
+          "type": "string"
+        },
+        "input": {
+          "description": "A serial number such as \"45292\" or \"45292.5\", or a date such as \"2024-01-31\", with or without a time: \"2024-01-31 14:30\". The direction is detected: a plain number is always a serial number (\"2024\" is not read as a year), anything else is a date. For several values, in either direction, use separate lines, tabs or semicolons, not commas: \"45292; 45293.5; 2024-01-31\". At most 2000 values and 100000 characters; blank lines are skipped. Write numbers with a dot for decimals and without thousands separators or exponents. Dates need a day, a month and a four-digit year: 2024-01-31, 2024/1/31, 31 Jan 2024, January 31, 2024, or 1/31/2024 (see date_order). Month names must be in English. Times are 14:30, 14:30:15, 14:30:15.250 or 2:30 PM; digits after the milliseconds are dropped. A time alone, such as \"14:30\", gives the fraction of a day. Time zones and UTC offsets (Z, +02:00) are rejected, because serial numbers have none. If one value is wrong, the whole call fails and the error names it.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "input"
+      ],
+      "type": "object"
+    }
+  }
+}
