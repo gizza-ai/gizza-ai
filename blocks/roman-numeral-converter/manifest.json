@@ -1,0 +1,41 @@
+{
+  "name": "gizza-ai/roman-numeral-converter",
+  "version": "0.1.0",
+  "interface": "handler@v1",
+  "summary": "Convert numbers to Roman numerals and Roman numerals to numbers",
+  "role": "skill",
+  "tool": {
+    "description": "Convert whole numbers from 1 to 3999999 to Roman numerals, and Roman numerals to numbers, one value or a list. Returns results, one per value in the order given, each with input, number, roman (always the standard numeral for that number) and, if the numeral entered was readable but not in standard form, a note. Malformed numerals give an error with the reason instead of a guess. Does not find numerals inside a sentence.",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "input": {
+          "description": "A whole number from 1 to 3999999, such as \"2026\", or a Roman numeral in upper or lower case, such as \"MCMXCIV\". The direction is detected. For several values, in either direction, separate them with commas, semicolons or new lines: \"4, IX, 2026\". Write numbers with digits only: decimals, signs and thousands separators are rejected, and \"1,994\" is rejected because it could be two values. Spaces inside a value are rejected too. There is no numeral for 0. For a date, give its parts as separate values: \"22, 12, 2026\". In a numeral, a letter with an overline counts 1000 times; write it with an underscore before each such letter (\"_X_X_V\" is 25000) or with the character U+0305 or U+0304 after it. Brackets such as (IV) are rejected. Additive forms with up to four equal letters, such as IIII or MDCCCCX, are read and get a note with the standard form; other malformed numerals such as IC, IIX or VV are rejected. Unicode numerals such as Ⅻ also work. Fractions and the old forms with a reversed C (Ↄ) are not supported. Give only the values, not a sentence. At most 10000 characters. If one value is wrong, the whole call fails and the error names it.",
+          "type": "string"
+        },
+        "large_numbers": {
+          "default": "overline",
+          "description": "How to write numerals from 4000 on, whose thousands need a line above the letters. overline (default) puts the character U+0305 after each such letter; underscore puts _ before it, which is safer in plain text: 4000 is _I_V. No effect below 4000.",
+          "enum": [
+            "overline",
+            "underscore"
+          ],
+          "type": "string"
+        },
+        "letter_case": {
+          "default": "upper",
+          "description": "Case of the numerals in the result: upper (default) or lower, as used for page numbers.",
+          "enum": [
+            "upper",
+            "lower"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "input"
+      ],
+      "type": "object"
+    }
+  }
+}
