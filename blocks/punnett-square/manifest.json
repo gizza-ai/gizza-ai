@@ -1,0 +1,53 @@
+{
+  "name": "gizza-ai/punnett-square",
+  "version": "0.1.0",
+  "interface": "handler@v1",
+  "summary": "Make a Punnett square with genotype and phenotype ratios for 1 to 4 genes",
+  "role": "skill",
+  "tool": {
+    "description": "Make the Punnett square for a genetic cross of two parents with 1 to 4 genes. Handles complete, incomplete and codominant inheritance, one gene on the X chromosome, and ABO blood groups. Returns text with the phenotype and genotype ratios, the exact chance of each phenotype and genotype (for an X-linked gene also within daughters and within sons), and the square, plus an SVG picture of it. Genes are assumed to be inherited independently: linked genes, epistasis, lethal genotypes and genes on the Y chromosome are not calculated. If only a phenotype is known (such as tall, or blood group A), run it once for each genotype that fits. Chances are per child, not a promise for a family.",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "dominance": {
+          "default": "auto",
+          "description": "auto (default): Aa looks like AA unless traits names Aa; in CRCW both alleles show. complete: Aa looks like AA; an error for genotypes such as CRCW, which do not say which allele is dominant. incomplete or codominant: Aa differs from AA and aa for every gene; both give the same numbers. ABO blood groups always follow their own rule.",
+          "enum": [
+            "auto",
+            "complete",
+            "incomplete",
+            "codominant"
+          ],
+          "type": "string"
+        },
+        "format": {
+          "default": "text",
+          "description": "Format of the text: text (default, aligned columns), markdown, or csv (phenotypes and genotypes with counts and percentages, without the square and the ratios). The SVG picture is the same for all of them; it uses colors for up to 8 phenotypes.",
+          "enum": [
+            "text",
+            "markdown",
+            "csv"
+          ],
+          "type": "string"
+        },
+        "parent1": {
+          "description": "Genotype of one parent, with two alleles per gene and 1 to 4 genes, e.g. \"Aa\" or \"AaBb\" (a capital letter is the dominant allele). Alleles that both show: one gene letter with a capital letter for each allele, \"CRCW\" (also \"HbAHbS\"). A gene on the X chromosome: \"XHXh\" for the mother, \"XHY\" or \"XhY\" for the father; at most one such gene. ABO blood group: \"IAIA\" or \"IAi\" for A, \"IBIB\" or \"IBi\" for B, \"IAIB\" for AB, \"ii\" for O; a blood group letter alone, or AO, is rejected. Capital and small letters matter, spaces do not, and superscripts such as X^H work. + for the wild type is not supported: write Ww. Gametes such as ABab are rejected: write AaBb. Genes are assumed to be inherited independently; linked genes, epistasis, genotypes that do not survive and genes on the Y chromosome are not calculated. At most 100 characters.",
+          "type": "string"
+        },
+        "parent2": {
+          "description": "Genotype of the other parent, with the same genes and letters as parent1, e.g. \"aabb\" for \"AaBb\". The genes can be in another order. For a gene on the X chromosome one parent must be the mother (two X) and the other the father (X and Y), in either order. At most 100 characters.",
+          "type": "string"
+        },
+        "traits": {
+          "description": "Optional names for the phenotypes: an allele, = and a name, separated by commas, e.g. \"B=black, b=brown\" or \"XH=healthy, Xh=hemophilia\". To give a mixed genotype its own look, name it with both letters: \"RR=red, Rr=pink, rr=white\" or \"CR=red, CRCW=pink, CW=white\"; this also works for one gene of several. Genotypes with the same name count as one phenotype. Without names, A_ means AA or Aa. Blood groups are named automatically and cannot be renamed. At most 1000 characters, 40 per name.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "parent1",
+        "parent2"
+      ],
+      "type": "object"
+    }
+  }
+}
