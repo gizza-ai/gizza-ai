@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "resistor-color-code"
+version = "0.1.0"
+abi = 1
+summary = "Read resistor color bands, or turn a resistance into 3, 4, 5 or 6 bands"

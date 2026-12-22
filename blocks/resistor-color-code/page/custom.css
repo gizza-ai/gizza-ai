@@ -1,0 +1,18 @@
+.rcc-picker { margin: 0 0 20px; }
+.rcc-counts { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; padding: 0; border: 0; }
+.rcc-counts legend { padding: 0; margin: 0 0 6px; font-size: 14px; font-weight: 600; }
+.rcc-counts label { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border: 1px solid #cbd5e1;
+  border-radius: 8px; background: #fff; color: #0f172a; font-size: 14px; cursor: pointer; }
+.rcc-counts label:has(:checked) { border-color: var(--tool-accent); box-shadow: inset 0 0 0 1px var(--tool-accent); }
+.rcc-bands { display: grid; grid-template-columns: repeat(auto-fit, minmax(104px, 1fr)); gap: 10px; }
+.rcc-band { display: flex; flex-direction: column; gap: 5px; min-width: 0; font-size: 13px; color: #4b5563; }
+.rcc-swatch { height: 26px; border: 1px solid #64748b; border-radius: 5px; background: #fff; }
+.rcc-swatch.is-empty { border-style: dashed; }
+.rcc-band select { width: 100%; min-width: 0; padding: 9px 6px; border: 1px solid #cbd5e1; border-radius: 8px;
+  background: #fff; color: #0f172a; font-size: 16px; }
+.rcc-picture { margin: 0 0 12px; }
+.rcc-picture img { display: block; width: 100%; max-width: 640px; height: auto; margin: 0 auto; border-radius: 8px; }
+.rcc-picture a { display: inline-block; margin-top: 6px; font-size: 14px; }
+.tool-output:not(.error) { font: 500 15px/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+@media (min-width: 700px) { .rcc-band select { padding: 9px 4px; font-size: 14px; } }
+@media (max-width: 600px) { .tool-content table { display: block; overflow-x: auto; } }

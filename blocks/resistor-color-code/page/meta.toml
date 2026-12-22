@@ -1,0 +1,92 @@
+slug          = "resistor-color-code"
+title         = "Resistor Color Code Calculator: 4, 5 and 6 Bands"
+description   = "Read resistor color bands or turn a resistance into 3, 4, 5 or 6 bands. Shows tolerance, range, nearest standard value and a picture, in your browser."
+tags          = ["resistor color code", "resistor", "color bands", "resistor calculator", "tolerance", "ohm", "electronics", "e96", "iec 60062"]
+h1            = "Resistor Color Code Calculator"
+hero_subtitle = "Pick the band colors to get the resistance, or type a resistance to get the bands."
+wasm          = "gizza_ai_resistor_color_code_web"
+export        = "run"
+live          = false
+output_label  = "Result"
+format        = "text"
+wide          = true
+
+[[input]]
+name        = "bands"
+label       = "Bands as text, from left to right"
+placeholder = "yellow violet red gold"
+source      = "field"
+
+[[input]]
+name        = "value"
+label       = "Or a resistance, to get its bands"
+placeholder = "4.7k"
+source      = "field"
+
+[[input]]
+name   = "band_count"
+label  = "Number of bands for the resistance"
+source = "field"
+
+[input.labels]
+auto = "Automatic"
+"3"  = "3 bands"
+"4"  = "4 bands"
+"5"  = "5 bands"
+"6"  = "6 bands"
+
+[[input]]
+name   = "tolerance"
+label  = "Tolerance for the resistance"
+source = "field"
+
+[input.labels]
+auto   = "Automatic (±5% for 4 bands, ±1% for 5 or 6)"
+"20"   = "±20% (no band)"
+"10"   = "±10% (silver)"
+"5"    = "±5% (gold)"
+"2"    = "±2% (red)"
+"1"    = "±1% (brown)"
+"0.5"  = "±0.5% (green)"
+"0.25" = "±0.25% (blue)"
+"0.1"  = "±0.1% (violet)"
+"0.05" = "±0.05% (orange)"
+"0.02" = "±0.02% (yellow)"
+"0.01" = "±0.01% (grey)"
+
+[[input]]
+name   = "tempco"
+label  = "Temperature coefficient for the resistance (6 bands only)"
+source = "field"
+
+[input.labels]
+auto  = "Automatic (100 ppm/K for 6 bands)"
+"250" = "250 ppm/K (black)"
+"100" = "100 ppm/K (brown)"
+"50"  = "50 ppm/K (red)"
+"25"  = "25 ppm/K (yellow)"
+"20"  = "20 ppm/K (green)"
+"15"  = "15 ppm/K (orange)"
+"10"  = "10 ppm/K (blue)"
+"5"   = "5 ppm/K (violet)"
+"1"   = "1 ppm/K (grey)"
+
+[[example]]
+label  = "4 bands"
+params = { bands = "yellow violet red gold", value = "", band_count = "auto", tolerance = "auto", tempco = "auto" }
+
+[[example]]
+label  = "5 bands"
+params = { bands = "red red blue brown brown", value = "", band_count = "auto", tolerance = "auto", tempco = "auto" }
+
+[[example]]
+label  = "6 bands"
+params = { bands = "orange red brown brown green red", value = "", band_count = "auto", tolerance = "auto", tempco = "auto" }
+
+[[example]]
+label  = "Bands for 220 Ω"
+params = { bands = "", value = "220", band_count = "auto", tolerance = "auto", tempco = "auto" }
+
+[[example]]
+label  = "Bands for 10 kΩ ±1%"
+params = { bands = "", value = "10k", band_count = "auto", tolerance = "1", tempco = "auto" }
