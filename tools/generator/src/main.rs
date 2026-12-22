@@ -52,6 +52,33 @@ const MODEL_RUNTIME_MODULES: &[&str] = &[
     "sd-worker.js",
     "sd-core.js",
 ];
+/// Runtime modules every tool page ships next to its `tool.js`.
+/// (`query-prefill.js` and `ffmpeg.js` come from `js/` and are copied apart.)
+const PAGE_RUNTIME_FILES: &[&str] = &[
+    "tool.js",
+    // tool.js statically imports these on every page: a missing one 404s the
+    // import and aborts the whole module, so none of them is conditional.
+    "tool-svg.js",
+    "tool-run.js",
+    "tool-fields.js",
+    "tool-mime.js",
+    "tool.css",
+    "header.css",
+    "header.js",
+    "tools-index.js",
+];
+
+/// Extra modules a page ships for its runtime; tool-run.js loads them lazily.
+/// Each list must include whatever its modules statically import.
+fn page_runtime_extras(runtime: &str) -> &'static [&'static str] {
+    match runtime {
+        "ffmpeg" => &["tool-ffmpeg.js", "tool-audio.js"],
+        "model" => &["tool-model.js", "janus-builds.js"],
+        "wasm-image" => &["tool-wasm-image.js", "wasm-image-worker.js"],
+        _ => &[],
+    }
+}
+
 /// Cloudflare Pages rejects any single file larger than this.
 const PAGES_MAX_FILE_BYTES: u64 = 25 * 1024 * 1024;
 
@@ -245,31 +272,15 @@ fn run() -> Result<(), String> {
             eprintln!("warning: web/pkg not found for {} (skipping WASM copy)", m.slug);
         }
 
-        copy_file(&runtime.join("tool.js"), &out.join("tool.js"))?;
-        // tool.js has a static top-level `import … from "./tool-svg.js"` used by
-        // every page (not just format="svg") — a missing file 404s the import
-        // and aborts the whole module, so this copy is unconditional too.
-        copy_file(&runtime.join("tool-svg.js"), &out.join("tool-svg.js"))?;
-        // tool.js statically imports tool-run.js (which imports tool-fields.js)
-        // on every page; the runtime-specific modules it imports lazily are
-        // copied per runtime below.
-        copy_file(&runtime.join("tool-run.js"), &out.join("tool-run.js"))?;
-        copy_file(&runtime.join("tool-fields.js"), &out.join("tool-fields.js"))?;
-        copy_file(&runtime.join("tool-mime.js"), &out.join("tool-mime.js"))?;
+        for name in PAGE_RUNTIME_FILES
+            .iter()
+            .chain(page_runtime_extras(&m.runtime))
+        {
+            copy_file(&runtime.join(name), &out.join(name))?;
+        }
         copy_file(&root.join("js/query-prefill.js"), &out.join("query-prefill.js"))?;
-        copy_file(&runtime.join("tool.css"), &out.join("tool.css"))?;
-        copy_file(&runtime.join("header.css"), &out.join("header.css"))?;
-        copy_file(&runtime.join("header.js"), &out.join("header.js"))?;
-        copy_file(&runtime.join("tools-index.js"), &out.join("tools-index.js"))?;
         if m.runtime == "ffmpeg" {
             copy_file(&root.join("js/ffmpeg.js"), &out.join("ffmpeg.js"))?;
-            copy_file(&runtime.join("tool-ffmpeg.js"), &out.join("tool-ffmpeg.js"))?;
-            copy_file(&runtime.join("tool-audio.js"), &out.join("tool-audio.js"))?;
-        } else if m.runtime == "model" {
-            copy_file(&runtime.join("tool-model.js"), &out.join("tool-model.js"))?;
-        } else if m.runtime == "wasm-image" {
-            copy_file(&runtime.join("tool-wasm-image.js"), &out.join("tool-wasm-image.js"))?;
-            copy_file(&runtime.join("wasm-image-worker.js"), &out.join("wasm-image-worker.js"))?;
         }
         eprintln!("rendered tools/{}/", m.slug);
     }
@@ -618,6 +629,65 @@ mod tests {
         over.set_len(PAGES_MAX_FILE_BYTES + 1).unwrap();
         let err = check_pages_file_sizes(&dir).unwrap_err();
         assert!(err.contains("big.wasm") && err.contains("25 MiB"), "{err}");
+    }
+
+    /// Relative specifiers of a module's static imports/re-exports
+    /// (`… from "./x.js"` and bare `import "./x.js"`), not lazy `import()`.
+    fn static_imports(js: &str) -> Vec<String> {
+        js.lines()
+            .map(str::trim)
+            .filter_map(|line| {
+                let spec = line
+                    .rsplit_once(" from ")
+                    .map(|(_, spec)| spec)
+                    .or_else(|| line.strip_prefix("import "))?;
+                let quote = spec.chars().next().filter(|c| matches!(c, '"' | '\''))?;
+                let path = spec[1..].split(quote).next()?.strip_prefix("./")?;
+                Some(path.to_string())
+            })
+            .collect()
+    }
+
+    /// A static import that isn't published 404s and aborts the whole module,
+    /// leaving a page that renders but does nothing.
+    #[test]
+    fn every_published_module_ships_its_static_imports() {
+        let assets = Path::new(env!("CARGO_MANIFEST_DIR")).join("assets/runtime");
+        let js_dir = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../js");
+        let mut dirs: Vec<(String, Vec<&str>)> = vec![
+            ("_runtime".into(), SHARED_RUNTIME_FILES.to_vec()),
+            ("_model-runtime".into(), MODEL_RUNTIME_MODULES.to_vec()),
+        ];
+        for runtime in ["wasm", "ffmpeg", "model", "wasm-image"] {
+            let mut files = PAGE_RUNTIME_FILES.to_vec();
+            files.extend(page_runtime_extras(runtime));
+            files.push("query-prefill.js");
+            if runtime == "ffmpeg" {
+                files.push("ffmpeg.js");
+            }
+            dirs.push((format!("{runtime} page"), files));
+        }
+        let mut checked = 0;
+        for (dir, files) in &dirs {
+            for name in files.iter().filter(|f| f.ends_with(".js")) {
+                let source = [assets.join(name), js_dir.join(name)]
+                    .into_iter()
+                    .find(|p| p.is_file())
+                    .unwrap_or_else(|| panic!("{name} has no source file"));
+                for import in static_imports(&fs::read_to_string(source).unwrap()) {
+                    // Vendored bundles are copied from node_modules.
+                    if TRANSFORMERS_RUNTIME_FILES.contains(&import.as_str()) {
+                        continue;
+                    }
+                    checked += 1;
+                    assert!(
+                        files.contains(&import.as_str()),
+                        "{dir}: {name} imports ./{import}, which is not published there"
+                    );
+                }
+            }
+        }
+        assert!(checked > 10, "import scan matched only {checked} imports");
     }
 
     #[test]

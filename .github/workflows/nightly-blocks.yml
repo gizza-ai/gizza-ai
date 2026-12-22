@@ -225,3 +225,42 @@ jobs:
           }
           retry install_chromium
           npx playwright test --config=playwright.tool-pages.config.ts "${specs[@]}"
+
+  # ---------------------------------------------------------------------------
+  # A scheduled run has no PR to block and no reader, so a failure must raise
+  # its hand: keep one open issue per red streak, and close it on recovery.
+  # ---------------------------------------------------------------------------
+  report:
+    needs: [block-tests, tool-pages-playwright]
+    if: ${{ always() && github.event_name == 'schedule' }}
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TITLE: Nightly blocks is failing on main
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+      OK: ${{ needs.block-tests.result == 'success' && needs.tool-pages-playwright.result == 'success' }}
+    steps:
+      - name: Open, update or close the nightly issue
+        shell: bash
+        run: |
+          set -euo pipefail
+          issue="$(gh issue list --state open --author 'app/github-actions' --limit 100 \
+            --json number,title --jq "[.[] | select(.title == env.TITLE)][0].number // empty")"
+          if [ "$OK" = "true" ]; then
+            if [ -n "$issue" ]; then
+              gh issue close "$issue" --comment "Green again: $RUN_URL"
+            fi
+            exit 0
+          fi
+          jobs="$(gh api --paginate "repos/$GH_REPO/actions/runs/$GITHUB_RUN_ID/jobs" \
+            --jq '.jobs[] | select(.conclusion == "failure" or .conclusion == "cancelled") | "- [\(.name)](\(.html_url))"')"
+          body="$(printf 'Failed run: %s\n\n%s\n' "$RUN_URL" "$jobs")"
+          if [ -n "$issue" ]; then
+            gh issue comment "$issue" --body "$body"
+          else
+            gh issue create --title "$TITLE" --body "$body"
+          fi
