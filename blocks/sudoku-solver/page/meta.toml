@@ -1,0 +1,45 @@
+slug          = "sudoku-solver"
+title         = "Sudoku Solver with Hints and Step-by-Step Solution"
+description   = "Solve any 9x9 Sudoku in your browser. Type or paste the puzzle to get the solution, a check that it is the only one, a hint, or every step explained."
+tags          = ["sudoku solver", "sudoku", "sudoku hint", "sudoku step by step", "sudoku checker", "unique solution", "puzzle", "logic"]
+h1            = "Sudoku Solver"
+hero_subtitle = "Type the clues into the grid or paste the puzzle as text. The solution appears as soon as the clues allow only one."
+wasm          = "gizza_ai_sudoku_solver_web"
+export        = "run"
+live          = false
+output_label  = "Result"
+format        = "text"
+wide          = true
+
+[[input]]
+name        = "puzzle"
+label       = "Puzzle as text (81 cells, 0 or . for empty)"
+placeholder = "53..7....6..195....98....6.8...6...34..8.3..17...2...6.6....28....419..5....8..79"
+source      = "field"
+multiline   = true
+
+[[input]]
+name   = "show"
+label  = "Show"
+source = "field"
+
+[input.labels]
+solution = "The solution"
+steps    = "The solution with every step explained"
+hint     = "Only the next digit (hint)"
+
+[[example]]
+label  = "Easy puzzle"
+params = { puzzle = "53..7....\n6..195...\n.98....6.\n8...6...3\n4..8.3..1\n7...2...6\n.6....28.\n...419..5\n....8..79", show = "solution" }
+
+[[example]]
+label  = "Hard puzzle, explained"
+params = { puzzle = "4.....8.5\n.3.......\n...7.....\n.2.....6.\n....8.4..\n....1....\n...6.3.7.\n5..2.....\n1.4......", show = "steps" }
+
+[[example]]
+label  = "Hint only"
+params = { puzzle = "53..7....\n6..195...\n.98....6.\n8...6...3\n4..8.3..1\n7...2...6\n.6....28.\n...419..5\n....8..79", show = "hint" }
+
+[[example]]
+label  = "Puzzle with 3 solutions"
+params = { puzzle = "2...8.3..\n.6..7...4\n.3.5..2.9\n...1.54.8\n.........\n4.27.6...\n3.1..7.4.\n72..4..6.\n..4.1...3", show = "solution" }

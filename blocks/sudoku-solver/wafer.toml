@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "sudoku-solver"
+version = "0.1.0"
+abi = 1
+summary = "Solve a 9x9 Sudoku, check that the solution is unique, and get hints or explained steps"
