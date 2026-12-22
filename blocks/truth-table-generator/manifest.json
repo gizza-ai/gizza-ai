@@ -1,0 +1,61 @@
+{
+  "name": "gizza-ai/truth-table-generator",
+  "version": "0.1.0",
+  "interface": "handler@v1",
+  "summary": "Generate the full truth table of a boolean expression",
+  "role": "skill",
+  "tool": {
+    "description": "Generate the full truth table of a boolean expression with AND, OR, NOT, XOR, NAND, NOR, XNOR, implication and equivalence, for up to 10 variables. Returns table (text, Markdown, CSV or LaTeX, optionally with intermediate steps), expression (as it was read, with all brackets written out; check it if the input had few), variables, row_count, true_rows, kind (tautology, contradiction or contingency), minterms and maxterms (row numbers where the result is 1 or 0, with the first variable as the highest binary digit) and notes on how the input was read. To test whether two expressions are equivalent, enter (first) <-> (second): they are if kind is tautology. It does not simplify expressions.",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "expression": {
+          "description": "One boolean expression, e.g. \"(A AND B) OR NOT C\". Operators, as words in any case or as symbols: NOT ! ~ ¬ or ' after a name; AND & && * . · ∧ /\\; OR | || + ∨ \\/; XOR ^ ⊕ (^ is never AND); NAND ↑; NOR ↓; XNOR ⊙; IMPLIES -> => →; IFF <-> <=> ↔ ≡. Constants: 0, 1, true, false (T and F are variables). Order: NOT, then AND, then OR or XOR, then IMPLIES, then IFF. A -> B -> C is A -> (B -> C). Brackets are required where there is no agreed order: OR next to XOR or XNOR, and NAND or NOR next to any operator except NOT, IMPLIES and IFF. Names start with a letter and have letters, digits and _, at most 30 characters; names that differ only in capital letters are rejected. AB is rejected as unclear unless `variables` is set: write A*B for A AND B. A'B, A(B+C) and (A+B)(C+D) are read as AND. = and == are not supported. At most 1000 characters, 10 variables (1024 rows) and 100 nested brackets.",
+          "type": "string"
+        },
+        "format": {
+          "default": "text",
+          "description": "Format of the table: text (default, aligned columns; long steps are numbered and explained below it), markdown, csv or latex (an array in display math).",
+          "enum": [
+            "text",
+            "markdown",
+            "csv",
+            "latex"
+          ],
+          "type": "string"
+        },
+        "order": {
+          "default": "false-first",
+          "description": "false-first (default) counts up from all variables 0, as in digital logic. true-first starts with all variables true, as in many logic books. Minterm numbers do not depend on it.",
+          "enum": [
+            "false-first",
+            "true-first"
+          ],
+          "type": "string"
+        },
+        "steps": {
+          "default": false,
+          "description": "true adds a column for each intermediate step, such as NOT C and A AND B. At most 20 steps. Default false.",
+          "type": "boolean"
+        },
+        "values": {
+          "default": "1/0",
+          "description": "How to print the values: 1/0 (default) or T/F.",
+          "enum": [
+            "1/0",
+            "T/F"
+          ],
+          "type": "string"
+        },
+        "variables": {
+          "description": "Optional. The variables in the order of the columns, separated by commas, e.g. \"C, B, A\". Default: the names in the expression in alphabetical order. Needed for names in capitals or of two letters, such as \"CLK, EN\", for names that contain a one-letter variable, such as cat next to t, and to use AB as A AND B: with \"A, B, C\", AB + A'C is A AND B OR NOT A AND C. The list must have every variable of the expression. Extra ones get a column too. At most 10.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "expression"
+      ],
+      "type": "object"
+    }
+  }
+}

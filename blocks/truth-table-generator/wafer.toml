@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "truth-table-generator"
+version = "0.1.0"
+abi = 1
+summary = "Generate the full truth table of a boolean expression"

@@ -1,0 +1,78 @@
+slug          = "truth-table-generator"
+title         = "Truth Table Generator for Boolean Expressions"
+description   = "Generate the truth table of a boolean expression with AND, OR, NOT, XOR and implication. Shows steps and minterms, exports to CSV, Markdown and LaTeX."
+tags          = ["truth table generator", "truth table", "boolean expression", "boolean algebra", "propositional logic", "logic gates", "implication", "minterms", "tautology"]
+h1            = "Truth Table Generator"
+hero_subtitle = "Enter a boolean expression to get its value for every combination of the variables. The calculation runs in your browser."
+wasm          = "gizza_ai_truth_table_generator_web"
+export        = "run"
+live          = false
+output_label  = "Truth table"
+format        = "text"
+wide          = true
+
+[[input]]
+name        = "expression"
+label       = "Boolean expression"
+placeholder = "(A AND B) OR NOT C"
+source      = "field"
+
+[[input]]
+name        = "variables"
+label       = "Variables in column order (optional)"
+placeholder = "A, B, C"
+source      = "field"
+
+[[input]]
+name   = "steps"
+label  = "Show intermediate steps"
+source = "field"
+
+[[input]]
+name   = "values"
+label  = "Values"
+source = "field"
+
+[input.labels]
+"1/0" = "1 and 0"
+"T/F" = "T and F"
+
+[[input]]
+name   = "order"
+label  = "First row"
+source = "field"
+
+[input.labels]
+false-first = "All variables false (0 0 0)"
+true-first  = "All variables true (1 1 1)"
+
+[[input]]
+name   = "format"
+label  = "Format"
+source = "field"
+
+[input.labels]
+text     = "Text"
+markdown = "Markdown"
+csv      = "CSV"
+latex    = "LaTeX"
+
+[[example]]
+label  = "AND, OR, NOT"
+params = { expression = "(A AND B) OR (NOT C)", variables = "", steps = "true", values = "1/0", order = "false-first", format = "text" }
+
+[[example]]
+label  = "Implication (tautology)"
+params = { expression = "(p -> q) & (q -> r) -> (p -> r)", variables = "", steps = "false", values = "T/F", order = "true-first", format = "text" }
+
+[[example]]
+label  = "Boolean algebra: AB + A'C"
+params = { expression = "AB + A'C", variables = "A, B, C", steps = "false", values = "1/0", order = "false-first", format = "text" }
+
+[[example]]
+label  = "Are two expressions equal?"
+params = { expression = "!(A | B) <-> !A & !B", variables = "", steps = "true", values = "1/0", order = "false-first", format = "text" }
+
+[[example]]
+label  = "Sum bit of a full adder"
+params = { expression = "A XOR B XOR Cin", variables = "", steps = "false", values = "1/0", order = "false-first", format = "text" }
