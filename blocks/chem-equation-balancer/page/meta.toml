@@ -1,0 +1,48 @@
+slug          = "chem-equation-balancer"
+title         = "Chemical Equation Balancer with Ions and Redox"
+description   = "Balance chemical equations in your browser: molecular, ionic and redox equations, half-reactions and hydrates, with an atom and charge check."
+tags          = ["chemical equation balancer", "balance chemical equations", "stoichiometric coefficients", "redox", "half-reaction", "ionic equation", "stoichiometry", "chemistry"]
+h1            = "Chemical Equation Balancer"
+hero_subtitle = "Enter the reactants and products to get the smallest whole-number coefficients. The calculation runs in your browser."
+wasm          = "gizza_ai_chem_equation_balancer_web"
+export        = "run"
+live          = false
+output_label  = "Balanced equation"
+format        = "text"
+wide          = true
+
+[[input]]
+name        = "equation"
+label       = "Equation, without coefficients or with them to check"
+placeholder = "Fe + O2 -> Fe2O3"
+source      = "field"
+
+[[input]]
+name   = "medium"
+label  = "Solution, for ionic redox equations"
+source = "field"
+
+[input.labels]
+as-written = "Use the equation as written"
+acidic     = "Acidic: add H₂O and H⁺ where needed"
+basic      = "Basic: add H₂O and OH⁻ where needed"
+
+[[example]]
+label  = "Combustion of ethane"
+params = { equation = "C2H6 + O2 -> CO2 + H2O", medium = "as-written" }
+
+[[example]]
+label  = "Precipitation with states"
+params = { equation = "CaCl2(aq) + AgNO3(aq) -> Ca(NO3)2(aq) + AgCl(s)", medium = "as-written" }
+
+[[example]]
+label  = "Redox in acid"
+params = { equation = "MnO4^- + Fe^2+ -> Mn^2+ + Fe^3+", medium = "acidic" }
+
+[[example]]
+label  = "Half-reaction"
+params = { equation = "Cr2O7^2- + H^+ + e^- -> Cr^3+ + H2O", medium = "as-written" }
+
+[[example]]
+label  = "Large coefficients"
+params = { equation = "K4Fe(CN)6 + KMnO4 + H2SO4 -> KHSO4 + Fe2(SO4)3 + MnSO4 + HNO3 + CO2 + H2O", medium = "as-written" }

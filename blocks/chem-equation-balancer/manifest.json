@@ -1,0 +1,33 @@
+{
+  "name": "gizza-ai/chem-equation-balancer",
+  "version": "0.1.0",
+  "interface": "handler@v1",
+  "summary": "Balance a chemical equation, including ions, redox and half-reactions",
+  "role": "skill",
+  "tool": {
+    "description": "Balance a chemical equation: finds the smallest whole-number stoichiometric coefficients by exact linear algebra on atoms and charge. Handles molecular and ionic equations, redox (optionally adding H2O with H+ or OH-), half-reactions with electrons, hydrates and states of matter. Returns equation (plain text, charges as ^2-), equation_unicode, the coefficient of each reactant and product, atoms_per_side and charge_per_side as a check, and already_balanced, which says whether the equation was balanced exactly as entered (a missing coefficient counts as 1), so it can also check an answer. If the equation cannot be balanced, the error says why and, where possible, what to add. If it combines independent reactions, so that no single answer exists (C + O2 -> CO + CO2), the error lists the simplest ones. It checks only atoms and charge, not whether a reaction happens, and does not predict products.",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "equation": {
+          "description": "One equation with all reactants and products, e.g. \"Fe + O2 -> Fe2O3\". Arrow: ->, =, → or <=>. Capital and small letters matter: Co is cobalt, CO is carbon monoxide. Write groups in brackets, Ca(OH)2, and hydrates with a dot, CuSO4·5H2O or CuSO4.5H2O. Write charges with ^: SO4^2-, Fe^3+, Na^+; the electron is e^-. SO42-, Fe3+ and NO3- are understood too, but where the last digit could be a subscript or a charge, as in O2- or VO2+, it is decided by which reading balances, else rejected. Put spaces around the plus between substances when there are charges. States (s), (l), (g), (aq) are kept. Coefficients already there are only checked, not needed; fractions such as 1/2 are fine, and a missing one counts as 1. Leave out ions that are the same on both sides. For equations with up to 12 substances, the error for a missing O2, H2O, H+, OH- or e- shows the completed equation. Not supported: Ph, Et and other abbreviations, fractional subscripts, isotope numbers (D and T work). At most 2000 characters, 30 substances and 1000000 atoms of an element per formula.",
+          "type": "string"
+        },
+        "medium": {
+          "default": "as-written",
+          "description": "as-written (default) uses only the substances in the equation. acidic adds H2O and H+ on whichever side needs them, basic adds H2O and OH-; use these for ionic redox equations given without them, such as MnO4^- + Fe^2+ -> Mn^2+ + Fe^3+. Electrons are never added: for a half-reaction write e^- in the equation.",
+          "enum": [
+            "as-written",
+            "acidic",
+            "basic"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "equation"
+      ],
+      "type": "object"
+    }
+  }
+}
