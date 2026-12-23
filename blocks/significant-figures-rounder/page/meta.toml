@@ -1,0 +1,74 @@
+slug          = "significant-figures-rounder"
+title         = "Significant Figures Rounder for Numbers and Lists"
+description   = "Round a number or a whole list to any count of significant figures. Keeps the zeros that count, flags ambiguous ones, and shows scientific notation."
+tags          = ["significant figures", "sig figs", "round to significant figures", "significant digits", "sig fig rounder", "rounding", "scientific notation", "half even"]
+h1            = "Significant Figures Rounder"
+hero_subtitle = "Enter a number or a list and choose how many figures to keep. The rounding runs in your browser."
+wasm          = "gizza_ai_significant_figures_rounder_web"
+export        = "run"
+live          = false
+output_label  = "Result"
+format        = "text"
+
+[[input]]
+name        = "input"
+label       = "Number, or a list with one per line"
+placeholder = "0.0045678"
+source      = "field"
+multiline   = true
+
+[[input]]
+name        = "figures"
+label       = "Significant figures (1 to 100)"
+placeholder = "3"
+source      = "field"
+
+[[input]]
+name   = "rounding"
+label  = "When the dropped part is exactly half"
+source = "field"
+
+[input.labels]
+half-up   = "Round up, away from zero (usual)"
+half-even = "Round to the even digit (NIST)"
+
+[[input]]
+name   = "notation"
+label  = "Write the result as"
+source = "field"
+
+[input.labels]
+decimal    = "Decimal: 1230"
+scientific = "Scientific: 1.23 × 10^3"
+e-notation = "E notation: 1.23e3"
+
+[[input]]
+name   = "comma"
+label  = "A comma inside a number such as 1,500"
+source = "field"
+
+[input.labels]
+auto      = "Ask if it is not clear"
+thousands = "Separates thousands (1500)"
+decimal   = "Is the decimal mark (1.5)"
+separator = "Separates two numbers (1 and 500)"
+
+[[example]]
+label  = "0.0045678 to 3"
+params = { input = "0.0045678", figures = "3", rounding = "half-up", notation = "decimal", comma = "auto" }
+
+[[example]]
+label  = "9.996 to 3"
+params = { input = "9.996", figures = "3", rounding = "half-up", notation = "decimal", comma = "auto" }
+
+[[example]]
+label  = "A list to 2"
+params = { input = "1234.5\n0.04999\n-87.65", figures = "2", rounding = "half-up", notation = "decimal", comma = "auto" }
+
+[[example]]
+label  = "Half to even: 2.5"
+params = { input = "2.5", figures = "1", rounding = "half-even", notation = "decimal", comma = "auto" }
+
+[[example]]
+label  = "Scientific: 299792458"
+params = { input = "299792458", figures = "4", rounding = "half-up", notation = "scientific", comma = "auto" }
