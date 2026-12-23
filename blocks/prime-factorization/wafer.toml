@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "prime-factorization"
+version = "0.1.0"
+abi = 1
+summary = "Factor a whole number into prime powers and list its divisors"
