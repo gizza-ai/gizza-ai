@@ -792,7 +792,7 @@ async function main() {
   let mod = null;
   if (cfg.runtime !== "wasm-image") {
     try {
-      mod = await import(cfg.module);
+      mod = await import(new URL(cfg.module, document.baseURI).href);
       await mod.default(); // wasm-pack --target web init
     } catch (e) {
       showError("Failed to load tool.");
@@ -801,7 +801,7 @@ async function main() {
   }
   if (cfg.custom) {
     try {
-      custom = await import("./custom.js");
+      custom = await import(new URL("./custom.js", document.baseURI).href);
     } catch (e) {
       custom = {}; // a broken custom module must not take the whole page down
     }
