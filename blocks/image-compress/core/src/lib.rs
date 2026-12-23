@@ -9,11 +9,8 @@
 //!   `quality` raises `-q:v`, producing a smaller, lossier file.
 //! - WebP (`.webp`)        → `-quality` (lossy; 0 = worst … 100 = best). The
 //!   `quality` value is passed straight through.
-//! - PNG  (`.png`)         → `-compression_level` (lossless; 0 = fast/large …
-//!   9 = slow/small). PNG is lossless, so `quality` only tunes the encoder's
-//!   zlib effort: a LOWER `quality` asks for HARDER compression (a higher
-//!   `-compression_level`), trading encode time for a smaller file without any
-//!   loss of image data.
+//! - PNG  (`.png`)         → always `-compression_level 9 -pred mixed`. PNG is
+//!   lossless, so `quality` has no effect on it.
 //!
 //! The single target-byte-size use case ("under 200 KB") needs a multi-pass
 //! search the single `build_argv → ffmpegExec` call can't do; this tool exposes
@@ -66,15 +63,6 @@ fn quality_to_qv(q: u8) -> u8 {
     qv.round().clamp(2.0, 31.0) as u8
 }
 
-/// Map quality 1-100 to ffmpeg PNG `-compression_level` 0-9. PNG is lossless,
-/// so quality only tunes encoder effort: a LOWER quality asks for HARDER
-/// compression (higher level → smaller file, more CPU). 100 → 0, 1 → 9.
-fn quality_to_png_level(q: u8) -> u8 {
-    let q = q.clamp(1, 100) as f32;
-    let level = (100.0 - q) / 100.0 * 9.0;
-    level.round().clamp(0.0, 9.0) as u8
-}
-
 /// Build the ffmpeg argv (no leading "ffmpeg") to re-encode `in_name` at
 /// `quality` (1-100) keeping the same format, writing `out_name`.
 fn argv_for(in_name: &str, out_name: &str, fmt: Format, quality: u8) -> Vec<String> {
@@ -89,8 +77,11 @@ fn argv_for(in_name: &str, out_name: &str, fmt: Format, quality: u8) -> Vec<Stri
             argv.push(quality.clamp(1, 100).to_string());
         }
         Format::Png => {
-            argv.push("-compression_level".into());
-            argv.push(quality_to_png_level(quality).to_string());
+            // Lossless: less effort never looks better, it only makes a bigger
+            // file (at the old quality-80 effort, bigger than most sources).
+            for arg in ["-compression_level", "9", "-pred", "mixed"] {
+                argv.push(arg.into());
+            }
         }
     }
     argv.push(out_name.to_string());
@@ -153,25 +144,14 @@ mod tests {
     }
 
     #[test]
-    fn png_uses_compression_level_and_keeps_png_extension() {
-        let (argv, out) = plan_compress(80, "shot.png").unwrap();
-        assert_eq!(out, "out.png");
-        let lvl: u8 = flag_value(&argv, "-compression_level")
-            .expect("png argv must set -compression_level")
-            .parse()
-            .unwrap();
-        assert!((0..=9).contains(&lvl));
-        assert!(!argv.iter().any(|a| a == "-q:v"));
-        // PNG is lossless → lower quality asks for harder (higher) compression.
-        let lo: u8 = flag_value(&plan_compress(10, "x.png").unwrap().0, "-compression_level")
-            .unwrap()
-            .parse()
-            .unwrap();
-        let hi: u8 = flag_value(&plan_compress(90, "x.png").unwrap().0, "-compression_level")
-            .unwrap()
-            .parse()
-            .unwrap();
-        assert!(lo > hi, "lower quality should raise -compression_level: {lo} !> {hi}");
+    fn png_always_gets_full_effort_and_keeps_png_extension() {
+        for quality in [1, 80, 100] {
+            let (argv, out) = plan_compress(quality, "shot.png").unwrap();
+            assert_eq!(out, "out.png");
+            assert_eq!(flag_value(&argv, "-compression_level").as_deref(), Some("9"));
+            assert_eq!(flag_value(&argv, "-pred").as_deref(), Some("mixed"));
+            assert!(!argv.iter().any(|a| a == "-q:v"));
+        }
     }
 
     #[test]

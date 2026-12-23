@@ -82,11 +82,14 @@ def photo():
 
 @case("image-compress")
 def _():
-    out = TMP / "small.jpg"
-    run("image-compress", _out=out, url=str(photo()), quality=60)
-    same(probe(out)[1:3], (640, 480))
-    if out.stat().st_size >= photo().stat().st_size:
-        raise AssertionError("the result is not smaller")
+    jpg = TMP / "photo.jpg"
+    media("-i", photo(), "-q:v", "2", jpg)
+    for src in (jpg, ROOT / "tests/fixtures/photo-512.png"):
+        out = TMP / f"small{src.suffix}"
+        run("image-compress", _out=out, url=str(src))
+        same(probe(out)[1:3], probe(src)[1:3])
+        if out.stat().st_size >= src.stat().st_size:
+            raise AssertionError(f"{src.suffix}: the result is not smaller")
 
 
 @case("image-resize")
@@ -119,13 +122,13 @@ def _():
 @case("json-beautify")
 def _():
     value = {"b": [1, 2.5, None, True], "a": {"é": "x\"y"}, "big": 12345678901234567890}
-    same(run("json-beautify", json=json.dumps(value)), json.dumps(value, indent=2, ensure_ascii=False))
+    same(run("json-beautify", json=json.dumps(value, ensure_ascii=False)), json.dumps(value, indent=2, ensure_ascii=False))
     same(run("json-beautify", json='{"a":[1]}', indent=4), json.dumps({"a": [1]}, indent=4))
 
 
 @case("password-generator")
 def _():
-    seen = {run("password-generator", length=24, symbols=False).splitlines()[0] for _ in range(3)}
+    seen = {json.loads(run("password-generator", length=24, symbols=False))["value"] for _ in range(3)}
     same(len(seen), 3)
     for p in seen:
         if not re.fullmatch(r"[A-Za-z0-9]{24}", p):
@@ -148,7 +151,7 @@ def _():
 @case("percentage-calculator")
 def _():
     for args, want in (
-        (dict(mode="percent_of", percent=15, value=80), 12),
+        (dict(mode="percent_of", percent=15, base=80), 12),
         (dict(mode="what_percent", part=30, whole=120), 25),
         (dict(mode="change", **{"from": 80, "to": 100}), 25),
     ):
@@ -249,7 +252,7 @@ def _():
 
 @case("generate-uuid")
 def _():
-    ids = run("generate-uuid", count=5).split()
+    ids = json.loads(run("generate-uuid", count=5))["uuids"]
     same(len(set(ids)), 5)
     for i in ids:
         same(uuid.UUID(i).version, 4)

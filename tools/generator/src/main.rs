@@ -76,6 +76,7 @@ const SHARED_RUNTIME_FILES: &[&str] = &[
     "tool-handoff.js",
     "tool-detect.js",
     "tool-next.js",
+    "tool-suggest.js",
     "tool-batch.js",
     "tool-zip.js",
     "tool-run.js",
