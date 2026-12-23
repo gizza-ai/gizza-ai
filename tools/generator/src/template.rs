@@ -135,8 +135,8 @@ pub fn render_page(
                     meta name="twitter:image" content=(img);
                 }
                 link rel="stylesheet" href="https://site-kit.suppers.ai/dist/design-system.css";
-                link rel="stylesheet" href="./tool.css";
-                link rel="stylesheet" href="./header.css";
+                link rel="stylesheet" href="../_runtime/tool.css";
+                link rel="stylesheet" href="../_runtime/header.css";
                 @if custom_css {
                     link rel="stylesheet" href="./custom.css";
                 }
@@ -155,7 +155,7 @@ pub fn render_page(
                 @if let Some(faq_ld) = &faq_ld {
                     script type="application/ld+json" { (PreEscaped(faq_ld)) }
                 }
-                script type="module" src="./header.js" {}
+                script type="module" src="../_runtime/header.js" {}
             }
             body {
                 (PreEscaped(cfg.header_html_fragment().to_string()))
@@ -491,7 +491,7 @@ pub fn render_page(
                 }
                 (PreEscaped(cfg.footer_html_fragment().to_string()))
                 script { (PreEscaped(format!("window.GIZZA_TOOL = {client_cfg};"))) }
-                script type="module" src="./tool.js" {}
+                script type="module" src="../_runtime/tool.js" {}
             }
         }
     };
@@ -596,7 +596,7 @@ const TOOLS_INDEX_CSS: &str = r#"
 /// `tools-index.js` (same matcher as the header Explore search) and just
 /// shows/hides the server-rendered cards, so they stay crawlable.
 const TOOLS_FILTER_JS: &str = r#"
-import { filterTools } from './tools-index.js';
+import { filterTools } from './_runtime/tools-index.js';
 const input = document.getElementById('tools-filter');
 const grid = document.getElementById('tools-grid');
 const empty = document.getElementById('tools-empty');
@@ -627,6 +627,7 @@ input.addEventListener('input', apply);
 /// are omitted entirely rather than pointing at a bogus relative URL.
 fn index_head_meta(
     cfg: &SiteConfig,
+    runtime: &str,
     title: &str,
     description: &str,
     canonical: Option<&str>,
@@ -659,8 +660,8 @@ fn index_head_meta(
             meta name="twitter:image" content=(img);
         }
         link rel="stylesheet" href="https://site-kit.suppers.ai/dist/design-system.css";
-        link rel="stylesheet" href="./tool.css";
-        link rel="stylesheet" href="./header.css";
+        link rel="stylesheet" href=(format!("{runtime}/tool.css"));
+        link rel="stylesheet" href=(format!("{runtime}/header.css"));
         (PreEscaped(cfg.head_extras.clone()))
         style { (PreEscaped(TOOLS_INDEX_CSS)) }
     }
@@ -756,7 +757,7 @@ pub fn render_tools_index(cfg: &SiteConfig, metas: &[ToolMeta], hubs: &[Hub]) ->
         (DOCTYPE)
         html lang="en" {
             head {
-                (index_head_meta(cfg, &title, &description, canonical.as_deref(), og_image.as_deref()))
+                (index_head_meta(cfg, "./_runtime", &title, &description, canonical.as_deref(), og_image.as_deref()))
                 // Atom feed autodiscovery — feed readers and crawlers find
                 // the 50-newest-tools feed from the landing page. Only
                 // discoverable when the site has a canonical feed to point at.
@@ -768,7 +769,7 @@ pub fn render_tools_index(cfg: &SiteConfig, metas: &[ToolMeta], hubs: &[Hub]) ->
                 @if let Some(bld) = &breadcrumbs_ld {
                     script type="application/ld+json" { (PreEscaped(bld)) }
                 }
-                script type="module" src="./header.js" {}
+                script type="module" src="./_runtime/header.js" {}
             }
             body {
                 (PreEscaped(cfg.header_html_fragment().to_string()))
@@ -826,12 +827,12 @@ pub fn render_category_hub(cfg: &SiteConfig, hub: &Hub, all_hubs: &[Hub]) -> Str
         (DOCTYPE)
         html lang="en" {
             head {
-                (index_head_meta(cfg, &title, cat.blurb, canonical.as_deref(), og_image.as_deref()))
+                (index_head_meta(cfg, "../_runtime", &title, cat.blurb, canonical.as_deref(), og_image.as_deref()))
                 script type="application/ld+json" { (PreEscaped(item_list)) }
                 @if let Some(bcr) = &breadcrumbs {
                     script type="application/ld+json" { (PreEscaped(bcr)) }
                 }
-                script type="module" src="./header.js" {}
+                script type="module" src="../_runtime/header.js" {}
             }
             body {
                 (PreEscaped(cfg.header_html_fragment().to_string()))

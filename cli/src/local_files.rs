@@ -8,7 +8,9 @@
 use std::collections::hash_map::RandomState;
 use std::collections::HashMap;
 use std::hash::{BuildHasher, Hasher};
+use std::io::Read;
 use std::path::{Path, PathBuf};
+use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::Mutex;
 
 use anyhow::{bail, Context, Result};
@@ -44,6 +46,31 @@ fn register(path: PathBuf) -> String {
     url
 }
 
+/// The path in a `file:` URL's part after `file://`, percent-decoded. Only this
+/// machine's files qualify: the host must be empty or `localhost`.
+fn file_url_path(rest: &str) -> Result<String> {
+    let Some(slash) = rest.find('/') else {
+        bail!("'file://{rest}' has no absolute path (use file:///path/to/file)");
+    };
+    let (host, path) = rest.split_at(slash);
+    if !(host.is_empty() || host.eq_ignore_ascii_case("localhost")) {
+        bail!("'file://{rest}' names another host; only local files can be read");
+    }
+    let bytes = path.as_bytes();
+    let mut out = Vec::with_capacity(bytes.len());
+    let mut i = 0;
+    while i < bytes.len() {
+        let hex = (bytes[i] == b'%')
+            .then(|| path.get(i + 1..i + 3))
+            .flatten()
+            .filter(|h| h.bytes().all(|b| b.is_ascii_hexdigit()))
+            .and_then(|h| u8::from_str_radix(h, 16).ok());
+        out.push(hex.unwrap_or(bytes[i]));
+        i += if hex.is_some() { 3 } else { 1 };
+    }
+    String::from_utf8(out).with_context(|| format!("'file://{rest}' is not a UTF-8 path"))
+}
+
 /// Replace a local path in `body.url` with a URL [`LocalFiles`] will serve.
 /// Only tools that take a file (`url` or `ref`) qualify: elsewhere `url` is data.
 /// With `allowed_dir`, files outside it are refused (used by `gizza mcp`).
@@ -56,12 +83,12 @@ pub fn resolve(schema: &Value, body: &mut Value, allowed_dir: Option<&Path>) -> 
         return Ok(());
     };
     let raw = match given.split_once("://") {
-        Some(("file", rest)) => rest,
+        Some(("file", rest)) => file_url_path(rest)?,
         Some(_) => return Ok(()),
         None if given.starts_with("data:") => return Ok(()),
-        None => given,
+        None => given.to_string(),
     };
-    let path = Path::new(raw)
+    let path = Path::new(&raw)
         .canonicalize()
         .with_context(|| format!("cannot read file '{raw}' (pass a path or an http(s) URL)"))?;
     if !path.is_file() {
@@ -117,23 +144,57 @@ fn mime(path: &Path) -> &'static str {
     }
 }
 
-/// Serves registered files; every other request goes to `inner`.
-pub struct LocalFiles<N>(pub N);
+/// Serves registered files, up to the response size cap that web downloads
+/// have; every other request goes to `inner`.
+pub struct LocalFiles<N> {
+    inner: N,
+    max_bytes: AtomicUsize,
+}
+
+impl<N> LocalFiles<N> {
+    pub fn new(inner: N) -> Self {
+        let max_bytes = AtomicUsize::new(NetworkLimits::default().max_response_bytes);
+        Self { inner, max_bytes }
+    }
+}
+
+/// `path`'s bytes, or `None` if it cannot be read. Reads at most one byte over
+/// `cap`, so a huge (or growing) file never fills memory.
+fn read_capped(path: &Path, cap: usize) -> std::result::Result<Option<Vec<u8>>, NetworkError> {
+    let mut bytes = Vec::new();
+    let read = std::fs::File::open(path)
+        .and_then(|f| f.take(cap as u64 + 1).read_to_end(&mut bytes));
+    if read.is_err() {
+        return Ok(None);
+    }
+    if bytes.len() > cap {
+        let name = path.file_name().unwrap_or_default().to_string_lossy();
+        return Err(NetworkError::Other(format!(
+            "file '{name}' is larger than the {cap}-byte limit for tool input"
+        )));
+    }
+    Ok(Some(bytes))
+}
 
 #[async_trait::async_trait]
 impl<N: NetworkService> NetworkService for LocalFiles<N> {
     async fn do_request(&self, req: &Request) -> std::result::Result<Response, NetworkError> {
         if !req.url.starts_with(HOST_PREFIX) {
-            return self.0.do_request(req).await;
+            return self.inner.do_request(req).await;
         }
         let path = REGISTERED
             .lock()
             .unwrap()
             .as_ref()
             .and_then(|files| files.get(&req.url).cloned());
-        let (status_code, content_type, body) = match path.map(|p| (mime(&p), std::fs::read(&p))) {
-            Some((mime, Ok(bytes))) => (200, mime, bytes),
-            _ => (404, "text/plain", Vec::new()),
+        let cap = self.max_bytes.load(Ordering::Relaxed);
+        let file = match &path {
+            Some(p) => read_capped(p, cap)?.map(|bytes| (mime(p), bytes)),
+            None => None,
+        };
+        let (status_code, content_type, body) = match file {
+            Some((mime, bytes)) => (200, mime, bytes),
+            None => (404, "text/plain", Vec::new()),
         };
         Ok(Response {
             status_code,
@@ -143,11 +204,12 @@ impl<N: NetworkService> NetworkService for LocalFiles<N> {
     }
 
     async fn buffered_deadline(&self) {
-        self.0.buffered_deadline().await
+        self.inner.buffered_deadline().await
     }
 
     fn configure(&self, limits: NetworkLimits) {
-        self.0.configure(limits)
+        self.max_bytes.store(limits.max_response_bytes, Ordering::Relaxed);
+        self.inner.configure(limits)
     }
 }
 
@@ -165,7 +227,10 @@ mod tests {
         let dir = tempfile::tempdir().unwrap();
         let file = dir.path().join("my photo é.png");
         std::fs::write(&file, b"x").unwrap();
-        for given in [file.display().to_string(), format!("file://{}", file.display())] {
+        for given in [file.display().to_string(), format!("file://{}", file.display()),
+            format!("file://{}/my%20photo%20%C3%A9.png", dir.path().display()),
+            format!("file://localhost{}/my%20photo%20%c3%a9.png", dir.path().display()),
+        ] {
             let mut body = json!({"url": given});
             resolve(&file_tool(), &mut body, None).unwrap();
             let url = body["url"].as_str().unwrap();
@@ -178,6 +243,26 @@ mod tests {
         let mut body = json!({"url": file.display().to_string()});
         resolve(&json!({"properties": {"url": {}}}), &mut body, None).unwrap();
         assert_eq!(body["url"], file.display().to_string());
+    }
+
+    #[test]
+    fn file_urls_must_be_local_and_absolute() {
+        assert_eq!(file_url_path("/a%2").unwrap(), "/a%2");
+        assert_eq!(file_url_path("/100%é.png").unwrap(), "/100%é.png");
+        assert!(file_url_path("server/share/a.png").unwrap_err().to_string().contains("another host"));
+        assert!(file_url_path("a.png").unwrap_err().to_string().contains("no absolute path"));
+        assert!(file_url_path("/%FF").is_err());
+    }
+
+    #[test]
+    fn files_over_the_cap_are_refused() {
+        let dir = tempfile::tempdir().unwrap();
+        let file = dir.path().join("a.wav");
+        std::fs::write(&file, [7; 10]).unwrap();
+        assert_eq!(read_capped(&file, 10).unwrap().unwrap().len(), 10);
+        let err = read_capped(&file, 9).unwrap_err().to_string();
+        assert!(err.contains("a.wav") && err.contains("9-byte"), "{err}");
+        assert!(read_capped(&dir.path().join("nope"), 9).unwrap().is_none());
     }
 
     #[test]

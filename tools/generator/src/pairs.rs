@@ -815,8 +815,8 @@ fn siblings_section(parent: &ToolMeta, pair: &PairSpec, all: &[PairSpec]) -> Mar
 }
 
 /// Inline styles for the pair-page hero, CTA and sibling chips. Everything
-/// else (prose, tables, FAQ details) reuses `.tool-content` from the parent's
-/// `tool.css`, which the page links relatively (`../tool.css`).
+/// else (prose, tables, FAQ details) reuses `.tool-content` from the shared
+/// `tool.css`.
 const PAIR_CSS: &str = r#"
 .pair-hero { max-width: 720px; margin: 8px auto 0; text-align: center; padding: 12px 0 8px; }
 .pair-hero h1 { font-size: clamp(24px, 5vw, 34px); font-weight: 800; margin: 10px 0 6px; }
@@ -835,8 +835,7 @@ const PAIR_CSS: &str = r#"
 "#;
 
 /// Render the full HTML document for one pair page. Chrome assets are linked
-/// from the PARENT tool's directory (`../tool.css`, `../header.js`, …) — the
-/// parent page always ships them, so pair pages add no per-page asset copies.
+/// from the shared `/tools/_runtime/`, so pair pages add no asset copies.
 pub fn render_pair_page(cfg: &SiteConfig, parent: &ToolMeta, pair: &PairSpec, all: &[PairSpec]) -> String {
     let canonical = cfg.abs(&format!("/tools/{}/", pair.path()));
     let title = pair.title(cfg);
@@ -904,8 +903,8 @@ pub fn render_pair_page(cfg: &SiteConfig, parent: &ToolMeta, pair: &PairSpec, al
                     meta name="twitter:image" content=(img);
                 }
                 link rel="stylesheet" href="https://site-kit.suppers.ai/dist/design-system.css";
-                link rel="stylesheet" href="../tool.css";
-                link rel="stylesheet" href="../header.css";
+                link rel="stylesheet" href="../../_runtime/tool.css";
+                link rel="stylesheet" href="../../_runtime/header.css";
                 (PreEscaped(cfg.head_extras.clone()))
                 style { (PreEscaped(PAIR_CSS)) }
                 @if let Some(bld) = &breadcrumbs_ld {
@@ -914,7 +913,7 @@ pub fn render_pair_page(cfg: &SiteConfig, parent: &ToolMeta, pair: &PairSpec, al
                 @if let Some(faq_ld) = &faq_ld {
                     script type="application/ld+json" { (PreEscaped(faq_ld)) }
                 }
-                script type="module" src="../header.js" {}
+                script type="module" src="../../_runtime/header.js" {}
             }
             body {
                 (PreEscaped(cfg.header_html_fragment().to_string()))
@@ -1101,8 +1100,8 @@ format        = "image"
         // markdown twin discovery link
         assert!(html.contains(r#"<link rel="alternate" type="text/markdown" href="index.md">"#));
         // chrome assets come from the parent directory
-        assert!(html.contains(r#"href="../tool.css""#));
-        assert!(html.contains(r#"src="../header.js""#));
+        assert!(html.contains(r#"href="../../_runtime/tool.css""#));
+        assert!(html.contains(r#"src="../../_runtime/header.js""#));
         // audio pages state the documented 10 MiB input limit
         assert!(html.contains("10 MiB"));
     }

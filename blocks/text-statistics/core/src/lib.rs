@@ -56,17 +56,39 @@ fn words_in_token(token: &str) -> usize {
     n
 }
 
-/// Abbreviations whose period does not end a sentence.
+/// Titles and links that always lead into the next word.
+const TITLES: &[&str] = &["mr", "mrs", "ms", "dr", "prof", "st", "vs"];
+
+/// Abbreviations that end a sentence only when a capitalised word follows.
 const ABBREVIATIONS: &[&str] = &[
-    "mr", "mrs", "ms", "dr", "prof", "sr", "jr", "st", "vs", "etc", "no", "fig", "approx", "dept",
-    "inc", "ltd", "co", "jan", "feb", "mar", "apr", "jun", "jul", "aug", "sep", "sept", "oct",
+    "sr", "jr", "etc", "fig", "approx", "dept", "inc", "ltd", "co", "jan", "feb", "mar", "apr", "jun", "jul", "aug", "sep", "sept", "oct",
     "nov", "dec",
 ];
+
+/// Words that open a sentence and are not surnames, so `plan B. It` ends one
+/// while `J. Smith` does not.
+const OPENERS: &[&str] = &[
+    "a", "an", "and", "are", "as", "at", "but", "did", "do", "does", "for", "he", "her", "his",
+    "how", "however", "i", "if", "in", "is", "it", "its", "my", "no", "now", "on", "or", "our",
+    "she", "so", "some", "that", "the", "their", "then", "there", "these", "they", "this", "those",
+    "to", "was", "we", "what", "when", "where", "which", "who", "why", "yes", "you", "your",
+];
+
+/// `city.[1][2]` without its citation marks.
+fn strip_citations(mut token: &str) -> &str {
+    while let Some((head, mark)) = token.strip_suffix(']').and_then(|t| t.rsplit_once('[')) {
+        if head.is_empty() || mark.is_empty() || !mark.chars().all(|c| c.is_ascii_digit()) {
+            break;
+        }
+        token = head;
+    }
+    token
+}
 
 /// Count sentences: runs of `.`, `!`, `?` (or `。！？`) that end a word. A period
 /// inside a token (`3.50`, `e.g`) or after an abbreviation or initial (`Jan.`,
 /// `p.m.`) only counts when nothing but a capitalised word follows it, and never
-/// for titles like `Dr.`. Trailing text without a terminator still counts.
+/// for titles like `Dr.` or a name's initial (`J. Smith`). Trailing text without a terminator still counts.
 fn count_sentences(text: &str) -> usize {
     let full_stop = |c: char| matches!(c, '。' | '！' | '？');
     let mut count = 0;
@@ -86,7 +108,7 @@ fn count_sentences(text: &str) -> usize {
                 prev_stop = false;
             }
         }
-        let body = token.trim_end_matches(['"', '\'', ')', ']', '”', '’', '»']);
+        let body = strip_citations(token).trim_end_matches(['"', '\'', ')', ']', '”', '’', '»']);
         let word = body.trim_end_matches(['.', '!', '?']);
         let end = &body[word.len()..];
         if end.is_empty() || !open {
@@ -94,14 +116,25 @@ fn count_sentences(text: &str) -> usize {
         }
         if end == "." {
             let w = word.trim_start_matches(|c: char| !c.is_alphanumeric());
-            let next_upper = tokens
-                .get(i + 1)
-                .and_then(|t| t.chars().find(|c| c.is_alphanumeric()))
-                .is_none_or(char::is_uppercase);
-            let listed = ABBREVIATIONS.contains(&w.to_lowercase().as_str()) && i + 1 < tokens.len();
-            let initials = w.split('.').all(|p| p.chars().count() == 1 && p.chars().all(char::is_alphabetic));
-            if listed || (initials && (!next_upper || (!w.contains('.') && i + 1 < tokens.len()))) {
-                continue;
+            let lower = w.to_lowercase();
+            if let Some(next) = tokens.get(i + 1) {
+                let next = next.trim_matches(|c: char| !c.is_alphanumeric());
+                let first = next.chars().next();
+                let next_upper = first.is_none_or(char::is_uppercase);
+                let initials = w.split('.').all(|p| p.chars().count() == 1 && p.chars().all(char::is_alphabetic));
+                // `So am I.` ends a sentence; `I. Newton` does not.
+                let pronoun = w == "I" && i > 0 && tokens[i - 1].ends_with(char::is_lowercase);
+                let name = initials
+                    && !w.contains('.')
+                    && !pronoun
+                    && !OPENERS.contains(&next.to_lowercase().as_str());
+                if TITLES.contains(&lower.as_str())
+                    || (lower == "no" && first.is_some_and(|c| c.is_ascii_digit()))
+                    || (!next_upper && (initials || ABBREVIATIONS.contains(&lower.as_str())))
+                    || name
+                {
+                    continue;
+                }
             }
         }
         count += 1;
@@ -257,6 +290,23 @@ mod tests {
         assert_eq!(n("Dr. Smith met J. Doe. They left at 5 p.m. Nobody saw."), 3);
         assert_eq!(n("He said \"stop.\" Then left!"), 2);
         assert_eq!(n("你好。今天天气很好！是吗？"), 3);
+        assert_eq!(n("See no. 5 and fig. 3, etc. for more."), 1);
+        assert_eq!(n("George W. Bush met J. Smith in St. Louis."), 1);
+    }
+
+    #[test]
+    fn sentences_end_at_ordinary_words_initials_and_citations() {
+        for t in [
+            "He said no. She left.",
+            "So am I. Then we left.",
+            "Bring pens, paper, etc. They will help.",
+            "We chose plan B. It worked.",
+            "It is a city.[1] It is big.",
+            "It is a city.[1][23] It is big.",
+            "She works at Acme Inc. He does not.",
+        ] {
+            assert_eq!(analyze(t).sentences, 2, "{t}");
+        }
     }
 
     #[test]
