@@ -1,0 +1,45 @@
+{
+  "name": "gizza-ai/running-pace",
+  "version": "0.1.0",
+  "interface": "handler@v1",
+  "summary": "Running pace, time or distance with even splits, and min/km to min/mile",
+  "role": "skill",
+  "tool": {
+    "description": "Calculate the pace, finish time or distance of a run from the other two, with even splits, or convert a pace or speed. Give two of distance, time and pace, or only a pace to convert it between min/km, min/mile, km/h, mph and m/s. All three are accepted if they agree to 0.2%, and are an error otherwise. Returns solved_for (pace, time, distance or conversion), pace_per_km and pace_per_mile (m:ss), pace_per_400m, pace_seconds_per_km and pace_seconds_per_mile (to 0.01 s), speed_kmh, speed_mph, speed_mps, time (m:ss or h:mm:ss), time_seconds, distance, distance_km, distance_miles, split_every, split_time (for one full split), splits (distance and elapsed time), same_pace_times (1 km, 1 mile, 5K, 10K, half marathon and marathon) and notes. Read the notes if there are any: they say how unclear input was read. Paces are shown in whole seconds, and times too, except that the time and splits have up to 2 decimals if they are under 10 minutes or decimals were entered; all calculations use the exact values. same_pace_times assume the same pace throughout. They are not race predictions: nobody holds a 5K pace for a marathon, and hills, heat and fatigue are not considered.",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "distance": {
+          "description": "The distance, with its unit: \"10 km\", \"5k\", \"800 m\", \"3.1 mi\", \"440 yd\", \"26 miles 385 yards\", or \"marathon\" (42.195 km) or \"half marathon\" (21.0975 km). Leave it out to calculate it from time and pace. A number without a unit is an error, and so is a capital M (\"10M\"), which could be miles or metres; m means metres and mi miles. 26.2 mi, 13.1 mi, 42 km and 21 km are used exactly as entered, with a note that the race is a little longer. A comma can be a decimal or a thousands comma: \"42,195 km\" is 42.195 km and \"1,500 m\" is 1500 m, each with a note; if both are possible, as in \"3,100 miles\", it is an error. Fractions such as 1/2 mile are not accepted. From 50 m to 5000 km, at most 100 characters.",
+          "type": "string"
+        },
+        "pace": {
+          "description": "The pace, as a time per distance (\"5:00/km\", \"8:03 min/mile\", \"1:30/400m\") or as a speed (\"12 km/h\", \"7.5 mph\", \"3.5 m/s\"). Leave it out to calculate it from distance and time. Give only the pace to convert between min/km, min/mile, km/h and mph. A pace without a unit is an error, because it could be per km or per mile, and so is \"/m\" without a number. \"5.5 min/km\" is 5:30, with a note, but \"5.30 min/km\" is an error because it could be 5:30 or 5:18. Ranges are not accepted. The speed must be from 0.5 to 100 km/h, also when it is calculated; a note says so if it is above 45 km/h, faster than any runner. At most 100 characters.",
+          "type": "string"
+        },
+        "splits": {
+          "default": "auto",
+          "description": "How often to list the elapsed time, at an even pace. auto (default): every 400 m below 3 km, otherwise every km, or every mile if the distance (or, for a named race or without a distance, the pace) is in miles or yards; for over 100 splits every 5, 10 or 50. none: no splits. At most 500 splits; more is an error. The last split is the full distance and can be shorter.",
+          "enum": [
+            "auto",
+            "none",
+            "200m",
+            "400m",
+            "800m",
+            "1km",
+            "5km",
+            "10km",
+            "1mi",
+            "5mi"
+          ],
+          "type": "string"
+        },
+        "time": {
+          "description": "The time, as hours:minutes:seconds (\"1:45:00\"), minutes:seconds (\"25:30\", \"1:40.91\") or with units (\"1h 45min\", \"90 min\", \"9.58 s\"). Leave it out to calculate it from distance and pace. Best write all three parts. With only two, minutes:seconds is used, unless that is faster than 100 km/h: \"3:45\" for a marathon is 3 h 45 min, with a note. Between 45 and 100 km/h it is an error. Without a distance, \"3:45\" is an error (write 0:03:45 or 3:45:00), and from 10:00 on it is minutes:seconds. A number without a unit is an error. \"1.5 h\" is 1:30:00, but \"1.30 h\" is an error because it could be 1:30 or 1:18. Above 0, at most 2000 hours and 100 characters.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  }
+}

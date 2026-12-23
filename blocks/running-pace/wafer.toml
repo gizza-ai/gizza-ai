@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "running-pace"
+version = "0.1.0"
+abi = 1
+summary = "Running pace, time or distance with even splits, and min/km to min/mile"

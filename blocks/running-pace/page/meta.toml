@@ -1,0 +1,65 @@
+slug          = "running-pace"
+title         = "Running Pace Calculator: Pace, Finish Time, Distance and Splits"
+description   = "Calculate your running pace, finish time or distance from the other two, with even splits per km or mile. Also converts min/km to min/mile, km/h and mph."
+tags          = ["running pace calculator", "pace calculator", "min/km to min/mile", "marathon pace", "half marathon pace", "race splits", "finish time", "km/h to pace"]
+h1            = "Running Pace Calculator"
+hero_subtitle = "Fill in two of pace, distance and time, or only a pace to convert it. The calculation runs in your browser."
+wasm          = "gizza_ai_running_pace_web"
+export        = "run"
+live          = false
+output_label  = "Result"
+format        = "text"
+wide          = true
+
+# Pace comes first: the CLI example on the page is made from the first placeholder,
+# and a pace works alone. The URL example uses all three, which must agree.
+[[input]]
+name        = "pace"
+label       = "Pace or speed, such as 5:00/km, 8:03/mi or 12 km/h"
+placeholder = "5:00/km"
+source      = "field"
+
+[[input]]
+name        = "distance"
+label       = "Distance, such as 10 km, 3.1 mi or half marathon"
+placeholder = "10 km"
+source      = "field"
+
+[[input]]
+name        = "time"
+label       = "Time, such as 1:45:00, 25:30 or 90 min"
+placeholder = "50:00"
+source      = "field"
+
+[[input]]
+name   = "splits"
+label  = "Splits"
+source = "field"
+
+[input.labels]
+auto   = "Automatic"
+none   = "No splits"
+"200m" = "Every 200 m"
+"400m" = "Every 400 m"
+"800m" = "Every 800 m"
+"1km"  = "Every km"
+"5km"  = "Every 5 km"
+"10km" = "Every 10 km"
+"1mi"  = "Every mile"
+"5mi"  = "Every 5 miles"
+
+[[example]]
+label  = "4-hour marathon"
+params = { distance = "marathon", time = "4:00:00", pace = "", splits = "5km" }
+
+[[example]]
+label  = "10K at 8:00 per mile"
+params = { distance = "10k", time = "", pace = "8:00/mi", splits = "1mi" }
+
+[[example]]
+label  = "How far in 45 minutes?"
+params = { distance = "", time = "45 min", pace = "5:30/km", splits = "auto" }
+
+[[example]]
+label  = "Convert 5:00 min/km"
+params = { distance = "", time = "", pace = "5:00/km", splits = "auto" }
