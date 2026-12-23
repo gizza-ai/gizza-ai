@@ -301,15 +301,39 @@ jobs:
           retry npm install --no-audit --no-fund
           npm test
 
+      - name: Build the browser wasm the page test needs
+        # tool_pages.spec.ts opens these two. web/pkg is build output and is not
+        # committed, so without this their pages say "Failed to load tool."
+        shell: bash
+        run: |
+          set -euo pipefail
+          for block in calculator clock; do
+            wasm-pack build "blocks/$block/web" --target web --release --out-dir pkg
+          done
+
+      - name: Generate tool pages (only the tested two)
+        # Rendering all of them takes about 8 minutes. PRs render just enough to
+        # catch a change that breaks every page before it reaches main.
+        if: github.event_name == 'pull_request'
+        shell: bash
+        run: |
+          set -euo pipefail
+          root="$(mktemp -d)"
+          mkdir "$root/blocks"
+          ln -s "$PWD"/blocks/{calculator,clock} "$root/blocks/"
+          ln -s "$PWD"/{js,tools,docs,tests} "$root/"
+          cargo run --manifest-path tools/generator/Cargo.toml -- "$root"
+          rm -rf pkg
+          mv "$root/pkg" pkg
+
       - name: Generate tool pages (full)
         # Renders every block's page/ into pkg/tools/<slug>/, generic (no site
         # config — this repo has none).
         if: github.event_name != 'pull_request'
         run: cargo run --manifest-path tools/generator/Cargo.toml -- .
 
-      - name: Tool pages Playwright test (full)
+      - name: Tool pages Playwright test
         timeout-minutes: 120
-        if: github.event_name != 'pull_request'
         working-directory: tests
         shell: bash
         run: |
