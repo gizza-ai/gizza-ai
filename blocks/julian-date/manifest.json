@@ -1,0 +1,53 @@
+{
+  "name": "gizza-ai/julian-date",
+  "version": "0.1.0",
+  "interface": "handler@v1",
+  "summary": "Convert calendar dates to Julian Date, MJD and Julian Day Number, and back",
+  "role": "skill",
+  "tool": {
+    "description": "Convert calendar dates and times to the astronomical Julian Date (JD), Modified Julian Date (MJD) and Julian Day Number (JDN), and JD or MJD to dates, one value or a list. Returns results, one per value in the order given, each with input, jd and mjd (to 8 decimals, about 1 ms), jdn (the JD at noon of the date), date (YYYY-MM-DD, with a minus sign before year 0), time_ut (HH:MM:SS, with .mmm if it is not a whole second; always UT), calendar (gregorian or julian: the one that date and day_of_year are in), weekday (in English), day_of_year, gregorian_date, julian_calendar_date and notes. Read the notes if there are any: they say how doubtful input was read. Julian Days start at noon: before noon, the day in progress is jdn - 1, which is jd rounded down. Not included: leap seconds and conversion to TT or TDB, light-travel corrections (HJD, BJD), and other day counts such as RJD or spreadsheet dates. In logistics, food packing and the military, a \"Julian date\" is often a year and a day of the year; day_of_year gives that day.",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "calendar": {
+          "default": "historical",
+          "description": "The calendar of the date, both entered and returned. historical (default), as astronomers and historians usually do: Julian calendar up to 1582-10-04, Gregorian from the next day, 1582-10-15; the days between are an error. Some countries changed later, such as Britain in 1752: for their older dates, use julian. gregorian: Gregorian also before 1582, as in ISO 8601 and most software, such as Python. julian: Julian calendar for all dates. This Julian calendar is not the Julian Date: it is the calendar with a leap year every 4 years.",
+          "enum": [
+            "historical",
+            "gregorian",
+            "julian"
+          ],
+          "type": "string"
+        },
+        "date_order": {
+          "default": "auto",
+          "description": "How to read dates that end with the year, such as 03/04/2024 or 3.4.2024. auto (default) accepts them only if one reading is possible, as in 31/1/2024, and otherwise gives an error. mdy: month first, as in the US. dmy: day first. No effect on numbers, on dates that start with the year, or on month names.",
+          "enum": [
+            "auto",
+            "mdy",
+            "dmy"
+          ],
+          "type": "string"
+        },
+        "input": {
+          "description": "A Julian Date such as \"2451545\" or \"2451545.25\", a Modified Julian Date such as \"MJD 51544.5\", or a calendar date such as \"2000-01-01 12:00\"; \"now\" is the current time. The direction is detected: numbers become dates and dates become Julian Dates. Several values, in either direction, go on separate lines or between semicolons, not commas; at most 500 values and 50000 characters. If one value is wrong, the whole call fails and the error names it. Times are in UT (UTC is close enough: they differ by less than 1 s) unless a UTC offset follows, as in \"2000-01-01 07:00-05:00\"; names such as EST are rejected. A date without a time is taken at 00:00 UT, so its JD ends in .5. Times are 14:30, 14:30:15.250 or 2:30 PM; digits after the milliseconds are dropped. The day can have decimals instead of a time: \"1957 October 4.81\". Dates: 2000-01-31, 31 Jan 2000, January 31, 2000, 1/31/2000 (see date_order), or year and day of the year, 2000-031. Month names must be in English. Years need at least 3 digits, unless BC or AD is written: 0033, or \"33 AD\". Years BC: \"44 BC March 15\", or the astronomical year -43 as in \"-0043-03-15\" (0 is 1 BC). Write numbers with a dot for decimals, without exponents; 2,451,545.5 is accepted, but 60,310 is an error. The range is JD -1931076.5 to 5373484.5, the years -9999 to 9999.",
+          "type": "string"
+        },
+        "number_type": {
+          "default": "auto",
+          "description": "What a number without a label is. auto (default): a Julian Date if it is 1000000 or more; a smaller or negative number such as 60310 or 0 could be a JD or an MJD and is an error that shows both readings. jd: always a Julian Date. mjd: always a Modified Julian Date (MJD = JD - 2400000.5). A label in the input, as in \"MJD 60310\" or \"JD 0\", takes precedence. No effect on dates. A 7-digit number such as 2024060 is read as a JD, not as day 60 of 2024, with a note; write 2024-060 for the day of the year.",
+          "enum": [
+            "auto",
+            "jd",
+            "mjd"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "input"
+      ],
+      "type": "object"
+    }
+  }
+}
