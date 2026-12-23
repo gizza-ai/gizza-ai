@@ -10,7 +10,7 @@
       "additionalProperties": false,
       "properties": {
         "input": {
-          "description": "The encoded blob to decode. May be wrapped in several base layers (e.g. Base64 of Base32); whitespace and newlines are ignored except for Base45 where space is a data symbol.",
+          "description": "The encoded blob to decode. May be wrapped in several base layers (e.g. Base64 of Base32); whitespace and newlines are ignored except for Base45 where space is a data symbol. Base58 layers are detected up to 16,384 characters.",
           "type": "string"
         },
         "max_depth": {
