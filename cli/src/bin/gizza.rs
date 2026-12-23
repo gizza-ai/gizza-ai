@@ -58,6 +58,15 @@ enum Commands {
 
 #[tokio::main]
 async fn main() {
+    if let Some(name) = tool_help_request(std::env::args().skip(1)) {
+        let rt = boot_or_die().await;
+        let meta = rt.tool(&name).unwrap_or_else(|| {
+            eprintln!("Unknown tool: {name}");
+            std::process::exit(2);
+        });
+        println!("{}", args::tool_help(&meta.short, &meta.description, &meta.parameters));
+        return;
+    }
     let cli = Cli::parse();
     match cli.command {
         Commands::List { json_out } => {
@@ -180,6 +189,18 @@ async fn main() {
             std::process::exit(rendered.exit_code);
         }
     }
+}
+
+/// The tool named in `gizza tool <name> … --help`. Clap would print the generic
+/// `gizza tool` help there, which says nothing about the tool's own options.
+fn tool_help_request(mut args: impl Iterator<Item = String>) -> Option<String> {
+    if args.next()? != "tool" {
+        return None;
+    }
+    let name = args.next().filter(|n| !n.starts_with('-'))?;
+    args.take_while(|a| a != "--")
+        .any(|a| a == "--help" || a == "-h")
+        .then_some(name)
 }
 
 async fn boot_or_die() -> runtime::ToolRuntime {

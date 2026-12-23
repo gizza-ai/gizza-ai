@@ -41,3 +41,13 @@ fn human_default_after_positional() {
     assert!(out.status.success());
     assert_eq!(String::from_utf8_lossy(&out.stdout).trim(), "42");
 }
+
+#[test]
+fn help_after_a_tool_name_describes_that_tool() {
+    let out = gizza()
+        .args(["tool", "calculator", "--help"])
+        .output()
+        .unwrap();
+    let help = String::from_utf8_lossy(&out.stdout);
+    assert!(out.status.success() && help.contains("expr  (string; required)"), "{help}");
+}

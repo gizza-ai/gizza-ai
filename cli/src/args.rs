@@ -44,13 +44,21 @@ pub fn map_args(schema: &Value, positional: &[String], json: Option<&str>) -> Re
             _ => bare.push(arg),
         }
     }
+    // Fields already given as `key=value` are taken: a bare value must never
+    // replace them (`vin=1HG… foo=bar` used to decode "foo=bar").
     let scalar_required: Vec<&str> = required
         .iter()
         .copied()
-        .filter(|k| is_scalar(props, k))
+        .filter(|k| is_scalar(props, k) && !body.contains_key(*k))
         .collect();
     if !bare.is_empty() {
         if bare.len() > scalar_required.len() {
+            if let Some(key) = bare.iter().find_map(|arg| option_like(arg)) {
+                let known: Vec<&str> = props
+                    .map(|p| p.keys().map(String::as_str).collect())
+                    .unwrap_or_default();
+                bail!("unknown option `{key}`; this tool takes: {}", known.join(", "));
+            }
             bail!(
                 "too many positional args; expected at most {} ({:?}). Use key=value.",
                 scalar_required.len(),
@@ -64,6 +72,58 @@ pub fn map_args(schema: &Value, positional: &[String], json: Option<&str>) -> Re
     let v = Value::Object(body);
     validate_required(schema, &v)?;
     Ok(v)
+}
+
+/// The key of an argument that reads as `key=value`, as opposed to a value that
+/// happens to contain `=`.
+fn option_like(arg: &str) -> Option<&str> {
+    let (key, _) = arg.split_once('=')?;
+    let mut chars = key.chars();
+    let named = chars.next()?.is_ascii_alphabetic()
+        && chars.all(|c| c.is_ascii_alphanumeric() || matches!(c, '_' | '-'));
+    named.then_some(key)
+}
+
+/// Help text for one tool: its description and every option in its schema.
+pub fn tool_help(name: &str, description: &str, schema: &Value) -> String {
+    let required: Vec<&str> = schema["required"]
+        .as_array()
+        .map(|a| a.iter().filter_map(Value::as_str).collect())
+        .unwrap_or_default();
+    let mut out = format!("{description}\n\nUsage: gizza tool {name} [VALUE]... [KEY=VALUE]...\n");
+    let props = schema["properties"].as_object();
+    if let Some(props) = props.filter(|p| !p.is_empty()) {
+        out.push_str("\nOptions:\n");
+        for (key, prop) in props {
+            let mut facts: Vec<String> = Vec::new();
+            facts.extend(prop["type"].as_str().map(str::to_string));
+            if required.contains(&key.as_str()) {
+                facts.push("required".into());
+            }
+            if let Some(values) = prop["enum"].as_array() {
+                let values: Vec<String> = values.iter().map(plain).collect();
+                facts.push(format!("one of: {}", values.join(", ")));
+            }
+            for (label, field) in [("min", "minimum"), ("max", "maximum"), ("default", "default")] {
+                if let Some(v) = prop.get(field) {
+                    facts.push(format!("{label} {}", plain(v)));
+                }
+            }
+            out.push_str(&format!("  {key}  ({})\n", facts.join("; ")));
+            if let Some(text) = prop["description"].as_str() {
+                out.push_str(&format!("      {text}\n"));
+            }
+        }
+    }
+    out.push_str(
+        "\nValues without a key fill the required options in order.\n\
+         Also: --json BODY, --json-out, --out FILE (see `gizza tool --help`).",
+    );
+    out
+}
+
+fn plain(v: &Value) -> String {
+    v.as_str().map_or_else(|| v.to_string(), str::to_string)
 }
 
 fn is_scalar(props: Option<&Map<String, Value>>, key: &str) -> bool {
