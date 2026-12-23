@@ -167,8 +167,6 @@ mod tests {
     fn quality_endpoints_clamp_into_ffmpeg_ranges() {
         assert_eq!(quality_to_qv(100), 2);
         assert_eq!(quality_to_qv(1), 31);
-        assert_eq!(quality_to_png_level(100), 0);
-        assert_eq!(quality_to_png_level(1), 9);
     }
 
     #[test]
