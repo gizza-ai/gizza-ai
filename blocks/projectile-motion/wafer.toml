@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "projectile-motion"
+version = "0.1.0"
+abi = 1
+summary = "Solve projectile motion: range, maximum height, flight time and a plot of the path"

@@ -1,0 +1,91 @@
+slug          = "projectile-motion"
+title         = "Projectile Motion Calculator with Trajectory Plot"
+description   = "Calculate the range, maximum height, flight time and impact of a projectile and plot its path. Or find the launch speed or angle that hits a target."
+tags          = ["projectile motion", "projectile motion calculator", "trajectory calculator", "physics", "math", "range of a projectile", "maximum height", "time of flight", "launch angle", "kinematics"]
+h1            = "Projectile Motion Calculator"
+hero_subtitle = "Enter a launch speed and angle to get the range, height and flight time, with a plot of the path."
+wasm          = "gizza_ai_projectile_motion_web"
+export        = "run"
+live          = false
+output_label  = "Result"
+format        = "text"
+wide          = true
+
+[[input]]
+name        = "speed"
+label       = "Launch speed (m/s if no unit; or solve)"
+placeholder = "20 m/s"
+source      = "field"
+
+[[input]]
+name        = "angle"
+label       = "Launch angle in degrees above horizontal (or solve)"
+placeholder = "45"
+source      = "field"
+
+[[input]]
+name        = "height"
+label       = "Launch height (m if no unit)"
+placeholder = "1.5"
+source      = "field"
+
+[[input]]
+name        = "landing_height"
+label       = "Landing or target height (0 if empty)"
+placeholder = "0"
+source      = "field"
+
+[[input]]
+name        = "distance"
+label       = "Distance to a target or wall (optional)"
+placeholder = "30"
+source      = "field"
+
+[[input]]
+name        = "gravity"
+label       = "Gravity (m/s², or a planet or the moon)"
+placeholder = "9.80665"
+source      = "field"
+
+[[input]]
+name   = "units"
+label  = "Units of the result, and of numbers without a unit"
+source = "field"
+
+[input.labels]
+metric   = "Metric (m, m/s)"
+imperial = "Imperial (ft, ft/s)"
+
+[[input]]
+name        = "table_points"
+label       = "Points to list in a table (0 for none, at most 500)"
+placeholder = "0"
+source      = "field"
+
+[[example]]
+label  = "20 m/s at 45°"
+params = { speed = "20 m/s", angle = "45", height = "0", landing_height = "", distance = "", gravity = "earth", units = "metric", table_points = "0" }
+
+[[example]]
+label  = "Thrown from a 100 m cliff"
+params = { speed = "15 m/s", angle = "0", height = "100", landing_height = "", distance = "", gravity = "earth", units = "metric", table_points = "0" }
+
+[[example]]
+label  = "On the moon"
+params = { speed = "20 m/s", angle = "45", height = "0", landing_height = "", distance = "", gravity = "moon", units = "metric", table_points = "0" }
+
+[[example]]
+label  = "Free throw: which angle?"
+params = { speed = "9 m/s", angle = "solve", height = "2.1", landing_height = "3.05", distance = "4.6", gravity = "earth", units = "metric", table_points = "0" }
+
+[[example]]
+label  = "Golf: speed for 90 m"
+params = { speed = "solve", angle = "30", height = "0", landing_height = "", distance = "90", gravity = "9.8", units = "metric", table_points = "0" }
+
+[[example]]
+label  = "Height at a wall"
+params = { speed = "25 m/s", angle = "40", height = "1.5", landing_height = "", distance = "50", gravity = "earth", units = "metric", table_points = "0" }
+
+[[example]]
+label  = "60 mph in feet"
+params = { speed = "60 mph", angle = "40", height = "5 ft 6 in", landing_height = "", distance = "", gravity = "earth", units = "imperial", table_points = "0" }
