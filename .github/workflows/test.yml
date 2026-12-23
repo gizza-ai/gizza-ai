@@ -249,6 +249,17 @@ jobs:
       - name: CLI tests
         run: cargo test --manifest-path cli/Cargo.toml
 
+      - name: Everyday tools give the right answers
+        # Runs the tools in tools/generator/checked-tools.txt against answers
+        # worked out without this repo's code. Reuses the CLI test build.
+        shell: bash
+        run: |
+          set -euo pipefail
+          command -v ffmpeg >/dev/null || { sudo apt-get update -q && sudo apt-get install -yq ffmpeg; }
+          GIZZA_BLOCKS="$(grep -v '^#' tools/generator/checked-tools.txt | tr '\n' ' ')" \
+            cargo build --manifest-path cli/Cargo.toml
+          python3 scripts/check-everyday-tools.py "${CARGO_TARGET_DIR:-cli/target}/debug/gizza"
+
       - name: Tool scaffold self-test
         # Scaffolds a pure and an ffmpeg tool, checks they pin wafer-run at
         # wafer-run-pin.txt with one wafer-run source in their first lock, and
@@ -302,16 +313,16 @@ jobs:
           npm test
 
       - name: Build the browser wasm the page test needs
-        # tool_pages.spec.ts opens these two. web/pkg is build output and is not
+        # tool_pages.spec.ts and launcher.spec.ts open these. web/pkg is build output and is not
         # committed, so without this their pages say "Failed to load tool."
         shell: bash
         run: |
           set -euo pipefail
-          for block in calculator clock; do
+          for block in calculator clock word-count json-beautify hash-text image-drop-shadow image-resize; do
             wasm-pack build "blocks/$block/web" --target web --release --out-dir pkg
           done
 
-      - name: Generate tool pages (only the tested two)
+      - name: Generate tool pages (only the tested ones)
         # Rendering all of them takes about 8 minutes. PRs render just enough to
         # catch a change that breaks every page before it reaches main.
         if: github.event_name == 'pull_request'
@@ -320,7 +331,7 @@ jobs:
           set -euo pipefail
           root="$(mktemp -d)"
           mkdir "$root/blocks"
-          ln -s "$PWD"/blocks/{calculator,clock} "$root/blocks/"
+          ln -s "$PWD"/blocks/{calculator,clock,word-count,json-beautify,hash-text,image-drop-shadow,image-resize} "$root/blocks/"
           ln -s "$PWD"/{js,tools,docs,tests} "$root/"
           cargo run --manifest-path tools/generator/Cargo.toml -- "$root"
           rm -rf pkg
@@ -363,7 +374,7 @@ jobs:
           }
           retry npm install --no-audit --no-fund
           retry install_chromium
-          npx playwright test tool_pages.spec.ts
+          npx playwright test tool_pages.spec.ts launcher.spec.ts
 
   # ---------------------------------------------------------------------------
   # Per-block validation for the blocks this PR touched, fanned out over shards.

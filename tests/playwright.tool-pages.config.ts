@@ -25,6 +25,9 @@ export default defineConfig({
   workers: process.env.PW_WORKERS ? Number(process.env.PW_WORKERS) : 4,
   use: {
     baseURL: 'http://localhost:8001',
+    // The /tools/ offline worker would answer requests before page.route() can
+    // mock them. launcher.spec.ts turns it back on for its own offline test.
+    serviceWorkers: 'block',
     headless: true,
   },
   webServer: {

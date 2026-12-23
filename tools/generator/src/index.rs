@@ -8,6 +8,8 @@ use serde::Serialize;
 #[derive(Serialize)]
 struct IndexEntry<'a> {
     slug: &'a str,
+    /// The page heading: what a list row calls the tool.
+    name: &'a str,
     /// `meta.title` (bare) + `cfg.title_suffix` — see `SiteConfig::title`.
     title: String,
     description: &'a str,
@@ -15,19 +17,53 @@ struct IndexEntry<'a> {
     /// Site-relative path of the tool's machine-readable descriptor
     /// (`tool.json` — identity, URLs, CLI example, parameters JSON Schema).
     descriptor: String,
+    /// What the tool takes: "text" for a text box, else its file input's
+    /// `accept` list. Empty for tools that take only choices or short values.
+    #[serde(rename = "in", skip_serializing_if = "str::is_empty")]
+    takes: &'a str,
+    /// 1-based place in `CHECKED_TOOLS`, for tools on that list.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    checked: Option<usize>,
 }
 
-/// Serialize `[{slug,title,description,tags,descriptor}]` for every tool, in
+/// Everyday tools whose answers are checked against independent ones by
+/// `scripts/check-everyday-tools.py`, in the order they are shown. A slug goes
+/// here only with cases in that script.
+const CHECKED_TOOLS: &str = include_str!("../checked-tools.txt");
+
+/// The slugs of [`CHECKED_TOOLS`], in order.
+fn checked_slugs() -> impl Iterator<Item = &'static str> {
+    CHECKED_TOOLS
+        .lines()
+        .map(str::trim)
+        .filter(|l| !l.is_empty() && !l.starts_with('#'))
+}
+
+fn takes(m: &ToolMeta) -> &str {
+    if let Some(file) = m.inputs.iter().find(|i| i.source == "file") {
+        return &file.accept;
+    }
+    if m.inputs.iter().any(|i| i.source == "field" && i.multiline) {
+        "text"
+    } else {
+        ""
+    }
+}
+
+/// Serialize `[{slug,name,title,description,tags,descriptor,in?,checked?}]` for every tool, in
 /// the given order.
 pub fn tools_index_json(cfg: &SiteConfig, metas: &[ToolMeta]) -> String {
     let entries: Vec<IndexEntry> = metas
         .iter()
         .map(|m| IndexEntry {
             slug: &m.slug,
+            name: &m.h1,
             title: cfg.title(&m.title),
             description: &m.description,
             tags: &m.tags,
             descriptor: format!("/tools/{}/tool.json", m.slug),
+            takes: takes(m),
+            checked: checked_slugs().position(|s| s == m.slug).map(|i| i + 1),
         })
         .collect();
     serde_json::to_string(&entries).expect("serialize tools index")
@@ -136,6 +172,35 @@ source      = "field"
             v[0]["descriptor"], "/tools/calculator/tool.json",
             "entry links the machine-readable descriptor"
         );
+    }
+
+    #[test]
+    fn index_has_name_input_and_checked_place() {
+        let mut lines = calc();
+        lines.slug = "lines".into();
+        lines.inputs[0].multiline = true;
+        let mut photo = calc();
+        photo.slug = "photo".into();
+        photo.inputs[0].source = "file".into();
+        photo.inputs[0].accept = "image/*".into();
+        let json = tools_index_json(&branded(), &[calc(), lines, photo]);
+        let v: serde_json::Value = serde_json::from_str(&json).unwrap();
+        assert_eq!(v[0]["name"], "Free Online Calculator");
+        assert!(v[0].get("in").is_none(), "a one-line field takes no pasted content");
+        assert_eq!(v[1]["in"], "text");
+        assert_eq!(v[2]["in"], "image/*");
+        assert!(v[0]["checked"].as_u64().is_some_and(|n| n >= 1));
+        assert!(v[1].get("checked").is_none());
+    }
+
+    #[test]
+    fn checked_tools_exist_and_are_listed_once() {
+        let blocks = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../blocks");
+        let mut seen = std::collections::HashSet::new();
+        for slug in checked_slugs() {
+            assert!(seen.insert(slug), "{slug} is listed twice");
+            assert!(blocks.join(slug).join("page/meta.toml").is_file(), "{slug} has no page");
+        }
     }
 
     #[test]

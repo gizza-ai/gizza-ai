@@ -8,6 +8,9 @@ export default defineConfig({
   workers: 1,
   use: {
     baseURL: 'http://localhost:8001',
+    // The /tools/ offline worker would answer requests before page.route() can
+    // mock them. launcher.spec.ts turns it back on for its own offline test.
+    serviceWorkers: 'block',
     // WebLLM requires WebGPU, which isn't available in headless Chromium on
     // Linux. Run headed so the LLM can load. CI will need a real GPU or an
     // env-var override to flip back to headless + skip the LLM steps.
