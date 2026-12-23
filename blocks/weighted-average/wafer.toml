@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "weighted-average"
+version = "0.1.0"
+abi = 1
+summary = "Weighted average of values and weights, for grades, prices or portfolios"
