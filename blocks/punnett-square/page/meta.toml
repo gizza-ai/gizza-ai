@@ -1,0 +1,75 @@
+slug          = "punnett-square"
+title         = "Punnett Square Calculator: 1 to 4 Genes"
+description   = "Make a Punnett square for 1 to 4 genes. Get genotype and phenotype ratios for dominant, codominant, X-linked and blood group crosses, with a picture."
+tags          = ["punnett square", "punnett square calculator", "dihybrid cross", "genetics", "genotype", "phenotype ratio", "monohybrid cross", "x-linked", "blood type"]
+h1            = "Punnett Square Calculator"
+hero_subtitle = "Enter the genotypes of two parents to get the square and the chance of each kind of offspring."
+wasm          = "gizza_ai_punnett_square_web"
+export        = "run"
+live          = false
+output_label  = "Result"
+format        = "text"
+wide          = true
+
+[[input]]
+name        = "parent1"
+label       = "Genotype of parent 1"
+placeholder = "AaBb"
+source      = "field"
+
+[[input]]
+name        = "parent2"
+label       = "Genotype of parent 2"
+placeholder = "AaBb"
+source      = "field"
+
+[[input]]
+name        = "traits"
+label       = "Names of the traits (optional)"
+placeholder = "A=tall, a=short, B=purple, b=white"
+source      = "field"
+
+[[input]]
+name   = "dominance"
+label  = "Dominance"
+source = "field"
+
+[input.labels]
+auto       = "Automatic (from how the genotype is written)"
+complete   = "Complete: Aa looks like AA"
+incomplete = "Incomplete: Aa is in between"
+codominant = "Codominant: Aa shows both"
+
+[[input]]
+name   = "format"
+label  = "Format of the text"
+source = "field"
+
+[input.labels]
+text     = "Text"
+markdown = "Markdown"
+csv      = "CSV (without the square)"
+
+[[example]]
+label  = "One gene"
+params = { parent1 = "Aa", parent2 = "Aa", traits = "A=purple, a=white", dominance = "auto", format = "text" }
+
+[[example]]
+label  = "Two genes (9:3:3:1)"
+params = { parent1 = "RrYy", parent2 = "RrYy", traits = "R=round, r=wrinkled, Y=yellow, y=green", dominance = "auto", format = "text" }
+
+[[example]]
+label  = "Incomplete dominance"
+params = { parent1 = "CRCW", parent2 = "CRCW", traits = "CR=red, CRCW=pink, CW=white", dominance = "auto", format = "text" }
+
+[[example]]
+label  = "Blood groups"
+params = { parent1 = "IAi", parent2 = "IBi", traits = "", dominance = "auto", format = "text" }
+
+[[example]]
+label  = "X-linked: hemophilia"
+params = { parent1 = "XHXh", parent2 = "XHY", traits = "XH=healthy, XHXh=carrier, Xh=hemophilia", dominance = "auto", format = "text" }
+
+[[example]]
+label  = "Three genes"
+params = { parent1 = "AaBbCc", parent2 = "AaBbCc", traits = "", dominance = "auto", format = "text" }

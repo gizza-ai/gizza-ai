@@ -1,0 +1,14 @@
+/* Columns line up only in a fixed-width font without wrapping. */
+#tool-output:not(.error) {
+  font: 500 14px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, "DejaVu Sans Mono", monospace;
+  white-space: pre;
+  overflow: auto;
+  max-height: 70vh;
+}
+
+/* Show -> and <=> as the characters to type, not as one arrow. */
+#tool-output,
+.tool-content code {
+  font-variant-ligatures: none;
+  font-feature-settings: "liga" 0, "calt" 0;
+}

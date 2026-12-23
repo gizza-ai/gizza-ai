@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "polynomial-roots"
+version = "0.1.0"
+abi = 1
+summary = "Find all real and complex roots of a polynomial, with multiplicity"

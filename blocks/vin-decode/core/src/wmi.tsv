@@ -1,0 +1,2120 @@
+# WMI	vehicle type	makes (separated by |)	manufacturer. Sorted by WMI, '-' = not recorded. Six characters = VIN positions 1-3 + 12-14 (low-volume makers).
+# "Make@from-to": the code was used for this make in those model years only.
+# Source: NHTSA vPIC GetWMIsForManufacturer/DecodeWMI (US public domain), fetched 2026-12-22. vPIC names whoever filed the code (often an
+# importer) and lists every make of that filer, so for the car, truck and motorcycle codes where Wikibooks, "Vehicle Identification Numbers
+# (VIN codes)", World Manufacturer Identifier and Chrysler pages, names another builder or other makes, its data replaces NHTSA's here
+# (full company names partly from the makers' Wikipedia articles).
+# Rows without a vehicle type are compiled by hand for makers NHTSA does not list.
+10B	trailer	Brenner Tank|Brenner|Wabash|Brenner/Beall/Lafayette|Wabash Tanks	Brenner Tank LLC
+10R	lsv	E-Z-GO Division of Textron|Cushman	Textron E-Z-GO LLC
+10T	truck	Oshkosh	Oshkosh Corporation
+11H	incomplete	Hendrickson	Hendrickson Mobile Equipment, Inc.
+11V	truck	Kalmar	Kalmar Solutions LLC
+12A	car	Avanti	Avanti Motor Corporation
+12H	trailer	Holden Industries, Inc	Holden Industries, Inc
+137	mpv	AM General|Hummer	AM General LLC
+13N	trailer	Fontaine Trailer Co.	Fontaine Commercial Trailer Inc.
+145	trailer	Hyundai Steel Industries, Inc.	Hyundai Steel Industries, Inc.
+15G	bus	Gillig	Gillig LLC
+16C	car	Clenet Coachworks	Clenet Coachworks
+16R	trailer	Pyramid	Pyramid Manufacturing Company
+16W	trailer	West-Mark	Certified Stainless Services Inc dba Westmark
+17N	incomplete	John Deere	John Deere Waterloo Works
+18X	trailer	Western Recreational Vehicles, Inc.	Western Recreational Vehicles, Inc.
+19U	car	Acura	Honda Development & Manufacturing of America, LLC (formerly Honda of America Mfg., Ohio)
+19V	car	Acura	Honda Development & Manufacturing of America, LLC (formerly Honda Manufacturing of Indiana)
+19X	car	Honda	Honda Development & Manufacturing of America, LLC (formerly Honda Manufacturing of Indiana)
+1A4	mpv	Chrysler	FCA US LLC
+1A8	mpv	Chrysler	FCA US LLC
+1A9064	trailer	-	Ashford Manufacturing Company
+1A9236	trailer	-	A. Bergman
+1A9790	trailer	-	Affordable Trailers
+1A9802	trailer	-	Affordable Aluminum Inc.
+1A9829	lsv	-	Alpha Products International, Inc.
+1A9922	trailer	-	American Jereh International Corporation
+1A9999	trailer	-	AG Works International
+1AC	mpv	American Motors	American Motors Corp.
+1AF	truck	American LaFrance	American Lafrance, LLC
+1AJ	trailer	Hercules Ajax	Ajax Manufacturing Co. Inc.
+1AM	car	American Motors	American Motors Corp.
+1B3	car	Dodge	FCA US LLC
+1B4	mpv	Dodge	FCA US LLC
+1B5	bus	Dodge	FCA US LLC
+1B6	incomplete	Dodge	FCA US LLC
+1B7	truck	Dodge	FCA US LLC
+1B8	mpv	Dodge	FCA US LLC
+1B9133	motorcycle	-	Buell Motorcycle Co.
+1B9259	trailer	-	Bradford Built Inc
+1B9298	trailer	-	Busby International, Inc.
+1B9491	trailer	-	Boxed Utility Trailer Technologies
+1B9638	trailer	-	Bentley Industries LLC
+1B9800	trailer	-	Benchmark Motorcycle & Utility Trailers, LLC
+1B9867	trailer	-	Bentley Trailers & Custom Coaches
+1B9874	motorcycle	-	Brammo, Inc.
+1B9908	trailer	-	Green District, Inc. dba Bentley Welding
+1BA	bus	Blue Bird	Blue Bird Body Company
+1BB	mpv	Blue Bird	Blue Bird Body Company
+1BC	truck	Blue Bird	Blue Bird Body Company
+1BD	incomplete	Blue Bird	Blue Bird Body Company
+1BL	trailer	Balko	Balko, Inc
+1BN	trailer	Beall	Beall Manufacturing, Inc.
+1C3	car	Chrysler|Dodge|Fiat|Lancia	FCA US LLC
+1C4	mpv	Jeep|Dodge|Chrysler	FCA US LLC
+1C6	truck	Ram|Jeep|Dodge	FCA US LLC
+1C7	incomplete	Ram|Dodge	FCA US LLC
+1C8	mpv	Chrysler	FCA US LLC
+1C9032	trailer	-	Condux International Inc.
+1C9396	car	-	Clenet International, Ltd.
+1C9764	trailer	-	CGM Fabrications
+1C9955	trailer	-	Cranford Radiator Inc.
+1C9971	bus	-	Cool Amphibious Manufacturer International LLC
+1CM	car	Checker	Checker Motors Corporation
+1CU	motorcycle	Cushman	Cushman A Division of Outboard Marine Corporation
+1CY	incomplete	Crane Carrier|Crane Carrier Company (CCC)|BTL	Battle Motors, Inc
+1D2	incomplete	Dodge	FCA US LLC
+1D3	truck	Dodge	FCA US LLC
+1D4	mpv	Dodge	FCA US LLC
+1D5	bus	Dodge	FCA US LLC
+1D6	incomplete	Dodge	FCA US LLC
+1D7	truck	Dodge	FCA US LLC
+1D8	mpv	Dodge	FCA US LLC
+1D9061	trailer	-	Mobile Mini, Inc.
+1D9269	trailer	-	Debra H Morgan Company
+1D9302	trailer	-	Victory Truck Body, Inc.
+1D9368	trailer	-	Dewalt Utility Trailers
+1D9498	trailer	-	Delta Waseca Mini, LLC
+1D9515	trailer	-	Dave Morgan Trailers
+1D9552	motorcycle	-	Dominion Motorcycle Company
+1D9592	lsv	-	Dymac International, Inc.
+1D9765	trailer	-	Dominight LLC
+1DW	trailer	Stoughton Trailers	Stoughton Trailers, LLC
+1E3	car	Eagle	FCA US LLC
+1E9254	trailer	-	E. Bergman Company, Inc.
+1E9298	motorcycle	-	Peterbilt of Cleveland, Inc. dba Express Truck Repair
+1E9299	trailer	-	Peterbilt of Cleveland, Inc. dba Express Truck Repair
+1E9370	motorcycle	-	Easton Custom Frames L.L.C
+1E9486	truck	-	Electric Vehicles International, LLC
+1E9509	lsv	-	Electric Vehicles International, LLC
+1E9521	trailer	-	Eagle Ford Tanks & Trailers LLC
+1EU	bus	Eagle Coach Corporation	Silver Eagle Bus Manufacturing, Inc
+1F1	mpv	Ford	Ford Motor Company
+1F6	incomplete	Ford	Detroit Chassis LLC
+1F7	car	Ford	Ford Motor Company
+1F9117	trailer	-	Framtrac Manufacturing Co. Ltd
+1F9269	motorcycle	-	Fatt Hogg Frames
+1F9368	trailer	-	Fords Trailer Sales
+1F9407	trailer	-	Ford Steel
+1F9533	motorcycle	-	Framed Up LLC dba Home Grown Choppers
+1F9580	trailer	-	FD International, Inc.
+1F9602	trailer	-	Family Forge Utility Trailers , LLC
+1F9948	trailer	-	Smack Trailers, LLC
+1FA	car	Ford	Ford Motor Company
+1FB	bus	Ford	Ford Motor Company
+1FC	incomplete	Ford	Ford Motor Company
+1FD	incomplete	Ford	Ford Motor Company
+1FL	car	Th!nk	Ford Motor Company
+1FM	mpv	Ford	Ford Motor Company
+1FT	truck	Ford	Ford Motor Company
+1FU	truck	Freightliner	Daimler Truck North America LLC
+1FV	incomplete	Freightliner	Daimler Truck North America LLC
+1G0	car	Opel	General Motors LLC
+1G1	car	Chevrolet	General Motors LLC
+1G2	car	Pontiac	General Motors LLC
+1G3	car	Oldsmobile	General Motors LLC
+1G4	car	Buick	General Motors LLC
+1G5	mpv	GMC@1981-1986|Pontiac@1989-2006	General Motors LLC
+1G6	car	Cadillac	General Motors LLC
+1G7	car	Pontiac	General Motors LLC
+1G8	car	Saturn	General Motors LLC
+1G9077	trailer	-	Galvanized International Boat Trailer Mfg. & Service
+1G9188	trailer	-	GMR Enterprises, Inc
+1G9231	car	-	Gullwing International Motors, Ltd.
+1G9288	trailer	-	Gemini Auto & Trailer Inc
+1G9391	trailer	-	Gemini Auto Lifts, Inc.
+1G9467	trailer	-	Genesis Supreme RV, Inc.
+1G9485	trailer	-	Green International Solutions Inc.
+1G9527	trailer	-	Oxbo International Corp.
+1G9568	trailer	-	Golden Cargo Utility Trailer Sales LLC
+1G9594	trailer	-	Genesis Trailer
+1G9595	trailer	-	G & G Utility Trailers, LLC
+1G9668	trailer	-	GM Trailers Manufacturing LLC
+1G9698	trailer	-	Genesis Lowering Technology, LLC
+1GA	bus	Chevrolet	General Motors LLC
+1GB	incomplete	Chevrolet	General Motors LLC
+1GC	truck	Chevrolet	General Motors LLC
+1GD	incomplete	GMC	General Motors LLC
+1GE	incomplete	Cadillac	General Motors LLC
+1GF	bus	Flxible	The Flxible Corporation
+1GG	truck	Isuzu	General Motors LLC
+1GH	mpv	Oldsmobile@1990-2004|GMC@1985-1986|Holden@2019-2020	General Motors LLC
+1GJ	bus	GMC	General Motors LLC
+1GK	mpv	GMC	General Motors LLC
+1GM	mpv	Pontiac	General Motors LLC
+1GN	mpv	Chevrolet	General Motors LLC
+1GR	trailer	Great Dane Trailers	Great Dane Trailers
+1GT	truck	GMC	General Motors LLC
+1GW	truck	Kubvan	Grumman Olson Industries Inc.
+1GY	mpv	Cadillac	General Motors LLC
+1H9118	trailer	-	Spartan Tool LLC.
+1H9178	trailer	-	Sterling Corporation dba Homecorp, Inc.
+1H9424	trailer	-	Harley Corp. Div of MTC
+1H9645	trailer	-	Harvest International Inc.
+1H9743	trailer	-	H Bull smart Trailers, LLC
+1HA	incomplete	Chevrolet	International Motors, LLC
+1HC	trailer	Continental Mixer	International Motors, LLC
+1HD	motorcycle	Harley-Davidson|Livewire	Harley-Davidson Motor Company, Inc.
+1HF	motorcycle	Honda	Honda of America Mfg. / Honda of South Carolina Mfg.
+1HG	car	Honda	Honda Development & Manufacturing of America, LLC (formerly Honda of America Mfg., Ohio)
+1HL	trailer	Heil Trailer International	Heil Trailer International, LLC
+1HP	truck	International	International Motors, LLC
+1HS	truck	International|Caterpillar@2011-2017	International Motors, LLC
+1HT	incomplete	International|Chevrolet@2019-2039|Caterpillar@2011-2017	International Motors, LLC
+1HV	incomplete	International|IC Bus	International Motors, LLC
+1J2	incomplete	Jeep	FCA US LLC
+1J3	truck	Jeep	FCA US LLC
+1J4	mpv	Jeep	FCA US LLC
+1J5	bus	Jeep	FCA US LLC
+1J6	incomplete	Jeep	FCA US LLC
+1J7	truck	Jeep	FCA US LLC
+1J8	mpv	Jeep	FCA US LLC
+1J9167	trailer	-	Carlton Professional Stump Grinders (J.P. Carlton Company Div. DAF, Inc.)
+1J9249	trailer	-	John Ingram Inc
+1J9386	trailer	-	Johnson Crushers International, Inc.
+1J9471	trailer	-	J&e Custom Utility Trailers LLC
+1J9586	trailer	-	Jaguar Manufacturing, Inc.
+1JC	mpv	Jeep	FCA US LLC
+1JD	incomplete	Jeep	FCA US LLC
+1JJ	trailer	Wabash|Fruehuaf|Wabash Vans|Wabash Platforms|Wabash Dollies	Wabash National Corporation
+1JT	truck	Jeep	FCA US LLC
+1JU	truck	Marmon Motor Co	Marmon Motor Co
+1K9246	trailer	-	Keizer Morris International, Inc. dba KM International
+1K9390	trailer	-	Kramo America Consulting Inc.
+1KB	trailer	Holiday Rambler	Holiday Ramble Corporation
+1L1	car	Lincoln	Ford Motor Company
+1L9154	trailer	-	International Lift Corporation
+1L9324	motorcycle	-	Los Lobos Mini Choppers, LLC
+1L9394	trailer	-	Little D'S Utility Trailers
+1L9435	trailer	-	Thor Livin' Lite, Inc.
+1L9459	trailer	-	Led Authority
+1L9612	trailer	-	Lincoln Center Manufacturing, LLC
+1L9701	trailer	-	Lyford Overland Inc.
+1LH	trailer	Landoll Corporation	Landoll Company, LLC
+1LJ	incomplete	Lincoln	Ford Motor Company
+1LN	car	Lincoln	Ford Motor Company
+1M1	truck	Mack	Mack Trucks Inc.
+1M2	incomplete	Mack	Mack Trucks Inc.
+1M3	incomplete	Mack	Mack Trucks Inc.
+1M8	bus	Motor Coach Industries	Motor Coach Industries, Inc.
+1M9023	trailer	-	Macklin Welding
+1M9090	trailer	-	Mid-States International Motocross Inc.
+1M9176	trailer	-	Macks Metal Fab
+1M9200	truck	-	Mini Big Truck of Texas
+1M9201	trailer	-	Morgan Industries, Inc
+1M9322	trailer	-	Minikamp
+1M9336	trailer	-	Mackey Trailers
+1M9341	trailer	-	Medford Trailer Company Inc.
+1M9356	trailer	-	Mobile International
+1M9359	trailer	-	Minimixx Concrete Systems
+1M9390	trailer	-	Manufacturers Resources International
+1M9455	trailer	-	Mobile Mini, Inc.
+1M9504	trailer	-	Morgan Machine Co.
+1M9712	trailer	-	Madami International, LLC
+1M9756	trailer	-	Milford Welding & Manufacturing Inc.
+1M9813	trailer	-	Morgan Trailers, Inc
+1M9814	trailer	-	Mission Utility Trailers
+1M9852	trailer	-	Thoroughbred Motorsports Inc.
+1M9873	trailer	-	Mud Technology International, Inc.
+1M9893	trailer	-	Milford Pipe & Supply Inc.
+1M9900	lsv	-	Minimover, LLC
+1M9903	trailer	-	Minitears Company
+1M9909	trailer	-	Mobile Medical International Corporation Trailer
+1M9AAA	trailer	-	Modular Structures International, Inc.
+1MB	truck	Mercedes-Benz	Mercedes-Benz Truck Company Inc
+1ME	car	Mercury	Ford Motor Company
+1MH	incomplete	Mercury	Ford Motor Company
+1MR	car	Lincoln	Ford Motor Company
+1N4	car	Nissan	Nissan North America, Inc.
+1N6	truck	Nissan	Nissan North America, Inc.
+1N9145	trailer	-	Neel's Utility Trailer Mfg
+1N9268	trailer	-	Nexgen Framing System, LLC
+1N9393	truck	-	Nikola Corporation
+1NK	incomplete	Kenworth	Kenworth Truck Company
+1NL	trailer	Gulf Stream Coach, Inc.	Gulf Stream Coach, Inc.
+1NN	trailer	Monon	Evans Products Company
+1NP	incomplete	Peterbilt	Peterbilt Motors Company
+1NX	car	Toyota	New United Motor Manufacturing, Inc.
+1P3	car	Plymouth	FCA US LLC
+1P4	mpv	Plymouth	FCA US LLC
+1P5	bus	Plymouth	FCA US LLC
+1P6	incomplete	Plymouth	FCA US LLC
+1P7	truck	Plymouth	FCA US LLC
+1P9190	trailer	-	Polar King International Inc
+1P9393	motorcycle	-	Pro-Street Frameworks, LLC
+1P9427	motorcycle	-	Paramount Custom Cycles
+1P9457	trailer	-	Pilgrim International, Inc.
+1P9552	trailer	-	Portaframe Inc.
+1P9855	trailer	-	Polestar Trailers Inc
+1P9867	trailer	-	Propel Prefab LLC
+1P9883	trailer	-	Preferred Metalfab Inc
+1P9914	trailer	-	Propell American LLC
+1PM	trailer	Polar Tank Trailer	Polar Tank Trailer, LLC
+1PT	trailer	Trailmobile	Trailmobile (Pullman Incorporated)
+1R9052	trailer	-	Ramika Industries Inc
+1R9091	trailer	-	R.V. Mini Mart, Inc.
+1R9202	trailer	-	Ramp Age Trailer Co.
+1R9243	trailer	-	Rhino Corporation
+1R9334	trailer	-	Rhino Metals, Inc.
+1R9356	trailer	-	Rolls Rite Trailers
+1R9366	trailer	-	Ram Enterprises, L.L.C
+1R9407	trailer	-	Ram Fabrication LLC
+1R9421	trailer	-	Red Rhino Trailer Manufacturing
+1R9450	motorcycle	-	Rokon International, Inc.
+1R9507	trailer	-	Ramshorn Welding
+1R9546	motorcycle	-	Rhino Motorcycles
+1R9590	motorcycle	-	Rocket Rogers Victory Old 97 Choppers Inc
+1R9614	trailer	-	Rhino Trailers LLC
+1R9670	trailer	-	Rhino Marine, Inc.
+1R9695	trailer	-	Raymond's Utility Trailers, LLC
+1R9700	trailer	-	Roadway Utility Trailers
+1R9705	motorcycle	-	Ram Transcorp LLC
+1R9713	trailer	-	Ramsey Fabrication, LLC
+1R9721	trailer	-	Ras International LLC
+1R9773	trailer	-	Robert Allen Mowery Ramco LLC
+1R9781	trailer	-	Remackel Trailers, Inc
+1R9813	trailer	-	Rampless Motorcycle Trailers LLC
+1R9826	trailer	-	Ramptek
+1R9834	bus	-	Ride the Ducks International, LLC
+1R9850	trailer	-	Rhino Services LLC
+1R9883	trailer	-	Rhino Trailers LLC.
+1R9912	trailer	-	Rhino Trailers LLC
+1R9951	trailer	-	Rhino Steel Manufacturing Inc.
+1R9989	motorcycle	-	Road Tramps MC
+1RF	incomplete	Roadmaster	Roadmaster, Monaco Coach Corporation
+1RL	trailer	Ram-Lin	Ram-Lin Custom Trailers
+1RN	trailer	Reitnouer Inc	Reitnouer, Inc.
+1S1	trailer	Strick Commercial Trailer	Strick Trailers, LLC
+1S9098	bus	-	Saab-Scania of American Inc.
+1S9107	trailer	-	Spartan Truck Company, Inc.
+1S9114	trailer	-	Sky Coach International, Inc
+1S9136	truck	-	Mack Trucks of Utah, Inc.
+1S9187	trailer	-	Sigma Metals, Inc.
+1S9292	trailer	-	Stafford's Trailers
+1S9344	bus	-	Silver Motor Coach
+1S9410	incomplete	-	Mack Trucks of Utah, Inc.
+1S9499	trailer	-	Stretch Chasis International
+1S9547	car	-	Sun International Racing Corp
+1S9557	car	-	Sun International Racing Corp
+1S9566	car	-	Sun International Racing Corp
+1S9612	trailer	-	Sun International Holding, Inc
+1S9649	trailer	-	Swinford Trailer Sales
+1S9653	trailer	-	smart Trailers, Inc.
+1S9772	trailer	-	Shaddo International
+1S9842	car	-	Saleen Inc
+1S9853	trailer	-	Streamline International
+1ST	trailer	Airstream	Airstream Inc.
+1T7	bus	Thomas Built	Thomas Built Buses, Inc
+1T8	bus	Thomas Built	Thomas Built Buses, Inc
+1T9060	trailer	-	International Tank & Trailer Inc
+1T9148	trailer	-	Thor Trailers, Inc
+1T9207	trailer	-	Camits Industries, Inc.
+1T9268	trailer	-	Tse International Inc
+1T9450	trailer	-	Thor Industries West
+1T9546	trailer	-	Boa-Mack, Inc.
+1T9615	trailer	-	Tramont Corporation
+1T9703	trailer	-	Trams International
+1T9704	trailer	-	Trams International
+1T9730	trailer	-	Transcor International Development Corp.
+1T9764	trailer	-	Thorp Equipment, Inc.
+1T9779	trailer	-	Crary A Div of Terramarc Industries Inc.
+1T9965	trailer	-	Tgmi, Inc.
+1T9AAA	trailer	-	International Structures L.L.C.
+1TC	trailer	Coachmen	Coachmen Recreational Vehicle Company, LLC
+1TD	trailer	Timpte, Inc	Timpte Inc.
+1TK	trailer	Trail King Industries	Trail King Industries
+1TU	bus	TMC	Transportation Manufacturing Corporation
+1U9010	trailer	-	United International Mfg. Inc
+1U9093	motorcycle	-	Ultimate Custom Cycles and Frames
+1UJ	trailer	Jayco|Cyclone|Bighorn|Sundance|North Trail|Prowler|Jay Feather|Jay Flight|White Hawk|Eagle RV|North Point|Pinnacle|Seismic|Entegra|Mobile Suites|Milestone	Jayco, Inc.
+1UY	trailer	Utility Trailer Manufacturer	Utility Trailer Manufacturing Company
+1V1	truck	Volkswagen	Volkswagen Group of America, Inc.
+1V2	mpv	Volkswagen	Volkswagen Group of America, Inc.
+1V9050	trailer	-	Victory Custom Trailers
+1V9113	lsv	-	Vantage Vehicle International Inc.
+1V9115	trailer	-	Victory Haulers USA, Inc.
+1V9155	trailer	-	Victory Sweepers Inc
+1V9175	trailer	-	KTLL Group LLC dba Victory Trailers
+1V9178	trailer	-	Victory Industrial Products
+1V9241	trailer	-	Victory Lane Customs
+1V9290	trailer	-	Verona Equipment International Inc
+1VH	bus	Orion Bus	Daimlerchrysler Commercial Buses North America
+1VW	car	Volkswagen	Volkswagen Group of America, Inc.
+1W1	trailer	Wilson	Wilson Trailer Co.
+1W8	trailer	Witzco Challenger Trailers	Witzco Trailers Inc
+1W9204	trailer	-	Workhorse Utility Trailers
+1W9303	mpv	-	World Transport Authority Inc
+1W9419	trailer	-	Workhorse Industries of Texas
+1W9474	trailer	-	Waterford Tank and Fabrication, Ltd
+1W9508	trailer	-	Woody's Dodge Jeep Eagle, Inc.
+1W9532	trailer	-	Workhorse Trailers LLC
+1WA	truck	Autocar	Volvo White Truck Corporation
+1WB	incomplete	Autocar	Volvo White Truck Corporation
+1WD	incomplete	Autocar	Volvo White Truck Corporation
+1WT	mpv	Winnebago	Winnebago Industries, Inc.
+1WU	truck	White	Volvo White Truck Corporation
+1WV	mpv	Winnebago	Winnebago Industries, Inc.
+1WW	mpv	Winnebago	Winnebago Industries, Inc.
+1WX	incomplete	White	Volvo White Truck Corporation
+1WY	incomplete	White	Volvo White Truck Corporation
+1XA	car	Excalibur Automobile Corporation	Excalibur Automobile Corporation
+1XK	truck	Kenworth	Kenworth Truck Company
+1XM	car	Renault	FCA US LLC
+1XP	truck	Peterbilt	Peterbilt Motors Company
+1Y1	car	Chevrolet|Geo@1989-1997	New United Motor Manufacturing, Inc.
+1Y9029	trailer	-	Yoder Utility Trailers, LLC
+1YJ	motorcycle	Rokon	Rokon International, Inc.
+1YV	car	Mazda	Auto Alliance International, USA
+1Z2	incomplete	Mitsubishi	FCA US LLC
+1Z3	truck	Mitsubishi	FCA US LLC
+1Z4	mpv	Mitsubishi	FCA US LLC
+1Z6	mpv	Mitsubishi	FCA US LLC
+1Z7	truck	Mitsubishi	FCA US LLC
+1Z8	mpv	Mitsubishi	FCA US LLC
+1Z9075	trailer	-	International Equipment Mfg. Co.
+1Z9096	trailer	-	International Supply Co. Inc.
+1Z9168	trailer	-	Old Dominion Brush Company, Inc.
+1Z9207	motorcycle	-	C&S Cycle & Leather Inc dba Indian Motorcycle Brit
+1Z9332	trailer	-	Oshkosh Specialty Vehicles LLC
+1Z9378	trailer	-	Olson Owsley Enterprises LLC dba Kokopelli Trailers
+1Z9560	trailer	-	International Automated Systems, Inc
+1Z9608	trailer	-	International Housing Concepts, Inc.
+1Z9649	trailer	-	International RV Manufacturing LLC
+1Z9782	trailer	-	Old School Yamaha Trailers
+1ZF	trailer	International Trailer	International Trailer Corporation
+1ZV	car	Ford	Auto Alliance International, USA
+1ZW	car	Mercury	Auto Alliance International, USA
+2A2	incomplete	Chrysler	FCA Canada Inc.
+2A3	car	Chrysler	FCA Canada Inc.
+2A4	mpv	Chrysler	FCA Canada Inc.
+2A6	incomplete	Chrysler	FCA Canada Inc.
+2A7	truck	Chrysler	FCA Canada Inc.
+2A8	mpv	Chrysler	FCA Canada Inc.
+2AY	incomplete	Hino	Hino Motors Canada, Ltd
+2AZ	truck	Hino	Hino Motors Canada, Ltd
+2B1	bus	Orion Bus	Daimlerchrysler Commercial Buses North America (Canada)
+2B2	incomplete	Dodge	FCA Canada Inc.
+2B3	car	Dodge	FCA Canada Inc.
+2B4	mpv	Dodge	FCA Canada Inc.
+2B5	bus	Dodge	FCA Canada Inc.
+2B6	incomplete	Dodge	FCA Canada Inc.
+2B7	truck	Dodge	FCA Canada Inc.
+2B8	mpv	Dodge	FCA Canada Inc.
+2B9124	trailer	-	Bombardier Recreational Products Inc
+2BA	mpv	Orion Bus	Daimlerchrysler Commercial Buses North America (Canada)
+2BC	mpv	Jeep	American Motors Corp.
+2BV	motorcycle	Can-AM	Bombardier Recreational Products Inc
+2BW	offroad	Can-AM	Bombardier Recreational Products Inc
+2BX	motorcycle	Can-AM|Spyder	Bombardier Recreational Products Inc
+2BZ	trailer	Can-AM	Bombardier Recreational Products Inc
+2C0	truck	GMC	Cami Automotive Inc
+2C1	car	Chevrolet|Geo@1989-1997	Cami Automotive Inc
+2C2	car	Pontiac	General Motors LLC
+2C3	car	Chrysler|Dodge|Lancia	FCA Canada Inc.
+2C4	mpv	Chrysler|Dodge|Volkswagen|Lancia	FCA Canada Inc.
+2C6	truck	Ram|Dodge	FCA Canada Inc.
+2C7	incomplete	Ram|Dodge|Pontiac@1981-2010	FCA Canada Inc.
+2C8	mpv	Chrysler	FCA Canada Inc.
+2CA	mpv	Chrysler	FCA Canada Inc.
+2CC	mpv	American Motors@1980-1987|Eagle@1988-1988	American Motors (Canada) Inc.
+2CG	mpv	Pontiac	General Motors LLC
+2CK	mpv	Pontiac@2006-2009|GMC@1989-1991	Cami Automotive Inc
+2CM	car	American Motors	American Motors (Canada) Inc
+2CN	mpv	Chevrolet|Geo@1989-1997	Cami Automotive Inc
+2CT	mpv	GMC	General Motors LLC
+2D2	incomplete	Dodge	FCA Canada Inc.
+2D3	truck	Dodge	FCA Canada Inc.
+2D4	mpv	Dodge	FCA Canada Inc.
+2D5	bus	Dodge	FCA Canada Inc.
+2D6	incomplete	Dodge	FCA Canada Inc.
+2D7	truck	Dodge	FCA Canada Inc.
+2D8	mpv	Dodge	FCA Canada Inc.
+2DG	trailer	Armorteck	Armorteck Inc.
+2DM	trailer	Di-Mond Trailers, Inc.	Di-Mond Trailers Inc.
+2DN	lsv	Dynasty Electric Car	Dynasty Electric Car Corporation
+2E3	car	Eagle	FCA Canada Inc.
+2E4	mpv	Lancia	FCA Canada Inc.
+2EZ	motorcycle	Electra Meccanica Vehicles Corp.	Electra Meccanica Vehicles Corporation
+2FA	car	Ford	Ford Motor Company of Canada, Ltd.
+2FB	bus	Ford	Ford Motor Company of Canada, Ltd.
+2FC	incomplete	Ford	Ford Motor Company of Canada, Ltd.
+2FD	incomplete	Ford	Ford Motor Company of Canada, Ltd.
+2FH	lsv	Zenn	Zenn Motor Company Limited
+2FM	mpv	Ford	Ford Motor Company of Canada, Ltd.
+2FT	truck	Ford	Ford Motor Company of Canada, Ltd.
+2FU	truck	Freightliner	Freightliner Corporation
+2FV	incomplete	Freightliner	Freightliner Corporation
+2FW	truck	Sterling Truck	Sterling Trucks (Daimler Division)
+2FY	bus	New Flyer	New Flyer Industries Canada Ulc
+2FZ	incomplete	Sterling Truck	Sterling Trucks (Daimler Division)
+2G0	bus	GMC	General Motors LLC
+2G1	car	Chevrolet	General Motors LLC
+2G2	car	Pontiac	General Motors LLC
+2G3	car	Oldsmobile	General Motors LLC
+2G4	car	Buick	General Motors LLC
+2G5	truck	GMC@1981-1986|Chevrolet@2022-2039|BrightDrop@2022-2039	General Motors LLC
+2G6	car	Cadillac	General Motors LLC
+2G7	car	Pontiac	General Motors LLC
+2G8	mpv	Chevrolet	General Motors LLC
+2G9098	bus	-	Grande West Transportation International Ltd.
+2GA	bus	Chevrolet	General Motors LLC
+2GB	incomplete	Chevrolet	General Motors LLC
+2GC	truck	Chevrolet	General Motors LLC
+2GD	incomplete	GMC	General Motors LLC
+2GE	incomplete	Cadillac	General Motors LLC
+2GH	bus	GMC	General Motors LLC
+2GJ	bus	GMC	General Motors LLC
+2GK	mpv	GMC	General Motors LLC
+2GN	mpv	Chevrolet	General Motors LLC
+2GT	truck	GMC	General Motors LLC
+2HG	car	Honda	Honda of Canada Mfg., A Division of Honda Canada Inc.
+2HH	car	Acura	Honda of Canada Mfg., A Division of Honda Canada Inc.
+2HJ	truck	Honda	Honda of Canada Mfg., A Division of Honda Canada Inc.
+2HK	mpv	Honda	Honda of Canada Mfg., A Division of Honda Canada Inc.
+2HM	-	Hyundai	Hyundai Auto Canada
+2HN	mpv	Acura	Honda of Canada Mfg., A Division of Honda Canada Inc.
+2HP	truck	International	Navistar Canada, Inc.
+2HS	truck	International	Navistar Canada, Inc.
+2HT	incomplete	International	Navistar Canada, Inc.
+2HU	truck	Acura	Honda of Canada Mfg., A Division of Honda Canada Inc.
+2HV	incomplete	International|IC Bus	Navistar Canada, Inc.
+2J4	mpv	Jeep	FCA Canada Inc.
+2J5	bus	Jeep	FCA Canada Inc.
+2J6	incomplete	Jeep	FCA Canada Inc.
+2L1	incomplete	Lincoln	Ford Motor Company of Canada, Ltd.
+2LD	trailer	Triple e Industries	Triple e Canada Ltd.
+2LJ	incomplete	Lincoln	Ford Motor Company of Canada, Ltd.
+2LM	mpv	Lincoln	Ford Motor Company of Canada, Ltd.
+2LN	car	Lincoln	Ford Motor Company of Canada, Ltd.
+2M1	truck	Mack	Mack Canada Inc.
+2M2	incomplete	Mack	Mack Canada Inc.
+2M3	incomplete	Mack	Mack Canada Inc.
+2M9058	bus	-	Motor Coach Industries Limited
+2ME	car	Mercury	Ford Motor Company of Canada, Ltd.
+2MG	bus	Motor Coach Industries	Motor Coach Industries Limited
+2MH	incomplete	Mercury	Ford Motor Company of Canada, Ltd.
+2MR	mpv	Mercury	Ford Motor Company of Canada, Ltd.
+2N9069	trailer	-	Norac Systems International , Inc
+2NK	incomplete	Kenworth	Kenworth Truck Company
+2NP	incomplete	Peterbilt	Peterbilt Motors Company
+2NV	bus	Novabus	Nova Bus Inc.
+2P3	car	Plymouth	FCA Canada Inc.
+2P4	mpv	Plymouth	FCA Canada Inc.
+2P5	bus	Plymouth	FCA Canada Inc.
+2P6	incomplete	Plymouth	FCA Canada Inc.
+2P7	truck	Plymouth	FCA Canada Inc.
+2P9001	bus	-	Volvo Group Canada, Inc
+2P9099	trailer	-	Pritchard Metalfab
+2P9110	incomplete	-	Volvo Group Canada, Inc
+2P9112	trailer	-	Pascal International Inc.
+2PC	bus	Prevost	Volvo Group Canada, Inc
+2RN	trailer	Remorques Action Air Trailers International Inc.	Remorques Action Air Trailers International Inc.
+2S2	car	Suzuki	Cami Automotive Inc
+2S3	mpv	Suzuki	Cami Automotive Inc
+2S9131	trailer	-	Sea-Bow International Inc
+2T1	car	Toyota	Toyota Motor Manufacturing Canada
+2T2	mpv	Lexus	Toyota Motor Manufacturing Canada
+2T3	mpv	Toyota	Toyota Motor Manufacturing Canada
+2TU	bus	Motor Coach Industries	Tri-Star Industries Limited
+2TZ	trailer	Triumph Trailers	Triumph Trailers Canada
+2V4	mpv	Volkswagen	FCA Canada Inc.
+2V8	mpv	Volkswagen	Chrysler Group Llc(usa), Chrysler Canada, Chrysler de Mexico
+2VM	trailer	Max-Atlas	Max-Atlas Equipment International Inc.
+2WE	truck	Western Star	Western Star Trucks Inc
+2WK	truck	Western Star	Western Star Trucks Inc
+2WL	incomplete	Western Star	Western Star Trucks Inc
+2WM	incomplete	Western Star	Western Star Trucks Inc
+2XK	truck	Kenworth	Kenworth Truck Company
+2XM	car	Eagle	Chrysler Group Llc(usa), Chrysler Canada, Chrysler de Mexico
+2XP	truck	Peterbilt	Peterbilt Motors Company
+3A2	incomplete	Chrysler	Chrysler de Mexico Toluca
+3A3	truck	Chrysler	Chrysler de Mexico Toluca
+3A4	mpv	Chrysler	Chrysler de Mexico Toluca
+3A6	incomplete	Chrysler	Chrysler de Mexico Toluca
+3A7	truck	Chrysler	Chrysler de Mexico Toluca
+3A8	mpv	Chrysler	Chrysler de Mexico Toluca
+3A9249	trailer	-	International Epizen S.A. de C.V.
+3AK	truck	Freightliner	Daimler Vehículos Comerciales México S. de R.L. de C.V.
+3AL	incomplete	Freightliner	Daimler Vehículos Comerciales México S. de R.L. de C.V.
+3AW	trailer	American Trailers|Fruehuaf|smart Trailers|FDM|East	Fruehauf de Mexico S.A. de C.V.
+3AX	-	Scania	Scania Mexico
+3B2	incomplete	Dodge	Chrysler de Mexico Toluca
+3B3	car	Dodge	Chrysler de Mexico Toluca
+3B4	mpv	Dodge	Chrysler de Mexico Toluca
+3B5	bus	Dodge	Chrysler de Mexico Toluca
+3B6	incomplete	Dodge	Chrysler de Mexico Toluca
+3B7	truck	Dodge	Chrysler de Mexico Toluca
+3B8	mpv	Dodge	Chrysler de Mexico Toluca
+3B9007	trailer	-	Bulk Tank International S de RL de CV
+3BE	-	Scania	Scania Mexico
+3BH	truck	Western Star	Daimler Vehículos Comerciales México S. de R.L. de C.V.
+3BJ	incomplete	Western Star	Daimler Vehículos Comerciales México S. de R.L. de C.V.
+3BK	incomplete	Kenworth	Kenworth Truck Company
+3BM	bus	Motor Coach Industries	Motor Coach Industries, Inc.
+3BP	incomplete	Peterbilt	Peterbilt Motors Company
+3C3	car	Chrysler|Dodge|Fiat	Chrysler de Mexico Toluca
+3C4	mpv	Chrysler|Dodge|Fiat|Jeep	Chrysler de Mexico Toluca
+3C6	truck	Ram|Dodge	Chrysler de Mexico Toluca
+3C7	incomplete	Ram|Dodge	Chrysler de Mexico Toluca
+3C8	mpv	Chrysler	Chrysler de Mexico Toluca
+3CA	mpv	Chrysler	Chrysler de Mexico Toluca
+3CE	bus	Volvo	Volvo Group Mexico, S.A. de C.V.
+3CG	motorcycle	Ktmmex	Ktmmex SA. de CV.
+3CZ	mpv	Honda	Honda de Mexico, S.A. de C.V.
+3D2	incomplete	Dodge	Chrysler de Mexico Toluca
+3D3	truck	Dodge	Chrysler de Mexico Toluca
+3D4	mpv	Dodge	Chrysler de Mexico Toluca
+3D5	bus	Dodge	Chrysler de Mexico Toluca
+3D6	incomplete	Dodge	Chrysler de Mexico Toluca
+3D7	truck	Dodge	Chrysler de Mexico Toluca
+3D8	mpv	Dodge	Chrysler de Mexico Toluca
+3DH	mpv	Honda	Honda de Mexico, S.A. de C.V.
+3E1	trailer	Bulk Tank International|Bulk|Wabash|Progress|Wabash Tanks	Bulk Tank International S de RL de CV
+3E3	car	Eagle	Chrysler de Mexico Toluca
+3E4	mpv	Fiat	Chrysler de Mexico Toluca
+3EL	trailer	Atro|Nimmka	Comercializadora Nimmka SA de CV
+3F6	truck	Sterling Truck	Daimler Chrysler de Mexico SA de CV
+3FA	car	Ford	Ford Motor Company, Mexico
+3FB	bus	Ford	Ford Motor Company, Mexico
+3FC	incomplete	Ford	Ford Motor Company, Mexico
+3FD	incomplete	Ford	Ford Motor Company, Mexico
+3FE	incomplete	Ford	Ford Motor Company, Mexico
+3FF	incomplete	Freightliner	Freightliner Corporation
+3FM	mpv	Ford	Ford Motor Company, Mexico
+3FN	truck	Ford	Blue Diamond Truck, S. de R. L. de C. V.
+3FR	incomplete	Ford	Blue Diamond Truck, S. de R. L. de C. V.
+3FT	truck	Ford	Ford Motor Company, Mexico
+3G0	mpv	Saab@2011-2011|Holden@2018-2020	General Motors LLC
+3G1	car	Chevrolet	General Motors LLC
+3G2	car	Pontiac	General Motors LLC
+3G3	car	Oldsmobile	General Motors LLC
+3G4	car	Buick	General Motors LLC
+3G5	mpv	Buick	General Motors LLC
+3G7	mpv	Pontiac	General Motors LLC
+3GB	incomplete	Chevrolet	General Motors LLC
+3GC	truck	Chevrolet	General Motors LLC
+3GD	incomplete	GMC	General Motors LLC
+3GG	truck	Cadillac	General Motors LLC
+3GK	mpv	GMC	General Motors LLC
+3GM	mpv	Chevrolet	General Motors LLC
+3GN	mpv	Chevrolet	General Motors LLC
+3GP	mpv	Honda	General Motors LLC
+3GS	mpv	Saturn	General Motors LLC
+3GT	truck	GMC	General Motors LLC
+3GY	mpv	Cadillac	General Motors LLC
+3H1	motorcycle	Honda	Honda de Mexico, S.A. de C.V.
+3H3	trailer	Hyundai Translead Trailers	Hyundai de Mexico, S.A. de C.V.
+3H4	trailer	Heil Trailer International|J&L	Heil Trailer International, LLC
+3HA	incomplete	International	Blue Diamond Truck, S. de R. L. de C. V.
+3HC	truck	International	Blue Diamond Truck, S. de R. L. de C. V.
+3HD	mpv	Acura	Honda de Mexico, S.A. de C.V.
+3HG	car	Honda	Honda de Mexico, S.A. de C.V.
+3HJ	-	Hino	Hino Motors Manufacturing Mexico
+3HR	truck	International	International Motors, LLC
+3HS	truck	International|Caterpillar@2011-2017	International Motors, LLC
+3HT	incomplete	International|Caterpillar@2011-2017	International Motors, LLC
+3HV	incomplete	International|IC Bus	International Motors, LLC
+3J4	mpv	Jeep	Chrysler de Mexico Toluca
+3J5	bus	Jeep	Chrysler de Mexico Toluca
+3J6	incomplete	Jeep	Chrysler de Mexico Toluca
+3J9059	trailer	-	Jose Antonio Medina Pegram
+3JB	motorcycle	Can-AM	BRP Mexico, S.A. de C.V.
+3JC	motorcycle	Can-AM	BRP Queretaro, S.A. de C.V.
+3KM	mpv	Kia|Hyundai	Kia Mexico S.A. de C.V.
+3KP	car	Kia|Hyundai	Kia Mexico S.A. de C.V.
+3LN	car	Lincoln	Ford Motor Company, Mexico
+3MA	car	Mercury	Ford Motor Company, Mexico
+3MD	car	Mazda	Mazda Motor Manufacturing de Mexico S.A. de C.V.
+3ME	car	Mercury	Ford Motor Company, Mexico
+3MF	car	BMW	BMW Group Plant San Luis Potosí
+3MG	-	Isuzu	Isuzu Motors de Mexico
+3MN	-	Volkswagen|MAN	Volkswagen Truck & Bus Mexico
+3MV	mpv	Mazda	Mazda Motor Manufacturing de Mexico S.A. de C.V.
+3MW	car	BMW	BMW Group Plant San Luis Potosí
+3MY	car	Toyota	Mazda Motor Manufacturing de Mexico S.A. de C.V.
+3MZ	car	Mazda	Mazda Motor Manufacturing de Mexico S.A. de C.V.
+3N1	car	Nissan	Nissan Mexicana, S.A. de C.V.
+3N6	truck	Nissan|Chevrolet@2015-2018	Nissan Mexicana, S.A. de C.V.
+3N8	mpv	Nissan	Nissan Mexicana, S.A. de C.V.
+3NE	motorcycle	Polaris	Polaris Industries Inc.
+3NK	incomplete	Kenworth	Kenworth Mexicana SA de CV
+3NM	truck	Kenworth	Kenworth Mexicana SA de CV
+3NS	motorcycle	Polaris	Polaris Industries Inc.
+3P3	car	Plymouth	Chrysler de Mexico Toluca
+3P4	mpv	Plymouth	Chrysler de Mexico Toluca
+3P5	bus	Plymouth	Chrysler de Mexico Toluca
+3P6	incomplete	Plymouth	Chrysler de Mexico Toluca
+3P7	truck	Plymouth	Chrysler de Mexico Toluca
+3PC	mpv	Infiniti	Cooperation Manufacturing Plant Aguascalientes (COMPAS)
+3S9019	trailer	-	Jose Ramiro Barrera Aguirre
+3S9032	trailer	-	SR Nurdin Julian Ramirez
+3SD	truck	Sterling Truck	Sterling Trucks (Daimler Division)
+3T1	trailer	Tytal|Tytank	Trailers y Tanques de Aluminio S.A. de C.V.
+3T9120	trailer	-	Tractocamiones y Carrocerias "Remada"
+3T9180	trailer	-	Tmi Trailer Mechanic International S.A de C.V.
+3TM	truck	Toyota	Toyota Motor Mfg de Baja California S de RL de CV
+3TY	truck	Toyota	Toyota Motor Manufacturing de Guanajuato
+3UT	trailer	Utility Trailer Manufacturer	Utility Trailer Manufacturing Company
+3V4	truck	Volvo Truck	Volvo Group Operations Mexico, S.A. de C.V.
+3V6	incomplete	Volvo Truck	Volvo Group Operations Mexico, S.A. de C.V.
+3V9026	trailer	-	Veronica Alfaro Segovia
+3VV	mpv	Volkswagen	Volkswagen de Mexico SA de CV
+3VW	car	Volkswagen	Volkswagen de Mexico SA de CV
+3WK	truck	Kenworth	Kenworth Truck Company
+3WM	truck	Kenworth	Kenworth Mexicana SA de CV
+3WP	truck	Peterbilt	Peterbilt Motors Company
+3X1	truck	Mack	Volvo Group Operations Mexico, S.A. de C.V.
+3X2	incomplete	Mack	Volvo Group Operations Mexico, S.A. de C.V.
+3XK	truck	Kenworth	Kenworth Mexicana SA de CV
+40B	trailer	Burkett's Autorama	Charles H. Burkett's Autorama
+421	trailer	Retract-O-Craft, Inc.	Dominion Boats
+43C	car	Consulier GTP	Consulier Industries, Inc.
+43M	trailer	Monarch-McLaren	Monarch-McLaren
+44K	incomplete	Hme	Hme, Inc.
+46G	incomplete	Gillig	Gillig LLC
+478	motorcycle	Honda	Honda of South Carolina Mfg., Inc.
+480	truck	Sterling Truck	Sterling Trucks (Daimler Division)
+49G	trailer	Technical Mobile Structures, Inc.	Poly-John International Corp., Trailer Division
+49H	truck	Sterling Truck	Sterling Trucks (Daimler Division)
+49M	trailer	Moritz Inc.	Moritz International Inc.
+4A3	car	Mitsubishi	Mitsubishi Motors North America (formerly Diamond-Star Motors)
+4A4	mpv	Mitsubishi	Mitsubishi Motors North America (formerly Diamond-Star Motors)
+4A9015	trailer	-	Applique Technologies International, LLC
+4A9155	trailer	-	Arcticmax, LLC
+4A9249	trailer	-	Affordable Food Cart Rentals LLC
+4B3	car	Dodge	Diamond-Star Motors (later Mitsubishi Motors North America)
+4B9038	bus	-	BYD Coach & Bus LLC
+4B9128	trailer	-	Bentley Welding, Inc.
+4B9174	truck	-	BYD Coach & Bus LLC
+4B9386	trailer	-	Brockway Mini Homes Inc.
+4C3	car	Chrysler	Diamond-Star Motors (later Mitsubishi Motors North America)
+4C6	trailer	Reinke Manufacturing Company, Inc	Reinke Manufacturing Company, Inc
+4C9014	mpv	-	Cool Amphibious Manufacturer International LLC
+4C9062	motorcycle	-	Carolina Trikes & Minis
+4C9179	motorcycle	-	Cool Amphibious Manufacturer International LLC
+4C9196	trailer	-	Campa International Inc. dba Campa USA
+4C9593	trailer	-	Clifton Chevrolet Inc.
+4C9726	trailer	-	Commerce Group International, LLC
+4CD	incomplete	Oshkosh	Oshkosh Corporation
+4DR	bus	IC Bus	IC Bus, LLC
+4E3	car	Eagle	Diamond-Star Motors (later Mitsubishi Motors North America)
+4E8	trailer	E & T Utility Trailers	E & T Utility Trailers
+4EN	truck	e-One	e-One, Inc.
+4EU	trailer	Four Winds International Corporation	Four Winds International
+4EZ	trailer	KZ-RV|Escape|Sporttrek|Sonic|Stratus|Sienna|Confluence|Foreign Export|Durango|Escalade|Ridgeway|Venom (Inferno)|Sportsmen (KZ)|Connect|Sidewinder|Spree|Rock Climber|Stoneridge|Accelerate|Campbound|Sportster X|Domani	K. Z., Inc.
+4F2	mpv	Mazda	Ford Motor Company
+4F3	truck	Mazda	Ford Motor Company
+4F4	truck	Mazda	Ford Motor Company
+4G1	car	Chevrolet	General Motors LLC
+4G2	car	Pontiac	General Motors LLC
+4G3	car	Chevrolet	General Motors LLC
+4G5	car	GMC	General Motors LLC
+4GD	mpv	Opel|Vauxhall|WhiteGMC@1988-1989	General Motors LLC
+4GL	incomplete	Buick	General Motors LLC
+4GT	truck	Isuzu	General Motors LLC
+4J8	trailer	LBT Inc	LBT, Inc.
+4JG	mpv	Mercedes-Benz	Mercedes-Benz U.S. International, Inc. (Alabama)
+4KA	truck	IC Bus	IC Bus, LLC
+4KB	incomplete	Chevrolet	General Motors LLC
+4KD	incomplete	GMC	General Motors LLC
+4KL	incomplete	Isuzu	General Motors LLC
+4L4	trailer	Floe International	Floe International Inc
+4LM	truck	Capacity Trucks	Capacity of Texas
+4M2	mpv	Mercury	Ford Motor Company
+4M3	incomplete	Mercury	Ford Motor Company
+4M4	truck	Mercury	Ford Motor Company
+4M9054	trailer	-	My Mini Trailer LLC
+4M9104	trailer	-	Move Systems International LLC
+4M9190	trailer	-	Mini Monsoon LLC
+4M9269	trailer	-	Morgan Hatfield Enterprises LLC
+4ML	trailer	Oshkosh	Oshkosh Trailer Division
+4MZ	motorcycle	Buell|Buell (EBR)	Buell Motorcycle Co.
+4N2	mpv	Nissan	Ford Motor Company
+4N3	incomplete	Nissan	Ford Motor Company
+4N4	truck	Nissan	Ford Motor Company
+4NS	incomplete	Oldsmobile	General Motors LLC
+4NT	mpv	Saturn	General Motors LLC
+4NU	mpv	Isuzu	General Motors LLC
+4P1	truck	Pierce Manufacturing	Pierce Manufacturing Inc.
+4P3	car	Plymouth@1990-1994|Mitsubishi@2013-2015	Diamond-Star Motors (later Mitsubishi Motors North America)
+4R9017	lsv	-	Robert W. Morgan Inc
+4R9088	trailer	-	RGM Custom Welding LLC
+4RK	bus	Novabus|Prevost	Nova Bus (US) Inc.
+4S1	truck	Isuzu	Subaru-Isuzu Automotive Inc. (now Subaru of Indiana Automotive)
+4S2	mpv	Isuzu	Subaru-Isuzu Automotive Inc. (now Subaru of Indiana Automotive)
+4S3	car	Subaru	Subaru of Indiana Automotive, Inc.
+4S4	mpv	Subaru	Subaru of Indiana Automotive, Inc.
+4S5	incomplete	Isuzu	Isuzu Manufacturing Services of America, Inc.
+4S6	mpv	Honda	Subaru-Isuzu Automotive Inc. (now Subaru of Indiana Automotive)
+4S7	incomplete	Spartan Motors Chassis	The Shyft Group, Inc.
+4S9031	trailer	-	Spectrum Sports International
+4S9044	trailer	-	smart Manufacturing Inc.
+4S9051	trailer	-	Spartan Truck Company, Inc.
+4S9064	trailer	-	Sterling Fabrication, Inc.
+4S9098	motorcycle	-	Street smart Performace Inc.
+4S9276	trailer	-	Schramm, Inc.
+4S9327	trailer	-	Seattle Tiny Homes, Inc.
+4S9397	trailer	-	Spartan Trailer Mfg. Inc.
+4S9426	trailer	-	Southeastern Seating Incoporated
+4S9436	trailer	-	Saturn Machine & Welding Co. Inc.
+4S9449	car	-	Stanford Manufacturing Co.
+4S9515	trailer	-	Symmetry Trailers, LLC
+4S9559	truck	-	Spartan Fire, LLC
+4S9560	incomplete	-	Spartan Fire, LLC
+4S9568	trailer	-	Spartan Fabrication Inc.
+4S9595	trailer	-	Southern Utility Trailers
+4S9648	lsv	-	Spartan EV, LLC
+4S9676	trailer	-	Spartan Techs LLC
+4S9695	trailer	-	Spartan Trailers
+4S9701	trailer	-	Spartan Performance
+4S9749	trailer	-	Spartan Manufacturing Inc
+4T1	car	Toyota	Toyota Motor Manufacturing, Kentucky, Inc.
+4T3	mpv	Toyota	Toyota Motor Manufacturing, Kentucky, Inc.
+4T4	car	Toyota	Subaru of Indiana Automotive, Inc.
+4T9076	trailer	-	Thor Manufacturing LLC
+4T9115	motorcycle	-	Trinity Frame & Fab
+4T9129	trailer	-	Tiny smart House, Inc.
+4T9169	trailer	-	Tramont Manufacturing LLC
+4T9196	trailer	-	T.J. Clark International, LLC
+4T9222	motorcycle	-	Tri-C Engineering, Inc. dba Trackmaster Racing Frames
+4T9288	trailer	-	Terra Nova Scouts LLC
+4T9405	trailer	-	Thor-Built Boats Inc
+4T9564	trailer	-	Tow smart Trailers LLC
+4TA	truck	Toyota	Tabc Inc.
+4UF	offroad	Arctic Cat|Caterpillar|Yamaha|JLG|BRP|Cushman|Tracker|White Label - Other	Arctic Cat Inc
+4US	car	BMW	BMW Manufacturing Co., LLC (South Carolina)
+4UZ	incomplete	Freightliner|Mitsubishi Fuso	Freightliner Custom Chassis Corp.
+4V0	trailer	Crossroads	DS Corp
+4V1	truck	Volvo Truck|WhiteGMC@1988-1995	Volvo Group North America, LLC
+4V2	incomplete	Volvo Truck|WhiteGMC@1988-1995	Volvo Group North America, LLC
+4V3	truck	Volvo Truck	Volvo Group North America, LLC
+4V4	truck	Volvo Truck	Volvo Group North America, LLC
+4V5	incomplete	Volvo Truck	Volvo Group North America, LLC
+4V6	truck	Volvo Truck	Volvo Group North America, LLC
+4VA	truck	Volvo Truck	Volvo Group North America, LLC
+4VB	incomplete	Volvo Truck	Volvo Group North America, LLC
+4VC	incomplete	Volvo Truck	Volvo Group North America, LLC
+4VD	truck	Volvo Truck	Volvo Group North America, LLC
+4VE	incomplete	Volvo Truck	Volvo Group North America, LLC
+4VG	truck	Volvo Truck	Volvo Group North America, LLC
+4VH	incomplete	Volvo Truck	Volvo Group North America, LLC
+4VJ	truck	Volvo	Volvo Group North America, LLC
+4VK	incomplete	Volvo Truck	Volvo Group North America, LLC
+4VL	trailer	Veri-Lite, Inc.	Veri-Lite, Inc.
+4VM	incomplete	Volvo Truck	Volvo Group North America, LLC
+4VZ	incomplete	Spartan Motors	The Shyft Group, Inc.
+4W1	mpv	Chevrolet	General Motors LLC
+4W5	mpv	Acura	General Motors LLC
+4WW	trailer	Wilson Trailer Co.	Wilson Trailer Co.
+4WX	trailer	Moritz International	Moritz International Inc.
+4X4	trailer	Forest River	Forest River, Inc.
+4XA	motorcycle	Polaris	Polaris Industries Inc.
+4XT	trailer	MVP RV Inc. (Thor California)	MVP RV Inc. (Thor California, Inc.)
+4YB	trailer	Rocket International, Inc.	Rocket International, Inc.
+4YD	trailer	Keystone|Coleman|Outback|Colorado|Alpine|Arcadia|Aspen Trail|Astoria|Avalanche|Bullet|Cameo|Carbon|Cougar|Cruiser|Hampton|Hideout|Impact|Kodiak|Longhorn|Montana|Passport|Redwood|Residence|Retreat|Springdale|Sunset Trail|Texan|Volante|Voltage|Yukon|Zinger|Keystone/Atlas|Keystone/Raptor|Keystone/Eddie Bauer|Fun Time|Keystone/Sprinter|Reign|Sprout|Fuzion|Keystone/Denali|Walkabout	Keystone RV
+4YM	trailer	Carry-On Trailer|Patriot|Commander Trailers|Trail Marshal|Great Timber Trailers|Moss Creek Trailers|Wolftrack Trailers	Carry-On Trailer, Inc.
+4Z2	trailer	Thor Indiana, Inc.	Thor Indiana Inc
+4Z3	truck	American LaFrance	American Lafrance, LLC
+50E	car	Lucid	Lucid USA, Inc.
+50G	car	Karma	Karma Automotive, Inc.
+50H	trailer	Norstar Trailers	Norstar Trailers
+50X	trailer	Spartan Cargo	Spartan Cargo Trailers, LLC
+514	car	Fisker	Fisker Automotive, Inc.
+516	truck	Autocar Industries	Autocar Industries, LLC
+51R	motorcycle	Brammo	Brammo, Inc.
+51T	trailer	Monaco	Monaco RV, LLC
+51U	trailer	Holiday Rambler	Monaco RV, LLC
+51V	trailer	R-Vision	Monaco RV, LLC
+51X	trailer	McKenzie	Monaco RV, LLC
+51Z	incomplete	Monaco RV	Monaco RV, LLC
+522	lsv	Greengo Tek	Greengo Tek
+523	mpv	The Vehicle Production Group	The Vehicle Production Group LLC
+52C	lsv	Polaris	Polaris Industries Inc.
+537	truck	Azure Dynamics	Azure Dynamics
+538	motorcycle	Zero Motorcycles	Zero Motorcycles, Inc.
+53G	car	Coda	Coda Automotive, Inc.
+53T	car	Th!nk	Think North America Inc.
+546	motorcycle	Buell|Buell (EBR)	Buell Motorcycle Co.
+54C	trailer	Winnebago of Indiana|Sunnybrook	Winnebago of Indiana, LLC
+54D	incomplete	Isuzu|Chevrolet	The Shyft Group, Inc.
+54F	incomplete	Rosenbauer Motors, LLC	Rosenbauer Motors, LLC
+55S	car	Mercedes-Benz	Mercedes-Benz U.S. International, Inc. (Alabama)
+56D	trailer	Livin Lite	Thor Livin' Lite, Inc.
+56E	trailer	Armor Lite Trailer	Armor Lite Trailer Mfg, LLC
+56K	motorcycle	Indian Motorcycle	Indian Motorcycle LLC
+573	trailer	Grand Design Recreational	Grand Design RV, LLC
+57C	trailer	Lakes Enterprises	Maurer Manufacturing, L.L.C.
+57R	lsv	Oreion Motors	Oreion Motors LLC
+57S	motorcycle	Lightning Motors Corp	Lightning Motors Corp
+57W	car	AM General	AM General LLC
+57X	motorcycle	Slingshot	Polaris Industries Inc.
+58A	car	Lexus	Toyota Motor Manufacturing, Kentucky, Inc.
+58D	motorcycle	Genze	Mahindra Tractor Assembly Inc
+59P	incomplete	Workhorse	Workhorse Group Inc.
+59R	truck	Workhorse	Workhorse Group Inc.
+5A4	trailer	Load Rite	Load Rite Trailers Inc
+5AS	lsv	GEM	Polaris Industries Inc.
+5AX	trailer	Armor Chassis	Armor Chassis, LLC
+5B4	incomplete	Workhorse	Workhorse Custom Chassis
+5BP	car	Solectria	Solectria Corporation
+5BZ	bus	Nissan	Nissan North America, Inc.
+5CD	motorcycle	Indian Motorcycle	Indian Motorcycle Company
+5CJ	incomplete	Western Star	Western Star Trucks Inc
+5CK	truck	Western Star	Western Star Trucks Inc
+5CX	car	Shelby	Shelby American, Inc.
+5D1	trailer	Shivers Utility Trailer	Shivers Utility Trailers, Inc.
+5DG	truck	Terex Advance Mixer	Terex Advance Mixer
+5EH	motorcycle	Excelsior-Henderson Motorcycles	Excelsior-Henderson Motorcycles
+5FC	lsv	Columbia|Tomberlin	Columbia Vehicle Group, Inc.
+5FN	mpv	Honda	Honda Development & Manufacturing of America, LLC (formerly Honda Manufacturing of Alabama)
+5FP	truck	Honda	Honda Development & Manufacturing of America, LLC (formerly Honda Manufacturing of Alabama)
+5FR	mpv	Acura	Honda Development & Manufacturing of America, LLC (formerly Honda Manufacturing of Alabama)
+5FS	truck	Acura	Honda Development & Manufacturing of America, LLC (formerly Honda Manufacturing of Alabama)
+5FT	trailer	Felling Trailers	Felling Trailers, Inc.
+5FY	bus	New Flyer	New Flyer of America, Inc.
+5G2	car	Cruise	General Motors LLC
+5G3	mpv	GMC	General Motors LLC
+5G5	truck	Brightdrop	General Motors LLC
+5G8	car	Holden	General Motors LLC
+5GA	mpv	Buick	General Motors LLC
+5GD	car	Daewoo	General Motors LLC
+5GN	truck	Hummer	General Motors LLC
+5GR	mpv	Hummer	General Motors LLC
+5GT	mpv	Hummer	General Motors LLC
+5GZ	mpv	Saturn	General Motors LLC
+5HD	motorcycle	Harley-Davidson	Harley-Davidson Motor Company, Inc.
+5HF	trailer	Customized Utility Trailers	Customized Utility Trailers
+5HT	trailer	Heil Trailer International	Heil Trailer International, LLC
+5J1	motorcycle	Big Dog Motorcycles	Big Dog Motorcycles
+5J5	lsv	Club Car	Club Car LLC.
+5J6	mpv	Honda	Honda Development & Manufacturing of America, LLC (formerly Honda of America Mfg., Ohio)
+5J7	truck	Honda	Honda Development & Manufacturing of America, LLC (formerly Honda of America Mfg., Ohio)
+5J8	mpv	Acura	Honda Development & Manufacturing of America, LLC (formerly Honda of America Mfg., Ohio)
+5JL	trailer	J&L	Heil Trailer International, LLC
+5KB	car	Honda	Honda Development & Manufacturing of America, LLC (formerly Honda Manufacturing of Alabama)
+5KC	car	Acura	Honda Development & Manufacturing of America, LLC (formerly Honda Manufacturing of Alabama)
+5KJ	truck	Western Star	Daimler Truck North America LLC
+5KK	incomplete	Western Star	Daimler Truck North America LLC
+5KM	motorcycle	Vento	Vento North America, LLC
+5KT	trailer	Karavan Trailer	Karavan Trailers Inc.
+5L1	mpv	Lincoln	Ford Motor Company
+5L4	trailer	Pilgrim International	Pilgrim International, Inc.
+5L5	motorcycle	American Ironhorse Motorcycles	American Ironhorse Motorcycle Company, Inc.
+5L7	trailer	Moffett Utility Trailers	Moffett Utility Trailers
+5LD	incomplete	Ford	Ford Motor Company
+5LM	mpv	Lincoln	Ford Motor Company
+5LT	truck	Lincoln	Ford Motor Company
+5MZ	motorcycle	Buell|Buell (EBR)	Buell Motorcycle Co.
+5N1	mpv	Nissan|Infiniti	Nissan North America, Inc.
+5N3	mpv	Infiniti	Nissan North America, Inc.
+5NH	trailer	Forest River	Forest River, Inc.
+5NM	mpv	Hyundai|Genesis	Hyundai Motor Manufacturing Alabama LLC (HMMA)
+5NP	car	Hyundai	Hyundai Motor Manufacturing Alabama LLC (HMMA)
+5NT	truck	Hyundai	Hyundai Motor Manufacturing Alabama LLC (HMMA)
+5P0	incomplete	Thomas Built	Thomas Built Buses, Inc
+5PV	incomplete	Hino	Hino Motors Manufacturing U.S.A.
+5RJ	truck	International	Android Industries - Springfield LLC
+5RX	trailer	Go Explore|Shadow Cruiser|Essence|Radiance|Stryker|MPG|Avenir|Southfork|Embrace|Twilight/Twilight Signature|Hitch|Fun Finder|Land Roamer|View Finder|Enterra|Boss|Cell Caravan|Milestone	Cruiser RV
+5S3	mpv	Saab	General Motors LLC
+5SA	motorcycle	Suzuki	Suzuki Motor of America, Inc
+5SX	incomplete	American LaFrance	American Lafrance, LLC
+5T4	truck	Workhorse	Workhorse Custom Chassis
+5TB	truck	Toyota	Toyota Motor Manufacturing, Indiana, Inc.
+5TD	mpv	Toyota|Lexus@2024-2039	Toyota Motor Manufacturing, Indiana, Inc.
+5TE	truck	Toyota	New United Motor Manufacturing, Inc.
+5TF	truck	Toyota	Toyota Motor Manufacturing, Texas, Inc.
+5TG	trailer	smart Transport Solutions	smart Transport Solutions, Inc.
+5TU	trailer	Construction Trailer Specialists	Construction Trailer Specialists, Inc.
+5TY	motorcycle	Thoroughbred Motorsports Inc	Thoroughbred Motorsports Inc.
+5UE	trailer	Enduramax	Enduramax, LLC
+5UM	car	BMW	BMW Manufacturing Co., LLC (South Carolina)
+5UX	mpv	BMW	BMW Manufacturing Co., LLC (South Carolina)
+5V4	truck	Autocar	Autocar LLC
+5V8	trailer	Vanguard National Trailer Corporation (VNTC)	Vanguard National Trailer Corportation
+5VC	incomplete	Autocar	Autocar LLC
+5VF	lsv	American Electric Vehicle Company, LLC	American Electric Vehicle Company, LLC
+5VK	trailer	Great Northern Trailer Works	Great Northern Trailer Works, Inc.
+5VP	motorcycle	Polaris|Victory|Indian Motorcycle	Polaris Industries Inc.
+5WE	incomplete	IC Bus	IC Bus, LLC
+5XW	motorcycle	Alpha Products International	Alpha Products International, Inc.
+5XX	car	Kia	Kia Georgia, Inc
+5XY	mpv	Kia|Hyundai	Kia Georgia, Inc
+5Y2	car	Pontiac	New United Motor Manufacturing, Inc.
+5Y4	motorcycle	Yamaha	Yamaha Motor Corporation
+5YA	motorcycle	Indian Motorcycle	Indian Motorcycle Company
+5YF	car	Toyota	Toyota Motor Manufacturing, Mississippi, Inc.
+5YJ	car	Tesla	Tesla, Inc.
+5YM	mpv	BMW	BMW Manufacturing Co., LLC (South Carolina)
+5YN	lsv	Cruise Car|Moke	Cruise Car, Inc.
+5Z6	truck	Suzuki	Nissan North America, Inc.
+5ZT	trailer	Forest River	Forest River, Inc.
+5ZU	truck	Greenkraft	Greenkraft Inc.
+6AB	-	MAN	MAN Australia
+6F1	-	Ford	Ford Motor Company of Australia
+6F2	-	Iveco	Iveco Trucks Australia
+6F4	-	Nissan	Nissan Motor Company Australia
+6F5	-	Kenworth	Kenworth Australia
+6FM	-	Mack	Mack Trucks Australia
+6FP	-	Ford	Ford Motor Company of Australia
+6G1	car	Holden|Chevrolet|Vauxhall	General Motors Holden (Australia)
+6G2	car	Pontiac	General Motors Holden (Australia)
+6G3	car	Chevrolet	General Motors Holden (Australia)
+6H8	-	Holden	General Motors Holden (Australia)
+6MM	car	Mitsubishi	Mitsubishi Motors Australia Ltd.
+6MP	car	Mercury	Ford Motor Co of Australia Ltd.
+6T1	-	Toyota	Toyota Motor Corporation Australia
+6U9	-	-	VIN issued in Australia to a privately imported vehicle
+6ZZ	-	-	VIN issued in Australia to a privately imported vehicle
+71T	truck	Slate	Slate Auto LLC
+71V	mpv	Slate	Slate Auto LLC
+722	incomplete	Isuzu|Chevrolet	Isuzu North America Corporation
+73V	trailer	Duramex	Duramex Trailers LLC
+7A1	-	Mitsubishi	Mitsubishi New Zealand
+7A3	-	Honda	Honda New Zealand
+7A4	-	Toyota	Toyota New Zealand
+7A5	trailer	Ford Motor Company of New Zealand	Ford Motor Company of New Zealand Ltd
+7A7	-	Nissan	Nissan New Zealand
+7A8	-	-	VIN issued by the New Zealand Transport Agency
+7AB	-	MAN	MAN New Zealand
+7AT	-	-	VIN issued by the New Zealand Transport Agency
+7B2	-	Nissan Diesel	Nissan Diesel New Zealand
+7DL	bus	Designline International Holdings	Designline International Holdings, LLC (USA)
+7F7	motorcycle	Arcimoto	Arcimoto Inc.
+7FA	mpv	Honda	Honda Development & Manufacturing of America, LLC (formerly Honda Manufacturing of Indiana)
+7FC	truck	Rivian	Rivian Automotive LLC
+7G0	mpv	FF	Faraday&future Inc.
+7G2	truck	Tesla	Tesla, Inc.
+7GB	truck	Mana	Mahindra North American Technical Center Incorporated
+7GU	trailer	BBK	Built By Kramer BBK LLC
+7GZ	incomplete	GMC	International Motors, LLC
+7H4	truck	Hino	Hino Motors Manufacturing U.S.A.
+7H8	lsv	Cenntro	Cenntro Automotive Corporation
+7HN	trailer	Genesis Supreme RV, Inc	Genesis Supreme RV, Inc.
+7JD	mpv	Volvo	Volvo Car USA, LLC
+7JR	car	Volvo	Volvo Car USA, LLC
+7JS	trailer	HBT Smokers	HBT Smokers LLC
+7JZ	bus	Proterra	Proterra Operating Company, Inc.
+7KG	motorcycle	Vanderhall Motor Works	Vanderhall Motor Works Inc
+7KX	trailer	Chinook	Chinook Motor Coach LLC
+7KY	trailer	Dorsey	Dorsey Trailer LLC
+7LM	trailer	Mahindra Trailer	Mahindra North American Technical Center Incorporated
+7LX	trailer	Alfa Cargo LLC	Alfa Cargo LLC
+7MM	mpv	Mazda	Mazda Toyota Manufacturing, USA, Inc.
+7MU	mpv	Toyota	Mazda Toyota Manufacturing, USA, Inc.
+7MW	truck	Cenntro	Cenntro Automotive Corporation
+7MZ	lsv	HDK Electric Vehicles|Evolution|Tara	HDK Plastic Factory, Ltd (USA)
+7N0	trailer	Black Rhino Trailers	Black Rhino Manufacturing Inc.
+7NA	truck	International|ND	Navistar Defense, LLC
+7NP	trailer	Rhino|Prime Cargo	Rhino Trailers LLC
+7NY	truck	Lordstown	Lordstown EV Corporation
+7PD	mpv	Rivian	Rivian Automotive LLC
+7RZ	truck	ELMS	Electric Last Mile Solutions, Inc.
+7SA	mpv	Tesla	Tesla, Inc.
+7SU	truck	Blue Arc	The Shyft Group EV Solutions, LLC
+7SV	mpv	Toyota	Toyota Motor Manufacturing, Texas, Inc.
+7SX	lsv	GEM Waev|Fusion	Waev Inc.
+7SY	mpv	Polestar	Polestar Automotive USA, Inc.
+7TN	mpv	Canoo	Canoo Technologies Inc.
+7UU	mpv	Lucid	Lucid USA, Inc.
+7UZ	trailer	Kaufman Trailers Group, LLC	Kaufman Trailers Group, LLC
+7VV	incomplete	Ree	Ree Automotive USA Inc.
+7WA	mpv	Scout	Scout Motors Inc.
+7WE	incomplete	Bollinger Motors, Inc.	Bollinger Motors, Inc.
+7XB	lsv	Denago EV	Denago EV Corporation
+7XK	motorcycle	Boom	Boom International Holdings (USA) Inc.
+7YA	mpv	Hyundai|Kia	Hyundai Motor Group Metaplant America
+7YS	trailer	Pratt Utility Trailers	Pratt Utility Trailers
+7Z0	car	Zoox	Zoox, Inc.
+7ZJ	lsv	Meyers Manx	Meyers Manx, LLC
+7ZN	incomplete	Harbinger	Harbinger Motors Inc.
+8A1	-	Renault	Renault Argentina
+8A3	-	Scania	Scania Argentina
+8AB	-	Mercedes-Benz	Mercedes-Benz Argentina
+8AC	-	Mercedes-Benz	Mercedes-Benz Argentina
+8AD	-	Peugeot	Peugeot Argentina
+8AE	-	Peugeot	Peugeot Argentina
+8AF	-	Ford	Ford Argentina
+8AG	-	Chevrolet	General Motors Argentina
+8AJ	-	Toyota	Toyota Argentina
+8AK	-	Suzuki	Suzuki Argentina
+8AN	-	Nissan	Nissan Argentina
+8AP	-	Fiat	Fiat Argentina
+8AT	-	Iveco	Iveco Argentina
+8AW	-	Volkswagen	Volkswagen Argentina
+8BC	-	Citroën	Citroën Argentina
+8BN	incomplete	Mercedes-Benz	Mercedes-Benz, AG
+8BR	bus	Mercedes-Benz	Mercedes-Benz, AG
+8BT	mpv	Mercedes-Benz	Mercedes-Benz, AG
+8BU	truck	Mercedes-Benz	Mercedes-Benz, AG
+8C3	-	Honda	Honda Motor de Argentina
+8CH	-	Honda	Honda Motor de Argentina
+8GG	-	Chevrolet	General Motors Chile
+8LD	-	Chevrolet	General Motors OBB (Ecuador)
+8LF	-	Mazda	Maresa (Ecuador)
+8XD	-	Ford	Ford Motor de Venezuela
+8Z1	-	Chevrolet	General Motors Venezolana
+932	motorcycle	Harley-Davidson	Harley-Davidson do Brasil Ltda
+935	-	Citroën	Citroën do Brasil
+936	-	Peugeot	Peugeot do Brasil
+93C	-	Chevrolet	General Motors do Brasil
+93H	-	Honda	Honda Automóveis do Brasil
+93K	-	Volvo	Volvo do Brasil
+93M	truck	International	International Truck and Engine Corporation
+93R	-	Toyota	Toyota do Brasil
+93S	truck	International	International Truck and Engine Corporation
+93U	-	Audi	Audi do Brasil
+93V	bus	International	International Truck and Engine Corporation
+93X	-	Mitsubishi|Suzuki	HPE Automotores (Brazil)
+93Y	-	Renault	Renault do Brasil
+93Z	-	Iveco	Iveco Latin America (Brazil)
+94D	-	Nissan	Nissan do Brasil
+94T	-	Troller	Troller Veículos Especiais
+953	-	Volkswagen|MAN	Volkswagen Truck & Bus (Brazil)
+95P	-	Hyundai|Chery	CAOA (Brazil)
+95V	-	Dafra	Dafra Motos
+95Z	motorcycle	Buell|Buell (EBR)	Buell Motorcycle Co.
+96P	-	Kawasaki	Kawasaki Motores do Brasil
+97N	motorcycle	Triumph	Triumph Motorcycles Limited
+988	-	Jeep|Ram|Fiat	FCA Fiat Chrysler Automóveis Brasil (Goiana)
+98M	-	BMW	BMW do Brasil
+98P	-	DAF	DAF Caminhões Brasil
+98R	-	Chery	Chery Brasil
+99A	-	Audi	Audi do Brasil
+99J	-	Jaguar|Land Rover	Jaguar Land Rover Brasil
+99L	bus	BYD	BYD do Brasil
+99Z	-	BMW	BMW do Brasil
+9BD	-	Fiat|Ram|Dodge	Fiat Automóveis (Brazil)
+9BF	truck	Ford	Ford Motor Company Brasil Ltda.
+9BG	-	Chevrolet	General Motors do Brasil
+9BH	-	Hyundai	Hyundai Motor Brasil
+9BM	-	Mercedes-Benz	Mercedes-Benz do Brasil
+9BR	-	Toyota	Toyota do Brasil
+9BS	-	Scania	Scania Latin America (Brazil)
+9BV	truck	Volvo	Volvo do Brasil Veiculos Ltda
+9BW	car	Volkswagen	Volkswagen do Brasil
+9BY	-	Agrale	Agrale
+9C2	motorcycle	Honda	Moto Honda da Amazonia Ltda.
+9C6	motorcycle	Yamaha	Yamaha Motor da Amazônia Ltda.
+9DB	truck	Mercedes-Benz	Mercedes-Benz do Brasil
+9FB	-	Renault	Renault-Sofasa (Colombia)
+9FC	-	Mazda	Compañía Colombiana Automotriz
+9GA	-	Chevrolet	GM Colmotores (Colombia)
+9UJ	-	Chery	Chery Socma (Uruguay)
+9UW	-	Kia	Nordex (Uruguay)
+9V7	-	Citroën	Nordex (Uruguay)
+9V8	-	Peugeot	Nordex (Uruguay)
+9VC	-	Fiat	Nordex (Uruguay)
+A4Z	motorcycle	Zero Motorcycles	Zero Motorcycles, Inc.
+AAA	-	Audi	Volkswagen of South Africa
+AAM	-	MAN|Volkswagen	MAN Automotive (South Africa)
+AAV	-	Volkswagen	Volkswagen of South Africa
+AAW	trailer	Challenger Trailer	Challenger Trailers Pty Ltd
+ABJ	-	Mitsubishi	Mercedes-Benz South Africa / Daimler Trucks Southern Africa
+ABM	-	BMW	BMW South Africa
+ACV	-	Isuzu	Isuzu Motors South Africa
+ADB	-	Mercedes-Benz	Mercedes-Benz South Africa
+ADD	-	UD Trucks	UD Trucks Southern Africa
+ADM	mpv	Opel|Chevrolet|Isuzu|Hummer	General Motors South Africa
+ADN	-	Nissan	Nissan South Africa
+ADR	-	Renault	Nissan South Africa
+AFA	-	Ford	Ford Motor Company of Southern Africa
+AFB	-	Mazda	Ford Motor Company of Southern Africa
+AFV	truck	Freightliner	Freightliner Corporation
+AHH	-	Hino	Hino South Africa
+AHM	-	Honda	Mercedes-Benz South Africa
+AHT	-	Toyota	Toyota South Africa Motors
+H0D	motorcycle	Liefan|Anlie|Fengyuan	Taizhou Qianxin Vehicle Co,.ltd.
+H84	motorcycle	Benda	Hangzhou Saturn Power Technology Co., Ltd.
+HA0	motorcycle	Palla|Parray|Paidm|Paits	Wuxi Sundiro Electric Vehicle Co., Ltd.
+HA6	motorcycle	Niu	Jiangsu Niu Electric Technology Co., Ltd.
+HDR	motorcycle	Harley-Davidson	Harley-Davidson Off-Road
+HES	-	smart	smart Automobile (Mercedes-Benz and Geely joint venture)
+HL4	motorcycle	Moto Morini	Zhejiang Morini Vehicle Co., Ltd.
+HLX	-	Li Auto	Li Auto
+HT5	motorcycle	Jingyingjianshe|Zhuben|Fengling	Zhejiang Jianying Locomotive Co., Ltd.
+HVW	-	Volkswagen	Volkswagen Anhui
+HXM	-	Xiaomi	Xiaomi Auto
+HZ2	motorcycle	Zhilong	Taizhou Zhilong Technology Co., Ltd
+J81	car	Chevrolet|Geo@1989-1997	Isuzu Motors Limited, Japan
+J87	car	Asuna|Pontiac	Isuzu Motors Limited, Japan
+J8B	incomplete	Chevrolet	Isuzu Motors Limited, Japan
+J8C	truck	Isuzu	Isuzu Motors Limited, Japan
+J8D	incomplete	GMC	Isuzu Motors Limited, Japan
+J8T	truck	Isuzu	Isuzu Motors Limited, Japan
+J8Z	truck	Chevrolet	Isuzu Motors Limited, Japan
+JA3	car	Mitsubishi	Mitsubishi Motors Corporation (MMC)
+JA4	mpv	Mitsubishi|Nissan@2026-2039	Mitsubishi Motors Corporation (MMC)
+JA7	truck	Mitsubishi	Mitsubishi Motors Corporation (MMC)
+JAA	truck	Isuzu	Isuzu Motors Limited, Japan
+JAB	car	Isuzu	Isuzu Motors Limited, Japan
+JAC	mpv	Isuzu	Isuzu Motors Limited, Japan
+JAE	mpv	Acura	Isuzu Motors Limited, Japan
+JAL	incomplete	Isuzu|Chevrolet@2016-2039|Hino	Isuzu Motors Limited, Japan
+JAM	incomplete	Isuzu	Isuzu Motors Limited, Japan
+JB3	car	Dodge	Mitsubishi Motors Corporation (MMC)
+JB4	mpv	Dodge	Mitsubishi Motors Corporation (MMC)
+JB7	truck	Dodge	Mitsubishi Motors Corporation (MMC)
+JC1	car	Fiat	Mazda Motor Corporation
+JC2	truck	Ford	Mazda Motor Corporation
+JD1	car	Daihatsu	Daihatsu Motor Co., Ltd.
+JD2	mpv	Daihatsu	Daihatsu Motor Co., Ltd.
+JD4	-	Daihatsu	Daihatsu Motor
+JDA	-	Daihatsu	Daihatsu Motor
+JE3	car	Eagle	Mitsubishi Motors Corporation (MMC)
+JE4	car	Eagle	Mitsubishi Motors
+JF1	car	Subaru|Toyota	Subaru Corporation
+JF2	mpv	Subaru	Subaru Corporation
+JF3	truck	Subaru	Subaru Corporation
+JF4	car	Saab	Subaru Corporation
+JG1	car	Chevrolet|Geo@1989-1997	Suzuki Motor Corporation
+JG2	car	Pontiac	Suzuki Motor Corporation
+JG7	car	Asuna|Pontiac	Suzuki Motor Corporation
+JGC	truck	Chevrolet|Geo@1989-1997	Suzuki Motor Corporation
+JGT	truck	GMC	Suzuki Motor Corporation
+JH1	truck	Honda	Honda Motor Co., Ltd.
+JH2	motorcycle	Honda	Honda Motor Co., Ltd.
+JH3	motorcycle	Honda	Honda Motor Co., Ltd.
+JH4	car	Acura	Honda Motor Co., Ltd.
+JH6	incomplete	Hino	Hino Motors, Ltd.
+JH7	truck	Hino	Hino Motors, Ltd.
+JH8	incomplete	Hino	Hino Motors, Ltd.
+JHA	truck	Hino	Hino Motors, Ltd.
+JHB	incomplete	Hino	Hino Motors, Ltd.
+JHC	bus	Hino	Hino Motors, Ltd.
+JHD	-	Hino	Hino Motors
+JHF	-	Hino	Hino Motors
+JHH	incomplete	Hino	Hino Motors, Ltd.
+JHL	mpv	Honda	Honda Motor Co., Ltd.
+JHM	car	Honda	Honda Motor Co., Ltd.
+JJ3	car	Chrysler	Mitsubishi Motors Corporation (MMC)
+JK1	motorcycle	Kawasaki	Kawasaki Motors, Ltd.
+JK8	motorcycle	Kawasaki	Kawasaki Motors, Ltd.
+JKA	motorcycle	Kawasaki	Kawasaki Motors, Ltd.
+JKB	motorcycle	Kawasaki	Kawasaki Motors, Ltd.
+JKS	motorcycle	Suzuki	Kawasaki Motors, Ltd.
+JL5	-	Mitsubishi Fuso	Mitsubishi Fuso Truck and Bus
+JL6	incomplete	Mitsubishi Fuso|Rizon	Mitsubishi Fuso Truck and Bus Corporation
+JL7	incomplete	Mitsubishi Fuso	Mitsubishi Fuso Truck and Bus Corporation
+JLB	-	Mitsubishi Fuso	Mitsubishi Fuso Truck and Bus
+JLF	-	Mitsubishi Fuso	Mitsubishi Fuso Truck and Bus
+JLS	incomplete	Sterling Truck	Mitsubishi Fuso Truck and Bus Corporation
+JM0	-	Mazda	Mazda Motor
+JM1	car	Mazda	Mazda Motor Corporation
+JM2	truck	Mazda	Mazda Motor Corporation
+JM3	mpv	Mazda	Mazda Motor Corporation
+JM4	-	Mazda	Mazda Motor
+JM6	-	Mazda	Mazda Motor
+JM7	-	Mazda	Mazda Motor
+JMA	-	Mitsubishi	Mitsubishi Motors
+JMB	-	Mitsubishi	Mitsubishi Motors
+JMF	-	Mitsubishi	Mitsubishi Motors
+JMP	-	Mitsubishi	Mitsubishi Motors
+JMR	-	Mitsubishi	Mitsubishi Motors
+JMY	-	Mitsubishi	Mitsubishi Motors
+JMZ	-	Mazda	Mazda Motor
+JN1	car	Nissan|Infiniti|Datsun@1980-1986	Nissan Motor Company, Ltd
+JN3	incomplete	Nissan	Nissan Motor Company, Ltd
+JN6	truck	Nissan	Nissan Motor Company, Ltd
+JN8	mpv	Nissan|Infiniti	Nissan Motor Company, Ltd
+JNA	incomplete	UD	UD Trucks Corporation
+JNC	-	Nissan Diesel|UD Trucks	UD Trucks
+JNE	truck	UD	UD Trucks Corporation
+JNK	car	Infiniti	Nissan Motor Company, Ltd
+JNR	mpv	Infiniti	Nissan Motor Company, Ltd
+JNT	truck	Infiniti	Nissan Motor Company, Ltd
+JNX	incomplete	Infiniti	Nissan Motor Company, Ltd
+JP3	car	Plymouth	Mitsubishi Motors Corporation (MMC)
+JP4	car	Plymouth	Mitsubishi Motors Corporation (MMC)
+JP7	truck	Plymouth	Mitsubishi Motors Corporation (MMC)
+JPA	incomplete	International	UD Trucks Corporation
+JPB	truck	International	UD Trucks Corporation
+JPC	-	Nissan Diesel|UD Trucks	UD Trucks
+JPE	truck	International	UD Trucks Corporation
+JR2	mpv	Isuzu	Honda Motor Co., Ltd.
+JS1	motorcycle	Suzuki	Suzuki Motor Corporation
+JS2	car	Suzuki	Suzuki Motor Corporation
+JS3	mpv	Suzuki	Suzuki Motor Corporation
+JS4	truck	Suzuki	Suzuki Motor Corporation
+JSA	motorcycle	Suzuki|Kawasaki	Suzuki Motor Corporation
+JSK	motorcycle	Kawasaki	Suzuki Motor Corporation
+JSL	motorcycle	Kawasaki	Suzuki Motor Corporation
+JT1	-	Toyota	Toyota Motor
+JT2	car	Toyota	Toyota Motor Corporation
+JT3	mpv	Toyota	Toyota Motor Corporation
+JT4	truck	Toyota	Toyota Motor Corporation
+JT5	car	Toyota	Toyota Motor Corporation
+JT6	mpv	Lexus	Toyota Motor Corporation
+JT7	-	Toyota	Toyota Motor
+JT8	car	Lexus	Toyota Motor Corporation
+JTB	-	Toyota	Toyota Motor
+JTD	car	Toyota	Toyota Motor Corporation
+JTE	mpv	Toyota	Toyota Motor Corporation
+JTF	-	Toyota	Toyota Motor
+JTG	-	Toyota	Toyota Motor
+JTH	car	Lexus	Toyota Motor Corporation
+JTJ	mpv	Lexus	Toyota Motor Corporation
+JTK	car	Toyota	Toyota Motor Corporation
+JTL	mpv	Toyota	Toyota Motor Corporation
+JTM	mpv	Toyota|Subaru@2023-2039	Toyota Motor Corporation
+JTN	car	Toyota	Toyota Motor Corporation
+JTP	-	Toyota	Toyota Motor
+JW6	incomplete	Mitsubishi Fuso	Mitsubishi Motors Corporation (MMC)
+JW7	truck	Mitsubishi Fuso	Mitsubishi Motors Corporation (MMC)
+JY3	-	Yamaha	Yamaha Motor
+JY4	motorcycle	Yamaha	Yamaha Motor Co., Ltd.
+JYA	motorcycle	Yamaha	Yamaha Motor Co., Ltd.
+JYE	offroad	Yamaha	Yamaha Motor Co., Ltd.
+KFB	truck	Freightliner	Freightliner Corporation
+KL1	car	Chevrolet	GM Korea (formerly GM Daewoo)
+KL2	car	Pontiac	GM Korea (formerly GM Daewoo)
+KL3	-	Holden	GM Korea (formerly GM Daewoo)
+KL4	mpv	Buick	GM Korea (formerly GM Daewoo)
+KL5	car	Suzuki	GM Korea (formerly GM Daewoo)
+KL7	mpv	Chevrolet|Daewoo	GM Korea (formerly GM Daewoo)
+KL8	car	Chevrolet	GM Korea (formerly GM Daewoo)
+KLA	car	Daewoo	GM Korea (formerly GM Daewoo)
+KLT	-	Daewoo	Tata Daewoo Commercial Vehicle
+KLU	-	Daewoo	Tata Daewoo Commercial Vehicle
+KLY	-	Daewoo|Chevrolet	GM Korea (formerly Daewoo Motor)
+KM1	motorcycle	United Motors of America	Hyosung Motors & Machinery Inc
+KM4	motorcycle	Hyosung|KR Motors|Suzuki	KR Motors Co., Ltd
+KM8	mpv	Hyundai	Hyundai Motor Co
+KMC	-	Hyundai	Hyundai Motor
+KME	truck	Hyundai	Hyundai Motor Co
+KMF	truck	Hyundai	Hyundai Motor
+KMH	car	Hyundai|Genesis@2017-2039	Hyundai Motor Co
+KMJ	-	Hyundai	Hyundai Motor
+KMT	car	Genesis	Hyundai Motor Co
+KMU	mpv	Genesis	Hyundai Motor Co
+KMX	-	Hyundai	Hyundai Motor
+KMY	motorcycle	Daelim Motor Co., Ltd	Daelim Motor Co., Ltd
+KN1	-	Asia	Asia Motors
+KN2	-	Asia	Asia Motors
+KNA	car	Kia	Kia Corporation
+KNC	-	Kia	Kia
+KND	mpv	Kia|Hyundai@2007-2009	Kia Corporation
+KNE	-	Kia	Kia
+KNF	-	Kia	Kia
+KNG	-	Kia	Kia
+KNJ	car	Ford	Kia Corporation
+KNM	mpv	Renault Samsung|Nissan	Renault Korea (formerly Renault Samsung Motors)
+KPA	-	SsangYong|KGM	KG Mobility (formerly SsangYong Motor)
+KPB	-	SsangYong|KGM	KG Mobility (formerly SsangYong Motor)
+KPD	-	SsangYong|KGM	KG Mobility (formerly SsangYong Motor)
+KPH	car	Mitsubishi	Hyundai Motor Co
+KPT	-	SsangYong|KGM	KG Mobility (formerly SsangYong Motor)
+L08	motorcycle	Apollo|RFN	Zhejiang Apollo Sports Technology Co Ltd.
+L0H	trailer	Zhongmao	Changzhou Zhongmao Machinery Co., Ltd
+L1N	-	XPeng	XPeng Motors
+L2B	motorcycle	Baodiao|Boom	Jiangsu Baodiao Locomotive Co., Ltd.
+L2C	-	Jaguar|Land Rover	Chery Jaguar Land Rover Automotive
+L37	motorcycle	Daix|Huzhou Daixi Scooters|Malon	Huzhou Daixi Zhenhua Technology Trade Co. Ltd.
+L4B	motorcycle	Nikota USA	China Xingyue Group Co., Ltd.
+L4F	lsv	Suzhou Eagle Electric Vehicle	Suzhou Eagle Electric Vehicle Manufacturing Co., Ltd.
+L4H	motorcycle	Longjia|Genuine Scooters|Chicago Scooter Company|SSR Motorsports|Buccaneer	Ningbo Longjia Motorcycle Co., Ltd.
+L4S	motorcycle	Zhejiang Xingyue Vehicle Co	Zhejiang Xingyue Vehicle Co., Ltd.
+L4V	motorcycle	Ktmmex|Dazon	Ktmmex SA. de CV.
+L4Y	motorcycle	Ningbo Dalong|Qingqi	Ningbo Dalong Smooth Locomotive Industry Co., Ltd.
+L5C	motorcycle	Zhejiang Kangdi Vehicles	Zhejiang Kangdi Vehicles Co. Ltd.
+L5D	motorcycle	Dafu	Guangdong Dafu Motorcycle Co Ltd.
+L5N	motorcycle	Jinyun County Xiangyuan Industry Co.|Taotao	Jinyun County Xiangyuan Industry Co., Ltd
+L5R	motorcycle	Royal Alloy	Jiangsu Dafier Motorcycle Co., Ltd.
+L5Y	motorcycle	Znen	Taizhou Zhongneng Motorcycle Co., Ltd.
+L6F	lsv	Shandong Liangzi Power Co. Ltd.	Shandong Liangzi Power Co., Ltd
+L6J	offroad	Kayo	Zhejiang Kayo Motor Co., Ltd.
+L6K	motorcycle	Shanghai Howhit Machinery Manufacture	Shanghai Howhit Machinery Manufacture Co., Ltd
+L6T	car	Zeekr	Zeekr (Geely)
+L82	motorcycle	Jiangmen Sino-Hongkong Baotian Motorcycle Industrial Co., Ltd.	Jiangmen Sino-Hongkong Baotian Motorcycle Industrial Co., Ltd.
+L8X	motorcycle	Huawin	Zhejiang Summit Huawin Motorcycle Co., Ltd.
+L8Y	motorcycle	Jonway|Zhejiang Jmstar Shenke Motorcycle Co	Zhejiang Jonway Motorcycle Manufacturing Co., Ltd.
+L9N	motorcycle	Taotao|Denago|Gotrax	Zhejiang Taotao Vehicles Co., Ltd
+LA6	-	King Long	Xiamen King Long United Automotive Industry
+LA8	bus	Anhui Ankai	Anhui Ankai Automobile Co., Ltd.
+LA9LC0	truck	-	BYD Auto Industry Company Limited
+LA9NJX	trailer	-	Sichuan Antarctica Star RV Equipment Co., Ltd
+LAA	motorcycle	Jialing	Shanghai Jialing Vehicle Co., Ltd.
+LAE	motorcycle	Qingqi|SSR|Pioneer|Hardknock	Jinan Dalong Vehicle Industry Co. Ltd. (Qingqi Group Motorcycle Co. Ltd.)
+LAL	motorcycle	Honda	Sundiro Honda Motorcycle Co., Ltd.
+LAN	motorcycle	Yamasaki	Changzhou Yamasaki Motorcycle Co. Ltd.
+LAT	motorcycle	Luoyang Northern|Dayang	Luoyang Northern Ek Chor Motorcycle Co., Ltd.
+LB1	-	Mercedes-Benz	Fujian Benz Automotive
+LB2	motorcycle	Geely|Sondors|Jiming|Coleman	Zhejiang Geely Ming Industrial Co., Ltd
+LB3	-	Geely	Zhejiang Geely Holding Group
+LB4	motorcycle	Yinxiang|BMS|JLM|Cheeta|Xianfeng|Fekon|Xiangjiang|Hyosung	Chongqing D-Chamwin Motor Technology Co., Ltd.
+LB5	motorcycle	Fosti	Foshan Fosti Motorcycle Manufacturing Co., Ltd.
+LB7	motorcycle	Kove|ZF-Ky	Tibet New Summit Motorcycle Co., Ltd.
+LBB	motorcycle	Qianjiang|Harley-Davidson|Benelli|Qjmotor|Qjtec|Motobi	Zhejiang Qianjiang Motorcycle Co., Ltd.
+LBE	-	Hyundai	Beijing Hyundai Motor
+LBP	motorcycle	Yamaha	Chongqing Jianshe Yamaha Motor Co., Ltd.
+LBV	-	BMW	BMW Brilliance Automotive
+LBX	motorcycle	Kinroad Xintian Motorcycle Manufacture Co.	Kinroad Xintian Motorcycle Manufacture Co., Ltd.
+LC0	bus	BYD	BYD Auto Industry Company Limited
+LC2	motorcycle	Kymco	Kwang Yang Motor Co., Ltd.
+LC6	motorcycle	Suzuki	Changzhou Haojue Suzuki Motorcycle Co., Ltd.
+LCE	motorcycle	CFMoto|KTM|Chunfeng|Zeeho	Zhejiang CFMoto Power Co., Ltd
+LD5	motorcycle	Benzhou Vehicle Industry Group Co.	Benzhou Vehicle Industry Group Co., Ltd
+LDC	-	Peugeot|Citroën|Dongfeng	Dongfeng Peugeot Citroën Automobile
+LDF	motorcycle	Fulu|Landscape|Wildfire	Dezhou Fulu Vehicle Co., Ltd.
+LDY	-	Zhongtong	Zhongtong Bus Holding
+LE4	-	Mercedes-Benz	Beijing Benz Automotive
+LE8	motorcycle	Huanan|Amigo Motors|Lance	Guangzhou Huaye Electric Vehicle Technology Co., Ltd.
+LEC	lsv	Tianjin Qingyuan Electric Vehicle Co|Miles	Tianjin Qingyuan Electric Vehicle Co., Ltd.
+LEF	-	JMC	Jiangling Motors
+LEH	motorcycle	Zhejiang Riya Motorcycle Co|Riya|Chicago Scooter Company|Yinjue|Zhanya|Guomei|Leimao|Xuanyao	Zhejiang Riya Motorcycle Co., Ltd.
+LES	mpv	Isuzu	Sanfu Motor Industry
+LET	-	Isuzu	Jiangling-Isuzu Motors
+LF3	motorcycle	Lifan Industry	Lifan Industry (Group) Company Ltd.
+LFB	-	Hongqi|Bestune	FAW Group
+LFF	motorcycle	Wangye|Zhejiang Taizhou Wangye Power Co|Spira|Sanden|United Motors|Motofino|Laoye|Huazai|Yongxin|Hanhu|Yueben|Pulada|Xinlvjiayuan	Taizhou Wangye Motorcycle Co., Ltd.
+LFG	motorcycle	Chuanl|Taro	Zhejiang Chuangtai Motorcycle Co., Ltd.
+LFM	-	Toyota	FAW Toyota Motor
+LFP	car	Faw Jiaxing Happy Messenger	China First Automobile Group Imp. % Exp. Corp.
+LFU	motorcycle	Regal Raptor	Lifeng Group Co., Ltd.
+LFV	-	Volkswagen|Audi|Jetta	FAW-Volkswagen Automotive
+LFW	-	Jiefang	FAW Jiefang Automotive
+LFX	truck	Voltz|Sany	Hunan Automobile Manufacturing Co., Ltd.
+LFY	motorcycle	Luyuan|Lyva|Gio|HMP	Zhejiang Luyuan Electric Vehicle Co., Ltd.
+LFZ	-	Leapmotor	Zhejiang Leapmotor Technology
+LG9BYD	incomplete	-	BYD Auto Industry Company Limited
+LGA	truck	Dongfeng	Dongfeng Commercial Vehicle
+LGB	-	Nissan|Infiniti|Venucia|Dongfeng	Dongfeng Nissan / Dongfeng Commercial Vehicle
+LGG	-	Forthing	Dongfeng Liuzhou Motor
+LGJ	-	Aeolus	Dongfeng Motor
+LGW	-	Haval|GWM|Ora|Tank|Wey	Great Wall Motor
+LGX	car	BYD	BYD Auto Co., Ltd.
+LHA	motorcycle	Shenzhen Greenwheel Electric Vehicle	Shenzhen Greenwheel Electric Vehicle Co., Ltd.
+LHG	-	Honda	GAC Honda Automobile
+LHJ	motorcycle	Bashan|SSR Motorsports	Chongqing Astronautic Bashan Motorcycle Manufacturing Co., Ltd.
+LJ1	-	JAC|NIO	JAC Group / NIO
+LJ4	motorcycle	Shanghai Jmstar Motorcycle	Shanghai Jmstar Motorcycle Co., Ltd
+LJ5	motorcycle	Cixi Kingring Motorcycle Co	Cixi Kingring Motorcycle Co., Ltd
+LJC	motorcycle	Jincheng Corporation	Jincheng Corporation
+LJD	-	Kia	Yueda Kia (formerly Dongfeng Yueda Kia)
+LJN	-	Nissan	Zhengzhou Nissan Automobile
+LJR	trailer	Cimc Vehicles Group Co	Cimc Vehicles Group Co., Ltd.
+LJU	mpv	Lotus	Wuhan Lotus Cars Co., Ltd
+LJX	-	Ford	JMC Ford (Jiangling Motors)
+LK6	-	Wuling|Baojun|Chevrolet	SAIC-GM-Wuling Automobile
+LK8	lsv	Yule|Zap|Jonway	Zhejiang Yule New Energy Automobile Technology Co., Ltd.
+LKL	-	Higer	Higer Bus
+LL0	motorcycle	Yongfu	Sanmen County Yongfu Machine Co., Ltd.
+LL3	-	Golden Dragon	Xiamen Golden Dragon Bus
+LL6	-	Mitsubishi	GAC Mitsubishi Motors
+LL8	motorcycle	Linhai	Jiangsu Linhai Power Machinery Group Corp.
+LLC	motorcycle	Loncin|Kinlon	Chongqing Loncin Motor Co., Ltd
+LLJ	motorcycle	Xinling|Horwin|Modernfox|Heroway|Ledow|Hisunyes|Bashi	Jiangsu Xinling Motorcycle Fabricate Co., Ltd.
+LLP	motorcycle	Jiajue	Zhejiang Jiajue Motorcycle Manufacturing Co., Ltd.
+LM0	motorcycle	Teyin	Zhejiang Tianying Locomotive Co., Ltd
+LM1	motorcycle	Suzuki	Tai Ling Motor Co., Ltd.
+LM4	motorcycle	Suzuki|Kawasaki	Tai Ling Motor Co., Ltd.
+LM5	mpv	Isuzu	Sanfu Motor Industry
+LMF	motorcycle	Jiangmen Zhongyu Motor (Group) Co., Ltd.	Jiangmen Zhongyu Motor (Group) Co., Ltd.
+LMG	-	Trumpchi	GAC Motor
+LN1	motorcycle	Suzuki	Tai Ling Motor Co., Ltd.
+LNA	-	Aion	GAC Aion New Energy Automobile
+LNN	-	Chery|Omoda|Jaecoo|Jetour|Exeed	Chery Automobile
+LP6	motorcycle	Guangzhou Panyu Haojian Motorcycle Industry Co., Ltd	Guangzhou Panyu Haojian Motorcycle Industry Co., Ltd.
+LPA	-	DS	Changan PSA Automobiles
+LPE	truck	BYD	BYD Auto Industry Company Limited
+LPR	motorcycle	Yamaha	Yamaha Motor Taiwan Co., Ltd.
+LPS	car	Polestar	Zhejiang Haoqing Automobile Mfg Co Ltd
+LR4	motorcycle	Yadea|Ubco	Yadea Technology Group Co., Ltd.
+LRB	mpv	Buick	Shanghai General Motors Corp Ltd.
+LRE	car	Cadillac	Shanghai General Motors Corp Ltd.
+LRP	motorcycle	Chongqing Rato	Chongqing Rato Power Co., Ltd.
+LRR	motorcycle	Longjia|Keeway|MBP|Morbidelli|Victoria|Victoria Motorrad	Ningbo Longjia Power Technology Co., Ltd.
+LRW	-	Tesla	Tesla (Gigafactory Shanghai)
+LS4	-	Changan	Changan Automobile
+LS5	-	Changan	Changan Automobile
+LS6	-	Changan	Changan Automobile
+LS8	truck	Shaolin Bus	Henan Shaolin Bus Co. Ltd.
+LSF	-	Maxus|LDV	SAIC Maxus Automotive
+LSG	car	Buick|Chevrolet|Cadillac	SAIC General Motors
+LSH	-	Maxus|LDV	SAIC Maxus Automotive
+LSJ	-	MG|Roewe	SAIC Motor
+LSK	-	Maxus|LDV	SAIC Maxus Automotive
+LSV	-	Volkswagen|Skoda|Audi	SAIC Volkswagen Automotive
+LSY	-	Brilliance|Jinbei	Brilliance Auto Group
+LT1	trailer	Yangzhou Tonghua Semi-Trialer	Yangzhou Tonghua Semi-Trialer Co. Ltd.
+LTS	bus	International Transit System	International Transit Systems, Ltd.
+LTV	-	Toyota	FAW Toyota Motor
+LUC	-	Honda	Honda Automobile (China)
+LUJ	motorcycle	Teyin	Zhejiang Tianying Locomotive Co., Ltd
+LUR	-	Chery|Omoda|Jaecoo|Jetour|Exeed	Chery Automobile
+LUZ	-	Neta	Hozon New Energy Automobile
+LV7	motorcycle	Qingqi	Jinan Qingqi Motorcycle Co., Ltd.
+LVA	-	Foton	Beijing Foton Motor
+LVB	-	Foton	Beijing Foton Motor
+LVC	bus	Beiqi Foton Motor / Beijing Bus Branch	Beiqi Foton Motor Co., Ltd. Beijing Bus Branch Com
+LVG	-	Toyota	GAC Toyota Motor
+LVH	-	Honda	Dongfeng Honda Automobile
+LVM	-	Chery|Karry	Chery Commercial Vehicle
+LVP	car	Dongfeng	DFSK Motor Co., Ltd.
+LVR	-	Mazda	Changan Mazda Automobile
+LVS	-	Ford|Lincoln	Changan Ford Automobile
+LVT	-	Chery|Omoda|Jaecoo|Jetour|Exeed	Chery Automobile
+LVU	-	Chery|Omoda|Jaecoo|Jetour|Exeed	Chery Automobile
+LVV	-	Chery|Omoda|Jaecoo|Jetour|Exeed	Chery Automobile
+LVY	car	Volvo	Daqing Volvo Car Manufacturing Co Ltd
+LVZ	-	DFSK	Dongfeng Sokon Motor
+LW4	-	Li Auto	Li Auto
+LWB	motorcycle	Honda	Wuyang-Honda Motors (Guangzhou) Co., Ltd.
+LWE	bus	Yangtse River	Dongfeng Yangtse Motor (Wuhan) Co., Ltd dba Wuxi An Yuan Automobile Company
+LWG	motorcycle	Chongqing Huansong Industries	Chongqing Huansong Industries (Group) Co., Ltd.
+LWV	-	Fiat|Jeep	GAC Fiat Chrysler Automobiles
+LX6	motorcycle	Jiangmen City Huari Group Co. Ltd	Jiangmen City Huari Group Co., Ltd.
+LX8	motorcycle	Xgjao|Eglmotor|Jowin|Apexmotor|Acemotor|Vintomoto	Chongqing Xgjao Motorcycle Co., Ltd.
+LXA	motorcycle	Qipai	Jiangmen Qipai Motorcycle Co., Ltd
+LXD	motorcycle	Dongfang	Ningbo Dongfang Lingyun Vehicle Made Co., Ltd.
+LXK	motorcycle	Shanghai Meitian Motorcycle Company	Shanghai Meitian Motorcycle Company Ltd.
+LXM	motorcycle	Xiamen Xiashing Motorcycle Co.	Xiamen Xiashing Motorcycle Co., Ltd.
+LXW	-	Ford	JMC Ford (Jiangling Motors)
+LXY	motorcycle	Shineray|Genuine|SWM|Binsen	Chongqing Shineray Motorcycle Co., Ltd.
+LY4	motorcycle	Yingang|SSR Motorsports|Freedom Motor Company|Ural Neo	Chongqing Yingang Science & Technology Group Co. Ltd.
+LYD	motorcycle	Kaitong|Meiduo|Yiben	Taizhou City Senlong Motorcycle Manufacture Co., Ltd.
+LYM	-	Yamaha	Zhuzhou Jianshe Yamaha Motorcycle
+LYS	motorcycle	Vmoto	Nanjing Vmoto Manufacturing Co., Ltd.
+LYV	mpv	Volvo	Daqing Volvo Car Manufacturing Co Ltd
+LZE	motorcycle	Isuzu	Isuzu Guangzhou
+LZG	-	Shacman	Shaanxi Automobile Group
+LZL	motorcycle	Zengcheng Haili Motorcycle Co	Zengcheng Haili Motorcycle Co., Ltd.
+LZP	motorcycle	China Baotian Motorcycle	China Baotian Motorcycle Industrial Co. Ltd.
+LZS	motorcycle	Zongshen|Zero Motorcycles|Electra Meccanica	Chongqing Zongshen Automobile Industry Co., Ltd.
+LZW	-	Wuling|Baojun|Chevrolet	SAIC-GM-Wuling Automobile
+LZY	-	Yutong	Yutong Bus
+LZZ	-	Sinotruk|Howo|Sitrak	China National Heavy Duty Truck Group
+MA1	-	Mahindra	Mahindra & Mahindra
+MA3	-	Suzuki|Maruti Suzuki	Maruti Suzuki India
+MA6	-	Chevrolet	General Motors India
+MA7	-	Hindustan|Mitsubishi	Hindustan Motors
+MAA	motorcycle	Kawasaki	India Kawasaki Motors Pvt. Ltd.
+MAB	-	Mahindra	Mahindra & Mahindra
+MAC	-	Mahindra	Mahindra & Mahindra
+MAH	-	Fiat|Jeep	FCA India Automobiles
+MAJ	mpv	Ford	Ford India Ltd
+MAK	-	Honda	Honda Cars India
+MAL	-	Hyundai	Hyundai Motor India
+MAT	-	Tata	Tata Motors
+MB1	-	Ashok Leyland	Ashok Leyland
+MB2	-	Hyundai	Hyundai Motor India
+MB7	-	Reva	Mahindra Reva Electric Vehicles
+MB8	-	Suzuki	Suzuki Motorcycle India
+MBF	motorcycle	Royal Enfield	Royal Enfield, A Unit of Eicher Motors Ltd.
+MBH	-	Suzuki|Nissan	Maruti Suzuki India
+MBJ	-	Toyota	Toyota Kirloskar Motor
+MBL	motorcycle	Hero	Hero MotoCorp
+MBR	-	Mercedes-Benz	Mercedes-Benz India
+MBX	-	Piaggio|Vespa	Piaggio Vehicles (India)
+MC1	-	Force	Force Motors
+MC2	-	Eicher|Volvo	VE Commercial Vehicles (Volvo Eicher)
+MCA	-	Fiat|Jeep	FCA India Automobiles
+MCB	-	Chevrolet	General Motors India
+MCU	truck	Mahindra	Mahindra & Mahindra Limited
+MCV	mpv	Mahindra	Mahindra & Mahindra Limited
+MD2	motorcycle	Bajaj Auto|KTM|Husqvarna	Bajaj Auto Ltd
+MD6	-	TVS	TVS Motor Company
+MDE	motorcycle	Kinetic Engineering Ltd.	Kinetic Engineering Ltd.
+MDH	-	Nissan|Datsun	Nissan Motor India
+ME1	-	Yamaha	India Yamaha Motor
+ME3	motorcycle	Royal Enfield	Royal Enfield, A Unit of Eicher Motors Ltd.
+ME4	-	Honda	Honda Motorcycle and Scooter India
+MEC	-	BharatBenz	Daimler India Commercial Vehicles
+MEE	-	Renault	Renault India
+MET	-	Piaggio|Vespa	Piaggio Vehicles (India)
+MEX	-	Skoda|Volkswagen	Skoda Auto Volkswagen India
+MF3	-	Hyundai	Hyundai Motor Manufacturing Indonesia
+MH1	-	Honda	Astra Honda Motor (Indonesia)
+MH3	motorcycle	Yamaha	PT Yamaha Indonesia Motor Mfg.
+MH4	motorcycle	Kawasaki	PT Kawasaki Motor Indonesia
+MH8	-	Suzuki	Suzuki Indomobil Motor (Indonesia)
+MHB	-	Nissan	Nissan Motor Indonesia
+MHD	-	Suzuki	Suzuki Indomobil Motor (Indonesia)
+MHF	-	Toyota	Toyota Motor Manufacturing Indonesia
+MHK	-	Daihatsu|Toyota	Astra Daihatsu Motor
+MHL	-	Mercedes-Benz	Mercedes-Benz Indonesia
+MHR	-	Honda	Honda Prospect Motor (Indonesia)
+MHY	-	Suzuki	Suzuki Indomobil Motor (Indonesia)
+MK2	-	Mitsubishi	Mitsubishi Motors Krama Yudha Indonesia
+MK3	-	Wuling	SGMW Motor Indonesia
+ML0	motorcycle	Ducati	Ducati Motor (Thailand) Co., Ltd.
+ML3	car	Mitsubishi	Mitsubishi Motors (Thailand) Co., Ltd.
+ML5	motorcycle	Kawasaki	Kawasaki Motors Enterprise Thailand Co., Ltd.
+MLC	motorcycle	Suzuki	Thai Suzuki Motor Co., Ltd.
+MLE	-	Yamaha	Thai Yamaha Motor
+MLH	motorcycle	Honda	Thai Honda Co., Ltd.
+MLW	motorcycle	Royal Alloy	Sco Motor Co., Ltd
+MLY	motorcycle	Harley-Davidson	HDMC (Thailand) Limited
+MMA	-	Mitsubishi	Mitsubishi Motors (Thailand)
+MMB	-	Mitsubishi	Mitsubishi Motors (Thailand)
+MMC	-	Mitsubishi	Mitsubishi Motors (Thailand)
+MMD	-	Mitsubishi	Mitsubishi Motors (Thailand)
+MME	-	Mitsubishi	Mitsubishi Motors (Thailand)
+MMF	-	BMW	BMW Manufacturing (Thailand)
+MML	-	MG	SAIC Motor-CP (Thailand)
+MMM	-	Chevrolet|Holden	General Motors Thailand
+MMR	-	Subaru	Tan Chong Subaru Automotive (Thailand)
+MMS	-	Suzuki	Suzuki Motor (Thailand)
+MMT	-	Mitsubishi	Mitsubishi Motors (Thailand)
+MMU	-	Holden	General Motors Thailand
+MN3	car	Eagle	Mitsubishi Motors (Thailand) Co., Ltd.
+MNA	-	Ford	Ford Thailand (AutoAlliance / Ford Thailand Manufacturing)
+MNB	-	Ford	Ford Thailand (AutoAlliance / Ford Thailand Manufacturing)
+MNC	-	Ford	Ford Thailand (AutoAlliance / Ford Thailand Manufacturing)
+MNK	-	Hino	Hino Motors Manufacturing (Thailand)
+MNT	-	Nissan	Nissan Motor (Thailand)
+MNU	-	GWM	Great Wall Motor Manufacturing (Thailand)
+MP1	-	Isuzu|Holden	Isuzu Motors (Thailand)
+MP2	-	Mazda	Isuzu Motors (Thailand)
+MP3	car	Plymouth	Mitsubishi Motors (Thailand) Co., Ltd.
+MPA	-	Isuzu|Holden	Isuzu Motors (Thailand)
+MPB	-	Ford	Ford Thailand (AutoAlliance / Ford Thailand Manufacturing)
+MR0	-	Toyota	Toyota Motor Thailand
+MR1	-	Toyota	Toyota Motor Thailand
+MR2	-	Toyota	Toyota Motor Thailand
+MR3	-	Toyota	Toyota Motor Thailand
+MRH	-	Honda	Honda Automobile (Thailand)
+MX1	-	Chevrolet|Kia|JAC	SaryarkaAvtoProm (Kazakhstan)
+MX3	-	Hyundai	Hyundai Trans Kazakhstan
+MXH	-	Hyundai	Hyundai Trans Kazakhstan
+MXV	motorcycle	Ural	Imz-Kazakhstan, LLC
+MYH	-	Ather	Ather Energy
+MZ7	-	MG	MG Motor India
+MZB	-	Kia	Kia India
+MZD	motorcycle	Classic Legends	Classic Legends Pvt Ltd
+MZZ	-	Citroën	PCA Automobiles India
+NAA	-	Iran Khodro|Peugeot	Iran Khodro
+NAP	-	Pars Khodro	Pars Khodro
+NAS	-	Saipa	SAIPA
+NFB	-	Honda	Honda Atlas Cars Pakistan
+NL1	-	Togg	Togg
+NLA	-	Honda	Honda Türkiye
+NLE	-	Mercedes-Benz	Mercedes-Benz Türk
+NLF	trailer	Koluman	Koluman Otomotiv Endüstri A.S
+NLH	-	Hyundai	Hyundai Assan Otomotiv
+NLJ	-	Hyundai	Hyundai Assan Otomotiv
+NLN	bus	Karsan	Karsan Otomotiv Sanayii Ve Tic. A.S.
+NLR	-	Otokar	Otokar
+NLT	bus	Temsa	Temsa Skoda Sabanci Ulasim Araclari A.S.
+NM0	truck	Ford	Ford Otomotiv Sanayi A.S., Turkey
+NM1	-	Renault	Oyak-Renault
+NM4	-	Fiat|Tofaş	Tofaş
+NMA	-	MAN	MAN Türkiye
+NMB	-	Mercedes-Benz	Mercedes-Benz Türk
+NMC	-	BMC	BMC Otomotiv
+NMT	car	Toyota	Toyota Motor Manufacturing, Turkey , Inc.
+NNA	-	Isuzu	Anadolu Isuzu
+NRY	lsv	Pilotcar	Pilotcar Otomotiv San. Tic. A.S.
+PAB	-	Isuzu	Isuzu Philippines
+PAD	-	Honda	Honda Cars Philippines
+PE1	-	Ford	Ford Motor Company Philippines
+PE3	-	Mazda	Ford Motor Company Philippines
+PFD	mpv	Hyundai	Hyundai Motor Group Innovation Centre In Singapore
+PL1	-	Proton	Proton
+PLH	-	Hino	Hino Motors Malaysia
+PLP	-	Subaru|Nissan	Tan Chong Motor Assemblies (Malaysia)
+PM1	-	BMW|MINI	Inokom (Malaysia)
+PM2	-	Perodua	Perodua
+PMH	-	Honda	Honda Malaysia
+PMK	-	Honda	Boon Siew Honda (Malaysia)
+PMN	-	Modenas	Modenas
+PMV	-	Yamaha	Hong Leong Yamaha Motor (Malaysia)
+PMY	-	Yamaha	Hong Leong Yamaha Motor (Malaysia)
+PN1	-	Toyota	Assembly Services, UMW Toyota Motor (Malaysia)
+PN2	-	Toyota	Assembly Services, UMW Toyota Motor (Malaysia)
+PN8	-	Subaru|Nissan	Tan Chong Motor Assemblies (Malaysia)
+PNV	-	Volvo	Volvo Car Manufacturing Malaysia
+PP1	-	Mazda	Inokom (Malaysia)
+PP3	-	Hyundai	Inokom (Malaysia)
+PPV	-	Volkswagen	HICOM Automotive Manufacturers (Malaysia)
+R1J	lsv	MEV	Jiayuan Power (Hong Kong) Limited
+R1N	motorcycle	Niu	Niu Technologies Group Limited
+R1R	motorcycle	Xtion|Ijoy	Dongma Vehicle Hongkong Co Limited
+R2T	motorcycle	Soversky|Move Eco|Fatbear Scooters|3PLUSCOCO|High-Tech|Alien Atv|City Coco	Time Top International Industry Limited
+R2X	motorcycle	Puviter|Tooins|Burchda|Eskute Nova|Tietie|Eskute|Kovo|Ligood|Hibyk	HK Puviter International Co., Limited
+R36	motorcycle	Shansu	Yongkang Changpao Industry and Trade Co., Ltd.
+R38	motorcycle	King HK International Trading Limited	King HK International Trading Limited
+R3M	motorcycle	Mangosteen|Eahora|Soversky	Mangosteen Technology Co., Limited
+R3W	motorcycle	Runhorse|Jinma|Etrikeco|Envirotech Vehicles	Hong Kong Runhorse Holding Co., Limited
+R4N	motorcycle	Elyx smart|Zebra	Elyx smart Technology Holdings (Hongkong) Limited
+R5B	lsv	Gaia	Gaia International Trade Limited
+R8C	motorcycle	Engtian|Rinnai	Wuxi Tenghui International Co., Limited
+RF3	motorcycle	Yamaha|Polaris|Can-AM|Aero	Aeontek Co., Ltd.
+RF5	-	Luxgen	Yulon Motor (Taiwan)
+RF8	motorcycle	Evt	Evt Technology Co., Ltd.
+RFB	motorcycle	Kymco|Livewire	Kwang Yang Motor Co., Ltd.
+RFC	motorcycle	Taiwan Golden Bee	Taiwan Golden Bee Company
+RFD	motorcycle	Suzuki	Tai Ling Motor Co., Ltd.
+RFG	motorcycle	Sym|BRP|Lance	Sanyang Motor Co., Ltd. (Sym)
+RFL	motorcycle	Adly|Lambretta	Her Chee Industrial Co., Ltd.
+RFT	motorcycle	Cpi	Cpi Motor Co.
+RFV	motorcycle	Genuine Scooters	Motive Power Industry Co. Ltd.
+RGS	motorcycle	Kymco	Kwang Yang Motor Co., Ltd.
+RHA	-	Ford	Ford Lio Ho Motor (Taiwan)
+RK6	motorcycle	Kawasaki	Tai Ling Motor Co., Ltd.
+RK7	motorcycle	Kawasaki	Tai Ling Motor Co., Ltd.
+RKC	motorcycle	Rhino	Rhino Power Sport Industrial Co., Ltd
+RKL	-	Toyota	Kuozui Motors (Taiwan)
+RKM	-	Mitsubishi|CMC	China Motor Corporation (Taiwan)
+RKR	motorcycle	Yamaha	Yamaha Motor Taiwan Co., Ltd.
+RL0	-	Ford	Ford Vietnam
+RL4	-	Toyota	Toyota Motor Vietnam
+RLA	-	Mitsubishi	Vina Star Motors (Vietnam)
+RLC	-	Yamaha	Yamaha Motor Vietnam
+RLE	-	Isuzu	Isuzu Vietnam
+RLH	motorcycle	Honda	Honda Vietnam Co., Ltd.
+RLL	mpv	VinFast	Future Production, Investment and Development Joint Stock Company
+RLM	-	Mercedes-Benz	Mercedes-Benz Vietnam
+RLN	-	VinFast	VinFast
+RLV	motorcycle	BRP|Widescape	Vietnam Precision Industrial Co Ltd
+RP8	-	Piaggio|Vespa	Piaggio Vietnam
+RSA	incomplete	Freightliner	Freightliner Corporation
+RSB	truck	Freightliner	Freightliner Corporation
+S21	offroad	Polaris	Polaris Industries Inc.
+SA9004	car	-	Morgan Motor Company Limited
+SA9022	motorcycle	-	Triking of Marlingford
+SA9202	motorcycle	-	Morgan Motor Company Limited
+SA9A11	car	-	Morgan Motor Company Limited
+SA9J00	car	-	Morgan Motor Company Limited
+SAA	-	Austin	Austin Rover Group
+SAB	-	Optare|Switch	Optare / Switch Mobility
+SAD	mpv	Jaguar	Jaguar Land Rover Limited
+SAF	-	ERF	ERF
+SAJ	car	Jaguar	Jaguar Land Rover Limited
+SAL	mpv	Land Rover	Jaguar Land Rover Limited
+SAR	-	Rover|MG	MG Rover Group
+SAT	car	Triumph	Triumph Motor Company (British Leyland)
+SAX	car	Sterling Motor Car	Austin Rover Group Limited
+SAY	motorcycle	Norton Motorcycles	Norton Motorcycles UK Ltd
+SB1	car	Toyota	Toyota Motor Manufacturing (UK) Ltd
+SBB	-	Leyland	Leyland Trucks / Leyland DAF
+SBJ	-	Leyland	Leyland Bus
+SBL	-	Leyland	Leyland Trucks / Leyland DAF
+SBM	car	McLaren	McLaren Automotive Limited
+SBS	truck	Scammell	Scammell Motors Plant
+SBV	incomplete	Peterbilt|Kenworth	Leyland Trucks (Paccar)
+SC5	-	Wrightbus	Wrightbus
+SC6	mpv	Ineos	Ineos Automotive Limited
+SCA	car	Rolls-Royce	Rolls Royce Motor Cars
+SCB	car	Bentley	Bentley Motors Limited
+SCC	car	Lotus	Lotus Cars Limited
+SCE	car	Delorean	Delorean Motor Cars Limited
+SCF	car	Aston Martin	Aston Martin Lagonda Limited
+SCK	trailer	Ifor Williams Trailers	Ifor Williams Trailers Ltd
+SCR	car	LTI|LEVC	London Taxis International / LEVC (formerly Carbodies)
+SCV	-	Volvo	Volvo Truck and Bus (Scotland)
+SD7	mpv	Aston Martin	Aston Martin Lagonda Limited
+SD8	car	Moke	Moke International Limited
+SDB	-	Talbot|Peugeot	Peugeot Talbot UK
+SDK	-	Caterham	Caterham Cars
+SDL	-	TVR	TVR Engineering
+SDP	-	MG	MG Motor UK
+SED	-	Opel|Vauxhall	IBC Vehicles (Luton)
+SEG	truck	Dennis	Dennis Eagle, Ltd.
+SEY	-	LDV	LDV Group
+SFA	-	Ford	Ford Motor Company UK
+SFD	-	Alexander Dennis|Dennis	Alexander Dennis
+SFE	bus	Alexander Dennis Limited	Alexander Dennis Limited
+SFN	truck	Kenworth	Foden Trucks (Paccar)
+SFZ	car	Tesla	Tesla, Inc.
+SH2	motorcycle	Norton	The Norton Motorcycle Company Limited
+SH7	truck	Ineos	Ineos Automotive Limited
+SHH	car	Honda	Honda of the U.K. Mfg., Ltd.
+SHS	mpv	Honda	Honda of the U.K. Mfg., Ltd.
+SJ1	incomplete	Ree	Ree Automotive Ltd.
+SJA	mpv	Bentley	Bentley Motors Limited
+SJB	trailer	Brian James Trailers	Brian James Trailers Ltd
+SJK	car	Infiniti	Nissan Motor Manufacturing (UK) Ltd
+SJN	-	Nissan	Nissan Motor Manufacturing (UK)
+SJZ	car	Autocar Ltd	Autocar Limited
+SKA	-	Vauxhall	Vauxhall Motors
+SKF	-	Bedford	Bedford Vehicles
+SLA	mpv	Rolls-Royce	Rolls Royce Motor Cars
+SLN	trailer	Niftylift	Niftylift Limited
+SLP	-	JCB	J.C. Bamford Excavators
+SLV	-	Volvo	Volvo Bus
+SMT	motorcycle	Triumph	Triumph Motorcycles Limited
+SN1	offroad	Polaris	Polaris Industries Inc.
+SNT	-	Trabant	VEB Sachsenring (East Germany)
+SNZ	motorcycle	MZ|MuZ	MZ Motorrad
+SUA	-	Autosan	Autosan
+SUF	-	Fiat|FSM	Fiat Auto Poland
+SUJ	-	Jelcz	Jelcz
+SUP	-	FSO|Daewoo	FSO (Poland)
+SUS	-	Star	FSC Star (Poland)
+SUU	bus	Solaris	Solaris Bus & Coach SP. Z O.O.
+SVS	trailer	A Smith GT Bentley	A Smith GT Bentley Ltd
+SWV	-	TA-NO	TA-NO
+SZA	-	Scania	Scania Production Słupsk
+SZC	motorcycle	Vectrix SP. Z.O.O.	Vectrix SP. Z O.O.
+T7A	-	Ebusco	Ebusco
+TA9144	car	-	Tuning Factory GmbH
+TAP	motorcycle	Polaris	Polaris Industries Inc.
+TCC	-	smart	Micro Compact Car (smart)
+TDM	motorcycle	Quantya SA	Quantya SA
+TLJ	motorcycle	Jawa	Jawa Moto
+TMA	-	Hyundai	Hyundai Motor Manufacturing Czech
+TMB	-	Skoda	Škoda Auto
+TMC	car	Hyundai	Hyundai Motor Manufacturing Czech
+TMK	-	Karosa	Karosa
+TMP	-	Skoda	Škoda Ostrov (trolleybuses)
+TMT	-	Tatra	Tatra
+TNA	-	Avia	Avia
+TNG	-	LIAZ	LIAZ
+TNT	-	Tatra	Tatra Trucks
+TNU	-	Tatra	Tatra Trucks
+TRA	-	Ikarus	Ikarus Bus
+TRK	-	Credo	Kravtex (Credobus)
+TRR	-	Rába	Rába
+TRU	car	Audi	Audi Hungaria
+TSB	-	Ikarus	Ikarus Bus
+TSM	-	Suzuki	Magyar Suzuki
+TSY	-	Keeway	Keeway Motorcycles
+TW0	-	Caetano	CaetanoBus
+TW1	-	Toyota	Toyota Caetano Portugal
+TW2	-	Ford	Ford Lusitana
+TW4	-	UMM	UMM
+TW6	-	Citroën	Citroën Portugal
+TWG	-	Caetano	CaetanoBus
+TYA	-	Mitsubishi Fuso	Mitsubishi Fuso Truck Europe
+TYB	truck	Mitsubishi Fuso	Mitsubishi Fuso Truck Europe S.A.
+U1V	bus	Van Hool	VDL Bus Macedonia
+U5Y	car	Kia	Kia Slovakia s.r.o. (formerly Kia Motors Slovakia)
+U6Y	-	Kia	Kia Slovakia
+UCY	-	Silence	Silence Urban Ecomobility
+UH2	trailer	Brenderup Trailers|Thule Trailers	Brenderup Trailers
+UHL	trailer	Camp-Let	Camp-Let Aps
+UJG	lsv	Garia	Garia A/S
+UKR	trailer	Kronings	Kronings Aps
+UU1	-	Dacia	Automobile Dacia
+UU2	-	Oltcit	Oltcit
+UU3	offroad	Aro SA	Aro SA
+UU4	-	Roman	Roman (Braşov)
+UU5	-	Rocar	Rocar
+UU6	-	Daewoo	Daewoo Romania
+V39AB8	car	-	Bugatti Rimac D.O.O.
+V61	trailer	Respo	Respo Haagised AS
+V6T	motorcycle	Verge	Verge Motorcycles OÜ
+VA9RB1	truck	-	Rosenbauer International AG
+VAG	-	Steyr|Puch	Steyr-Daimler-Puch
+VAN	-	Steyr|Puch	Steyr-Daimler-Puch
+VAV	-	Schwarzmüller	Schwarzmüller
+VBK	motorcycle	KTM|Husqvarna|Husaberg|GasGas	KTM AG
+VCF	mpv	Fisker	Fisker Group Inc.
+VF1	car	Renault|Eagle@1988-1989	Renault
+VF2	-	Renault Trucks	Renault Trucks
+VF3	car	Peugeot	Automobiles Peugeot
+VF4	-	Talbot	Talbot
+VF5	-	Iveco|Unic	Iveco Unic
+VF6	-	Renault Trucks	Renault Trucks
+VF7	-	Citroën	Automobiles Citroën
+VF8	-	Matra	Matra Automobiles
+VF9795	car	-	Bugatti Automobiles S.A.S.
+VFA	-	Alpine	Société des Automobiles Alpine Renault
+VG5	motorcycle	Yamaha	MBK Industrie (Yamaha)
+VG6	incomplete	Mack	Renault Group
+VG7	-	Renault Trucks	Renault Trucks
+VG8	bus	Mack	Renault Group
+VGA	motorcycle	Peugeot Motorcycles	Peugeot Motorcycles
+VGY	trailer	Lohr	Lohr Equipment & Welding
+VH8	-	Microcar	Microcar
+VJ1	-	Heuliez	Heuliez Bus
+VJR	-	Ligier	Ligier
+VKD	trailer	Cheval Liberte	S.A.R.L. Nancy Cheval
+VL4	car	Bluecar	Bluecar, Sas
+VLG	-	Aixam	Aixam-Mega
+VLU	-	Scania	Scania Production Angers
+VMK	-	Renault	Renault Sport
+VN1	-	Renault|Opel|Vauxhall|Nissan	Renault SOVAB (Batilly)
+VNB	motorcycle	Sherco	Sherco Motorcycles Sarl
+VNE	bus	Irisbus France	Irisbus France
+VNK	car	Toyota	Toyota Motor Manufacturing, France, S.A.S.
+VNV	-	Nissan	Renault (vehicles built for Nissan)
+VR1	-	DS	DS Automobiles
+VR3	-	Peugeot	Automobiles Peugeot
+VR7	-	Citroën	Automobiles Citroën
+VRW	-	Goupil	Goupil Industrie
+VS1	-	Pegaso	ENASA (Pegaso)
+VS5	-	Renault	Renault España
+VS6	-	Ford	Ford España
+VS7	-	Citroën	Citroën Hispania
+VS8	-	Peugeot	Peugeot España
+VSA	-	Mercedes-Benz	Mercedes-Benz España
+VSE	-	Suzuki|Santana|Land Rover	Santana Motor
+VSF	-	Santana	Santana Motor
+VSK	-	Nissan	Nissan Motor Ibérica
+VSS	-	SEAT|Cupra	SEAT
+VSX	-	Opel	Opel España
+VTD	motorcycle	Honda	Montesa Honda SA
+VTH	motorcycle	Derbi	Nacional Motor S.A.U.
+VTL	-	Yamaha	Yamaha Motor España
+VTM	motorcycle	Honda	Montesa Honda SA
+VTP	-	Rieju	Rieju
+VTR	-	Gas Gas	Gas Gas Motos
+VTT	motorcycle	Suzuki	Suzuki Motor España
+VV1	trailer	Lecitrailer S.A	Lecitrailer S.A.
+VWA	-	Nissan	Nissan Motor Ibérica
+VWV	-	Volkswagen	Volkswagen Navarra (Spain)
+VX1	car	Yugo	Zavodi Crvena Zastava (Yugo)
+VXE	-	Opel|Vauxhall	Opel Automobile
+VXF	-	Fiat	Stellantis (Fiat vans)
+VXK	-	Opel|Vauxhall	Opel Automobile
+VYC	-	Lancia	Stellantis (Lancia)
+VYE	-	Jeep	Stellantis (Jeep)
+VYF	lsv	Fiat	Stellantis Auto Sas
+VYS	-	Renault|Alpine	Ampere (Renault Group)
+W04	car	Buick	Adam Opel AG
+W06	car	Cadillac	Adam Opel AG
+W08	car	Saturn	Adam Opel AG
+W09A24	trailer	-	Auwaerter-Anhaenger und Aufbauten GmbH & Co. KG
+W09F57	motorcycle	-	Twike/Fine Mobile GmbH
+W09P06	trailer	-	Hermann Paus Maschinenfabrik GmbH
+W09R06	car	-	Ruf Automobile GmbH
+W09R09	mpv	-	Amphi-Ranger-Fahrzeug GmbH
+W09R38	motorcycle	-	Rewaco Spezialfahrzeuge GmbH
+W09T06	trailer	-	Jakob Thaler GmbH
+W09Z16	trailer	-	Zeck GmbH
+W0L	car	Opel|Vauxhall	Adam Opel
+W0V	car	Opel|Vauxhall	Opel Automobile
+W1A	car	smart	Mercedes-Benz, AG
+W1H	truck	Freightliner	Mercedes-Benz, AG
+W1K	car	Mercedes-Benz	Mercedes-Benz Cars
+W1L	car	Mercedes-Benz	Mercedes-Benz, AG
+W1M	car	Mercedes-Benz	Mercedes-Benz, AG
+W1N	mpv	Mercedes-Benz	Mercedes-Benz, AG
+W1P	mpv	Mercedes-Benz	Mercedes-Benz, AG
+W1R	mpv	Mercedes-Benz	Mercedes-Benz, AG
+W1T	-	Mercedes-Benz	Daimler Truck
+W1V	-	Mercedes-Benz	Mercedes-Benz (vans)
+W1W	mpv	Mercedes-Benz	Mercedes-Benz, AG
+W1X	incomplete	Mercedes-Benz	Mercedes-Benz, AG
+W1Y	truck	Mercedes-Benz	Mercedes-Benz, AG
+W1Z	bus	Mercedes-Benz	Mercedes-Benz, AG
+W2W	mpv	Freightliner	Mercedes-Benz, AG
+W2X	incomplete	Freightliner	Mercedes-Benz, AG
+W2Y	truck	Freightliner	Mercedes-Benz, AG
+W2Z	bus	Freightliner	Mercedes-Benz, AG
+WA1	mpv	Audi	Audi AG
+WAG	-	Neoplan	Neoplan
+WAP	car	Alpina	Alpina Burkard Bovensiepen
+WAU	car	Audi	Audi AG
+WB0	trailer	Bockmann Fahrzeugwerke GmbH	Bockmann Fahrzeugwerke GmbH
+WB1	motorcycle	BMW	BMW AG Motorcycles
+WB3	motorcycle	BMW	BMW AG Motorcycles
+WB4	motorcycle	BMW	BMW AG Motorcycles
+WB5	mpv	BMW	BMW AG
+WB7	motorcycle	Black Tea Motorbikes	Black Tea Motorbikes GmbH
+WBA	car	BMW	BMW AG
+WBC	motorcycle	Boom Trikes	Boom Trikes Fahrzeugbau AG
+WBJ	-	Bitter	Bitter Automobile
+WBK	trailer	Albert Böcker GmbH & Co. KG	Bocker Maschinenwerke GmbH
+WBS	car	BMW	BMW M GmbH
+WBU	-	Bürstner	Bürstner
+WBX	mpv	BMW	BMW AG
+WBY	car	BMW	BMW AG
+WCD	bus	Freightliner	Daimler Chrysler AG
+WD0	truck	Dodge	Mercedes-Benz, AG
+WD1	incomplete	Dodge|Freightliner	Daimler Chrysler AG
+WD2	truck	Dodge|Freightliner	Daimler Chrysler AG
+WD3	truck	Mercedes-Benz	Mercedes-Benz, AG
+WD4	mpv	Mercedes-Benz	Mercedes-Benz, AG
+WD5	mpv	Dodge|Freightliner	Daimler Chrysler AG
+WD6	truck	Freightliner	Daimler Chrysler AG
+WD7	incomplete	American LaFrance	Daimler Chrysler AG
+WD8	mpv	Dodge	Mercedes-Benz, AG
+WDA	incomplete	Mercedes-Benz	Mercedes-Benz, AG
+WDB	car	Mercedes-Benz|Maybach	Mercedes-Benz Cars
+WDC	mpv	Mercedes-Benz	Mercedes-Benz Cars
+WDD	car	Mercedes-Benz	Mercedes-Benz Cars
+WDF	-	Mercedes-Benz	Mercedes-Benz (vans)
+WDP	incomplete	Freightliner	Daimler Chrysler AG
+WDR	mpv	Freightliner	Daimler Chrysler AG
+WDT	-	Dethleffs	Dethleffs
+WDW	bus	Dodge	Mercedes-Benz, AG
+WDX	incomplete	Dodge	Mercedes-Benz, AG
+WDY	truck	Freightliner	Daimler Chrysler AG
+WDZ	bus	Mercedes-Benz	Mercedes-Benz, AG
+WEB	bus	Mercedes-Benz	Daimler Buses GmbH
+WEW	motorcycle	Kumpan Electric	e-Bility GmbH
+WF0	car	Ford	Ford Werke AG
+WF1	car	Merkur	Ford Werke AG
+WFC	-	Fendt	Fendt-Caravan
+WG0	trailer	Goldhofer	Goldhofer AG
+WGG	motorcycle	Global Generation Cult	GGC-Global Generation Cult, GmbH
+WHB	-	Hobby	Hobby-Wohnwagenwerk
+WHR	trailer	Harbeck	Hermann Harbeck Fahrzeugbau GmbH & Co. KG
+WHY	-	Hymer	Hymer
+WJM	-	Iveco Magirus	Iveco Magirus
+WK0	-	Kögel	Kögel Trailer
+WKE	-	Krone	Fahrzeugwerk Bernard Krone
+WKK	bus	Setra	Daimler Buses GmbH
+WKN	-	Knaus|Weinsberg	Knaus Tabbert
+WKV	-	Kässbohrer	Kässbohrer Fahrzeugwerke
+WLA	trailer	Langendorf	Langendorf GmbH
+WLF	-	Liebherr	Liebherr-Werk Ehingen
+WMA	-	MAN	MAN Truck & Bus
+WME	car	smart	Mercedes-Benz Cars
+WMW	car	MINI	BMW AG
+WMX	-	Mercedes-AMG	Mercedes-AMG
+WMZ	mpv	MINI	BMW AG
+WP0	car	Porsche	Dr. Ing. H.C.F. Porsche AG
+WP1	mpv	Porsche	Dr. Ing. H.C.F. Porsche AG
+WPU	trailer	Putzmeister	Putzmeister Mörtelmaschinen GmbH
+WS5	-	StreetScooter	StreetScooter
+WSK	-	Schmitz Cargobull	Schmitz Cargobull
+WSM	-	Schmitz Cargobull	Schmitz Cargobull
+WTA	-	Tabbert	Knaus Tabbert
+WTK	motorcycle	Tinbot|Kollter	Tinbot Technology GmbH
+WU1	mpv	Audi	Audi Sport GmbH
+WUA	car	Audi	Audi Sport GmbH
+WV1	truck	Volkswagen	Volkswagen AG
+WV2	mpv	Volkswagen	Volkswagen AG
+WV3	incomplete	Volkswagen	Volkswagen AG
+WV4	-	Volkswagen	Volkswagen Commercial Vehicles
+WV5	-	Volkswagen	Volkswagen Commercial Vehicles
+WVG	mpv	Volkswagen	Volkswagen AG
+WVW	car	Volkswagen	Volkswagen AG
+WYB	truck	Freightliner	Mercedes-Benz, AG
+WZ1	car	Toyota	BMW AG
+X1F	-	NefAZ	NefAZ
+X1M	-	PAZ	Pavlovo Bus Factory (PAZ)
+X1P	-	Ural	Ural Automotive Plant
+X4X	-	BMW	Avtotor
+X7L	-	Renault|Nissan|Lada	Renault Russia (Avtoframos)
+X7M	-	Hyundai|TagAZ	TagAZ
+X8J	motorcycle	Irbitski Mototsicletny Zavod|Ural	Irbitski Mototsicletny Zavod
+X8U	-	Scania	Scania Rus
+X96	-	GAZ	GAZ
+X9F	-	Ford	Ford Motor Company (Russia)
+X9L	-	Chevrolet|Lada	GM-AvtoVAZ
+XL3	-	Ebusco	Ebusco
+XLA	-	DAF|VDL	VDL Bus & Coach (formerly DAF Bus)
+XLB	-	Volvo	NedCar (Volvo Cars)
+XLC	-	Ford	Ford Nederland
+XLE	-	Scania	Scania Nederland
+XLR	-	DAF	DAF Trucks
+XLV	-	DAF|VDL	VDL Bus & Coach (formerly DAF Bus)
+XLW	truck	Terberg Benschop B.V.	Terberg Benschop B.V.
+XMC	-	Mitsubishi	NedCar (Mitsubishi Motors)
+XMD	-	Mitsubishi	NedCar (Mitsubishi Motors)
+XMG	-	DAF|VDL	VDL Bus & Coach (formerly DAF Bus)
+XNL	-	DAF|VDL	VDL Bus & Coach (formerly DAF Bus)
+XP7	-	Tesla	Tesla (Gigafactory Berlin-Brandenburg)
+XTA	-	Lada	AvtoVAZ
+XTB	motorcycle	Moskvitch	AZLK (Moskvitch)
+XTC	-	Kamaz	KAMAZ
+XTE	-	ZAZ	ZAZ (Ukraine)
+XTH	-	GAZ	GAZ
+XTK	-	Izh	IzhAvto
+XTM	-	MAZ	Minsk Automobile Plant (MAZ, Belarus)
+XTP	-	Ural	Ural Automotive Plant
+XTT	-	UAZ	UAZ
+XTU	-	Trolza|ZiU	Trolza
+XTW	-	LAZ	LAZ (Ukraine)
+XTY	-	LiAZ	Likino Bus Plant (LiAZ)
+XTZ	-	ZiL	ZiL
+XUF	-	Chevrolet|Opel	General Motors Russia
+XUU	-	Chevrolet|Opel|Cadillac	Avtotor
+XW7	-	Toyota	Toyota Motor Manufacturing Russia
+XW8	-	Volkswagen|Skoda	Volkswagen Group Rus
+XWB	-	Daewoo|Chevrolet|Ravon	UzAuto Motors (Uzbekistan)
+XWE	-	Hyundai|Kia	Avtotor
+XWF	-	Chevrolet|Opel|Cadillac	Avtotor
+XZG	-	Haval	Haval Motor Manufacturing Rus
+Y3M	-	MAZ	Minsk Automobile Plant (MAZ, Belarus)
+Y4F	-	Ford	Ford Union (Belarus)
+Y4K	-	Geely|Belgee	BelGee
+Y6D	-	ZAZ|Chevrolet|Daewoo	AvtoZAZ
+Y6E	-	LAZ	LAZ (Ukraine)
+Y6L	-	Bogdan	Bogdan Group
+Y6U	-	Skoda	Eurocar (Ukraine)
+Y7A	-	KrAZ	KrAZ
+YAF	trailer	Faymonville	Faymonville Distribution AG
+YAM	trailer	Faymonville	Max Trailer Distribution SA
+YAR	-	Toyota	Toyota Motor Europe
+YB1	incomplete	Volvo	Volvo Europa Truck NV
+YB2	-	Volvo	Volvo Trucks Belgium
+YB3	incomplete	Volvo	Volvo Europa Truck NV
+YBW	-	Volkswagen	Volkswagen Belgium
+YC1	motorcycle	Honda	Honda Belgium NV
+YCM	-	Mazda	Mazda Motor Logistics Europe
+YE1	-	Van Hool	Van Hool
+YE2	bus	Van Hool	Van Hool N.V.
+YH4	car	Fisker	Fisker Automotive, Inc.
+YK1	car	Saab	Oy Saab Valmet AB
+YS2	-	Scania	Scania
+YS3	car	Saab	Saab Automobile AB
+YS4	-	Scania	Scania
+YSC	-	Cadillac	Saab Automobile (Cadillac BLS)
+YSM	car	Polestar	Polestar Performance AB
+YSR	mpv	Polestar	Polestar Performance AB
+YTN	-	Saab	NEVS
+YU7	-	Husaberg	Husaberg Motor
+YV1	car	Volvo	Volvo Car Corporation
+YV2	incomplete	Volvo	Volvo Car Corporation
+YV3	bus	Volvo	Volvo Car Corporation
+YV4	mpv	Volvo	Volvo Car Corporation
+YV5	incomplete	Volvo	Volvo Car Corporation
+YV6	trailer	Volvo	Volvo Car Corporation
+YYC	car	Th!nk	Th!nk Nordic AS
+Z6F	-	Ford	Ford Motor Company (Russia)
+ZA9A12	car	-	Automobili Lamborghini SPA
+ZA9D39	car	-	Bugatti Automobiles S.A.S.
+ZA9M91	car	-	Automobili Pininfarina GmbH
+ZAA	-	Autobianchi|Alfa Romeo	Autobianchi / Stellantis (Alfa Romeo Junior)
+ZAC	mpv	Jeep|Dodge	Stellantis Europe SPA
+ZAM	car	Maserati	Maserati S.P.A.
+ZAP	motorcycle	Piaggio|Vespa	Piaggio & C.S.P.A.
+ZAR	car	Alfa Romeo	Alfa Romeo S.P.A.
+ZAS	mpv	Alfa Romeo	Alfa Romeo S.P.A.
+ZBB	car	Bertone	Carrozzeria Bertone SPA
+ZBN	motorcycle	Benelli Q.J. Srl	Benelli Q.J. Srl
+ZC2	car	Chrysler	Maserati S.P.A.
+ZCF	incomplete	Iveco	Iveco S.p.A.
+ZCG	motorcycle	MV Agusta Motor|Cagiva Motor S.P.A	MV Agusta Motor S.P.A.
+ZCM	-	Menarinibus	BredaMenarinibus / Industria Italiana Autobus
+ZD0	-	Yamaha	Yamaha Motor Italia
+ZD3	motorcycle	Beta	Betamotor S.P.A.
+ZD4	motorcycle	Aprilia	Aprilia S.P.A.
+ZDC	motorcycle	Honda	Honda Italia Industriale S.p.A.
+ZDM	motorcycle	Ducati	Ducati Motor Holding S.P.A.
+ZDT	-	De Tomaso	De Tomaso Modena
+ZES	-	Bimota	Bimota
+ZFA	car	Fiat	Stellantis Europe SPA
+ZFB	mpv	Fiat|Ram	Stellantis Europe SPA
+ZFD	car	Ferrari	Ferrari S.P.A.
+ZFF	car	Ferrari	Ferrari S.P.A.
+ZFJ	trailer	Pezzaioli	Carrozzeria Pezzaioli S.R.L.
+ZFM	motorcycle	Fantic	Fantic Motor S.P.A.
+ZFR	car	Pininfarina	Pininfarina
+ZGA	-	Iveco	Iveco Bus
+ZGU	motorcycle	Moto Guzzi	Moto Guzzi S.P.A
+ZHU	-	Husqvarna	Husqvarna Motorcycles (Italy)
+ZHW	car	Lamborghini	Automobili Lamborghini SPA
+ZJM	motorcycle	Malaguti S.P.A.	Malaguti S.P.A.
+ZJN	-	Innocenti	Innocenti
+ZJT	motorcycle	Italjet	Italjet S.R.L.
+ZKH	motorcycle	Husqvarna	Husqvarna Motorcycles S.R.L (Formerly Known AS Boxer S.R.L., Varese, Italy)
+ZLA	-	Lancia	Lancia
+ZLF	lsv	Tazzari GL SPA	Tazzari GL SPA
+ZLM	-	Moto Morini	Moto Morini
+ZLV	motorcycle	Laverda	Moto Laverda SPA
+ZN0	motorcycle	SWM	SWM Motorcycles S.R.L.
+ZN3	-	Iveco	Iveco Defence Vehicles
+ZN6	mpv	Maserati	Maserati S.P.A.
+ZNN	motorcycle	Energica	Energica Motor Company SPA
+ZPB	mpv	Lamborghini	Automobili Lamborghini SPA
+ZPY	-	DR	DR Automobiles
+ZR1	-	Microlino	Micro Mobility Systems
+ZRG	lsv	Tazzari	Tazzari GL Imola SPA
+ZSG	mpv	Ferrari	Ferrari S.P.A.
+ZX1	-	TAM	TAM (Slovenia)
+ZY1	-	Adria	Adria Mobil
+ZZ1	motorcycle	Tomos	Tomos D.O.O. Motoindustrija

@@ -1,0 +1,72 @@
+{
+  "name": "gizza-ai/resistor-color-code",
+  "version": "0.1.0",
+  "interface": "handler@v1",
+  "summary": "Read resistor color bands, or turn a resistance into 3, 4, 5 or 6 bands",
+  "role": "skill",
+  "tool": {
+    "description": "Read the color bands of a resistor, or find the bands for a resistance. Give bands (3 to 6 colors) or value (such as 4.7k); give both only to check that they match. Returns text with the resistance, tolerance, lowest and highest value, temperature coefficient for 6 bands, the meaning of each band, and whether it is a standard E-series value or which ones are nearest, plus an SVG picture of the resistor. Uses the colors of IEC 60062:2016. Pass on the lines that start with Note: they name a second possible reading, for example from the other end, and any tolerance that was assumed. Only for resistors with color bands: not for the printed codes on SMD resistors, and not for capacitors or inductors.",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "band_count": {
+          "default": "auto",
+          "description": "Number of bands for value. auto (default) uses 6 if tempco is given, 3 for a tolerance of 20, 5 for a value with 3 digits or a tolerance of 2 or less, and otherwise 4. With bands, leave it at auto; the colors are counted.",
+          "enum": [
+            "auto",
+            "3",
+            "4",
+            "5",
+            "6"
+          ],
+          "type": "string"
+        },
+        "bands": {
+          "description": "Band colors to read, from left to right, for example \"yellow violet red gold\". Start at the end where the bands sit close together; the tolerance band is usually set apart. Give 3 to 6 colors, or only \"black\" for a zero-ohm link. Bands by count: 3 = 2 digits and multiplier (always ±20%); 4 = 2 digits, multiplier, tolerance; 5 = 3 digits, multiplier, tolerance; 6 = the same plus temperature coefficient. Colors: black, brown, red, orange, yellow, green, blue, violet (purple), grey (gray), white, gold, silver, pink, or the IEC 60757 codes BK BN RD OG YE GN BU VT GY WH GD SR PK. Separate them with spaces, commas, hyphens or slashes; at most 200 characters. Leave out the body color. A military failure-rate band is not supported: leave it out too. Do not combine with tolerance or tempco.",
+          "type": "string"
+        },
+        "tempco": {
+          "default": "auto",
+          "description": "Temperature coefficient in ppm/K for value, shown by the 6th band. auto (default) means 100 if band_count is 6, and none otherwise. Only possible with 6 bands. Do not combine with bands.",
+          "enum": [
+            "auto",
+            "250",
+            "100",
+            "50",
+            "25",
+            "20",
+            "15",
+            "10",
+            "5",
+            "1"
+          ],
+          "type": "string"
+        },
+        "tolerance": {
+          "default": "auto",
+          "description": "Tolerance in percent for value, for example 5 for ±5%. auto (default) means 20 for 3 bands, 5 for 4 bands and 1 for 5 or 6 bands; the result says when it was assumed. 20 is only possible with 3 bands, which have no other tolerance. Do not combine with bands.",
+          "enum": [
+            "auto",
+            "20",
+            "10",
+            "5",
+            "2",
+            "1",
+            "0.5",
+            "0.25",
+            "0.1",
+            "0.05",
+            "0.02",
+            "0.01"
+          ],
+          "type": "string"
+        },
+        "value": {
+          "description": "Resistance to turn into bands, in ohms or with a prefix: \"4700\", \"4.7k\", \"4k7\", \"0R47\", \"1M\", \"220 ohms\". At most 2 significant digits fit on 3 or 4 bands (0.01 ohm to 99G) and 3 on 5 or 6 bands (0.1 ohm to 999G); a value with more digits is rejected with the nearest standard values. 0 gives a zero-ohm link. Use a decimal point and no commas. A small m is rejected as unclear: write 10M for megohms or 0.01 for 10 milliohms. Exponents such as 4e3 are rejected too. At most 30 characters. Leave it out when you only want to read bands. If both are given, value is compared with what the bands mean, and a difference is an error.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  }
+}

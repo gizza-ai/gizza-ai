@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "chem-equation-balancer"
+version = "0.1.0"
+abi = 1
+summary = "Balance a chemical equation, including ions, redox and half-reactions"

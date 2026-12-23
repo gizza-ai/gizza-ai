@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "punnett-square"
+version = "0.1.0"
+abi = 1
+summary = "Make a Punnett square with genotype and phenotype ratios for 1 to 4 genes"

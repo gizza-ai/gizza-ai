@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "roman-numeral-converter"
+version = "0.1.0"
+abi = 1
+summary = "Convert numbers to Roman numerals and Roman numerals to numbers"

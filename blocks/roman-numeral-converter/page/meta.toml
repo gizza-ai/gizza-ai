@@ -1,0 +1,56 @@
+slug          = "roman-numeral-converter"
+title         = "Roman Numeral Converter: Numbers to Roman and Back"
+description   = "Convert numbers from 1 to 3,999,999 to Roman numerals and Roman numerals to numbers, one at a time or as a list. Explains malformed numerals such as IC."
+tags          = ["roman numerals", "roman numeral converter", "number to roman numerals", "roman numerals to numbers", "roman numeral date", "vinculum", "overline", "numbers"]
+h1            = "Roman Numeral Converter"
+hero_subtitle = "Enter a number or a Roman numeral to get the other. The conversion runs in your browser."
+wasm          = "gizza_ai_roman_numeral_converter_web"
+export        = "run"
+live          = false
+output_label  = "Result"
+format        = "text"
+
+[[input]]
+name        = "input"
+label       = "Number or Roman numeral, or a list of them"
+placeholder = "2026"
+source      = "field"
+multiline   = true
+
+[[input]]
+name   = "large_numbers"
+label  = "Thousands in numerals from 4000 on"
+source = "field"
+
+[input.labels]
+overline   = "Line above the letter (V̅ = 5000)"
+underscore = "Underscore before the letter (_V = 5000)"
+
+[[input]]
+name   = "letter_case"
+label  = "Letters in the result"
+source = "field"
+
+[input.labels]
+upper = "Capital letters (XIV)"
+lower = "Small letters (xiv)"
+
+[[example]]
+label  = "2026"
+params = { input = "2026", large_numbers = "overline", letter_case = "upper" }
+
+[[example]]
+label  = "MCMXCIV"
+params = { input = "MCMXCIV", large_numbers = "overline", letter_case = "upper" }
+
+[[example]]
+label  = "Date: 22, 12, 2026"
+params = { input = "22, 12, 2026", large_numbers = "overline", letter_case = "upper" }
+
+[[example]]
+label  = "25000"
+params = { input = "25000", large_numbers = "overline", letter_case = "upper" }
+
+[[example]]
+label  = "Clock face: IIII"
+params = { input = "IIII", large_numbers = "overline", letter_case = "upper" }

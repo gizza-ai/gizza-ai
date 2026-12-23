@@ -1,0 +1,54 @@
+slug          = "polynomial-roots"
+title         = "Polynomial Roots Calculator: Real and Complex"
+description   = "Find all real and complex roots of a polynomial from its coefficients, with exact multiplicity, up to degree 100 and 50 digits, in your browser."
+tags          = ["polynomial roots", "polynomial root finder", "complex roots", "zeros of a polynomial", "polynomial equation solver", "cubic equation", "quartic equation", "multiplicity", "factor polynomial", "algebra"]
+h1            = "Polynomial Roots Calculator"
+hero_subtitle = "Enter the coefficients or the polynomial to get every real and complex root. The calculation runs in your browser."
+wasm          = "gizza_ai_polynomial_roots_web"
+export        = "run"
+live          = false
+output_label  = "Roots"
+format        = "text"
+wide          = true
+
+[[input]]
+name        = "polynomial"
+label       = "Coefficients from the highest power to the constant, or a polynomial such as x^3 - 2x + 5"
+placeholder = "1, -6, 11, -6"
+source      = "field"
+multiline   = true
+
+[[input]]
+name   = "order"
+label  = "Order of a coefficient list"
+source = "field"
+
+[input.labels]
+highest-first = "Highest power first"
+lowest-first  = "Constant first"
+
+[[input]]
+name        = "digits"
+label       = "Significant digits (3 to 50)"
+placeholder = "10"
+source      = "field"
+
+[[example]]
+label  = "Cubic with whole roots"
+params = { polynomial = "1, -6, 11, -6", order = "highest-first", digits = "10" }
+
+[[example]]
+label  = "Complex roots"
+params = { polynomial = "1, 0, 0, -1", order = "highest-first", digits = "10" }
+
+[[example]]
+label  = "Repeated roots"
+params = { polynomial = "x^5 - x^4 - 2x^3 + 2x^2 + x - 1", order = "highest-first", digits = "10" }
+
+[[example]]
+label  = "Quintic, 30 digits"
+params = { polynomial = "x^5 - x - 1", order = "highest-first", digits = "30" }
+
+[[example]]
+label  = "Equation"
+params = { polynomial = "x^4 + 6 = 5x^2", order = "highest-first", digits = "10" }

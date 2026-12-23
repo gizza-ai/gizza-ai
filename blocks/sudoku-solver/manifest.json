@@ -1,0 +1,33 @@
+{
+  "name": "gizza-ai/sudoku-solver",
+  "version": "0.1.0",
+  "interface": "handler@v1",
+  "summary": "Solve a 9x9 Sudoku, check that the solution is unique, and get hints or explained steps",
+  "role": "skill",
+  "tool": {
+    "description": "Solve a classic 9x9 Sudoku and check whether the solution is the only one. Can also explain every step, or give only the next digit as a hint. Returns status \"unique\" with solution (81 digits, row by row) and grid (formatted), or, with show=hint, a hint instead of the solution. If the clues allow several solutions, status is \"multiple\" with solution_count (counting stops at 100; solution_count_is_minimum is then true) and two example_solutions, but no solution: tell the user that the puzzle has no single answer. hardest_technique names the hardest technique needed, or \"search\" if the techniques up to X-Wing were not enough. Clues that repeat a digit in a row, column or box, and puzzles without a solution, return an error that names the cells to check where possible. Cells are named r1c2 for row 1, column 2; boxes are numbered 1 to 9 from left to right, top to bottom.",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "puzzle": {
+          "description": "The 9x9 grid, row by row from the top left: 81 cells on one line, or 9 rows of 9. Use 1-9 for clues and 0 or . for each empty cell (_ * ? x and - also work), e.g. \"53..7.... 6..195... .98....6. 8...6...3 4..8.3..1 7...2...6 .6....28. ...419..5 ....8..79\". Spaces, commas, bars and border lines between cells are ignored. Rows copied from a spreadsheet (tab, comma or semicolon between fields) may leave empty cells blank. A grid with the wrong number of cells is rejected, never padded. Digits already filled in by a player can be included; they are treated as clues. One classic 9x9 puzzle per call, at most 10000 characters: no other sizes, and no variants with extra rules such as diagonals or cages.",
+          "type": "string"
+        },
+        "show": {
+          "default": "solution",
+          "description": "solution (default) returns the completed grid. steps returns it with every step explained, from singles up to X-Wing; if those techniques are not enough, the last step says how many cells were found by search. hint returns only the next digit and why it goes there, without the solution.",
+          "enum": [
+            "solution",
+            "steps",
+            "hint"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "puzzle"
+      ],
+      "type": "object"
+    }
+  }
+}
