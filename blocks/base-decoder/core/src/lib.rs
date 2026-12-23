@@ -27,6 +27,9 @@ const MIN_TEXT_RATIO: f64 = 0.85;
 const MIN_TEXT_BYTES: usize = 2;
 /// How many decoded bytes to show in the report's hex preview.
 const HEX_PREVIEW: usize = 48;
+/// Base58 decoding time grows with the square of the length, so longer text is
+/// not tried as Base58 (200 KB took minutes).
+pub const MAX_BASE58: usize = 16_384;
 
 /// Detection order — earlier entries win when two bases tie on text score.
 const DECODERS: &[(&str, fn(&str) -> Option<Vec<u8>>)] = &[
@@ -144,9 +147,14 @@ pub fn render(res: &DecodeResult, plain: bool, original: &str) -> String {
     }
 
     if res.layers.is_empty() {
+        let skipped = if original.len() > MAX_BASE58 {
+            format!(" Base58 was not tried: it is limited to {MAX_BASE58} characters.")
+        } else {
+            String::new()
+        };
         return format!(
             "No base encoding detected — the input isn't valid Base16/32/45/58/64/85 \
-             (or is a single unrecognized layer). Left unchanged:\n{original}"
+             (or is a single unrecognized layer).{skipped} Left unchanged:\n{original}"
         );
     }
 
@@ -293,7 +301,7 @@ fn try_base64(text: &str) -> Option<Vec<u8>> {
 
 fn try_base58(text: &str) -> Option<Vec<u8>> {
     let cleaned = strip_ws(text);
-    if cleaned.is_empty() {
+    if cleaned.is_empty() || cleaned.len() > MAX_BASE58 {
         return None;
     }
     bs58::decode(cleaned).into_vec().ok()
@@ -487,5 +495,14 @@ mod tests {
         let out = decode("just plain words here", 8, "report").unwrap();
         assert!(out.starts_with("No base encoding detected"));
         assert!(out.contains("just plain words here"));
+    }
+
+    #[test]
+    fn long_text_skips_base58_and_says_so() {
+        // '1' and 'l' keep this outside hex; '!' keeps it outside Base64.
+        let out = decode(&"!~ ".repeat(10_000), 8, "report").unwrap();
+        assert!(out.contains("Base58 was not tried"));
+        assert!(try_base58(&"z".repeat(MAX_BASE58 + 1)).is_none());
+        assert!(try_base58(&"z".repeat(100)).is_some());
     }
 }

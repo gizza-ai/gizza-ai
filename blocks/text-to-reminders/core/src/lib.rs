@@ -123,7 +123,8 @@ fn wb(hay: &str, needle: &str) -> Option<(usize, usize)> {
     let hb = hay.as_bytes();
     let mut i = 0;
     while i + needle.len() <= hb.len() {
-        if &hay[i..i + needle.len()] == needle {
+        // Bytes, not `&hay[..]`: `i` may fall inside a multi-byte character.
+        if hb[i..].starts_with(needle.as_bytes()) {
             let before_ok = i == 0 || !is_word_byte(hb[i - 1]);
             let after = i + needle.len();
             let after_ok = after == hb.len() || !is_word_byte(hb[after]);
@@ -588,14 +589,14 @@ fn find_time(lower: &str) -> Option<(usize, usize, u32, u32)> {
             let mut has_ampm = false;
             let mut pm = false;
             if k + 2 <= b.len() {
-                let suf = &lower[k..k + 2];
-                if suf == "am" || suf == "pm" {
+                let suf = &b[k..k + 2];
+                if suf == b"am" || suf == b"pm" {
                     // must be word-bounded after
                     let after = k + 2;
                     let after_ok = after == b.len() || !is_word_byte(b[after]);
                     if after_ok {
                         has_ampm = true;
-                        pm = suf == "pm";
+                        pm = suf == b"pm";
                         end = k + 2;
                     }
                 }
@@ -612,7 +613,7 @@ fn find_time(lower: &str) -> Option<(usize, usize, u32, u32)> {
                 if (0..=23).contains(&hour) {
                     let mut s = start;
                     // absorb a leading "at "
-                    if s >= 3 && &lower[s - 3..s] == "at " && (s == 3 || !is_word_byte(b[s - 4])) {
+                    if s >= 3 && &b[s - 3..s] == b"at " && (s == 3 || !is_word_byte(b[s - 4])) {
                         s -= 3;
                     }
                     hits.push((s, end, hour as u32, minute as u32));
@@ -1105,5 +1106,12 @@ mod tests {
         let out = build(long);
         // a folded continuation line begins with a space
         assert!(out.contains("\r\n "));
+    }
+
+    #[test]
+    fn non_ascii_text_does_not_panic() {
+        for text in ["é😀\u{301} ß İ ǆ 🇳🇿 tomorrow at 5pm urgent", "5é", "é5 pm", "12:3é", "€ 5pm"] {
+            build_reminders(text, REF, true, true, 0).unwrap();
+        }
     }
 }

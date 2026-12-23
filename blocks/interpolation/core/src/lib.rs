@@ -346,10 +346,11 @@ fn parse_text_points(text: &str) -> Result<Vec<Point>, String> {
     let all_pairs = widths.iter().all(|&w| w == 2);
     let all_single = widths.iter().all(|&w| w == 1);
     if !all_pairs && !all_single {
+        // Rows of equal width still land here when that width is 3 or more.
         let (line_no, fields) = rows
             .iter()
             .find(|(_, f)| f.len() != widths[0])
-            .expect("mixed widths");
+            .unwrap_or(&rows[0]);
         return Err(format!(
             "every row must have the same shape — 'x,y' pairs or a single y value; line {line_no} has {} fields",
             fields.len()
@@ -1550,5 +1551,11 @@ mod tests {
     fn empty_data_explains_the_format() {
         let err = interpolate("   ", &opts("linear", "1")).unwrap_err();
         assert!(err.contains("at least two points"), "{err}");
+    }
+
+    #[test]
+    fn a_table_with_three_columns_is_an_error_not_a_panic() {
+        let err = interpolate("1,2,3\n4,5,6", &Options::default()).unwrap_err();
+        assert!(err.contains("line 1 has 3 fields"), "{err}");
     }
 }

@@ -195,7 +195,7 @@ fn clean_lines(input: &str) -> Vec<Cleaned> {
             continue;
         }
 
-        let prefixed = t.len() > 4 && t[..4].eq_ignore_ascii_case("sss:");
+        let prefixed = t.len() > 4 && t.get(..4).is_some_and(|p| p.eq_ignore_ascii_case("sss:"));
         if prefixed {
             t = t[4..].trim().to_string();
         }
@@ -1450,5 +1450,10 @@ mod tests {
             v["verification"]["disagreeing_indices"],
             serde_json::json!([3])
         );
+    }
+
+    #[test]
+    fn non_ascii_shares_are_an_error_not_a_panic() {
+        assert!(run("abcé😀\n😀é", "auto", "auto", "auto", 2, true, "auto", "secret").is_err());
     }
 }

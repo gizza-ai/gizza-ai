@@ -139,6 +139,11 @@ pub fn flag_emoji(alpha2: &str) -> String {
 fn edit_distance(a: &str, b: &str, budget: usize) -> usize {
     let a: Vec<char> = a.chars().collect();
     let b: Vec<char> = b.chars().collect();
+    // Each length difference costs an edit. Without this a very long value is
+    // compared in full against every known name until memory runs out.
+    if a.len().abs_diff(b.len()) > budget {
+        return budget + 1;
+    }
     let mut prev: Vec<usize> = (0..=b.len()).collect();
     let mut cur = vec![0usize; b.len() + 1];
     for (i, &ca) in a.iter().enumerate() {
@@ -802,5 +807,11 @@ mod tests {
             normalize("de,fr", "alpha2", "iso", "comma", "keep", false, "input", true).unwrap(),
             "DE\nFR"
         );
+    }
+
+    #[test]
+    fn a_very_long_value_is_unmatched_quickly() {
+        assert!(resolve(&"A".repeat(200_000), true).status.is_unresolved());
+        assert_eq!(edit_distance("franc", "france", 2), 1);
     }
 }

@@ -22,7 +22,7 @@ fn descriptor() -> ToolDescriptor {
         .param(
             Param::string("input")
                 .required()
-                .describe("The encoded blob to decode. May be wrapped in several base layers (e.g. Base64 of Base32); whitespace and newlines are ignored except for Base45 where space is a data symbol."),
+                .describe("The encoded blob to decode. May be wrapped in several base layers (e.g. Base64 of Base32); whitespace and newlines are ignored except for Base45 where space is a data symbol. Base58 layers are detected up to 16,384 characters."),
         )
         .param(
             Param::integer("max_depth")
@@ -128,7 +128,7 @@ mod tests {
             r#"{
                 "type": "object",
                 "properties": {
-                    "input": { "type": "string", "description": "The encoded blob to decode. May be wrapped in several base layers (e.g. Base64 of Base32); whitespace and newlines are ignored except for Base45 where space is a data symbol." },
+                    "input": { "type": "string", "description": "The encoded blob to decode. May be wrapped in several base layers (e.g. Base64 of Base32); whitespace and newlines are ignored except for Base45 where space is a data symbol. Base58 layers are detected up to 16,384 characters." },
                     "max_depth": { "type": "integer", "minimum": 1, "maximum": 30, "default": 8, "description": "Maximum number of encoding layers to peel before stopping. Default 8, clamped to 1-30." },
                     "output": { "type": "string", "enum": ["report", "plain"], "default": "report", "description": "Output style. 'report' (default) annotates the detected layer chain and shows text or a binary hex preview; 'plain' returns only the final decoded text (or hex for binary)." }
                 },
