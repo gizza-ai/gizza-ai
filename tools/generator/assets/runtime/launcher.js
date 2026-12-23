@@ -39,7 +39,7 @@ export const bySlugs = (list, slugs) => {
 export const startRecipe = (r) =>
   goWith(toolPath(r.steps[0].slug), {
     settings: r.steps[0].settings,
-    recipe: { name: r.name, steps: r.steps, step: 0 },
+    recipe: { id: r.id, name: r.name, steps: r.steps, step: 0 },
   });
 
 function el(tag, props = {}, ...children) {

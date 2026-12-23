@@ -34,10 +34,13 @@ const announceResult = (result) => next && next.setResult(result);
 
 function showResult(value) {
   out.classList.remove("error");
-  announceResult({ text: cfg.format === "number" ? formatNumber(value) : String(value) });
   if (custom.renderResult && custom.renderResult(value, customCtx)) {
+    // The page shows something other than `value` (a file, a table), so there
+    // is nothing certain to send on.
+    announceResult(null);
     return;
   }
+  announceResult({ text: cfg.format === "number" ? formatNumber(value) : String(value) });
   lastResultText = cfg.format === "number" ? formatNumber(value) : String(value);
   if (cfg.format === "svg") {
     showSvgResult(lastResultText);
@@ -687,7 +690,7 @@ async function setupPromptModel() {
 }
 
 async function main() {
-  next = createToolNext({ cfg, incoming: await takeHandoff(), applyField });
+  next = createToolNext({ cfg, incoming: await takeHandoff(), applyField, resolveDefault });
   next.mount();
   wireFileDropzones();
   if (cfg.runtime === "model" && cfg.model && cfg.model.task === "text-to-image") {

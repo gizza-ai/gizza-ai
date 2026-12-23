@@ -5,7 +5,7 @@
 // The content is put in IndexedDB and only a random id travels, in the URL
 // fragment (`#in=<id>`), which browsers do not send. The receiving page takes
 // the record out, so it is read once; anything never collected is dropped
-// after an hour.
+// by the next page opened after an hour.
 //
 // Record: { text?, files?: File[], settings?: {name: value}, message?,
 //           trail?: [{slug, settings}], recipe?: {name, steps, step} }
@@ -40,17 +40,24 @@ async function withStore(work) {
   }
 }
 
+function dropOld(store) {
+  const cursor = store.openCursor();
+  cursor.onsuccess = () => {
+    const c = cursor.result;
+    if (!c) return;
+    if (!(Date.now() - c.value.at < MAX_AGE_MS)) c.delete();
+    c.continue();
+  };
+}
+
+/** Drop records nobody collected. Every page does this when it opens. */
+export const sweepHandoffs = () => withStore(dropOld).catch(() => {});
+
 /** Store a record; resolves to its id. */
 export async function putHandoff(record) {
   const id = [...crypto.getRandomValues(new Uint8Array(12))].map((b) => b.toString(16).padStart(2, '0')).join('');
   await withStore((store) => {
-    const cursor = store.openCursor();
-    cursor.onsuccess = () => {
-      const c = cursor.result;
-      if (!c) return;
-      if (!(Date.now() - c.value.at < MAX_AGE_MS)) c.delete();
-      c.continue();
-    };
+    dropOld(store);
     store.put({ ...record, id, at: Date.now() });
   });
   return id;
@@ -64,7 +71,10 @@ export const handoffId = (hash) => (/^#in=([0-9a-f]{24})$/.exec(hash || '') || [
  */
 export async function takeHandoff() {
   const id = handoffId(location.hash);
-  if (!id) return null;
+  if (!id) {
+    sweepHandoffs();
+    return null;
+  }
   history.replaceState(history.state, '', location.pathname + location.search);
   try {
     const rec = await withStore((store, done) => {

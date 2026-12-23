@@ -2,7 +2,7 @@
 // recent + pinned tools, the last settings, content handed over from another
 // page, "Send result to…", and recipes (a saved chain of tools).
 
-import { isPinned, noteTool, saveRecipe, saveToolSettings, togglePin, toolSettings } from './tool-memory.js';
+import { deleteRecipe, isPinned, noteTool, saveRecipe, saveToolSettings, togglePin, toolSettings } from './tool-memory.js';
 import { goWith, toolPath } from './tool-handoff.js';
 import { detectFile, detectText, isTextFile } from './tool-detect.js';
 
@@ -31,6 +31,26 @@ export function isSetting(cfg, input, e, el = byId) {
   if (e.tagName === 'SELECT' || e.type === 'checkbox') return true;
   if (e.type === 'number') return hasFile(cfg) || (primaryField(cfg, el) && el(primaryField(cfg, el).elementId).tagName === 'TEXTAREA');
   return false;
+}
+
+/** Numbers that describe one particular file, such as where to cut it. */
+const PER_FILE = /^(start|end|from|to|x|y|left|top|right|bottom|width|height|page|frame|duration|length|offset|at|time)(_|$)|_(start|end|time|at|x|y|width|height|page|frame|duration|offset)$/i;
+
+/** Is this setting worth keeping for next time? A number is only when the
+ * tool has a usual value for it (quality 80) and it isn't about one file. */
+export function isRemembered(cfg, input, e, fallback, el = byId) {
+  return isSetting(cfg, input, e, el) && (e.type !== 'number' || (Boolean(fallback) && !PER_FILE.test(input.name)));
+}
+
+/** The value the page was served with, whatever a link or the browser's own
+ * form memory has put in the field since. */
+export function servedValue(e) {
+  if (e.type === 'checkbox') return String(e.defaultChecked);
+  if (e.tagName === 'SELECT') {
+    const o = [...e.options];
+    return (o.find((x) => x.defaultSelected) || o[0] || { value: '' }).value;
+  }
+  return e.defaultValue || (e.type === 'color' || e.type === 'range' ? e.value : '');
 }
 
 const valueOf = (e) => (e.type === 'checkbox' ? String(e.checked) : e.value);
@@ -69,13 +89,19 @@ const humanize = (slug) => {
  * @param cfg        window.GIZZA_TOOL
  * @param incoming   the record from tool-handoff.js, or null
  * @param applyField (element, value) => void
+ * @param resolveDefault (spec) => the value of a page's own `default`
  */
-export function createToolNext({ cfg, incoming, applyField }) {
+export function createToolNext({ cfg, incoming, applyField, resolveDefault = String }) {
   const defaults = {};
+  for (const i of fieldsOf(cfg)) {
+    const e = byId(i.elementId);
+    if (e) defaults[i.name] = servedValue(e) || (i.default ? String(resolveDefault(i.default)) : '');
+  }
   let result = null; // {text} | {file}
   const trail = (incoming && Array.isArray(incoming.trail) && incoming.trail) || [];
   const recipe = (incoming && incoming.recipe) || null;
   const settingOnly = (i, e) => isSetting(cfg, i, e);
+  const remembered = (i, e) => isRemembered(cfg, i, e, defaults[i.name]);
 
   const bar = document.createElement('div');
   bar.className = 'tool-next';
@@ -95,10 +121,9 @@ export function createToolNext({ cfg, incoming, applyField }) {
     note.textContent = "Couldn't pass this on: your browser is blocking storage or is out of space.";
   };
 
-  const stepSettings = () => {
-    const primary = primaryField(cfg);
-    return changedFields(cfg, defaults, (i) => i !== primary && !SECRET.test(i.name));
-  };
+  // Only choices and numbers. A typed text can be a password or a key under any
+  // name, so it is never kept.
+  const stepSettings = () => changedFields(cfg, defaults, settingOnly);
   const payload = () => (result.file ? { files: [result.file] } : { text: result.text });
 
   const send = button('Send result to…', 'Open another tool with this result already filled in', async () => {
@@ -159,7 +184,7 @@ export function createToolNext({ cfg, incoming, applyField }) {
     name.className = 'tool-input';
     name.placeholder = 'Name these steps to use them again';
     name.maxLength = 60;
-    const save = button('Save recipe', 'Save these steps and settings in this browser', () => {});
+    const save = button('Save recipe', 'Save these steps and settings in this browser. Text you typed is not saved.', () => {});
     save.type = 'submit';
     wrap.append(label, name, save);
     wrap.addEventListener('submit', (e) => {
@@ -181,6 +206,16 @@ export function createToolNext({ cfg, incoming, applyField }) {
     p.className = 'tool-next-note';
     p.textContent = `${recipe.name}: step ${recipe.step + 1} of ${recipe.steps.length}`;
     bar.append(p);
+    if (recipe.id) {
+      const remove = button('Delete this recipe', 'Remove it from your saved recipes', () => {
+        deleteRecipe(recipe.id);
+        remove.remove();
+        note.textContent = `Deleted "${recipe.name}".`;
+        send.hidden ? link.focus() : send.focus();
+      });
+      remove.id = 'tool-recipe-delete';
+      row.append(remove);
+    }
   }
   bar.append(row, note);
   if (trail.length && !recipe) bar.append(saveForm());
@@ -211,10 +246,6 @@ export function createToolNext({ cfg, incoming, applyField }) {
     /** Fill in remembered settings, then whatever was handed over. Call after
      * the page's own defaults and before its first run. */
     prefill() {
-      for (const i of fieldsOf(cfg)) {
-        const e = byId(i.elementId);
-        if (e) defaults[i.name] = valueOf(e);
-      }
       const inUrl = new URLSearchParams(location.search);
       const put = (values, allowed) => {
         for (const i of fieldsOf(cfg)) {
@@ -226,7 +257,9 @@ export function createToolNext({ cfg, incoming, applyField }) {
           if (e.tagName === 'SELECT' && e.selectedIndex < 0) applyField(e, before);
         }
       };
-      put(toolSettings(cfg.slug), (i, e) => !inUrl.has(i.name) && settingOnly(i, e));
+      // A link or a recipe means exactly the settings it was made with.
+      const given = (incoming && incoming.settings) || fieldsOf(cfg).some((i) => inUrl.has(i.name));
+      if (!given) put(toolSettings(cfg.slug), remembered);
       if (incoming && incoming.settings) put(incoming.settings, () => true);
       const primary = primaryField(cfg);
       if (incoming && typeof incoming.text === 'string' && primary) applyField(byId(primary.elementId), incoming.text);
@@ -234,10 +267,21 @@ export function createToolNext({ cfg, incoming, applyField }) {
 
     /** Save settings as they change. */
     watch() {
-      const save = () => saveToolSettings(cfg.slug, changedFields(cfg, defaults, settingOnly));
+      let touched = false;
+      const save = () => {
+        touched = true;
+        saveToolSettings(cfg.slug, changedFields(cfg, defaults, remembered));
+      };
       for (const i of fieldsOf(cfg)) {
         const e = byId(i.elementId);
-        if (e && settingOnly(i, e)) e.addEventListener('change', save);
+        if (e && remembered(i, e)) e.addEventListener('change', save);
+      }
+      // A page's own Reset button may change fields without an event.
+      window.addEventListener('pagehide', () => touched && save());
+      // The result belongs to the file before; the page may not say so itself.
+      for (const i of cfg.inputs.filter((x) => x.source === 'file')) {
+        const e = byId(i.elementId);
+        if (e) e.addEventListener('change', () => this.setResult(null));
       }
       const reset = byId('tool-reset');
       if (reset) reset.addEventListener('click', () => saveToolSettings(cfg.slug, {}));
@@ -245,6 +289,9 @@ export function createToolNext({ cfg, incoming, applyField }) {
 
     /** Put handed-over files in place. Call once everything is wired. */
     async deliver(rerun) {
+      // A page that builds its own layout may have cleared the widget.
+      const widget = document.querySelector('.tool-widget');
+      if (widget && !bar.isConnected) widget.append(bar);
       const files = (incoming && incoming.files) || [];
       if (!files.length) return;
       const fileInput = hasFile(cfg) && byId(cfg.inputs.find((i) => i.source === 'file').elementId);

@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { accepts, changedFields, isSetting, primaryField } from '../tools/generator/assets/runtime/tool-next.js';
+import { accepts, changedFields, isRemembered, isSetting, primaryField } from '../tools/generator/assets/runtime/tool-next.js';
 import { batchName } from '../tools/generator/assets/runtime/tool-batch.js';
 import { handoffId } from '../tools/generator/assets/runtime/tool-handoff.js';
 
@@ -60,4 +60,17 @@ test('only a well-formed fragment names a handoff', () => {
   assert.equal(handoffId('#in=0123456789abcdef01234567'), '0123456789abcdef01234567');
   assert.equal(handoffId('#in=<script>'), null);
   assert.equal(handoffId('#about'), null);
+});
+
+test('a usual quality is remembered; where one video was cut is not', () => {
+  const p = page(['video', 'INPUT', 'file', '', 'file'], ['quality', 'INPUT', 'number', '60'], ['start', 'INPUT', 'number', '30'],
+    ['fade_in', 'INPUT', 'number', '3'], ['format', 'SELECT', 'select-one', 'mp3']);
+  const kept = (name, fallback) => {
+    const i = p.cfg.inputs.find((x) => x.name === name);
+    return isRemembered(p.cfg, i, p.el(i.elementId), fallback, p.el);
+  };
+  assert.ok(kept('quality', '80'));
+  assert.ok(!kept('start', '0'));
+  assert.ok(!kept('fade_in', '')); // no usual value
+  assert.ok(kept('format', ''));
 });

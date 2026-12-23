@@ -178,3 +178,35 @@ test('a tool opened once works offline; one never opened explains itself', async
   await expect(page.getByRole('link', { name: 'word count' })).toBeVisible();
   await context.close();
 });
+
+test('a link means its own settings, and "Copy link" keeps them', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.goto('/tools/hash-text/');
+  await page.locator('#in-output_format').selectOption('base64');
+  await page.goto('/tools/hash-text/');
+  await expect(page.locator('#in-output_format')).toHaveValue('base64'); // remembered
+  await page.goto('/tools/hash-text/?algorithm=sha512');
+  await expect(page.locator('#in-output_format')).toHaveValue('hex'); // not mixed into a link
+  await page.locator('#tool-copy-link').click();
+  await expect(page.locator('.tool-next')).toContainText('Link copied');
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toContain('?algorithm=sha512');
+});
+
+test('content nobody collected is dropped by a later page', async ({ page }) => {
+  await page.goto('/tools/hash-text/');
+  const count = () => page.evaluate(async () => {
+    const db: IDBDatabase = await new Promise((r) => { const q = indexedDB.open('gizza-handoff', 1); q.onsuccess = () => r(q.result); });
+    const n: number = await new Promise((r) => { const q = db.transaction('items').objectStore('items').count(); q.onsuccess = () => r(q.result); });
+    db.close();
+    return n;
+  });
+  await page.evaluate(async () => {
+    const m = await import('/tools/_runtime/tool-handoff.js' as string);
+    const now = Date.now;
+    Date.now = () => now() - 2 * 60 * 60 * 1000;
+    await m.putHandoff({ text: 'old' });
+  });
+  expect(await count()).toBe(1);
+  await page.goto('/tools/hash-text/');
+  await expect.poll(count).toBe(0);
+});

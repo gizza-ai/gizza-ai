@@ -57,7 +57,9 @@ function initLauncher() {
 async function initOffline() {
   if (!location.pathname.startsWith('/tools/') || !('serviceWorker' in navigator)) return;
   try {
-    const first = !navigator.serviceWorker.controller;
+    // The chat's worker may be in control here too; it keeps no tool pages.
+    const { controller } = navigator.serviceWorker;
+    const first = !controller || !controller.scriptURL.endsWith('/tools/sw.js');
     await navigator.serviceWorker.register('/tools/sw.js', { scope: '/tools/' });
     if (!first) return;
     const { active } = await navigator.serviceWorker.ready;
