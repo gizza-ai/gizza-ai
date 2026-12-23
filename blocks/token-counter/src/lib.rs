@@ -23,7 +23,7 @@ fn descriptor() -> ToolDescriptor {
             Param::string("text")
                 .required()
                 .multiline()
-                .describe("The text to tokenize. Counted with the chosen model's BPE encoding (exact for OpenAI models; an approximation for Anthropic/Google, whose tokenizers are proprietary)."),
+                .describe("The text to tokenize. Counted with the chosen model's BPE encoding (exact for OpenAI models; an approximation for Anthropic/Google, whose tokenizers are proprietary). Text with an unbroken run over 4,000 characters is counted approximately."),
         )
         .param(
             Param::enumv(
@@ -95,7 +95,7 @@ mod tests {
             r#"{
                 "type": "object",
                 "properties": {
-                    "text": { "type": "string", "description": "The text to tokenize. Counted with the chosen model's BPE encoding (exact for OpenAI models; an approximation for Anthropic/Google, whose tokenizers are proprietary)." },
+                    "text": { "type": "string", "description": "The text to tokenize. Counted with the chosen model's BPE encoding (exact for OpenAI models; an approximation for Anthropic/Google, whose tokenizers are proprietary). Text with an unbroken run over 4,000 characters is counted approximately." },
                     "model": { "type": "string", "enum": ["gpt-5.5","gpt-5","gpt-4.1","gpt-4.1-mini","gpt-4o","gpt-4o-mini","gpt-4-turbo","gpt-3.5-turbo","claude-opus-4.8","claude-sonnet-5","claude-haiku-4.5","gemini-3-pro","gemini-2.5-flash"], "default": "gpt-4o", "description": "Model whose tokenizer and pricing to use. OpenAI GPT-5.5/5/4.1/4.1-mini/4o/4o-mini use o200k_base and GPT-4-turbo/3.5-turbo use cl100k_base (both exact); Anthropic Claude and Google Gemini token counts are an o200k_base approximation (proprietary tokenizers). Default gpt-4o." }
                 },
                 "required": ["text"],

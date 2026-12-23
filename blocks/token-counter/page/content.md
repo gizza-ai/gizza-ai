@@ -13,6 +13,8 @@ for reference, and how much of the model's context window the text uses.
 - **Exact counts for OpenAI models.** GPT-5.5, GPT-5, GPT-4.1, GPT-4.1 mini, GPT-4o, and
   GPT-4o mini use the `o200k_base` encoding; GPT-4 Turbo and GPT-3.5 Turbo use `cl100k_base`.
   Both are OpenAI's published tiktoken encodings, so the counts are exact.
+  The one exception is text with an unbroken run of over 4,000 characters, such as
+  a large Base64 blob: it is counted in pieces and marked approximate.
 - **Approximate counts for Claude & Gemini.** Anthropic's and Google's tokenizers are
   proprietary and aren't shipped as an in-browser library, so counts for Claude and Gemini
   are an `o200k_base` approximation — close, but treat them as an estimate (labeled *approx*).

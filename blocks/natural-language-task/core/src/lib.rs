@@ -108,7 +108,8 @@ fn wb(hay: &str, needle: &str) -> Option<(usize, usize)> {
     let hb = hay.as_bytes();
     let mut i = 0;
     while i + needle.len() <= hb.len() {
-        if &hay[i..i + needle.len()] == needle {
+        // Bytes, not `&hay[..]`: `i` may fall inside a multi-byte character.
+        if hb[i..].starts_with(needle.as_bytes()) {
             let before_ok = i == 0 || !is_word_byte(hb[i - 1]);
             let after = i + needle.len();
             let after_ok = after == hb.len() || !is_word_byte(hb[after]);
@@ -625,7 +626,9 @@ fn build_line(
     default_context: &str,
 ) -> String {
     let desc0 = strip_bullet(raw);
-    let lower = desc0.to_lowercase();
+    // ASCII only: the ranges found in `lower` are cut out of `desc0`, and full
+    // lowercasing can change byte lengths (`İ`). Every keyword is ASCII.
+    let lower = desc0.to_ascii_lowercase();
 
     let mut ranges: Vec<(usize, usize)> = Vec::new();
 
@@ -809,5 +812,12 @@ mod tests {
     fn err_on_bad_reference_date() {
         let e = to_todo_txt("x", "2026-13-40", false, true, true, "", "").unwrap_err();
         assert!(e.contains("reference_date"), "got: {e}");
+    }
+
+    #[test]
+    fn non_ascii_text_keeps_dates_and_words() {
+        let got = to_todo_txt("İİ café 😀 tomorrow", REF, false, true, true, "", "").unwrap();
+        assert!(got.contains("İİ café 😀") && got.contains("due:"), "{got}");
+        to_todo_txt("é😀\u{301} ß İ ǆ 🇳🇿 tomorrow at 5pm urgent", REF, true, true, true, "", "").unwrap();
     }
 }

@@ -78,6 +78,41 @@ fn fmt_price(p: f64) -> String {
     format!("${:.2}", p)
 }
 
+/// Longest whitespace-free run (in bytes) tokenized whole, and the size longer
+/// ones are cut into.
+const MAX_RUN: usize = 4_000;
+const RUN_PIECE: usize = 1_000;
+
+/// Cut whitespace-free runs over [`MAX_RUN`] into pieces. Text without one comes
+/// back whole, so its count is unaffected.
+fn split_long_runs(text: &str) -> (Vec<&str>, bool) {
+    let mut pieces = Vec::new();
+    let (mut start, mut run) = (0, 0);
+    let long: Vec<(usize, usize)> = text
+        .split_inclusive(char::is_whitespace)
+        .map(|word| {
+            let at = run;
+            run += word.len();
+            (at, run)
+        })
+        .filter(|(a, b)| b - a > MAX_RUN)
+        .collect();
+    for &(a, b) in &long {
+        pieces.push(&text[start..a]);
+        start = a;
+        while start < b {
+            let mut end = (start + RUN_PIECE).min(b);
+            while !text.is_char_boundary(end) {
+                end += 1;
+            }
+            pieces.push(&text[start..end]);
+            start = end;
+        }
+    }
+    pieces.push(&text[start..]);
+    (pieces, !long.is_empty())
+}
+
 /// Count tokens for `text` with the tokenizer for `model`, then report the count,
 /// character count, estimated input cost, output price, and context-window usage.
 /// `model` is a model id from [`model_ids`]; empty falls back to [`DEFAULT_MODEL`].
@@ -97,10 +132,13 @@ pub fn count(text: &str, model: &str) -> Result<String, String> {
     }
     .map_err(|e| format!("failed to load {} tokenizer: {e}", info.encoding))?;
 
-    let tokens = bpe.encode_ordinary(text).len();
+    // BPE time grows with the square of an unbroken run, so split very long
+    // ones. A cut can change the count by a token or two, hence "approx".
+    let (pieces, split_runs) = split_long_runs(text);
+    let tokens: usize = pieces.iter().map(|p| bpe.encode_ordinary(p).len()).sum();
     let chars = text.chars().count();
 
-    let exactness = if info.exact { "exact" } else { "approx" };
+    let exactness = if info.exact && !split_runs { "exact" } else { "approx" };
     let input_cost = tokens as f64 * info.input_per_m / 1_000_000.0;
 
     let pct = if info.context > 0 {
@@ -117,7 +155,12 @@ pub fn count(text: &str, model: &str) -> Result<String, String> {
     };
 
     let tokenizer_line = if info.exact {
-        format!("Tokenizer: {} — exact count", info.encoding)
+        let accuracy = if split_runs {
+            "approximate count (the text has an unbroken run over 4,000 characters)"
+        } else {
+            "exact count"
+        };
+        format!("Tokenizer: {} — {accuracy}", info.encoding)
     } else {
         format!(
             "Tokenizer: {} — approximate ({}'s tokenizer is proprietary)",
@@ -205,5 +248,15 @@ mod tests {
         assert_eq!(commas(999), "999");
         assert_eq!(commas(1000), "1,000");
         assert_eq!(commas(1234567), "1,234,567");
+    }
+
+    #[test]
+    fn long_unbroken_runs_are_split_and_marked_approximate() {
+        let text = format!("hello world {} é end", "Aé".repeat(3_000));
+        let (pieces, split) = split_long_runs(&text);
+        assert!(split && pieces.concat() == text && pieces.iter().all(|p| p.len() <= RUN_PIECE + 12));
+        assert_eq!(split_long_runs("a b c"), (vec!["a b c"], false));
+        let out = count(&"A".repeat(200_000), "gpt-4o").unwrap();
+        assert!(out.contains("(approx)") && out.contains("over 4,000 characters"), "{out}");
     }
 }
