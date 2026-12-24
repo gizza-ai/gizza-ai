@@ -1,0 +1,77 @@
+slug          = "calendar-link-generate"
+title         = "Add to Calendar Link Generator: Google, Outlook, Office 365, Yahoo"
+description   = "Make Add to Calendar links for Google Calendar, Outlook.com, Office 365 and Yahoo from one event. Correct time zones, all-day events and HTML for emails. Free."
+tags          = ["add to calendar link", "calendar link generator", "google calendar link", "outlook calendar link", "office 365 calendar link", "yahoo calendar link", "event link", "date", "time"]
+h1            = "Add to Calendar Link Generator"
+hero_subtitle = "Enter your event once and get links that open it, filled in, in Google Calendar, Outlook, Office 365 or Yahoo. Your event stays in your browser."
+wasm          = "gizza_ai_calendar_link_generate_web"
+export        = "run"
+live          = false
+output_label  = "Links"
+format        = "text"
+wide          = true
+
+[[input]]
+name        = "title"
+label       = "Event title"
+placeholder = "Team meeting"
+source      = "field"
+
+[[input]]
+name        = "start"
+label       = "Starts"
+# Pickers show no placeholder. It fills the generated CLI and URL examples, which must work.
+placeholder = "2027-03-10"
+source      = "field"
+kind        = "datetime-local"
+
+[[input]]
+name        = "end"
+label       = "Ends (for all-day events the last day)"
+placeholder = "2027-03-12"
+source      = "field"
+kind        = "datetime-local"
+
+[[input]]
+name        = "duration_minutes"
+label       = "Or length in minutes"
+placeholder = "60"
+source      = "field"
+
+[[input]]
+name        = "all_day"
+label       = "All day"
+source      = "field"
+
+[[input]]
+name        = "timezone"
+label       = "Time zone of the event"
+placeholder = "America/New_York"
+source      = "field"
+options     = "timezones"
+default     = "local-timezone"
+
+[[input]]
+name        = "location"
+label       = "Location or meeting link (optional)"
+placeholder = "Room 5, or https://meet.example.com/team"
+source      = "field"
+
+[[input]]
+name        = "description"
+label       = "Description (optional)"
+placeholder = "Agenda, dial-in details, what to bring"
+source      = "field"
+multiline   = true
+
+[[example]]
+label  = "Online meeting"
+params = { title = "Team meeting", start = "2027-03-10T14:00", end = "2027-03-10T15:00", duration_minutes = "", all_day = "false", timezone = "America/New_York", location = "https://meet.example.com/team", description = "Agenda:\n1. Budget\n2. Hiring" }
+
+[[example]]
+label  = "Three-day conference"
+params = { title = "Spring conference", start = "2027-05-19", end = "2027-05-21", duration_minutes = "", all_day = "true", timezone = "Europe/Berlin", location = "City Hall, Hamburg", description = "" }
+
+[[example]]
+label  = "Party past midnight"
+params = { title = "New Year's party", start = "2027-12-31T21:00", end = "", duration_minutes = "300", all_day = "false", timezone = "Europe/London", location = "12 High Street, Leeds", description = "Bring a dish to share." }

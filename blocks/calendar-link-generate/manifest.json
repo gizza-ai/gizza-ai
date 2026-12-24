@@ -1,0 +1,55 @@
+{
+  "name": "gizza-ai/calendar-link-generate",
+  "version": "0.1.0",
+  "interface": "handler@v1",
+  "summary": "Make Add to Calendar links for Google, Outlook, Office 365 and Yahoo",
+  "role": "skill",
+  "tool": {
+    "description": "Make 'Add to calendar' links for Google Calendar, Outlook.com (outlook), Microsoft 365 work and school accounts (office365) and Yahoo from the details of one event. Whoever opens a link gets a filled-in event form in their own calendar and saves it there. Returns google, outlook, office365 and yahoo (the links; use them unchanged), when (date, weekday and time in words: check it against what the user asked for), start, end (for all-day events the last day), all_day and notes. Read the notes and tell the user about any that matter: they say how unclear input was read. Timed links hold the exact moment, so people in other time zones see their own local time. An all-day event of several days shows in Yahoo as running from midnight to midnight. Not supported: repeating events, guests, reminders, and Apple Calendar, which has no such links and needs an .ics file. Links do not update when the event changes. The services do not document these links and can change them, so advise a test click before sending them to many people. Nothing is sent or saved by this tool.",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "all_day": {
+          "default": false,
+          "description": "true for an all-day event; times are then left out, with a note. Default false. A start without a time is an all-day event anyway.",
+          "type": "boolean"
+        },
+        "description": {
+          "description": "Optional. Plain text; line breaks are kept. Simple HTML such as <a href> works in Google and Outlook, and Yahoo removes the tags. Title, location and description must fit in links of at most 8000 characters, or it is an error; above 2000 a note warns that some email programs cut long links. In a link a space takes 3 characters, an accented letter 6 and an emoji 12. Everyone who has a link can read all details in it, so no passwords.",
+          "type": "string"
+        },
+        "duration_minutes": {
+          "description": "Length in minutes instead of end, a whole number from 1 to 527040 (366 days); 90 for 1 hour 30 minutes. Without end and duration_minutes a timed event lasts 60 minutes, with a note. If both are given they must agree. For all-day events use end.",
+          "maximum": 527040,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "end": {
+          "description": "End, written like start, or only a time (\"15:30\") on the same day. For an event past midnight give the date too. For an all-day event the last day, which is included: 2027-03-10 to 2027-03-12 is three days. Leave out for one day, or to use duration_minutes. At most 366 days after start.",
+          "type": "string"
+        },
+        "location": {
+          "description": "Optional. Address, room or meeting link, as free text.",
+          "type": "string"
+        },
+        "start": {
+          "description": "Start, year first: \"2027-03-10 14:00\", \"2027-03-10T14:00:00\" or \"2027-03-10 2:00 PM\", in the time zone given by timezone. Only a date, \"2027-03-10\", makes an all-day event. A UTC offset or Z may follow (\"2027-03-10T19:00:00Z\"): it then fixes the moment, and timezone is only used to show it. Years 1970 to 2099. Refused: \"03/04/2027\" (two readings), words such as \"tomorrow\", 24:00, abbreviations such as EST. \"2:30\" is read as 02:30, with a note.",
+          "type": "string"
+        },
+        "timezone": {
+          "description": "Time zone of the event, required unless start has a UTC offset or the event is all-day. An IANA name such as America/New_York, Europe/London or Asia/Tokyo; daylight saving time is applied for that date. Also UTC, or a fixed offset such as UTC+2. Refused: EST, CST, IST and similar abbreviations. \"floating\" means the same clock time in everyone's own zone. If unknown, ask the user. A time that the clocks skip is an error; one that happens twice is read as the first, with a note. Zone rules: IANA release 2026f; later changes are not included.",
+          "type": "string"
+        },
+        "title": {
+          "description": "Name of the event. Line breaks become spaces.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "title",
+        "start"
+      ],
+      "type": "object"
+    }
+  }
+}
