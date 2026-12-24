@@ -97,3 +97,34 @@ fn tool_help_lists_every_option() {
         assert!(help.contains(line), "{line} missing from:\n{help}");
     }
 }
+
+#[test]
+fn a_number_json_cannot_hold_is_not_dropped() {
+    let schema = json!({"type":"object","properties":{"confidence":{"type":"number"}}});
+    for raw in ["nan", "inf", "-infinity", "1e999"] {
+        let v = map_args(&schema, &[format!("confidence={raw}")], None).unwrap();
+        assert_eq!(v, json!({"confidence": raw}));
+    }
+}
+
+#[test]
+fn a_type_error_names_the_option() {
+    use gizza_cli::args::clarify_type_error;
+    let schema = json!({"type":"object","properties":{
+        "text":{"type":"string"},"n":{"type":"integer"},"on":{"type":"boolean"}}});
+    let raw = |m: &str| json!({"error":"invalid_argument","message":m}).to_string().into_bytes();
+    let clear = |args, body: Vec<u8>| {
+        let v: serde_json::Value = serde_json::from_slice(&clarify_type_error(&schema, &args, body)).unwrap();
+        assert_eq!(v["error"], "invalid_argument");
+        v["message"].as_str().unwrap().to_string()
+    };
+    let serde = "invalid x args: invalid type: string, expected u32 at line 1 column 9";
+    assert_eq!(clear(json!({"text":"a","n":"2.5"}), raw(serde)), "`n` must be a whole number, not the text \"2.5\".");
+    assert_eq!(clear(json!({"n":2.5}), raw(serde)), "`n` must be a whole number, not 2.5.");
+    assert_eq!(clear(json!({"on":"yes"}), raw(serde)), "`on` must be true or false, not the text \"yes\".");
+    // The tool's own message, and an error no option explains, stay as they are.
+    assert_eq!(clear(json!({"n":"x"}), raw("n: enter a number")), "n: enter a number");
+    assert_eq!(clear(json!({"n":3}), raw(serde)), serde);
+    // Success and binary bodies are untouched.
+    assert_eq!(clarify_type_error(&schema, &json!({"n":"x"}), b"\x00raw".to_vec()), b"\x00raw");
+}
