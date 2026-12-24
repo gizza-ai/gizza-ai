@@ -125,7 +125,7 @@ pub const CATEGORIES: &[Category] = &[
         slug_words: &[
             "base32", "base58", "base62", "base85", "base64", "bech32", "hex", "binary", "codec",
             "unicode", "charset", "morse", "encoder", "encode", "byte", "lz", "data-uri",
-            "decoder",
+            "decoder", "ieee754",
         ],
     },
     Category {
@@ -156,11 +156,12 @@ pub const CATEGORIES: &[Category] = &[
     Category {
         slug: "math",
         title: "Math & statistics tools",
-        blurb: "Calculators, statistics, unit conversion and number \
+        blurb: "Calculators, science formulas, statistics, unit conversion and number \
                 crunching — instant results, no spreadsheet needed.",
         tags: &[
             "math", "maths", "statistics", "standard deviation", "technical analysis",
-            "trading indicator", "moving average", "z-score",
+            "trading indicator", "moving average", "z-score", "algebra", "boolean algebra",
+            "physics", "chemistry", "electronics", "genetics",
         ],
         slug_words: &[
             "calculator", "stats", "average", "sum", "percentage", "geometry", "matrix", "graph",
@@ -168,6 +169,8 @@ pub const CATEGORIES: &[Category] = &[
             "egfr", "calc", "round", "nearest", "capita", "cumulative", "gpa", "grade", "rent",
             "salary", "amortization", "financial", "fraction", "combinations", "permutations",
             "logit", "vector", "calorie", "heart", "ideal-weight", "growth-percentile",
+            "break-even", "haversine", "one-rep-max", "running-pace", "prime",
+            "significant-figures",
         ],
     },
     Category {
@@ -462,6 +465,10 @@ format        = "text"
             // rescued from the utilities fallback by this taxonomy
             ("accent-stripper", &["text"]),
             ("child-growth-percentile", &["math"]),
+            ("ideal-gas-law", &["math"]),
+            ("ohms-law", &["math"]),
+            ("running-pace", &["math"]),
+            ("ieee754-float-inspector", &["encoding"]),
             ("dna-reverse-complement", &["data"]),
             ("docstring-stub-generator", &["developer"]),
             ("k8s-manifest-scaffold", &["developer"]),
