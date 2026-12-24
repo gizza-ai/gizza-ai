@@ -1,0 +1,105 @@
+{
+  "name": "gizza-ai/retirement-calc",
+  "version": "0.1.0",
+  "interface": "handler@v1",
+  "summary": "Project retirement savings, the income they give and how long the money lasts",
+  "role": "skill",
+  "tool": {
+    "description": "Project retirement savings from current savings, contributions, return and inflation, and the income a withdrawal rate gives. Returns summary, savings_at_retirement, total_contributions, total_growth, income (first year, monthly, whether the money lasts to plan_to_age or the age it runs out), schedule by age, assumptions and notes. With desired_income also goal: savings needed, surplus (negative: missing), contribution_needed per month or year, and earliest_retirement_age. Fields ending in _today are in today's money; all others are amounts of that future year. runs_out_age 84.25 is 84 years and 3 months. The defaults are 6% return, 3% inflation, a 4% withdrawal rate and age 95: tell the user when you rely on them, and read the notes. Assumes the same return every year, contributions at the end and withdrawals at the start of each period, and no taxes, fees, pension or other income. It is an estimate, not advice. For growth of a lump sum without retirement use compound-interest-calculator.",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "annual_return": {
+          "default": "6",
+          "description": "Expected return on the savings per year until retirement, in percent and before inflation (nominal), after fees: \"6\". -50 to 50, default 6. If you only know a return after inflation (real), enter it here, set inflation to 0 and read every result in today's money. Same format as contribution_growth.",
+          "type": "string"
+        },
+        "compounding": {
+          "default": "annually",
+          "description": "How the yearly returns turn into monthly ones. annually (default): 6 means exactly 6% growth over a year, as fund returns are quoted. monthly: 6 means 0.5% a month, which is 6.17% over a year, as textbooks, bank rates and many other calculators use it.",
+          "enum": [
+            "annually",
+            "monthly"
+          ],
+          "type": "string"
+        },
+        "contribution": {
+          "default": "0",
+          "description": "Amount added every month, or every year if contribution_frequency is annually, such as \"500\". Default 0. Include an employer match. An amount, not a percentage of salary. It is paid at the end of each period until retirement_age. Same formats and limits as current_savings.",
+          "type": "string"
+        },
+        "contribution_frequency": {
+          "default": "monthly",
+          "description": "How often contribution is paid: monthly (default) or annually. For a payment every two weeks, multiply it by 26, enter that and use annually.",
+          "enum": [
+            "monthly",
+            "annually"
+          ],
+          "type": "string"
+        },
+        "contribution_growth": {
+          "default": "0",
+          "description": "Percent by which the contribution is raised every year, such as \"2\" to keep up with a salary. 0 to 50, default 0: the contribution stays the same amount for all years. In all percentages the % sign is optional, but a number between 0 and 1 without it is an error, because 0.07 could be 0.07% or 7%: write \"7\", or \"0.5%\" for half a percent. \"6,5\" is read as 6.5, with a note.",
+          "type": "string"
+        },
+        "current_age": {
+          "description": "Your age now in whole years, 0 to 100, such as 35. Not a year of birth.",
+          "maximum": 100,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "current_savings": {
+          "description": "Total saved for retirement so far, such as \"50000\", or 0 if nothing. In all amounts: a currency sign or ISO code is optional (\"$50,000\", \"50.000,00 €\", \"EUR 100\") and must be the same everywhere; \"50k\" is 50000 and \"1.2M\" is 1.2 million, with a note. \"1,500\" is read as 1500, with a note; \"12,5\" as 12.5, with a note. The text \"1.500\" is an error, because it could be 1500 or 1.5: write 1500, or 1.5000; a JSON number 1.125 is fine. No plain spaces inside a number, no sums, no ranges, no \"per month\", nothing negative. At most 12 digits before the decimal point, 6 decimals and 100 characters. Savings of more than 10^13 at retirement are an error.",
+          "type": "string"
+        },
+        "desired_income": {
+          "description": "Optional. Income you want from these savings per year, before tax, in today's money, such as \"40000\". First subtract pensions and state benefits. Adds goal: savings needed, surplus or shortfall, the contribution that reaches it and the earliest age. For a monthly amount, multiply it by 12. An amount, not a percentage of salary. Same formats and limits as current_savings.",
+          "type": "string"
+        },
+        "inflation": {
+          "default": "3",
+          "description": "Expected inflation per year in percent, -10 to 50, default 3. It is used to show results in today's money, to raise withdrawals every year, and to turn desired_income into the prices at retirement. It does not raise contributions; use contribution_growth for that. Same format as contribution_growth.",
+          "type": "string"
+        },
+        "plan_to_age": {
+          "default": 95,
+          "description": "Age the money should last to, in whole years, above retirement_age and at most 120. Default 95. The result says whether the money lasts to this age or when it runs out.",
+          "maximum": 120,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "retirement_age": {
+          "description": "Age at which you stop saving and start taking money out, in whole years, such as 65. At most 100 and not lower than current_age. It is an age, not a number of years to go. If you are already retired, use the same number as current_age.",
+          "maximum": 100,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "retirement_return": {
+          "description": "Optional. Return per year during retirement, in percent before inflation, such as \"5\" for safer investments. -50 to 50. If it is left out, annual_return is used. Same format as contribution_growth.",
+          "type": "string"
+        },
+        "schedule": {
+          "default": "five_years",
+          "description": "Rows with the savings by age: five_years (default), yearly or none. The row at retirement_age is before the first withdrawal.",
+          "enum": [
+            "five_years",
+            "yearly",
+            "none"
+          ],
+          "type": "string"
+        },
+        "withdrawal_rate": {
+          "default": "4",
+          "description": "Percent of the savings taken out in the first year of retirement, 0.1 to 100, default 4 (the \"4% rule\"). A twelfth is taken at the start of each month; after each year the amount rises with inflation, whatever the balance is. Also sets the savings needed for desired_income: income ÷ rate. An amount of money goes into desired_income instead. Same format as contribution_growth.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "current_age",
+        "retirement_age",
+        "current_savings"
+      ],
+      "type": "object"
+    }
+  }
+}
