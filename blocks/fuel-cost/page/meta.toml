@@ -1,0 +1,98 @@
+slug          = "fuel-cost"
+title         = "Fuel Cost Calculator: Trip Cost from Distance, MPG and Price"
+description   = "Work out the fuel a trip takes and what it costs, in mpg, L/100 km or km/L. Add the way back, repeat a commute, split it with others, or enter an EV."
+tags          = ["fuel cost calculator", "gas cost", "petrol cost", "trip cost", "mpg", "l/100km", "fuel consumption", "commute cost", "ev charging cost", "math"]
+h1            = "Fuel Cost Calculator"
+hero_subtitle = "See how much fuel your trip takes and what it costs, in the units you use. Works for electric cars too. Your numbers stay in your browser."
+wasm          = "gizza_ai_fuel_cost_web"
+export        = "run"
+live          = false
+output_label  = "Result"
+format        = "text"
+
+[[input]]
+name        = "distance"
+label       = "Distance, one way"
+placeholder = "300 miles"
+source      = "field"
+
+[[input]]
+name        = "distance_unit"
+label       = "Distance is in"
+source      = "field"
+[input.labels]
+mi = "Miles"
+km = "Kilometres"
+
+[[input]]
+name        = "efficiency"
+label       = "Fuel efficiency or consumption"
+placeholder = "30 mpg (US)"
+source      = "field"
+
+[[input]]
+name        = "efficiency_unit"
+label       = "Efficiency is in"
+source      = "field"
+[input.labels]
+mpg_us           = "mpg (US)"
+mpg_uk           = "mpg (UK)"
+l_per_100km      = "L/100 km"
+km_per_l         = "km/L"
+gal_us_per_100mi = "US gallons per 100 miles"
+kwh_per_100km    = "Electric: kWh/100 km"
+kwh_per_100mi    = "Electric: kWh/100 miles"
+wh_per_km        = "Electric: Wh/km"
+wh_per_mi        = "Electric: Wh/mile"
+km_per_kwh       = "Electric: km/kWh"
+mi_per_kwh       = "Electric: miles/kWh"
+mpge             = "Electric: MPGe"
+
+[[input]]
+name        = "price"
+label       = "Fuel or electricity price"
+placeholder = "$3.50"
+source      = "field"
+
+[[input]]
+name        = "price_unit"
+label       = "Price is per"
+source      = "field"
+[input.labels]
+us_gallon = "US gallon"
+uk_gallon = "UK gallon"
+litre     = "Litre"
+kwh       = "kWh (electric)"
+
+[[input]]
+name        = "round_trip"
+label       = "Round trip (doubles the distance)"
+source      = "field"
+
+[[input]]
+name        = "trips"
+label       = "Number of trips"
+placeholder = "1"
+source      = "field"
+
+[[input]]
+name        = "people"
+label       = "People sharing the cost"
+placeholder = "1"
+source      = "field"
+
+[[example]]
+label  = "300 miles and back, 4 people"
+params = { distance = "300", distance_unit = "mi", efficiency = "30", efficiency_unit = "mpg_us", price = "$3.50", price_unit = "us_gallon", round_trip = "true", trips = "1", people = "4" }
+
+[[example]]
+label  = "480 km in litres"
+params = { distance = "480", distance_unit = "km", efficiency = "7.5", efficiency_unit = "l_per_100km", price = "€1.65", price_unit = "litre", round_trip = "false", trips = "1", people = "1" }
+
+[[example]]
+label  = "UK commute for a month"
+params = { distance = "12", distance_unit = "mi", efficiency = "45", efficiency_unit = "mpg_uk", price = "145.9p", price_unit = "litre", round_trip = "true", trips = "22", people = "1" }
+
+[[example]]
+label  = "Electric car"
+params = { distance = "200", distance_unit = "km", efficiency = "18", efficiency_unit = "kwh_per_100km", price = "€0.30", price_unit = "kwh", round_trip = "false", trips = "1", people = "1" }
