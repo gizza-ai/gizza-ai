@@ -314,6 +314,7 @@ name = "gizza-ai-csv-json-convert-core"
 version = "0.1.0"
 dependencies = [
  "csv",
+ "serde",
  "serde_json",
 ]
 
