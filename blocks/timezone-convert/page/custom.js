@@ -108,12 +108,14 @@ export function renderResult(value, ctx) {
   table.appendChild(thead);
 
   const tbody = document.createElement("tbody");
+  const inputHour = parseInt(data.from.split("T")[1].split(":")[0], 10);
+  // An hour the clocks repeat has two rows; the tool uses the first.
+  const inputSlot = data.meeting_planner.find((slot) => slot.from_hour === inputHour);
   data.meeting_planner.forEach((slot) => {
     const row = document.createElement("tr");
     row.className = "tz-planner-row";
 
-    const inputHour = parseInt(data.from.split("T")[1].split(":")[0], 10);
-    if (slot.from_hour === inputHour) {
+    if (slot === inputSlot) {
       row.classList.add("selected");
     }
 

@@ -136,3 +136,20 @@ test('timezone-convert page has smart defaults on load', async ({ page }) => {
   // The legacy custom reset is replaced by the generic #tool-reset chrome
   await expect(page.locator('#tool-reset')).toBeVisible();
 });
+
+// Expected values: IANA tzdata 2026f via zdump. British Columbia stays on -07.
+test('timezone-convert uses the 2026 rules for Vancouver', async ({ page }) => {
+  await page.goto('/tools/timezone-convert/?datetime=2026-12-24T09:00&from=America/Vancouver&to=UTC');
+  const out = page.locator('#tool-output');
+  await expect(out.locator('.tz-card-time')).toContainText('16:00:00', { timeout: 15000 });
+});
+
+// 01:30 occurs twice; the first (05:30 UTC) is used, and only its row is marked.
+test('timezone-convert shows the repeated hour twice in the planner', async ({ page }) => {
+  await page.goto('/tools/timezone-convert/?datetime=2024-11-03T01:30&from=America/New_York&to=UTC');
+  const out = page.locator('#tool-output');
+  await expect(out.locator('.tz-card-time')).toContainText('05:30:00', { timeout: 15000 });
+  await expect(out.locator('.tz-planner-row')).toHaveCount(25);
+  await expect(out.locator('.tz-planner-row.selected')).toHaveCount(1);
+  await expect(out.locator('.tz-planner-row.selected td').nth(1)).toContainText('05:00');
+});

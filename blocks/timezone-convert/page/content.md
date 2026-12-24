@@ -1,7 +1,7 @@
 ## Features
 - **Smart Conversions**: Convert a date and time from a source timezone to multiple target zones instantly.
 - **Visual Clocks**: Displays cards for each target showing times, dates, current offsets, and DST status.
-- **Meeting Planner**: Automatically generates a 24-hour synchronized grid classifying times as *Business* (9 AM - 5 PM), *Leisure* (6 AM - 9 AM, 5 PM - 10 PM), or *Rest* (10 PM - 6 AM).
+- **Meeting Planner**: Automatically generates an hour-by-hour grid of the source day classifying times as *Business* (9 AM - 5 PM), *Leisure* (6 AM - 9 AM, 5 PM - 10 PM), or *Rest* (10 PM - 6 AM).
 - **Interactive Tags**: Search and select target zones via autocomplete datalists and manage them as dismissible pills.
 - **Offline & Private**: The tool runs entirely in your browser using local WebAssembly. No data is sent to a server.
 
@@ -31,7 +31,7 @@ Select canonical IANA timezone names (e.g. `Area/Location`). The autocomplete fi
 <details>
 <summary>How does it handle Daylight Saving Time (DST)?</summary>
 
-The tool bundles the complete IANA database, meaning historical, current, and future DST transitions are resolved accurately based on the date specified.
+The tool bundles the IANA time zone database, release 2026f (October 2026), and applies the rules in force on the date you enter, past or future. Governments do change these rules, sometimes at short notice, so a change announced after that release is missing until the tool is updated.
 
 </details>
 
@@ -39,6 +39,20 @@ The tool bundles the complete IANA database, meaning historical, current, and fu
 <summary>What happens on spring-forward gap times?</summary>
 
 If a selected wall-clock time does not exist in the source zone due to a DST forward transition, the tool warns you that the time is non-existent instead of silently guessing a wrong value.
+
+</details>
+
+<details>
+<summary>What if a time occurs twice when the clocks go back?</summary>
+
+The first, earlier occurrence is used. For example, 01:30 on 3 November 2024 in New York is read as 01:30 EDT (05:30 UTC), not 01:30 EST (06:30 UTC). To get the second one, convert from `UTC` instead.
+
+</details>
+
+<details>
+<summary>Why does the planner show 23 or 25 rows on some days?</summary>
+
+It lists the hours that the source clock really shows on that date. When the clocks go forward an hour is missing, and when they go back an hour appears twice. All other days have 24 rows.
 
 </details>
 
