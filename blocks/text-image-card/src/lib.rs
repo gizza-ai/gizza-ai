@@ -61,7 +61,7 @@ fn descriptor() -> ToolDescriptor {
         .param(
             Param::string("text")
                 .required()
-                .describe("The quote or short text to render onto the card (use \\n for hard line breaks; it word-wraps automatically)."),
+                .describe("The quote or short text to render onto the card (use \\n for hard line breaks; it word-wraps automatically). At most 10,000 characters."),
         )
         .param(
             Param::string("author")
@@ -171,7 +171,7 @@ mod tests {
             r##"{
                 "type": "object",
                 "properties": {
-                    "text":             { "type": "string", "description": "The quote or short text to render onto the card (use \\n for hard line breaks; it word-wraps automatically)." },
+                    "text":             { "type": "string", "description": "The quote or short text to render onto the card (use \\n for hard line breaks; it word-wraps automatically). At most 10,000 characters." },
                     "author":           { "type": "string", "description": "Optional attribution shown as a smaller byline under the text (e.g. a person's name)." },
                     "theme":            { "type": "string", "enum": ["dark", "light", "sunset", "ocean", "forest", "grape"], "default": "dark", "description": "Colour theme (background gradient + text colour): dark, light, sunset, ocean, forest, or grape." },
                     "width":            { "type": "integer", "default": 1080, "minimum": 200, "maximum": 4000, "description": "Card width in pixels (200-4000; default 1080)." },
