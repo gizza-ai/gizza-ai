@@ -64,6 +64,8 @@ Only plain numbers are converted. These stay text:
 
 - leading zeros or a leading `+` (`007`, `+1`), so codes and phone numbers survive
 - whole numbers too long for a 64-bit integer (about 19 digits), usually IDs
+- a whole number with a bare exponent (`1E5`, `12e3`), because product codes look
+  like that. `1.5e3` and `1E+05` are numbers.
 - numbers with a space, thousands separator, currency or percent sign (` 2`,
   `1,000`, `$5`, `5%`). A space after the comma belongs to the cell, and to the
   header name too: `a, b` gives the key `" b"`.

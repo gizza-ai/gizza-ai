@@ -69,6 +69,8 @@ pub fn convert(
     flatten: bool,
     max_output: usize,
 ) -> Result<String, String> {
+    // Before direction detection: a BOM would hide the `[` or `{` of JSON.
+    let data = data.strip_prefix('\u{feff}').unwrap_or(data);
     if data.trim().is_empty() {
         return Err("input is empty".into());
     }
@@ -346,8 +348,10 @@ fn infer_scalar(s: &str) -> Value {
 /// Read a plain decimal: optional `-`, digits with an optional point (`5.00`,
 /// `.5`, `5.`) and an optional exponent. Decided by how the text is written, not
 /// by whether it is the shortest spelling, so a column of prices gets one type.
-/// None for leading zeros, integers too long to hold exactly (usually IDs) and
-/// values outside the range of a 64-bit float.
+/// None for leading zeros, integers too long for 64 bits (usually IDs), values
+/// outside the range of a 64-bit float, and a whole number followed by a bare
+/// exponent (`1E5`, `12e3`): that is how product codes look, while software that
+/// exports numbers writes a point or a sign (`1.5e3`, `1E+05`).
 fn infer_decimal(s: &str) -> Option<Number> {
     let digits = |t: &str| t.bytes().all(|b| b.is_ascii_digit());
     let unsigned = s.strip_prefix('-').unwrap_or(s);
@@ -364,10 +368,16 @@ fn infer_decimal(s: &str) -> Option<Number> {
     }
     if !exponent.is_empty() {
         let e = &exponent[1..];
-        let e = e.strip_prefix(['+', '-']).unwrap_or(e);
-        if e.is_empty() || !digits(e) {
+        let unsigned_e = e.strip_prefix(['+', '-']).unwrap_or(e);
+        if unsigned_e.is_empty() || !digits(unsigned_e) {
             return None;
         }
+        if unsigned_e == e && !mantissa.contains('.') {
+            return None;
+        }
+    } else if !mantissa.contains('.') && int.len() > 18 {
+        // The caller has already taken every integer that fits in 64 bits.
+        return None;
     }
 
     if is_shortest(s) {
@@ -381,9 +391,6 @@ fn infer_decimal(s: &str) -> Option<Number> {
     let shortest = Number::from_f64(f)?;
     if same_decimal(s, shortest.as_str()) {
         return Some(shortest);
-    }
-    if mantissa == unsigned && !mantissa.contains('.') {
-        return None;
     }
     // More digits than a 64-bit float holds: keep them all, as valid JSON.
     let sign = if s.starts_with('-') { "-" } else { "" };
@@ -753,6 +760,11 @@ mod tests {
 
     #[test]
     fn auto_detects_json_input() {
+        for bom in ["", "\u{feff}"] {
+            let data = format!(r#"{bom}[{{"x":"1"}}]"#);
+            let out = convert(&data, Direction::Auto, ",", true, false, false).unwrap();
+            assert_eq!(out, "x\n1\n");
+        }
         let out = convert(r#"[{"x":"1"}]"#, Direction::Auto, ",", true, false, false).unwrap();
         assert_eq!(out, "x\n1\n");
     }
@@ -826,7 +838,8 @@ mod tests {
             (".5", "0.5"),
             ("-.5", "-0.5"),
             ("5.", "5.0"),
-            ("1e5", "100000.0"),
+            ("1E+05", "100000.0"),
+            ("1e-7", "1e-7"),
             ("1.50E+03", "1500.0"),
             ("-0", "-0.0"),
             ("100.0", "100.0"),
@@ -852,6 +865,10 @@ mod tests {
             "+1.50",
             "1_000",
             "1.2.3",
+            "1e5",
+            "1E5",
+            "12e3",
+            "-5e3",
             "1e",
             "1e+",
             "e5",
@@ -879,16 +896,20 @@ mod tests {
     fn number_digits_are_never_lost() {
         // Too long for a 64-bit integer: an ID more often than a quantity.
         assert_eq!(cell("12345678901234567890"), r#""12345678901234567890""#);
+        // The same when a float could hold the value exactly.
+        for text in ["10000000000000000000", "20000000000000000000000"] {
+            assert_eq!(cell(text), format!("\"{text}\""));
+        }
         // Decimals keep their type and all their digits.
         assert_eq!(cell("3.14159265358979323846"), "3.14159265358979323846");
         assert_eq!(cell("-.12345678901234567890"), "-0.12345678901234567890");
         // Outside binary64 (max 1.797...e308, min 4.94e-324; IEEE 754).
-        assert_eq!(cell("1e400"), r#""1e400""#);
+        assert_eq!(cell("1e+400"), r#""1e+400""#);
         assert_eq!(cell("1e-400"), r#""1e-400""#);
-        assert_eq!(cell("0e99999999999999999999"), "0.0");
+        assert_eq!(cell("0e+99999999999999999999"), "0.0");
         assert_eq!(
-            cell("1e99999999999999999999"),
-            r#""1e99999999999999999999""#
+            cell("1.0e99999999999999999999"),
+            r#""1.0e99999999999999999999""#
         );
     }
 
