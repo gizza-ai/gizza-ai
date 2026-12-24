@@ -85,6 +85,24 @@ jobs:
               exit 1
             fi
 
+            # About 400 older blocks still track web/pkg, and the site deploy
+            # reuses a tracked bundle instead of building it. A source change
+            # must drop the bundle, or it never reaches the tool's page.
+            stale_pkg="$(
+              comm -12 \
+                <(printf '%s\n' "${changed_paths[@]}" \
+                  | sed -nE 's#^blocks/([^/]*)/(core|web)/src/.*#\1#p' | sort -u) \
+                <(git ls-files 'blocks/*/web/pkg/*' | cut -d/ -f2 | sort -u)
+            )"
+            if [ -n "$stale_pkg" ]; then
+              echo "::error::Source changed, but the old page build is still in git. The site would keep serving it."
+              echo "Run this and commit the result:"
+              for block in $stale_pkg; do
+                echo "  git rm -r --cached blocks/$block/web/pkg"
+              done
+              exit 1
+            fi
+
             # Only rebuild/re-test a block's wasm when a file that affects the
             # compiled output or its cargo tests changed. Doc/metadata edits —
             # page/ (rendered by tools/generator) and manifest.json (consumed by
