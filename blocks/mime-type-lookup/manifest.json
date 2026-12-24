@@ -1,0 +1,23 @@
+{
+  "name": "gizza-ai/mime-type-lookup",
+  "version": "0.1.0",
+  "interface": "handler@v1",
+  "summary": "Look up the MIME content type of a file extension, or the extensions of a content type",
+  "role": "skill",
+  "tool": {
+    "description": "Look up the MIME content type (media type) for a file extension or file name, or the usual file extensions for a content type, from a built-in table of about 1,900 extensions and 3,100 types (IANA registry of 2026-12-23, mime-db, Debian). Returns a list with one item per entry: input, content_type, extension (the usual one; missing if there is none), format, iana (registered, obsolete or unregistered), and where they apply extensions, preferred_type (use this instead of the type asked for), other_types for the same extension (same_format true: another name; false: another format or use), matching_types, notes and error. Read the notes: .ts, .key, .stl and others have two meanings, and the note says which one content_type is. It goes by the name only and does not look into files, so do not use it to decide whether a file is safe.",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "query": {
+          "description": "A file extension (\"jpg\" or \".jpg\"), a file name, path or URL (\"report.final.pdf\"; only the last extension counts, nothing is opened or fetched), or a content type (\"image/jpeg\", also with parameters: they are ignored). \"image/*\" lists every type of a group that has an extension; groups with more than 200 (application/*) are not listed. Upper and lower case are the same. Several at once: one per line, or separated by commas; at most 100 entries and 10000 characters in total. Put a file name that contains a comma, semicolon or spaces in double quotes, or it may be read as a list (a note says so). An unknown entry gets an error with suggestions; the others are still answered. If no entry is found, the whole call fails with the errors of the first five.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "query"
+      ],
+      "type": "object"
+    }
+  }
+}

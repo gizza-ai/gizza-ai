@@ -1,0 +1,1924 @@
+0fs	application/vnd.erofs	
+123	application/vnd.lotus-1-2-3	
+1clr	application/clr	
+1km	application/vnd.1000minds.decision-model+xml	
+210	model/step application/p21	
+3dm	text/vnd.in3d.3dml	
+3dml	text/vnd.in3d.3dml	
+3ds	image/x-3ds	
+3g2	video/3gpp2	
+3gp	video/3gpp	For a 3GP file with only sound use audio/3gpp.
+3gpp	video/3gpp audio/3gpp	
+3mf	model/3mf application/vnd.ms-3mfdocument	
+3tz	application/vnd.maxar.archive.3tz+zip	
+726	audio/32kadpcm	
+7z	application/x-7z-compressed	
+a	application/x-archive text/vnd.a	.a is a static library made by ar.
+a2l	application/a2l	
+aa3	audio/atrac3	
+aab	application/octet-stream application/x-authorware-bin	An Android App Bundle has no registered type, so application/octet-stream is the usual choice. application/x-authorware-bin is for old Authorware files.
+aac	audio/aac audio/x-aac	
+aal	audio/atrac-advanced-lossless	
+aam	application/x-authorware-map	
+aas	application/x-authorware-seg	
+aax	audio/vnd.audible.aax	
+abc	text/vnd.abc	
+abw	application/x-abiword	
+ac	application/pkix-attr-cert application/vnd.nokia.n-gage.ac+xml	
+ac2	application/vnd.banana-accounting	
+ac3	audio/ac3	
+acc	application/vnd.americandynamics.acc	
+ace	application/x-ace-compressed	
+acn	audio/asc	
+acu	application/vnd.acucobol	
+acutc	application/vnd.acucorp	
+adp	audio/adpcm	
+adts	audio/aac	
+aep	application/vnd.audiograph	
+afm	application/x-font-type1	
+afp	application/vnd.afpc.modca application/vnd.ibm.modcap	
+age	application/vnd.age	
+ahead	application/vnd.ahead.space	
+ai	application/postscript	
+aif	audio/x-aiff	
+aifc	audio/x-aiff	
+aiff	audio/x-aiff	
+aion	application/vnd.veritone.aion+json	
+air	application/vnd.adobe.air-application-installer-package+zip	
+ait	application/vnd.dvb.ait	
+alc	chemical/x-alchemy	
+ami	application/vnd.amiga.ami	
+aml	application/automationml-aml+xml application/aml	
+amlx	application/automationml-amlx+zip	
+amr	audio/amr	
+anx	application/annodex	
+ape	audio/x-ape	
+apex	application/vnd.apexlang	
+apexlang	application/vnd.apexlang	
+apk	application/vnd.android.package-archive	This type is for Android apps. Alpine Linux packages also use .apk and have no registered type.
+apkg	application/vnd.anki	
+apng	image/apng	
+appcache	text/cache-manifest	
+appimage	application/vnd.appimage	
+appinstaller	application/appinstaller	
+application	application/x-ms-application	
+appx	application/appx	
+appxbundle	application/appxbundle	
+apr	application/vnd.lotus-approach	
+apxml	application/auth-policy+xml	
+arc	application/x-freearc	
+arj	application/x-arj	
+arrow	application/vnd.apache.arrow.file	
+arrows	application/vnd.apache.arrow.stream	
+art	message/rfc822	
+artisan	application/vnd.artisan+json	
+arw	image/x-sony-arw	
+asc	application/pgp-signature application/pgp-keys	.asc is an OpenPGP signature or key, or plain text (AsciiDoc).
+ascii	text/vnd.ascii-art	
+asf	application/vnd.ms-asf video/x-ms-asf	
+asice	application/vnd.etsi.asic-e+zip	
+asics	application/vnd.etsi.asic-s+zip	
+asm	text/x-asm	
+asn	chemical/x-ncbi-asn1 chemical/x-ncbi-asn1-spec	
+aso	application/vnd.accpac.simply.aso chemical/x-ncbi-asn1-binary	
+ass	text/x-ssa	
+asx	video/x-ms-asf	
+at3	audio/atrac3	
+atc	application/vnd.acucorp	
+atf	application/atf	
+atfx	application/atfx	
+atom	application/atom+xml	
+atomcat	application/atomcat+xml	
+atomdeleted	application/atomdeleted+xml	
+atomsrv	application/atomserv+xml	
+atomsvc	application/atomsvc+xml	
+atx	application/vnd.antix.game-component audio/atrac-x	
+atxml	application/atxml	
+au	audio/basic	
+auc	application/tamp-apex-update-confirm	
+avci	image/avci	
+avcs	image/avcs	
+avi	video/x-msvideo video/vnd.avi	
+avif	image/avif	
+avifs	image/avif	
+aw	application/applixware	
+awb	audio/amr-wb	
+awk	application/x-awk	
+axa	audio/annodex	
+axv	video/annodex	
+axx	application/vnd.xecrets-encrypted	
+azf	application/vnd.airzip.filesecure.azf	
+azs	application/vnd.airzip.filesecure.azs	
+azv	image/vnd.airzip.accelerator.azv	
+azw	application/vnd.amazon.ebook	
+azw3	application/vnd.amazon.mobi8-ebook	
+b	chemical/x-molconn-z	
+b16	image/vnd.pco.b16	
+bak	application/x-trash	
+bar	application/vnd.qualcomm.brew-app-res	
+bary	model/vnd.bary	
+bash	application/x-sh application/x-shellscript	
+bat	application/x-msdownload application/x-bat	
+bcpio	application/x-bcpio	
+bdf	application/x-font-bdf	
+bdm	application/vnd.syncml.dm+wbxml	
+bdo	application/vnd.nato.bindingdataobject+xml	
+bdob	application/vnd.nato.bindingdataobject+cbor	
+bdoc	application/bdoc application/x-bdoc	
+bdoj	application/vnd.nato.bindingdataobject+json	
+bed	application/vnd.realvnc.bed	
+bh2	application/vnd.fujitsu.oasysprs	
+bib	text/x-bibtex	
+bik	video/vnd.radgamettools.bink	
+bin	application/octet-stream	
+bk2	video/vnd.radgamettools.bink	
+bkm	application/vnd.nervana	
+blb	application/x-blorb	
+blend	application/x-blender	
+blorb	application/x-blorb	
+bmed	multipart/vnd.bint.med-plus	
+bmi	application/vnd.bmi	
+bmml	application/vnd.balsamiq.bmml+xml	
+bmp	image/bmp image/x-ms-bmp	
+bmpr	application/vnd.balsamiq.bmpr	
+boo	text/x-boo	
+book	application/vnd.framemaker application/x-maker	
+box	application/vnd.previewsystems.box	
+boz	application/x-bzip2	
+bpd	application/vnd.hbci	
+bpk	application/octet-stream	
+br	application/x-brotli	
+brf	text/plain	
+brush	application/vnd.procreate.brush	
+brushset	application/vnd.procrate.brushset	
+bsd	chemical/x-crossfire	
+bsp	model/vnd.valve.source.compiled-map	
+btf	image/prs.btif	
+btif	image/prs.btif	
+buffer	application/octet-stream	
+bz	application/x-bzip	
+bz2	application/x-bzip2	
+bz3	application/vnd.bzip3	
+c	text/x-c text/x-csrc	
+c++	text/x-c++src	
+c11amc	application/vnd.cluetrust.cartomobile-config	
+c11amz	application/vnd.cluetrust.cartomobile-config-pkg	
+c2pa	application/c2pa	
+c3d	chemical/x-chem3d	
+c3ex	application/cccex	
+c4d	application/vnd.clonk.c4group	
+c4f	application/vnd.clonk.c4group	
+c4g	application/vnd.clonk.c4group	
+c4p	application/vnd.clonk.c4group	
+c4u	application/vnd.clonk.c4group	
+c9r	application/vnd.cryptomator.encrypted	
+c9s	application/vnd.cryptomator.encrypted	
+cab	application/vnd.ms-cab-compressed	
+cac	chemical/x-cache	
+cache	chemical/x-cache	
+caf	audio/x-caf	
+cap	application/vnd.tcpdump.pcap	
+car	application/vnd.ipld.car application/vnd.curl.car	
+carjson	application/vnd.eu.kasparian.car+json	
+cascii	chemical/x-cactvs-binary	
+cat	application/vnd.ms-pki.seccat	
+cb7	application/x-cbr application/x-cb7	
+cba	application/x-cbr	
+cbin	chemical/x-cactvs-binary	
+cbor	application/cbor	
+cbr	application/vnd.comicbook-rar application/x-cbr	
+cbt	application/x-cbr application/x-cbt	
+cbz	application/vnd.comicbook+zip application/x-cbr	
+cc	text/x-c text/x-c++src	
+ccc	text/vnd.net2phone.commcenter.command	
+ccmp	application/ccmp+xml	
+cco	application/x-cocoa	
+cct	application/x-director	
+ccxml	application/ccxml+xml	
+cda	application/x-cdf	
+cdbcmsg	application/vnd.contact.cmsg	
+cdf	application/x-netcdf application/x-cdf	
+cdfx	application/cdfx+xml	
+cdkey	application/vnd.mediastation.cdkey	
+cdmia	application/cdmi-capability	
+cdmic	application/cdmi-container	
+cdmid	application/cdmi-domain	
+cdmio	application/cdmi-object	
+cdmiq	application/cdmi-queue	
+cdr	image/x-coreldraw	
+cdt	image/x-coreldrawtemplate	
+cdx	chemical/x-cdx	
+cdxml	application/vnd.chemdraw+xml	
+cdy	application/vnd.cinderella	
+cea	application/cea	
+cef	chemical/x-cxf	
+cellml	application/cellml+xml	
+cer	application/pkix-cert	
+cfg	text/plain	
+cfs	application/x-cfs-compressed	
+cgm	image/cgm	
+chat	application/x-chat	
+chm	application/vnd.ms-htmlhelp chemical/x-chemdraw	
+chrt	application/vnd.kde.kchart	
+cif	chemical/x-cif application/vnd.multiad.creator.cif	.cif is a crystallography file here; application/vnd.multiad.creator.cif is for Multi-Ad Creator.
+cii	application/vnd.anser-web-certificate-issue-initiation	
+cil	application/vnd.ms-artgalry	
+cjs	application/node text/javascript	application/node is the registered type for a CommonJS module, which only Node.js runs.
+cl	application/simple-filter+xml	
+cla	application/vnd.claymore	
+class	application/java-vm	
+cld	model/vnd.cld	
+clip	image/vnd.clip	
+clj	text/x-clojure	
+clkk	application/vnd.crick.clicker.keyboard	
+clkp	application/vnd.crick.clicker.palette	
+clkt	application/vnd.crick.clicker.template	
+clkw	application/vnd.crick.clicker.wordbank	
+clkx	application/vnd.crick.clicker	
+clp	application/x-msclip	
+cls	text/x-tex	
+clue	application/clue_info+xml	
+cmc	application/vnd.cosmocaller	
+cmd	application/x-bat	
+cmdf	chemical/x-cmdf	
+cml	chemical/x-cml application/cellml+xml	
+cmp	application/vnd.yellowriver-custom-menu	
+cmsc	application/cms	
+cmx	image/x-cmx	
+cnd	text/jcr-cnd	
+cod	application/vnd.rim.cod	
+coffee	application/vnd.coffeescript text/coffeescript	
+com	application/x-msdownload application/x-msdos-program	This is for a DOS program. If you meant a website, a domain name has no content type.
+conf	text/plain	
+copyright	text/vnd.debian.copyright	
+coswid	application/swid+cbor	
+cpa	chemical/x-compass	
+cpio	application/x-cpio	
+cpj	application/vnd.xarin.cpj	
+cpkg	application/vnd.xmpie.cpkg	
+cpl	application/cpl+xml	
+cpp	text/x-c text/x-c++src	
+cpt	application/mac-compactpro image/x-corelphotopaint	
+cql	text/cql	
+cr2	image/x-canon-cr2	
+cr3	image/x-canon-cr3	
+crd	application/x-mscardfile	
+crl	application/pkix-crl	
+crt	application/x-x509-ca-cert	
+crtr	application/vnd.multiad.creator	
+crw	image/x-canon-crw	
+crx	application/x-chrome-extension	
+cryptomator	application/vnd.cryptomator.vault	
+cryptonote	application/vnd.rig.cryptonote	
+cs	text/x-csharp	
+csd	audio/csound	
+csf	chemical/x-cache-csf	
+csh	application/x-csh text/x-csh	
+csl	application/vnd.citationstyles.style+xml	
+csm	chemical/x-csml	
+csml	chemical/x-csml	
+csp	application/vnd.commonspace	
+csrattrs	application/csrattrs	
+css	text/css	
+cst	application/x-director application/vnd.commonspace	
+csv	text/csv	
+csvs	text/csv-schema	
+ctab	chemical/x-cactvs-binary	
+cts	text/typescript	TypeScript has no registered type: text/typescript is common.
+ctx	chemical/x-ctx	
+cu	application/cu-seeme	
+cub	chemical/x-gaussian-cube	
+cuc	application/tamp-community-update-confirm	
+cue	application/x-cue	
+cur	image/vnd.microsoft.icon	
+curl	text/vnd.curl	
+cw	application/prs.cww	
+cwl	application/cwl	
+cww	application/prs.cww	
+cxf	chemical/x-cxf	
+cxt	application/x-director	
+cxx	text/x-c text/x-c++src	
+d	text/x-dsrc	
+dae	model/vnd.collada+xml	
+daf	application/vnd.mobius.daf	
+dart	application/vnd.dart	
+dat	application/octet-stream	.dat is used for many kinds of data, so only the generic binary type fits.
+dataless	application/vnd.fdsn.seed	
+davmount	application/davmount+xml	
+db	application/octet-stream	.db is used for many database formats. For an SQLite database use application/vnd.sqlite3.
+dbf	application/vnd.dbf	
+dbk	application/docbook+xml	
+dcd	application/dcd	
+dcm	application/dicom	
+dcmp	application/vnd.dcmp+xml	
+dcr	application/x-director	
+dcurl	text/vnd.curl.dcurl	
+dd2	application/vnd.oma.dd2+xml	
+ddd	application/vnd.fujixerox.ddd	
+ddeb	application/vnd.debian.binary-package	
+ddf	application/vnd.syncml.dmddf+xml	
+dds	image/vnd.ms-dds	
+deb	application/vnd.debian.binary-package application/x-debian-package application/octet-stream	
+def	text/plain	
+deploy	application/octet-stream	
+der	application/x-x509-ca-cert	
+desktop	application/x-desktop	
+dfac	application/vnd.dreamfactory	
+dgc	application/x-dgc-compressed	
+dib	image/bmp	
+dic	text/x-c	
+dif	video/dv	
+diff	text/x-diff text/x-patch	
+dii	application/dii	
+dim	application/vnd.fastcopy-disk-image	
+dir	application/x-director	
+dis	application/vnd.mobius.dis	
+disposition-notification	message/disposition-notification	
+dist	application/vnd.apple.installer+xml application/octet-stream	
+distz	application/vnd.apple.installer+xml application/octet-stream	
+dit	application/dit	
+dive	application/vnd.patentdive	
+djv	image/vnd.djvu	
+djvu	image/vnd.djvu	
+dl	application/vnd.datalog	
+dll	application/vnd.microsoft.portable-executable application/x-msdownload application/octet-stream	application/vnd.microsoft.portable-executable is registered. Many servers send application/x-msdownload or application/octet-stream.
+dls	audio/dls	
+dmg	application/x-apple-diskimage application/octet-stream	
+dmp	application/vnd.tcpdump.pcap	
+dms	application/octet-stream	
+dna	application/vnd.dna	
+dng	image/x-adobe-dng	
+doc	application/msword	
+docjson	application/vnd.document+json	
+docm	application/vnd.ms-word.document.macroenabled.12	
+docx	application/vnd.openxmlformats-officedocument.wordprocessingml.document	
+dor	model/vnd.gdl	
+dot	application/msword text/vnd.graphviz	.dot is a Word 97-2003 template or a Graphviz graph (text/vnd.graphviz).
+dotm	application/vnd.ms-word.template.macroenabled.12	
+dotx	application/vnd.openxmlformats-officedocument.wordprocessingml.template	
+dp	application/vnd.osgi.dp	
+dpg	application/vnd.dpgraph	
+dpgraph	application/vnd.dpgraph	
+dpkg	application/vnd.xmpie.dpkg	
+dpx	image/dpx	
+dra	audio/vnd.dra	
+drle	image/dicom-rle	
+drm	application/vnd.procreate.dream	
+dsc	text/prs.lines.tag	
+dsf	audio/x-dsf	
+dsm	application/vnd.desmume.movie	
+dspx	application/vnd.openvpi.dspx+json	
+dssc	application/dssc+der	
+dtb	application/x-dtbook+xml	
+dtd	application/xml-dtd	
+dts	audio/vnd.dts	
+dtshd	audio/vnd.dts.hd	
+dump	application/octet-stream	
+dv	video/dv	
+dvb	video/vnd.dvb.file	
+dvc	application/dvcs	
+dvi	application/x-dvi	
+dwd	application/atsc-dwd+xml	
+dwf	model/vnd.dwf	
+dwg	image/vnd.dwg	
+dx	chemical/x-jcamp-dx	
+dxf	image/vnd.dxf	
+dxp	application/vnd.spotfire.dxp	
+dxr	application/x-director	
+dylib	application/octet-stream	A macOS library has no registered type, so application/octet-stream is the usual choice.
+dzr	application/vnd.dzr	
+ear	application/java-archive	
+ebuild	application/vnd.gentoo.ebuild	
+ecelp4800	audio/vnd.nuera.ecelp4800	
+ecelp7470	audio/vnd.nuera.ecelp7470	
+ecelp9600	audio/vnd.nuera.ecelp9600	
+ecig	application/vnd.evolv.ecig.settings	
+ecigprofile	application/vnd.evolv.ecig.profile	
+ecigtheme	application/vnd.evolv.ecig.theme	
+eclass	application/vnd.gentoo.eclass	
+ecma	application/ecmascript	
+edm	application/vnd.novadigm.edm	
+edx	application/vnd.novadigm.edx	
+efi	application/efi	
+efif	application/vnd.picsel	
+ei6	application/vnd.pg.osasli	
+elc	application/octet-stream	
+eln	application/vnd.eln+zip	
+emb	chemical/x-embl-dl-nucleotide	
+embl	chemical/x-embl-dl-nucleotide	
+emf	image/emf application/x-msmetafile	
+eml	message/rfc822	
+emm	application/vnd.ibm.electronic-media	
+emma	application/emma+xml	
+emotionml	application/emotionml+xml	
+emz	application/x-msmetafile	
+ent	application/xml-external-parsed-entity	
+entity	application/vnd.nervana	
+enw	audio/evrcnw	
+eol	audio/vnd.digital-winds	
+eot	application/vnd.ms-fontobject	
+ep	application/vnd.bluetooth.ep.oob	
+eps	application/postscript image/x-eps	
+eps2	application/postscript	
+eps3	application/postscript	
+epsf	application/postscript	
+epsi	application/postscript	
+epub	application/epub+zip	
+erf	image/x-epson-erf	
+erl	text/x-erlang	
+erofs	application/vnd.erofs	
+es	text/javascript	
+es3	application/vnd.eszigno3+xml	
+esa	application/vnd.osgi.subsystem	
+esf	application/vnd.epson.esf	
+espass	application/vnd.espass-espass+zip	
+et3	application/vnd.eszigno3+xml	
+etx	text/x-setext	
+eva	application/x-eva	
+evb	audio/evrcb	
+evc	audio/evrc	
+evw	audio/evrcwb	
+evy	application/x-envoy	
+ex	text/x-elixir	
+exe	application/vnd.microsoft.portable-executable application/x-msdos-program application/x-msdownload application/octet-stream	application/vnd.microsoft.portable-executable is registered. Many servers send application/x-msdownload or application/octet-stream.
+exi	application/exi	
+exp	application/express	
+exr	image/aces	
+exs	text/x-elixir	
+ext	application/vnd.novadigm.ext	
+ez	application/andrew-inset	
+ez2	application/vnd.ezpix-album	
+ez3	application/vnd.ezpix-package	
+f	text/x-fortran	
+f4a	audio/mp4	
+f4v	video/x-f4v	
+f77	text/x-fortran	
+f90	text/x-fortran	
+fb	application/x-maker	
+fb2	application/x-fictionbook+xml	
+fbdoc	application/x-maker	
+fbs	image/vnd.fastbidsheet	
+fbx	application/vnd.autodesk.fbx	
+fcdt	application/vnd.adobe.formscentral.fcdt	
+fch	chemical/x-gaussian-checkpoint	
+fchk	chemical/x-gaussian-checkpoint	
+fcs	application/vnd.isac.fcs	
+fdf	application/fdf application/vnd.fdf	
+fdt	application/fdt+xml	
+fe_launch	application/vnd.denovo.fcselayout-link	
+fg5	application/vnd.fujitsu.oasysgp	
+fgd	application/x-director	
+fh	image/x-freehand	
+fh4	image/x-freehand	
+fh5	image/x-freehand	
+fh7	image/x-freehand	
+fhc	image/x-freehand	
+fig	application/octet-stream application/x-xfig	A Figma file has no registered type, so application/octet-stream is the usual choice. For an Xfig drawing use application/x-xfig.
+finf	application/fastinfoset	
+fit	application/vnd.ant.fit image/fits	.fit is a Garmin FIT activity or a FITS astronomy image (image/fits).
+fits	image/fits application/fits	
+fla	application/vnd.dtg.local.flash	
+flac	audio/flac audio/x-flac	audio/flac was registered in 2024 (RFC 9639). Older software uses audio/x-flac.
+flatpak	application/vnd.flatpak	
+flb	application/vnd.ficlab.flb+zip	
+fli	video/x-fli video/fli	
+flo	application/vnd.micrografx.flo	
+flt	text/vnd.ficlab.flt	
+flv	video/x-flv	
+flw	application/vnd.kde.kivio	
+flx	text/vnd.fmi.flexstor	
+fly	text/vnd.fly	
+fm	application/vnd.framemaker application/x-maker	
+fnc	application/vnd.frogans.fnc	
+fo	application/vnd.software602.filler.form+xml	
+for	text/x-fortran	
+fpx	image/vnd.fpx	
+frame	application/vnd.framemaker application/x-maker	
+frm	application/vnd.ufdl application/x-maker	
+fsc	application/vnd.fsc.weblaunch	
+fst	image/vnd.fst	
+ftc	application/vnd.fluxtime.clip	
+fti	application/vnd.anser-web-funds-transfer-initiation	
+fts	image/fits	
+fvt	video/vnd.fvt	
+fxp	application/vnd.adobe.fxp	
+fxpl	application/vnd.adobe.fxp	
+fzs	application/vnd.fuzzysheet	
+g2w	application/vnd.geoplan	
+g3	image/g3fax	
+g3w	application/vnd.geospace	
+gac	application/vnd.groove-account	
+gal	chemical/x-gaussian-log	
+gam	application/x-tads chemical/x-gamess-input	
+gamin	chemical/x-gamess-input	
+gan	application/x-ganttproject	
+gau	chemical/x-gaussian-input	
+gbr	application/rpki-ghostbusters	
+gca	application/x-gca-compressed	
+gcd	text/x-pcs-gcd	
+gcf	application/x-graphing-calculator	
+gcg	chemical/x-gcg8-sequence	
+gdl	model/vnd.gdl	
+gdoc	application/vnd.google-apps.document	
+gdraw	application/vnd.google-apps.drawing	
+gdz	application/vnd.familysearch.gedcom+zip	
+ged	text/vnd.familysearch.gedcom	
+gem	application/x-tar	A Ruby gem is a tar archive and has no registered type. Servers often send application/octet-stream.
+gen	chemical/x-genbank	
+genozip	application/vnd.genozip	
+geo	application/vnd.dynageo	
+geojson	application/geo+json	
+geojsonl	application/geo+json-seq	
+gex	application/vnd.geometry-explorer	
+gf	application/x-tex-gf	
+gff3	text/gff3	
+gform	application/vnd.google-apps.form	
+ggb	application/vnd.geogebra.file	
+ggp	application/vnd.geogebra.pinboard	
+ggs	application/vnd.geogebra.slides	
+ggt	application/vnd.geogebra.tool	
+gguf	application/octet-stream	A GGUF model has no registered type, so application/octet-stream is the usual choice.
+ghf	application/vnd.groove-help	
+gif	image/gif	
+gim	application/vnd.groove-identity-message	
+gjam	application/vnd.google-apps.jam	
+gjc	chemical/x-gaussian-input	
+gjf	chemical/x-gaussian-input	
+gl	video/gl	
+glb	model/gltf-binary	
+glbin	application/gltf-buffer	
+glbuf	application/gltf-buffer	
+gltf	model/gltf+json	
+gmap	application/vnd.google-apps.map	
+gml	application/gml+xml	
+gmx	application/vnd.gmx	
+gnumeric	application/x-gnumeric	
+go	text/x-go	
+gpg	application/pgp-encrypted application/pgp-keys application/pgp-signature	.gpg is an encrypted message, a key or a signature made with OpenPGP.
+gph	application/vnd.flographit	
+gpkg	application/geopackage+sqlite3	
+gpt	chemical/x-mopac-graph	
+gpx	application/gpx+xml	
+gqf	application/vnd.grafeq	
+gql	application/graphql	
+gqs	application/vnd.grafeq	
+gradle	text/x-gradle	
+gram	application/srgs	
+gramps	application/x-gramps-xml	
+graphql	application/graphql	
+grd	application/vnd.gentics.grd+json	
+gre	application/vnd.geometry-explorer	
+groovy	text/x-groovy	
+grv	application/vnd.groove-injector	
+grxml	application/srgs+xml	
+gscript	application/vnd.google-apps.script	
+gsf	application/x-font-ghostscript application/x-font	
+gsheet	application/vnd.google-apps.spreadsheet application/urc-grpsheet+xml	
+gsite	application/vnd.google-apps.site	
+gslides	application/vnd.google-apps.presentation	
+gsm	audio/x-gsm model/vnd.gdl	
+gtar	application/x-gtar	
+gtm	application/vnd.groove-tool-message	
+gtw	model/vnd.gtw	
+gv	text/vnd.graphviz	
+gxf	application/gxf	
+gxt	application/vnd.geonext	
+gz	application/gzip	
+h	text/x-c text/x-chdr	
+h++	text/x-c++hdr	
+h261	video/h261	
+h263	video/h263	
+h264	video/h264	
+h5	application/x-hdf5 application/x-hdf	
+hal	application/vnd.hal+xml	
+hans	text/vnd.hans	
+har	application/json	A HAR file is JSON and has no type of its own.
+hbc	application/vnd.hbci	
+hbci	application/vnd.hbci	
+hbs	text/x-handlebars-template	
+hdd	application/x-virtualbox-hdd	
+hdf	application/x-hdf	
+hdf5	application/x-hdf5 application/x-hdf	
+hdr	image/vnd.radiance	
+hdt	application/vnd.hdt	
+heic	image/heic	
+heics	image/heic-sequence	
+heif	image/heif	
+heifs	image/heif-sequence	
+hej2	image/hej2k	
+held	application/atsc-held+xml	
+hgl	text/vnd.hgl	
+hh	text/x-c text/x-c++hdr	
+hif	image/heif	
+hin	chemical/x-hin	
+hjson	application/hjson	
+hlp	application/winhlp	
+hpgl	application/vnd.hp-hpgl	
+hpi	application/vnd.hp-hpid	
+hpid	application/vnd.hp-hpid	
+hpp	text/x-c++hdr	
+hps	application/vnd.hp-hps	
+hpub	application/prs.hpub+zip	
+hqx	application/mac-binhex40	
+hs	text/x-haskell	
+hsj2	image/hsj2	
+hsl	application/vnd.hsl	
+hta	application/hta	
+htc	text/x-component	
+htke	application/vnd.kenameaapp	
+htm	text/html	
+html	text/html	
+hvd	application/vnd.yamaha.hv-dic	
+hvp	application/vnd.yamaha.hv-voice	
+hvs	application/vnd.yamaha.hv-script	
+hwp	application/x-hwp	
+hxx	text/x-c++hdr	
+i2g	application/vnd.intergeo	
+ic0	application/vnd.commerce-battelle	
+ic1	application/vnd.commerce-battelle	
+ic2	application/vnd.commerce-battelle	
+ic3	application/vnd.commerce-battelle	
+ic4	application/vnd.commerce-battelle	
+ic5	application/vnd.commerce-battelle	
+ic6	application/vnd.commerce-battelle	
+ic7	application/vnd.commerce-battelle	
+ic8	application/vnd.commerce-battelle	
+ica	application/x-ica	
+icc	application/vnd.iccprofile	
+icd	application/vnd.commerce-battelle	
+ice	x-conference/x-cooltalk	
+icf	application/vnd.commerce-battelle	
+icm	application/vnd.iccprofile	
+icns	image/x-icns	
+ico	image/vnd.microsoft.icon image/x-icon	image/vnd.microsoft.icon is registered. image/x-icon is more common on servers and works the same.
+ics	text/calendar	
+ief	image/ief	
+iepd	application/vnd.nato.openxmlformats-package.iepd+zip	
+ifb	text/calendar	
+ifc	application/p21	
+ifm	application/vnd.shana.informed.formdata	
+iges	model/iges	
+igl	application/vnd.igloader	
+igm	application/vnd.insors.igm	
+ign	application/vnd.coreos.ignition+json	
+ignition	application/vnd.coreos.ignition+json	
+igs	model/iges	
+igx	application/vnd.micrografx.igx	
+iif	application/vnd.shana.informed.interchange	
+iii	application/x-iphone	
+imf	application/vnd.imagemeter.folder+zip	
+img	application/octet-stream application/vnd.efi.img	
+imgcal	application/vnd.3lightssoftware.imagescal	
+imi	application/vnd.imagemeter.image+zip	
+imp	application/vnd.accpac.simply.imp	
+ims	application/vnd.ms-ims	
+imscc	application/vnd.ims.imsccv1p1	
+in	text/plain	
+info	application/x-info	
+ini	text/plain	
+ink	application/inkml+xml	
+inkml	application/inkml+xml	
+inp	chemical/x-gamess-input	
+ins	application/x-internet-signup	
+install	application/x-install-instructions	
+iota	application/vnd.astraea-software.iota	
+ipa	application/octet-stream	An iPhone app (.ipa) has no registered type, so application/octet-stream is the usual choice.
+ipfix	application/ipfix	
+ipk	application/vnd.shana.informed.package	
+ipns-record	application/vnd.ipfs.ipns-record	
+ipynb	application/x-ipynb+json	
+irm	application/vnd.ibm.rights-management	
+irp	application/vnd.irepository.package+xml	
+ism	model/vnd.gdl	
+iso	application/x-iso9660-image application/vnd.efi.iso application/octet-stream	
+isp	application/x-internet-signup	
+ist	chemical/x-isostar	
+istc	application/vnd.veryant.thin	
+istr	chemical/x-isostar	
+isws	application/vnd.veryant.thin	
+itp	application/vnd.shana.informed.formtemplate	
+its	application/its+xml	
+ivp	application/vnd.immervision-ivp	
+ivu	application/vnd.immervision-ivu	
+j2c	image/j2c image/x-jp2-codestream	
+j2k	image/j2c image/x-jp2-codestream	
+jad	text/vnd.sun.j2me.app-descriptor	
+jade	text/jade	
+jaii	image/jaii	
+jais	image/jais	
+jam	application/vnd.jam	
+jar	application/java-archive	
+jardiff	application/x-java-archive-diff	
+java	text/x-java-source text/x-java	
+jdx	chemical/x-jcamp-dx	
+jfif	image/jpeg	
+jhc	image/jphc	
+jisp	application/vnd.jisp	
+jks	application/x-java-keystore	
+jl	text/x-julia	
+jls	image/jls	
+jlt	application/vnd.hp-jlyt	
+jmz	application/x-jmol	
+jng	image/x-jng	
+jnlp	application/x-java-jnlp-file	
+joda	application/vnd.joost.joda-archive	
+jp2	image/jp2	
+jpc	image/j2c image/x-jp2-codestream	
+jpe	image/jpeg	
+jpeg	image/jpeg	
+jpf	image/jpx	
+jpg	image/jpeg	
+jpg2	image/jp2	
+jpgm	image/jpm video/jpm	
+jpgv	video/jpeg	
+jph	image/jph	
+jphc	image/jphc	
+jpm	image/jpm video/jpm	
+jpx	image/jpx	
+jrd	application/jrd+json	
+js	text/javascript application/javascript	application/javascript and application/x-javascript are obsolete names (RFC 9239).
+json	application/json	
+json-patch	application/json-patch+json	
+json5	application/json5	
+jsonl	application/jsonl application/x-ndjson	JSON Lines has no registered type. application/jsonl, application/x-ndjson and application/json-seq (a different format) are all seen.
+jsonld	application/ld+json	
+jsonml	application/jsonml+json	
+jsontd	application/td+json	
+jsontm	application/tm+json	
+jsx	text/jsx	JSX has no registered type. Browsers do not run it, so serve the compiled .js as text/javascript.
+jt	model/jt	
+jtd	text/vnd.esmertec.theme-descriptor	
+jxl	image/jxl	
+jxr	image/jxr	
+jxra	image/jxra	
+jxrs	image/jxrs	
+jxs	image/jxs	
+jxsc	image/jxsc	
+jxsi	image/jxsi	
+jxss	image/jxss	
+kar	audio/midi	
+karbon	application/vnd.kde.karbon	
+kcl	text/vnd.zoo.kcl	
+kcm	application/vnd.nervana	
+kdbx	application/x-keepass2	
+kdl	application/vnd.kdl	
+key	application/vnd.apple.keynote application/pgp-keys application/x-iwork-keynote-sffkey application/x-pem-file	.key is an Apple Keynote presentation or a cryptographic key. A PEM private key has no registered type (application/x-pem-file is common), and application/pgp-keys is for OpenPGP keys.
+keynote	application/vnd.apple.keynote	
+kfo	application/vnd.kde.kformula	
+kia	application/vnd.kidspiration	
+kil	application/x-killustrator	
+kin	chemical/x-kinemage	
+kml	application/vnd.google-earth.kml+xml	
+kmp	application/vnd.keyman.kmp+zip	
+kmx	application/vnd.keyman.kmx	
+kmz	application/vnd.google-earth.kmz	
+kne	application/vnd.kinar	
+knp	application/vnd.kinar	
+kom	application/vnd.hbci	
+kon	application/vnd.kde.kontour	
+koz	audio/vnd.audiokoz	
+kpr	application/vnd.kde.kpresenter	
+kpt	application/vnd.kde.kpresenter	
+kpxx	application/vnd.ds-keypoint	
+ksp	application/vnd.kde.kspread	
+kt	text/x-kotlin	
+ktr	application/vnd.kahootz	
+kts	text/x-kotlin	
+ktx	image/ktx	
+ktx2	image/ktx2	
+ktz	application/vnd.kahootz	
+kwd	application/vnd.kde.kword	
+kwt	application/vnd.kde.kword	
+l16	audio/l16	
+las	application/vnd.las	
+lasjson	application/vnd.las.las+json	
+lasxml	application/vnd.las.las+xml	
+latex	application/x-latex	
+laz	application/vnd.laszip	
+lbc	audio/ilbc	
+lbd	application/vnd.llamagraphics.life-balance.desktop	
+lbe	application/vnd.llamagraphics.life-balance.exchange+xml	
+lca	application/vnd.logipipe.circuit+zip	
+lcs	application/vnd.logipipe.circuit+zip	
+le	application/vnd.bluetooth.le.oob	
+les	application/vnd.hhe.lesson-player	
+less	text/less	
+lgr	application/lgr+xml	
+lha	application/x-lzh-compressed application/x-lha	
+lhs	text/x-literate-haskell	
+lhzd	application/vnd.belightsoft.lhzd+zip	
+lhzl	application/vnd.belightsoft.lhzl+zip	
+lin	application/bbolin	
+line	application/vnd.nebumind.line	
+link66	application/vnd.route66.link66+xml	
+list	text/plain	
+list3820	application/vnd.afpc.modca application/vnd.ibm.modcap	
+listafp	application/vnd.afpc.modca application/vnd.ibm.modcap	
+litcoffee	text/coffeescript	
+lmp	model/vnd.gdl	
+lnk	application/x-ms-shortcut	
+loas	audio/usac	
+log	text/plain	
+loom	application/vnd.loom	
+lostsyncxml	application/lostsync+xml	
+lostxml	application/lost+xml	
+lot	video/lottie+json	
+lottie	application/zip+dotlottie	
+lpf	application/lpf+zip	
+lrf	application/octet-stream	
+lrm	application/vnd.ms-lrm	
+lsf	video/x-la-asf	
+lsx	video/x-la-asf	
+ltf	application/vnd.frogans.ltf	
+ltx	text/x-tex	
+lua	text/x-lua	
+luac	application/x-lua-bytecode	
+lvp	audio/vnd.lucent.voice	
+lwp	application/vnd.lotus-wordpro	
+lxf	application/lxf	
+ly	text/x-lilypond	
+lyx	application/x-lyx	
+lz	application/x-lzip	
+lz4	application/x-lz4	
+lzh	application/x-lzh-compressed application/x-lzh	
+lzma	application/x-lzma	
+lzx	application/x-lzx	
+m	application/vnd.wolfram.mathematica.package	.m is Objective-C or MATLAB source.
+m13	application/x-msmediaview	
+m14	application/x-msmediaview	
+m1v	video/mpeg	
+m21	application/mp21	
+m2a	audio/mpeg	
+m2t	video/mp2t	
+m2ts	video/mp2t	
+m2v	video/mpeg	
+m3a	audio/mpeg	
+m3g	application/m3g	
+m3u	audio/x-mpegurl audio/mpegurl	
+m3u8	application/vnd.apple.mpegurl application/x-mpegurl	
+m4a	audio/mp4 audio/x-m4a	audio/mp4 is the registered type. audio/x-m4a is an older name for it.
+m4b	audio/mp4	
+m4p	application/mp4	
+m4r	audio/mp4	An iPhone ringtone is an MPEG-4 audio file.
+m4s	video/iso.segment	
+m4u	video/vnd.mpegurl	
+m4v	video/x-m4v video/mp4	
+ma	application/mathematica	
+mads	application/mads+xml	
+maei	application/mmt-aei+xml	
+mag	application/vnd.ecowin.chart	
+mail	message/rfc822	
+maker	application/vnd.framemaker application/x-maker	
+man	text/troff application/x-troff-man	
+manifest	text/cache-manifest	
+map	application/json	A source map is JSON.
+mar	application/octet-stream	
+markdown	text/markdown	
+mathml	application/mathml+xml	
+mayf	application/prs.mayfile	
+mb	application/mathematica	
+mbk	application/vnd.mobius.mbk	
+mbox	application/mbox	
+mbsdf	application/vnd.mdl-mbsdf	
+mc1	application/vnd.medcalcdata	
+mc2	text/vnd.senx.warpscript	
+mcd	application/vnd.mcd	
+mcif	chemical/x-mmcif	
+mcm	chemical/x-macmolecule	
+mcurl	text/vnd.curl.mcurl	
+md	text/markdown	
+mdb	application/x-msaccess application/msaccess	
+mdc	application/vnd.marlin.drm.mdcf	
+mdi	image/vnd.ms-modi	
+mdl	application/vnd.mdl	
+mdx	text/mdx	
+me	text/troff application/x-troff-me	
+mermaid	application/vnd.mermaid	
+mesh	model/mesh	
+meta4	application/metalink4+xml	
+metalink	application/metalink+xml	
+mets	application/mets+xml	
+mf4	application/mf4	
+mfm	application/vnd.mfmp	
+mft	application/rpki-manifest	
+mgp	application/vnd.osgeo.mapguide.package	
+mgz	application/vnd.proteus.magazine	
+mhas	audio/mhas	
+mht	message/rfc822	
+mhtml	message/rfc822	
+mid	audio/midi	
+midi	audio/midi	
+midi2	audio/midi-clip	
+mie	application/x-mie	
+mif	application/vnd.mif	
+mime	message/rfc822	
+miz	text/mizar	
+mj2	video/mj2	
+mjp2	video/mj2	
+mjpeg	video/x-mjpeg	
+mjpg	video/x-mjpeg	
+mjs	text/javascript	JavaScript modules only run if the server sends a JavaScript type, so text/javascript matters here.
+mk3d	video/matroska-3d video/x-matroska	
+mka	audio/matroska audio/x-matroska	audio/matroska was registered in 2024 (RFC 9559). Older software uses audio/x-matroska.
+mkd	text/x-markdown	
+mks	video/x-matroska	
+mkv	video/matroska video/x-matroska	video/matroska was registered in 2024 (RFC 9559). Older software uses video/x-matroska.
+ml	text/x-ocaml	
+ml2	application/vnd.sybyl.mol2	
+mli	text/x-ocaml	
+mlp	audio/vnd.dolby.mlp application/vnd.dolby.mlp	
+mm	application/x-freemind	
+mmd	application/vnd.chipnuts.karaoke-mmd	
+mmdb	application/vnd.maxmind.maxmind-db	
+mmf	application/vnd.smaf	
+mml	application/mathml+xml text/mathml	
+mmod	chemical/x-macromodel-input	
+mmr	image/vnd.fujixerox.edmics-mmr	
+mng	video/x-mng	
+mny	application/x-msmoney	
+mo	application/x-gettext-translation	.mo is a compiled gettext translation; Modelica source uses .mo too.
+mobi	application/x-mobipocket-ebook	
+moc	text/x-moc	
+mod	application/xml-dtd	
+model-inter	application/vnd.vd-study	
+modl	application/vnd.modl	
+mods	application/mods+xml	
+mol	chemical/x-mdl-molfile	
+mol2	application/vnd.sybyl.mol2	
+moml	model/vnd.moml+xml	
+moo	chemical/x-mopac-out	
+mop	chemical/x-mopac-input	
+mopcrt	chemical/x-mopac-input	
+mov	video/quicktime	
+movie	video/x-sgi-movie	
+mp1	audio/mpeg	
+mp2	audio/mpeg	
+mp21	application/mp21	
+mp2a	audio/mpeg	
+mp3	audio/mpeg audio/mp3	
+mp4	video/mp4 application/mp4	Use video/mp4 for video and audio/mp4 for a file with only sound. application/mp4 is for MP4 files with neither.
+mp4a	audio/mp4	
+mp4s	application/mp4	
+mp4v	video/mp4	
+mpc	application/vnd.mophun.certificate chemical/x-mopac-input	
+mpd	application/dash+xml	
+mpdd	application/dashdelta	
+mpe	video/mpeg	
+mpeg	video/mpeg	
+mpega	audio/mpeg	
+mpf	application/media-policy-dataset+xml text/vnd.ms-mediapackage	
+mpg	video/mpeg	
+mpg4	video/mp4 application/mp4	
+mpga	audio/mpeg	
+mph	application/x-comsol	
+mpkg	application/vnd.apple.installer+xml	
+mpm	application/vnd.blueice.multipass	
+mpn	application/vnd.mophun.application	
+mpp	application/vnd.ms-project application/dash-patch+xml	.mpp is a Microsoft Project plan; application/dash-patch+xml is for a DASH video manifest patch.
+mpt	application/vnd.ms-project	
+mpw	application/vnd.exstream-empower+zip	
+mpy	application/vnd.ibm.minipay	
+mqy	application/vnd.mobius.mqy	
+mrc	application/marc	
+mrcx	application/marcxml+xml	
+ms	text/troff application/x-troff-ms	
+msa	application/vnd.msa-disk-image	
+mscml	application/mediaservercontrol+xml	
+mseed	application/vnd.fdsn.mseed	
+mseed3	application/vnd.fdsn.mseed	
+mseq	application/vnd.mseq	
+msf	application/vnd.epson.msf	
+msg	application/vnd.ms-outlook	
+msh	model/mesh	
+msi	application/x-msi application/x-msdownload application/octet-stream	
+msix	application/msix	
+msixbundle	application/msixbundle	
+msl	application/vnd.mobius.msl	
+msm	application/octet-stream model/vnd.gdl	
+msp	application/octet-stream	
+msty	application/vnd.muvee.style	
+msu	application/octet-stream	
+mtl	model/mtl	
+mts	video/mp2t text/typescript model/vnd.mts	.mts is an AVCHD video from a camera, or a TypeScript module. TypeScript has no registered type: text/typescript is common.
+multitrack	audio/vnd.presonus.multitrack	
+mus	application/vnd.musician	
+musd	application/mmt-usd+xml	
+musicxml	application/vnd.recordare.musicxml+xml	
+mvb	application/x-msmediaview chemical/x-mopac-vib	
+mvt	application/vnd.mapbox-vector-tile	
+mwc	application/vnd.dpgraph	
+mwf	application/vnd.mfer	
+mxf	application/mxf	
+mxi	application/vnd.vd-study	
+mxl	application/vnd.recordare.musicxml	
+mxmf	audio/mobile-xmf	
+mxml	application/xv+xml	
+mxs	application/vnd.triscape.mxs	
+mxu	video/vnd.mpegurl	
+n-gage	application/vnd.nokia.n-gage.symbian.install	
+n3	text/n3	
+nb	application/mathematica application/vnd.wolfram.mathematica	
+nbp	application/vnd.wolfram.player	
+nc	application/x-netcdf	This type is for netCDF data. CNC programs (G-code) also use .nc and have no registered type.
+ncx	application/x-dtbncx+xml	
+ndc	application/vnd.osa.netdeploy	
+ndjson	application/x-ndjson	Newline-delimited JSON has no registered type.
+ndl	application/vnd.lotus-notes	
+nds	application/vnd.nintendo.nitro.rom	
+nebul	application/vnd.nebumind.line	
+nef	image/x-nikon-nef	
+nfo	text/x-nfo	
+ngdat	application/vnd.nokia.n-gage.data	
+nim	text/x-nim video/vnd.nokia.interleaved-multimedia	
+nimn	application/vnd.nimn	
+nitf	application/vnd.nitf	
+nlu	application/vnd.neurolanguage.nlu	
+nml	application/vnd.enliven	
+nnd	application/vnd.noblenet-directory	
+nns	application/vnd.noblenet-sealer	
+nnw	application/vnd.noblenet-web	
+notebook	application/vnd.smart.notebook	
+npx	image/vnd.net-fpx	
+npy	application/octet-stream	A NumPy array has no registered type, so application/octet-stream is the usual choice.
+nq	application/n-quads	
+ns2	application/vnd.lotus-notes	
+ns3	application/vnd.lotus-notes	
+ns4	application/vnd.lotus-notes	
+nsc	application/x-conference	
+nsf	application/vnd.lotus-notes	
+nsg	application/vnd.lotus-notes	
+nsh	application/vnd.lotus-notes	
+nt	application/n-triples	
+ntf	application/vnd.nitf application/vnd.lotus-notes	
+numbers	application/vnd.apple.numbers application/x-iwork-numbers-sffnumbers	
+nwc	application/x-nwc	
+nzb	application/x-nzb	
+o	application/x-object	
+oa2	application/vnd.fujitsu.oasys2	
+oa3	application/vnd.fujitsu.oasys3	
+oas	application/vnd.fujitsu.oasys	
+ob	application/vnd.1ob	
+obd	application/x-msbinder	
+obg	application/vnd.openblox.game-binary	
+obgx	application/vnd.openblox.game+xml	
+obj	model/obj application/x-tgif	.obj is a 3D model here. Compiled object code (.obj from a compiler) has no type of its own: use application/octet-stream.
+oda	application/oda	
+odb	application/vnd.oasis.opendocument.base application/vnd.oasis.opendocument.database	
+odc	application/vnd.oasis.opendocument.chart	
+odd	application/tei+xml	
+odf	application/vnd.oasis.opendocument.formula	
+odft	application/vnd.oasis.opendocument.formula-template	
+odg	application/vnd.oasis.opendocument.graphics	
+odi	application/vnd.oasis.opendocument.image	
+odm	application/vnd.oasis.opendocument.text-master	
+odp	application/vnd.oasis.opendocument.presentation	
+ods	application/vnd.oasis.opendocument.spreadsheet	
+odt	application/vnd.oasis.opendocument.text	
+odx	application/odx	
+oeb	application/vnd.openeye.oeb	
+oga	audio/ogg	
+ogex	model/vnd.opengex	
+ogg	audio/ogg	.ogg is normally sound. For Ogg video use video/ogg, usually with the extension .ogv.
+ogv	video/ogg	
+ogx	application/ogg	
+old	application/x-trash	
+omdoc	application/omdoc+xml	
+omg	audio/atrac3	
+one	application/onenote	
+onea	application/onenote	
+onepkg	application/onenote	
+onetmp	application/onenote	
+onetoc	application/onenote	
+onetoc2	application/onenote	
+onnx	application/octet-stream	An ONNX model has no registered type, so application/octet-stream is the usual choice.
+opf	application/oebps-package+xml	
+opml	text/x-opml	
+oprc	application/vnd.palm	
+opus	audio/ogg	An .opus file is Opus sound in an Ogg container (RFC 7845). audio/opus is for streaming over RTP, though some software uses it for files.
+or2	application/vnd.lotus-organizer	
+or3	application/vnd.lotus-organizer	
+orf	image/x-olympus-orf	
+org	text/org application/vnd.lotus-organizer text/x-org	.org is an Emacs Org document today; application/vnd.lotus-organizer is for the older Lotus Organizer.
+orq	application/ocsp-request	
+ors	application/ocsp-response	
+osf	application/vnd.yamaha.openscoreformat	
+osfpvg	application/vnd.yamaha.openscoreformat.osfpvg+xml	
+osm	application/vnd.openstreetmap.data+xml	
+ota	application/vnd.android.ota	
+otc	application/vnd.oasis.opendocument.chart-template	
+otf	font/otf	
+otg	application/vnd.oasis.opendocument.graphics-template	
+oth	application/vnd.oasis.opendocument.text-web	
+oti	application/vnd.oasis.opendocument.image-template	
+otm	application/vnd.oasis.opendocument.text-master-template	
+otp	application/vnd.oasis.opendocument.presentation-template	
+ots	application/vnd.oasis.opendocument.spreadsheet-template	
+ott	application/vnd.oasis.opendocument.text-template	
+ova	application/x-virtualbox-ova	
+ovf	application/x-virtualbox-ovf	
+ovl	application/vnd.afpc.modca-overlay	
+owl	application/rdf+xml	
+oxlicg	application/vnd.oxli.countgraph	
+oxps	application/oxps	
+oxt	application/vnd.openofficeorg.extension	
+oza	application/x-oz-application	
+p	text/x-pascal	This type is for Pascal source.
+p10	application/pkcs10	
+p12	application/pkcs12 application/x-pkcs12	
+p21	model/step application/p21	
+p2p	application/vnd.wfa.p2p	
+p7b	application/x-pkcs7-certificates	
+p7c	application/pkcs7-mime	
+p7m	application/pkcs7-mime	
+p7r	application/x-pkcs7-certreqresp	
+p7s	application/pkcs7-signature	
+p7z	application/pkcs7-mime	
+p8	application/pkcs8	
+p8e	application/pkcs8-encrypted	
+pac	application/x-ns-proxy-autoconfig	
+package	application/vnd.autopackage	
+pages	application/vnd.apple.pages application/x-iwork-pages-sffpages	
+parquet	application/vnd.apache.parquet	
+pas	text/x-pascal	
+pat	image/x-coreldrawpattern	
+patch	text/x-diff text/x-patch	
+paw	application/vnd.pawaafile	
+pbd	application/vnd.powerbuilder6	
+pbm	image/x-portable-bitmap	
+pcap	application/vnd.tcpdump.pcap	
+pcf	application/x-font-pcf	
+pcl	application/vnd.hp-pcl	
+pclxl	application/vnd.hp-pclxl	
+pct	image/x-pict	
+pcurl	application/vnd.curl.pcurl	
+pcx	image/vnd.zbrush.pcx image/x-pcx	
+pdb	application/vnd.palm application/x-pilot chemical/x-pdb application/x-ms-pdb	.pdb is a Palm database, a Protein Data Bank structure (chemical/x-pdb) or Microsoft debug symbols (application/x-ms-pdb).
+pde	text/x-processing	
+pdf	application/pdf	
+pdx	application/pdx	
+pef	image/x-pentax-pef	
+pem	application/x-x509-ca-cert application/pem-certificate-chain application/x-pem-file	A .pem file can hold a certificate, a chain or a private key. application/x-x509-ca-cert is for a certificate and application/pem-certificate-chain for a chain. A private key should not be served at all.
+pfa	application/x-font-type1 application/x-font	
+pfb	application/x-font-type1 application/x-font	
+pfm	application/x-font-type1	
+pfr	application/font-tdpfr	
+pfx	application/pkcs12 application/x-pkcs12	
+pgb	image/vnd.globalgraphics.pgb	
+pgm	image/x-portable-graymap	
+pgn	application/vnd.chess-pgn application/x-chess-pgn	
+pgp	application/pgp-encrypted	
+php	application/x-httpd-php	
+pic	image/x-pict	
+pil	application/vnd.piaccess.application-licence	
+pjp	image/jpeg	
+pjpeg	image/jpeg	
+pk	application/x-tex-pk	
+pkd	application/vnd.hbci	
+pkg	application/vnd.apple.installer+xml application/octet-stream	
+pki	application/pkixcmp	
+pkipath	application/pkix-pkipath	
+pkl	application/octet-stream	A Python pickle has no registered type, so application/octet-stream is the usual choice.
+pkpass	application/vnd.apple.pkpass	
+pl	application/x-perl text/x-perl	
+plb	application/vnd.3gpp.pic-bw-large	
+plc	application/vnd.mobius.plc	
+plf	application/vnd.pocketlearn	
+plist	application/x-plist	An Apple property list has no registered type.
+plj	audio/vnd.everad.plj	
+plp	application/vnd.panoply	
+pls	audio/x-scpls application/pls+xml	
+pm	application/x-perl text/x-perl	
+pml	application/vnd.ctc-posml	
+png	image/png	
+pnm	image/x-portable-anymap	
+po	text/x-gettext-translation	
+portpkg	application/vnd.macports.portpkg	
+pot	application/vnd.ms-powerpoint text/plain text/x-gettext-translation-template	.pot is a PowerPoint 97-2003 template or a gettext translation template.
+potm	application/vnd.ms-powerpoint.template.macroenabled.12	
+potx	application/vnd.openxmlformats-officedocument.presentationml.template	
+ppam	application/vnd.ms-powerpoint.addin.macroenabled.12	
+ppd	application/vnd.cups-ppd	
+ppkg	application/vnd.xmpie.ppkg	
+ppm	image/x-portable-pixmap	
+pps	application/vnd.ms-powerpoint	
+ppsm	application/vnd.ms-powerpoint.slideshow.macroenabled.12	
+ppsx	application/vnd.openxmlformats-officedocument.presentationml.slideshow	
+ppt	application/vnd.ms-powerpoint	
+pptm	application/vnd.ms-powerpoint.presentation.macroenabled.12	
+ppttc	application/vnd.think-cell.ppttc+json	
+pptx	application/vnd.openxmlformats-officedocument.presentationml.presentation	
+pqa	application/vnd.palm	
+prc	application/x-mobipocket-ebook model/prc application/x-pilot	.prc is a Mobipocket e-book or Palm program, or a 3D model (model/prc).
+pre	application/vnd.lotus-freelance	
+preminet	application/vnd.preminet	
+prf	application/pics-rules	
+proto	text/x-protobuf	
+provn	text/provenance-notation	
+provx	application/provenance+xml	
+prt	chemical/x-ncbi-asn1-ascii	
+prz	application/vnd.lotus-freelance	
+ps	application/postscript	
+ps1	application/x-powershell	
+psb	application/vnd.3gpp.pic-bw-small	
+psd	image/vnd.adobe.photoshop	
+pseg3820	application/vnd.afpc.modca	
+psf	application/x-font-linux-psf	
+psfs	application/vnd.psfs	
+psg	application/vnd.afpc.modca-pagesegment	
+psid	audio/prs.sid	
+pskcxml	application/pskc+xml	
+pt	application/octet-stream	A PyTorch model has no registered type, so application/octet-stream is the usual choice.
+pth	application/octet-stream	A PyTorch model has no registered type, so application/octet-stream is the usual choice.
+pti	image/prs.pti	
+ptid	application/vnd.pvi.ptid1	
+ptrom	application/vnd.snesdev-page-table	
+pub	application/x-mspublisher application/vnd.exstream-package	.pub is a Microsoft Publisher document or a public key, such as id_rsa.pub. An SSH public key is served as text/plain.
+pvb	application/vnd.3gpp.pic-bw-var	
+pwn	application/vnd.3m.post-it-notes	
+py	text/x-python	
+pya	audio/vnd.ms-playready.media.pya	
+pyc	application/x-python-code application/x-python-bytecode	
+pyo	model/vnd.pytha.pyox application/x-python-code	
+pyox	model/vnd.pytha.pyox	
+pyv	video/vnd.ms-playready.media.pyv	
+qam	application/vnd.epson.quickanime	
+qbo	application/vnd.intu.qbo	
+qca	application/vnd.ericsson.quickcall	
+qcall	application/vnd.ericsson.quickcall	
+qcow2	application/x-qemu-disk	
+qcp	audio/evrc-qcp	
+qfx	application/vnd.intu.qfx	
+qgs	application/x-qgis	
+qoi	image/qoi	
+qps	application/vnd.publishare-delta-tree	
+qt	video/quicktime	
+qtl	application/x-quicktimeplayer	
+quiz	application/vnd.quobject-quoxdocument	
+quox	application/vnd.quobject-quoxdocument	
+qvd	application/vnd.theqvd	
+qwd	application/vnd.quark.quarkxpress	
+qwt	application/vnd.quark.quarkxpress	
+qxb	application/vnd.quark.quarkxpress	
+qxd	application/vnd.quark.quarkxpress	
+qxl	application/vnd.quark.quarkxpress	
+qxt	application/vnd.quark.quarkxpress	
+r	text/x-r	R source has no registered type.
+ra	audio/x-pn-realaudio audio/x-realaudio	
+raf	image/x-fuji-raf	
+ram	audio/x-pn-realaudio	
+raml	application/raml+yaml	
+rapd	application/route-apd+xml	
+rar	application/vnd.rar application/x-compressed application/x-rar-compressed	
+ras	image/x-cmu-raster	
+rb	application/x-ruby	
+rcprofile	application/vnd.ipunplugged.rcprofile	
+rct	application/prs.nprend	
+rd	chemical/x-mdl-rdfile	
+rdf	application/rdf+xml	
+rdf-crypt	application/prs.rdf-xml-crypt	
+rdp	application/x-rdp	
+rdz	application/vnd.data-vision.rdz	
+reg	text/x-ms-regedit	
+relo	application/p2p-overlay+xml	
+reload	application/vnd.resilient.logic	
+rep	application/vnd.businessobjects	
+request	application/vnd.nervana	
+res	application/x-dtbresource+xml	
+rfcxml	application/rfc+xml	
+rgb	image/x-rgb	
+rgbe	image/vnd.radiance	
+rif	application/reginfo+xml	
+rip	audio/vnd.rip	
+ris	application/x-research-info-systems	
+rl	application/resource-lists+xml	
+rlc	image/vnd.fujixerox.edmics-rlc	
+rld	application/resource-lists-diff+xml	
+rlm	application/vnd.resilient.logic	
+rm	application/vnd.rn-realmedia	
+rmi	audio/midi	
+rmp	audio/x-pn-realaudio-plugin	
+rms	application/vnd.jcp.javame.midlet-rms	
+rmvb	application/vnd.rn-realmedia-vbr	
+rnc	application/relax-ng-compact-syntax	
+rnd	application/prs.nprend	
+rng	application/xml	
+roa	application/rpki-roa	
+roff	text/troff	
+ros	chemical/x-rosdal	
+rp	application/vnd.relpipe	
+rp9	application/vnd.cloanto.rp9	
+rpm	application/x-redhat-package-manager application/x-rpm	
+rpss	application/vnd.nokia.radio-presets	
+rpst	application/vnd.nokia.radio-preset	
+rq	application/sparql-query	
+rs	text/rust application/rls-services+xml text/x-rust	.rs is almost always Rust source, which has no registered type. IANA's application/rls-services+xml, which some tables return, is a telephony format.
+rsat	application/atsc-rsat+xml	
+rsd	application/rsd+xml	
+rsheet	application/urc-ressheet+xml	
+rsm	model/vnd.gdl	
+rss	application/rss+xml application/x-rss+xml	
+rst	text/x-rst text/prs.fallenstein.rst	
+rtf	application/rtf text/rtf	application/rtf and text/rtf are both registered.
+rtx	text/richtext	
+run	application/x-makeself	
+rusd	application/route-usd+xml	
+rw2	image/x-panasonic-rw2	
+rxn	chemical/x-mdl-rxnfile	
+rxt	application/vnd.medicalholodeck.recordxr	
+s	text/x-asm	.s is assembly source.
+s11	video/vnd.sealed.mpeg1	
+s14	video/vnd.sealed.mpeg4	
+s1a	application/vnd.sealedmedia.softseal.pdf	
+s1e	application/vnd.sealed.xls	
+s1g	image/vnd.sealedmedia.softseal.gif	
+s1h	application/vnd.sealedmedia.softseal.html	
+s1j	image/vnd.sealedmedia.softseal.jpg	
+s1m	audio/vnd.sealedmedia.softseal.mpeg	
+s1n	image/vnd.sealed.png	
+s1p	application/vnd.sealed.ppt	
+s1q	video/vnd.sealedmedia.softseal.mov	
+s1w	application/vnd.sealed.doc	
+s3df	application/vnd.sealed.3df	
+s3m	audio/s3m	
+sac	application/tamp-sequence-adjust-confirm	
+saf	application/vnd.yamaha.smaf-audio	
+safetensors	application/octet-stream	A Safetensors file has no registered type, so application/octet-stream is the usual choice.
+sam	application/vnd.lotus-wordpro	
+sar	application/vnd.sar	
+sarif	application/sarif+json	
+sarif-external-properties	application/sarif-external-properties+json	
+sass	text/x-sass	
+sav	application/x-spss-sav	
+sbml	application/sbml+xml	
+sc	application/vnd.ibm.secure-container	
+scala	text/x-scala	
+scd	application/x-msschedule application/vnd.scribus	
+sce	application/vnd.etsi.asic-e+zip application/x-scilab	
+sci	application/x-scilab	
+scim	application/scim+json	
+scl	application/vnd.sycle+xml	
+scld	application/vnd.doremir.scorecloud-binary-document	
+scm	application/vnd.lotus-screencam	
+sco	audio/csound	
+scq	application/scvp-cv-request	
+scr	application/x-silverlight	
+scs	application/scvp-cv-response	
+scsf	application/vnd.sealed.csf	
+scss	text/x-scss	
+scurl	text/vnd.curl.scurl	
+sd	chemical/x-mdl-sdfile	
+sd2	audio/x-sd2	
+sda	application/vnd.stardivision.draw	
+sdc	application/vnd.stardivision.calc	
+sdd	application/vnd.stardivision.impress	
+sdf	chemical/x-mdl-sdfile application/vnd.kinar	
+sdkd	application/vnd.solent.sdkm+xml	
+sdkm	application/vnd.solent.sdkm+xml	
+sdo	application/vnd.sealed.doc	
+sdoc	application/vnd.sealed.doc	
+sdp	application/sdp	
+sds	application/vnd.stardivision.chart	
+sdw	application/vnd.stardivision.writer	
+sea	application/x-sea	
+see	application/vnd.seemail	
+seed	application/vnd.fdsn.seed	
+sem	application/vnd.sealed.eml	
+sema	application/vnd.sema	
+semd	application/vnd.semd	
+semf	application/vnd.semf	
+seml	application/vnd.sealed.eml	
+senml	application/senml+json	
+senml-etchc	application/senml-etch+cbor	
+senml-etchj	application/senml-etch+json	
+senmlc	application/senml+cbor	
+senmle	application/senml-exi	
+senmlx	application/senml+xml	
+sensml	application/sensml+json	
+sensmlc	application/sensml+cbor	
+sensmle	application/sensml-exi	
+sensmlx	application/sensml+xml	
+ser	application/java-serialized-object	
+setpay	application/set-payment-initiation	
+setreg	application/set-registration-initiation	
+sfc	application/vnd.nintendo.snes.rom	
+sfd	application/vnd.font-fontforge-sfd	
+sfd-hdstx	application/vnd.hydrostatix.sof-data	
+sfs	application/vnd.spotfire.sfs	
+sfv	text/x-sfv	
+sgf	application/x-go-sgf	
+sgi	image/sgi image/vnd.sealedmedia.softseal.gif	
+sgif	image/vnd.sealedmedia.softseal.gif	
+sgl	application/vnd.stardivision.writer-global	
+sgm	text/sgml	
+sgml	text/sgml	
+sh	application/x-sh text/x-sh application/x-shellscript	
+shaclc	text/shaclc	
+shar	application/x-shar	
+shc	text/shaclc	
+shex	text/shex	
+shf	application/shf+xml	
+shp	application/vnd.shp	
+shtml	text/html	
+shx	application/vnd.shx	
+si	text/vnd.wap.si	
+sic	application/vnd.wap.sic	
+sid	image/x-mrsid-image application/yang-sid+json	.sid is a MrSID image; YANG SID files and Commodore 64 music also use .sid.
+sieve	application/sieve	
+sig	application/pgp-signature	
+sik	application/x-trash	
+sil	audio/silk	
+silo	model/mesh	
+sipa	application/vnd.smintio.portals.archive	
+sis	application/vnd.symbian.install	
+sisx	application/vnd.symbian.install	
+sit	application/x-stuffit	
+sitx	application/x-stuffitx application/x-stuffit	
+siv	application/sieve	
+sjp	image/vnd.sealedmedia.softseal.jpg	
+sjpg	image/vnd.sealedmedia.softseal.jpg	
+skd	application/vnd.koan	
+sketch	application/octet-stream	A Sketch design has no registered type, so application/octet-stream is the usual choice.
+sketcho	application/vnd.sketchometry	
+skm	application/vnd.koan	
+skp	application/vnd.koan	
+skt	application/vnd.koan	
+sl	text/vnd.wap.sl	
+sla	application/vnd.scribus	
+slaz	application/vnd.scribus	
+slc	application/vnd.wap.slc	
+sldm	application/vnd.ms-powerpoint.slide.macroenabled.12	
+sldx	application/vnd.openxmlformats-officedocument.presentationml.slide	
+slim	text/slim	
+slm	text/slim	
+sls	application/route-s-tsid+xml	
+slt	application/vnd.epson.salt	
+sm	application/vnd.stepmania.stepchart	
+smc	application/vnd.nintendo.snes.rom	
+smf	application/vnd.stardivision.math	
+smh	application/vnd.sealed.mht	
+smht	application/vnd.sealed.mht	
+smi	application/smil+xml	
+smil	application/smil+xml	
+smk	video/vnd.radgamettools.smacker	
+sml	application/smil+xml	
+smo	video/vnd.sealedmedia.softseal.mov	
+smov	video/vnd.sealedmedia.softseal.mov	
+smp	audio/vnd.sealedmedia.softseal.mpeg	
+smp3	audio/vnd.sealedmedia.softseal.mpeg	
+smpg	video/vnd.sealed.mpeg1	
+sms	application/vnd.3gpp2.sms	
+smv	video/x-smv audio/smv	
+smzip	application/vnd.stepmania.package	
+snap	application/vnd.snap	
+snd	audio/basic	
+snf	application/x-font-snf	
+so	application/octet-stream application/x-sharedlib	
+soa	text/dns	
+soc	application/sgml-open-catalog	
+sofa	audio/sofa	
+sos	text/vnd.sosi	
+spc	application/x-pkcs7-certificates chemical/x-galactic-spc	
+spd	application/vnd.sealedmedia.softseal.pdf	
+spdf	application/vnd.sealedmedia.softseal.pdf	
+spdx	text/spdx	
+spf	application/vnd.yamaha.smaf-phrase	
+spl	application/x-futuresplash application/futuresplash	
+spn	image/vnd.sealed.png	
+spng	image/vnd.sealed.png	
+spo	text/vnd.in3d.spot	
+spot	text/vnd.in3d.spot	
+spp	application/scvp-vp-response	
+sppt	application/vnd.sealed.ppt	
+spq	application/scvp-vp-request	
+spx	audio/ogg	
+sql	application/sql application/x-sql	
+sqlite	application/vnd.sqlite3	
+sqlite3	application/vnd.sqlite3	
+sr	application/vnd.sigrok.session	
+src	application/x-wais-source	
+srt	application/x-subrip text/plain	
+sru	application/sru+xml	
+srx	application/sparql-results+xml	
+ssa	text/x-ssa	
+ssdl	application/ssdl+xml	
+sse	application/vnd.kodak-descriptor	
+ssf	application/vnd.epson.ssf	
+ssml	application/ssml+xml	
+ssv	application/vnd.shade-save-file	
+ssvc	application/vnd.crypto-shade-file	
+ssw	video/vnd.sealed.swf	
+sswf	video/vnd.sealed.swf	
+st	application/vnd.sailingtracker.track	
+stc	application/vnd.sun.xml.calc.template	
+std	application/vnd.sun.xml.draw.template	
+step	model/step	
+stf	application/vnd.wt.stf	
+sti	application/vnd.sun.xml.impress.template	
+stif	application/vnd.sealed.tiff	
+stix	application/stix+json	
+stk	application/hyperstudio	
+stl	model/stl application/vnd.ms-pki.stl	.stl is a 3D model; application/vnd.ms-pki.stl is for a Microsoft certificate trust list.
+stml	application/vnd.sealedmedia.softseal.html	
+stp	model/step	
+stpnc	model/step application/p21	
+stpx	model/step+xml	
+stpxz	model/step-xml+zip	
+stpz	model/step+zip	
+str	application/vnd.pg.format	
+study-inter	application/vnd.vd-study	
+stw	application/vnd.sun.xml.writer.template	
+sty	text/x-tex	
+styl	text/stylus	
+stylus	text/stylus	
+sub	image/vnd.dvb.subtitle text/vnd.dvb.subtitle	.sub is a DVB subtitle by registration. Subtitles made for VobSub or MicroDVD use .sub too and have no registered type.
+sus	application/vnd.sus-calendar	
+susp	application/vnd.sus-calendar	
+sv	text/x-systemverilog	
+sv4cpio	application/x-sv4cpio	
+sv4crc	application/x-sv4crc	
+svc	application/vnd.dvb.service	
+svd	application/vnd.svd	
+svg	image/svg+xml	
+svgz	image/svg+xml	An .svgz is a gzip-compressed SVG: also send the header Content-Encoding: gzip.
+sw	chemical/x-swissprot	
+swa	application/x-director	
+swf	application/vnd.adobe.flash.movie application/x-shockwave-flash	
+swi	application/vnd.aristanetworks.swi	
+swidtag	application/swid+xml	
+swift	text/x-swift	
+sxc	application/vnd.sun.xml.calc	
+sxd	application/vnd.sun.xml.draw	
+sxg	application/vnd.sun.xml.writer.global	
+sxi	application/vnd.sun.xml.impress	
+sxl	application/vnd.sealed.xls	
+sxls	application/vnd.sealed.xls	
+sxm	application/vnd.sun.xml.math	
+sxw	application/vnd.sun.xml.writer	
+sy2	application/vnd.sybyl.mol2	
+sys	application/vnd.microsoft.portable-executable	
+t	text/troff	
+t3	application/x-t3vm-image	
+t38	image/t38	
+tag	text/prs.lines.tag	
+taglet	application/vnd.mynfc	
+tak	application/rpki-signed-tal	
+tam	application/vnd.onepager	
+tamp	application/vnd.onepagertamp	
+tamx	application/vnd.onepagertamx	
+tao	application/vnd.tao.intent-module-archive	
+tap	image/vnd.tencent.tap	
+tar	application/x-tar	
+tat	application/vnd.onepagertat	
+tatp	application/vnd.onepagertatp	
+tatx	application/vnd.onepagertatx	
+tau	application/tamp-apex-update	
+taz	application/x-gtar-compressed	
+tbz	application/x-bzip2	A .tbz is a tar archive compressed with bzip2. This type names the outer format.
+tbz2	application/x-bzip2 application/x-bzip2-compressed-tar	A .tbz2 is a tar archive compressed with bzip2. This type names the outer format.
+tcap	application/vnd.3gpp2.tcap	
+tcl	application/x-tcl text/x-tcl text/tcl	
+tcu	application/tamp-community-update	
+td	application/urc-targetdesc+xml	
+teacher	application/vnd.smart.teacher	
+tei	application/tei+xml	
+teicorpus	application/tei+xml	
+ter	application/tamp-error	
+tex	application/x-tex text/x-tex	
+texi	application/x-texinfo	
+texinfo	application/x-texinfo	
+text	text/plain	To list every text type, enter text/*.
+tfi	application/thraud+xml	
+tfm	application/x-tex-tfm	
+tfx	image/tiff-fx	
+tga	image/x-tga	
+tgf	chemical/x-mdl-tgf	
+tgz	application/gzip application/x-gtar-compressed application/x-compressed-tar	A .tgz is a tar archive compressed with gzip. application/gzip names the outer format.
+thmx	application/vnd.ms-officetheme	
+tif	image/tiff	
+tiff	image/tiff	
+tk	application/x-tcl text/x-tcl	
+tlclient	application/vnd.cendio.thinlinc.clientconf	
+tm	text/texmacs	
+tmo	application/vnd.tmobile-livetv	
+tnef	application/vnd.ms-tnef	
+tnf	application/vnd.ms-tnef	
+toml	application/toml	
+torrent	application/x-bittorrent	
+tpl	application/vnd.groove-tool-template	
+tpt	application/vnd.trid.tpt	
+tr	text/troff	
+tra	application/vnd.trueapp	
+tree	application/vnd.rainstor.data	
+trig	application/trig	
+trm	application/x-msterminal	
+ts	video/mp2t text/typescript text/vnd.trolltech.linguist	.ts has two common meanings. video/mp2t is for MPEG transport streams, such as HLS segments. TypeScript source has no registered type: text/typescript is common. Browsers do not run TypeScript, so serve the compiled .js as text/javascript.
+tsa	application/tamp-sequence-adjust	
+tsd	application/timestamped-data	
+tsp	application/dsptype	
+tsq	application/timestamp-query	
+tsr	application/timestamp-reply	
+tst	application/vnd.etsi.timestamp-token	
+tsv	text/tab-separated-values	
+tsx	text/tsx	TypeScript has no registered type. Browsers do not run it, so serve the compiled .js as text/javascript.
+ttc	font/collection	
+ttf	font/ttf	
+ttl	text/turtle	
+ttml	application/ttml+xml	
+tuc	application/tamp-update-confirm	
+tur	application/tamp-update	
+twd	application/vnd.simtech-mindmapper	
+twds	application/vnd.simtech-mindmapper	
+txd	application/vnd.genomatix.tuxedo	
+txf	application/vnd.mobius.txf	
+txt	text/plain	
+txz	application/x-xz application/x-xz-compressed-tar	A .txz is a tar archive compressed with xz. This type names the outer format.
+tzst	application/zstd application/x-zstd-compressed-tar	A .tzst is a tar archive compressed with Zstandard. This type names the outer format.
+u32	application/x-authorware-bin	
+u3d	model/u3d	
+u8dsn	message/global-delivery-status	
+u8hdr	message/global-headers	
+u8mdn	message/global-disposition-notification	
+u8msg	message/global	
+ubj	application/ubjson	
+uccs	application/uccs+cbor	
+udeb	application/vnd.debian.binary-package application/x-debian-package	
+ufd	application/vnd.ufdl	
+ufdl	application/vnd.ufdl	
+uis	application/urc-uisocketdesc+xml	
+ujcs	application/ujcs+json	
+ulx	application/x-glulx	
+umj	application/vnd.umajin	
+unityweb	application/vnd.unity	
+uo	application/vnd.uoml+xml	
+uoml	application/vnd.uoml+xml	
+upa	application/vnd.hbci	
+uri	text/uri-list	
+urim	application/vnd.uri-map	
+urimap	application/vnd.uri-map	
+uris	text/uri-list	
+url	application/x-mswinurl	
+urls	text/uri-list	
+usda	model/vnd.usda	
+usdz	model/vnd.usdz+zip	
+ustar	application/x-ustar	
+utz	application/vnd.uiq.theme	
+uu	text/x-uuencode	
+uva	audio/vnd.dece.audio	
+uvd	application/vnd.dece.data	
+uvf	application/vnd.dece.data	
+uvg	image/vnd.dece.graphic	
+uvh	video/vnd.dece.hd	
+uvi	image/vnd.dece.graphic	
+uvm	video/vnd.dece.mobile	
+uvp	video/vnd.dece.pd	
+uvs	video/vnd.dece.sd	
+uvt	application/vnd.dece.ttml+xml	
+uvu	video/vnd.uvvu.mp4 video/vnd.dece.mp4	
+uvv	video/vnd.dece.video	
+uvva	audio/vnd.dece.audio	
+uvvd	application/vnd.dece.data	
+uvvf	application/vnd.dece.data	
+uvvg	image/vnd.dece.graphic	
+uvvh	video/vnd.dece.hd	
+uvvi	image/vnd.dece.graphic	
+uvvm	video/vnd.dece.mobile	
+uvvp	video/vnd.dece.pd	
+uvvs	video/vnd.dece.sd	
+uvvt	application/vnd.dece.ttml+xml	
+uvvu	video/vnd.uvvu.mp4 video/vnd.dece.mp4	
+uvvv	video/vnd.dece.video	
+uvvx	application/vnd.dece.unspecified	
+uvvz	application/vnd.dece.zip	
+uvx	application/vnd.dece.unspecified	
+uvz	application/vnd.dece.zip	
+v	text/x-verilog	.v is Verilog source here; Coq and V source also use .v.
+val	chemical/x-ncbi-asn1-binary	
+vbk	audio/vnd.nortel.vbk	
+vbox	application/x-virtualbox-vbox application/vnd.previewsystems.box	
+vbox-extpack	application/x-virtualbox-vbox-extpack	
+vbs	text/vbscript	
+vc	application/vc	
+vcard	text/vcard	
+vcd	application/x-cdlink	
+vcf	text/vcard text/x-vcard	
+vcfbz2	application/prs.vcfbzip2	
+vcfbzip2	application/prs.vcfbzip2	
+vcg	application/vnd.groove-vcard	
+vcj	application/voucher-cms+json	
+vcs	text/x-vcalendar	
+vcx	application/vnd.vcx	
+vdi	application/x-virtualbox-vdi	
+vds	model/vnd.sap.vds	
+vdx	application/vnd.ms-visio.viewer	
+ves	application/vnd.ves.encrypted	
+vew	application/vnd.lotus-approach	
+vfk	text/vnd.exchangeable	
+vfr	application/vnd.tml	
+vhd	application/x-virtualbox-vhd	
+vhdl	text/x-vhdl	
+viaframe	application/vnd.tml	
+vis	application/vnd.visionary	
+viv	video/vnd.vivo	
+vjj	application/voucher-jws+json	
+vmd	chemical/x-vmd	
+vmdk	application/x-virtualbox-vmdk	
+vms	chemical/x-vamas-iso14976	
+vmt	application/vnd.valve.source.material	
+vob	video/x-ms-vob	
+vor	application/vnd.stardivision.writer	
+vox	application/x-authorware-bin	
+vp	application/vp	
+vpm	multipart/voice-message	
+vrm	model/vrml	
+vrml	model/vrml	
+vsc	application/vnd.vidsoft.vidconference	
+vsd	application/vnd.visio	
+vsdx	application/vnd.visio	
+vsf	application/vnd.vsf	
+vsp4	application/vnd.vocalshaper.vsp4	
+vss	application/vnd.visio	
+vst	application/vnd.visio	
+vsw	application/vnd.visio	
+vtf	image/vnd.valve.source.texture	
+vtnstd	application/vnd.veritone.aion+json	
+vtt	text/vtt	
+vtu	model/vnd.vtu	
+vtx	application/vnd.visio	
+vue	text/x-vue	
+vwx	application/vnd.vectorworks	
+vxml	application/voicexml+xml	
+w3d	application/x-director	
+wad	application/x-doom	
+wadl	application/vnd.sun.wadl+xml	
+wafl	application/vnd.wasmflow.wafl	
+war	application/java-archive	
+wasm	application/wasm	
+wav	audio/wav audio/wave audio/x-wav audio/vnd.wave	No type called audio/wav is registered, but browsers and servers accept it. audio/wave, audio/x-wav and audio/vnd.wave mean the same.
+wax	audio/x-ms-wax	
+wbmp	image/vnd.wap.wbmp	
+wbs	application/vnd.criticaltools.wbs+xml	
+wbxml	application/vnd.wap.wbxml	
+wcm	application/vnd.ms-works	
+wdb	application/vnd.ms-works	
+wdp	image/vnd.ms-photo	
+weba	audio/webm	
+webapp	application/x-web-app-manifest+json	
+webm	video/webm	WebM can hold only sound; use audio/webm for that.
+webmanifest	application/manifest+json	
+webp	image/webp	
+wg	application/vnd.pmi.widget	
+wgsl	text/wgsl	
+wgt	application/widget	
+wif	application/watcherinfo+xml	
+win	model/vnd.gdl	
+wk	application/x-123	
+wk1	application/vnd.lotus-1-2-3	
+wk3	application/vnd.lotus-1-2-3	
+wk4	application/vnd.lotus-1-2-3	
+wks	application/vnd.ms-works	
+wlnk	application/link-format	
+wm	video/x-ms-wm	
+wma	audio/x-ms-wma	
+wmc	application/vnd.wmc	
+wmd	application/x-ms-wmd	
+wmf	image/wmf application/x-msmetafile	
+wml	text/vnd.wap.wml	
+wmlc	application/vnd.wap.wmlc	
+wmls	text/vnd.wap.wmlscript	
+wmlsc	application/vnd.wap.wmlscriptc	
+wmv	video/x-ms-wmv	
+wmx	video/x-ms-wmx	
+wmz	application/x-ms-wmz application/x-msmetafile	.wmz is a Windows Media Player skin or a compressed Windows Metafile.
+woff	font/woff	
+woff2	font/woff2	
+wpd	application/vnd.wordperfect	
+wpl	application/vnd.ms-wpl	
+wps	application/vnd.ms-works	
+wqd	application/vnd.wqd	
+wri	application/x-mswrite	
+wrl	model/vrml	
+wsc	message/vnd.wfa.wsc application/vnd.wfa.wsc	
+wsdl	application/wsdl+xml	
+wspolicy	application/wspolicy+xml	
+wtb	application/vnd.webturbo	
+wv	audio/x-wavpack application/vnd.wv.csp+wbxml	
+wvx	video/x-ms-wvx	
+wz	application/x-wingz	
+x32	application/x-authorware-bin	
+x3d	model/x3d+xml	
+x3db	model/x3d+fastinfoset model/x3d+binary	
+x3dbz	model/x3d+binary	
+x3dv	model/x3d-vrml model/x3d+vrml	
+x3dvz	model/x3d-vrml model/x3d+vrml	
+x3dz	model/x3d+xml	
+x_b	model/vnd.parasolid.transmit.binary	
+x_t	model/vnd.parasolid.transmit.text	
+xaml	application/xaml+xml	
+xap	application/x-silverlight-app	
+xar	application/vnd.xara	
+xav	application/xcap-att+xml	
+xbap	application/x-ms-xbap	
+xbd	application/vnd.fujixerox.docuworks.binder	
+xbm	image/x-xbitmap	
+xca	application/xcap-caps+xml	
+xcf	image/x-xcf	
+xcos	application/x-scilab-xcos	
+xcs	application/calendar+xml	
+xct	application/vnd.fujixerox.docuworks.container	
+xdcf	application/vnd.gov.sk.xmldatacontainer+xml	
+xdd	application/bacnet-xdd+zip	
+xdf	application/xcap-diff+xml	
+xdm	application/vnd.syncml.dm+xml	
+xdp	application/vnd.adobe.xdp+xml	
+xdssc	application/dssc+xml	
+xdw	application/vnd.fujixerox.docuworks	
+xel	application/xcap-el+xml	
+xenc	application/xenc+xml	
+xer	application/patch-ops-error+xml application/xcap-error+xml	
+xfd	application/vnd.xfdl	
+xfdf	application/xfdf application/vnd.adobe.xfdf	
+xfdl	application/vnd.xfdl	
+xhe	audio/usac	
+xht	application/xhtml+xml	
+xhtm	application/xhtml+xml application/vnd.pwg-xhtml-print+xml	
+xhtml	application/xhtml+xml	
+xhvml	application/xv+xml	
+xif	image/vnd.xiff	
+xla	application/vnd.ms-excel	
+xlam	application/vnd.ms-excel.addin.macroenabled.12	
+xlc	application/vnd.ms-excel	
+xlf	application/xliff+xml application/x-xliff+xml	
+xlim	application/vnd.xmpie.xlim	
+xlm	application/vnd.ms-excel	
+xls	application/vnd.ms-excel	
+xlsb	application/vnd.ms-excel.sheet.binary.macroenabled.12	
+xlsm	application/vnd.ms-excel.sheet.macroenabled.12	
+xlsx	application/vnd.openxmlformats-officedocument.spreadsheetml.sheet	
+xlt	application/vnd.ms-excel	
+xltm	application/vnd.ms-excel.template.macroenabled.12	
+xltx	application/vnd.openxmlformats-officedocument.spreadsheetml.template	
+xlw	application/vnd.ms-excel	
+xm	audio/xm	
+xml	application/xml text/xml	application/xml and text/xml mean the same (RFC 7303).
+xmls	application/dskpp+xml	
+xmt_bin	model/vnd.parasolid.transmit.binary	
+xmt_txt	model/vnd.parasolid.transmit.text	
+xns	application/xcap-ns+xml	
+xo	application/vnd.olpc-sugar	
+xodp	application/vnd.collabio.xodocuments.presentation	
+xods	application/vnd.collabio.xodocuments.spreadsheet	
+xodt	application/vnd.collabio.xodocuments.document	
+xop	application/xop+xml	
+xotp	application/vnd.collabio.xodocuments.presentation-template	
+xots	application/vnd.collabio.xodocuments.spreadsheet-template	
+xott	application/vnd.collabio.xodocuments.document-template	
+xpak	application/vnd.gentoo.xpak	
+xpi	application/x-xpinstall	
+xpl	application/xproc+xml	
+xpm	image/x-xpixmap	
+xpr	application/vnd.is-xpr	
+xps	application/vnd.ms-xpsdocument	
+xpw	application/vnd.intercon.formnet	
+xpx	application/vnd.intercon.formnet	
+xsd	application/xml	
+xsf	application/prs.xsf+xml	
+xsl	application/xslt+xml application/xml text/xsl	Style sheets are also sent as application/xml or text/xsl.
+xslt	application/xslt+xml	
+xsm	application/vnd.syncml+xml	
+xspf	application/xspf+xml	
+xtel	chemical/x-xtel	
+xul	application/vnd.mozilla.xul+xml	
+xvm	application/xv+xml	
+xvml	application/xv+xml	
+xwd	image/x-xwindowdump	
+xyz	chemical/x-xyz	
+xyze	image/vnd.radiance	
+xz	application/x-xz	
+yaml	application/yaml text/yaml application/x-yaml	application/yaml was registered in 2024 (RFC 9512). Older software uses text/yaml or application/x-yaml.
+yang	application/yang	
+yin	application/yin+xml	
+yme	application/vnd.yaoweme	
+yml	application/yaml text/yaml application/x-yaml	application/yaml was registered in 2024 (RFC 9512). Older software uses text/yaml or application/x-yaml.
+ymp	text/x-suse-ymp	
+yt	video/vnd.youtube.yt	
+yuv	video/vnd.planar	
+z	application/x-compress	
+z1	application/x-zmachine	
+z2	application/x-zmachine	
+z3	application/x-zmachine	
+z4	application/x-zmachine	
+z5	application/x-zmachine	
+z6	application/x-zmachine	
+z7	application/x-zmachine	
+z8	application/x-zmachine	
+zaz	application/vnd.zzazz.deck+xml	
+zfc	application/vnd.filmit.zfc	
+zfo	application/vnd.software602.filler.form-xml-zip	
+zip	application/zip application/x-zip-compressed	
+zir	application/vnd.zul	
+zirz	application/vnd.zul	
+zmm	application/vnd.handheld-entertainment+xml	
+zmt	chemical/x-mopac-input	
+zone	text/dns	
+zsh	application/x-sh application/x-shellscript	
+zst	application/zstd	

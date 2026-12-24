@@ -1,0 +1,35 @@
+slug          = "mime-type-lookup"
+title         = "MIME Type Lookup: Content Type by File Extension and Back"
+description   = "Find the MIME type for a file extension or file name, or the extensions for a content type. Look up many at once and see which types are official."
+tags          = ["mime type lookup", "content type", "media type", "file extension", "mime types list", "content-type header", "iana media types", "http", "web server"]
+h1            = "MIME Type Lookup"
+hero_subtitle = "Enter an extension to get its content type, or a content type to get its extensions. The table is built in, so what you type stays in your browser."
+wasm          = "gizza_ai_mime_type_lookup_web"
+export        = "run"
+live          = false
+output_label  = "Result"
+format        = "text"
+wide          = true
+
+[[input]]
+name        = "query"
+label       = "Extensions, file names or content types"
+placeholder = ".jpg, report.pdf, image/png"
+source      = "field"
+multiline   = true
+
+[[example]]
+label  = ".docx"
+params = { query = ".docx" }
+
+[[example]]
+label  = "image/jpeg"
+params = { query = "image/jpeg" }
+
+[[example]]
+label  = "Web fonts and images"
+params = { query = "woff2, webp, svg, avif, ico" }
+
+[[example]]
+label  = "All audio types"
+params = { query = "audio/*" }
