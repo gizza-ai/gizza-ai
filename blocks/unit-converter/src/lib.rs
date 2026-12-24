@@ -48,7 +48,7 @@ struct Tool;
     interface = "handler@v1",
     summary = "Convert between units of measure",
     skill(
-        description = "Convert a numeric value between two units of the same category. Supports length (m, km, cm, mm, mile, yard, foot, inch, nautical-mile), mass (kg, g, mg, tonne, pound, ounce, stone, ton), temperature (celsius, fahrenheit, kelvin, rankine, reaumur), volume (litre, ml, gallon-us/uk, quart, pint, cup, fluid-ounce, tbsp, tsp), area (m2, km2, hectare, acre, sq-mile/yard/foot/inch), speed (m/s, km/h, mph, ft/s, knot), data size (byte, bit, KB/MB/GB/TB decimal and KiB/MiB/GiB/TiB binary), and time (s, ms, min, hour, day, week, month, year). Unit names, plurals, and symbols/aliases are accepted. 'from' and 'to' must be the same category. Runs locally.",
+        description = "Convert a numeric value between two units of the same category. Supports length (m, km, cm, mm, mile, yard, foot, inch, nautical-mile), mass (kg, g, mg, tonne, pound, ounce, stone, us-ton, uk-ton), temperature (celsius, fahrenheit, kelvin, rankine, reaumur), volume (litre, ml, m3, and US gallon, quart, pint, cup, fluid-ounce, tbsp, tsp; imperial: uk-gallon, uk-quart, uk-pint, uk-fluid-ounce), area (m2, km2, hectare, acre, sq-mile, sq-yard, sq-foot, sq-inch), speed (m/s, km/h, mph, ft/s, knot), data size (byte, bit, KB/MB/GB/TB decimal and KiB/MiB/GiB/TiB binary; Mb or Mbit is megabit), and time (s, ms, min, hour, day, week, month, year). Unit names, plurals, and symbols/aliases are accepted. 'from' and 'to' must be the same category. Runs locally.",
         parameters = schema_json()
     ),
 )]
