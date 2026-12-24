@@ -1,0 +1,9 @@
+[package]
+name = "gizza-ai-molarity-calc-core"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.82"
+
+[dependencies]
+# Chemical formula to molar mass: one parser and one table of atomic weights for both tools.
+gizza-ai-molecular-weight-calculator-core = { path = "../../molecular-weight-calculator/core" }

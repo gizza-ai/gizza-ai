@@ -1,0 +1,59 @@
+slug          = "molarity-calc"
+title         = "Molarity Calculator: Mass, Volume and Molar Mass"
+description   = "Calculate the molarity of a solution, the mass to weigh, the volume or the molar mass. Enter a molar mass or a chemical formula such as NaCl, in any unit."
+tags          = ["molarity calculator", "molarity", "molar concentration", "solution preparation", "mass from molarity", "moles to grams", "mg/ml to mm", "chemistry", "lab calculator", "molar mass"]
+h1            = "Molarity Calculator"
+hero_subtitle = "Enter what you know and leave one field empty. It is calculated in your browser."
+wasm          = "gizza_ai_molarity_calc_web"
+export        = "run"
+live          = false
+output_label  = "Result"
+format        = "text"
+
+[[input]]
+name        = "molarity"
+label       = "Molarity (M, mM, µM or uM, nM, mol/L)"
+placeholder = "0.5 M"
+source      = "field"
+
+[[input]]
+name        = "mass"
+label       = "Mass (g, mg, µg or ug, kg), or amount (mol, mmol)"
+placeholder = "solve"
+source      = "field"
+
+[[input]]
+name        = "volume"
+label       = "Final volume of the solution (L, mL, µL or uL)"
+placeholder = "500 mL"
+source      = "field"
+
+[[input]]
+name        = "molar_mass"
+label       = "Molar mass in g/mol, or formula"
+placeholder = "NaCl"
+source      = "field"
+
+[[example]]
+label  = "Weigh NaCl for 500 mL of 0.5 M"
+params = { molarity = "0.5 M", mass = "", volume = "500 mL", molar_mass = "NaCl" }
+
+[[example]]
+label  = "Molarity of 25.2 g in 0.5 L"
+params = { molarity = "", mass = "25.2 g", volume = "0.5 L", molar_mass = "CH3COOH" }
+
+[[example]]
+label  = "Volume for 5 mg at 10 mM"
+params = { molarity = "10 mM", mass = "5 mg", volume = "", molar_mass = "350.4" }
+
+[[example]]
+label  = "1 mg/mL of a 150 kDa antibody"
+params = { molarity = "", mass = "1 mg", volume = "1 mL", molar_mass = "150 kDa" }
+
+[[example]]
+label  = "Copper sulfate with its water"
+params = { molarity = "100 mM", mass = "", volume = "250 mL", molar_mass = "CuSO4.5H2O" }
+
+[[example]]
+label  = "0.133 mol in 355 mL"
+params = { molarity = "", mass = "0.133 mol", volume = "355 mL", molar_mass = "" }

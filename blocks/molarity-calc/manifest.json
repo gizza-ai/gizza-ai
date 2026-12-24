@@ -1,0 +1,38 @@
+{
+  "name": "gizza-ai/molarity-calc",
+  "version": "0.1.0",
+  "interface": "handler@v1",
+  "summary": "Calculate the molarity, mass, volume or molar mass of a solution from the other values",
+  "role": "skill",
+  "tool": {
+    "description": "Calculate the molarity of a solution, the mass to weigh, the volume, or the molar mass from the other values (mass = molarity × volume × molar mass). Write \"solve\" for exactly one of the parameters. The molar mass can be a number or a chemical formula. Returns solved_for, result (the answer with its unit), all values as numbers in mol/L, mol, L, g, g/mol and g/L with 6 significant digits, formula (how the formula was read, as numbers of atoms), calculation, preparation and notes. Check formula against the substance that was meant, and read the notes if there are any: they say how numbers without a unit were read, or that a value looks impossible. It does not check solubility, purity or density, does not calculate dilutions of a stock solution, and does not know substances by name.",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "mass": {
+          "description": "Mass of the dissolved substance with its unit, such as \"14.6 g\" or \"250 mg\", or \"solve\" to calculate it. Units: g, mg, µg or ug, ng, pg, kg. Or the amount in mol, mmol, µmol, nmol or pmol, such as \"0.25 mol\"; then the molar mass is not needed. Without a unit it is g, with a note. \"Mg\" and \"gr\" are errors. The purity of the substance is not considered: divide a calculated mass by the purity, such as 0.98.",
+          "type": "string"
+        },
+        "molar_mass": {
+          "description": "Molar mass (molecular weight) of the substance: a number in g/mol, such as \"58.44\", a number with kg/mol, Da or kDa, such as \"66.5 kDa\", or a chemical formula, such as \"NaCl\", \"Ca(OH)2\" or \"CuSO4.5H2O\" with its water of crystallization. Use the form that is weighed: a hydrate is heavier than the anhydrous salt. Write \"solve\" to calculate it from the three other values, with the mass in g. Send \"\" if the mass is given in mol, or if only the amount in mol is wanted. Formulas need the right capitals: CO is carbon monoxide, Co is cobalt; \"CUSO4\" is an error, and so is \"H20\" with a zero. Names and abbreviations such as Tris, charges, fractions such as 0.5H2O and elements above uranium are errors; enter the number for those.",
+          "type": "string"
+        },
+        "molarity": {
+          "description": "Molarity with its unit, such as \"0.5 M\", \"10 mM\" or \"250 uM\", or \"solve\" to calculate it. Units: M, mM, µM or uM, nM, pM, fM, mol/L, mmol/L, µmol/L, mol/m3 and similar. Upper and lower case matter: \"MM\" is an error, and so is \"m\", which is molality. Without a unit it is M, with a note; from 20 up a number without a unit is an error, because it could be mM. Normality (N), percent and mol/kg are errors. For a mass concentration such as 5 mg/mL, enter mass \"5 mg\", volume \"1 mL\" and molarity \"solve\". In all fields: the value must be above 0; use a dot for decimals; \"1,500\" is an error because it could be 1500 or 1.5; \"12,5\" is read as 12.5, with a note; 1.5e-3 and 5 x 10^-3 work; no fractions, ranges or spaces inside a number; at most 100 characters; values from 1e-30 to 1e15 in M, g, mol, L or g/mol.",
+          "type": "string"
+        },
+        "volume": {
+          "description": "Final volume of the solution, not of the solvent added, with its unit, such as \"500 mL\", or \"solve\" to calculate it. Units: L, mL, µL or uL, nL, dL, cL, m3, dm3, cm3. Without a unit it is L, with a note; from 10 up a number without a unit is an error, because it could be mL. \"ML\" is an error, and so are gallons and other units that differ between the US and the UK.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "molarity",
+        "mass",
+        "volume",
+        "molar_mass"
+      ],
+      "type": "object"
+    }
+  }
+}
