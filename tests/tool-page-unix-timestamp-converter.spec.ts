@@ -49,3 +49,17 @@ test('unix-timestamp-converter query-param deep-link prefills and computes', asy
   await expect(page.locator('#in-mode')).toHaveValue('to-timestamp');
   await expect(page.locator('#tool-output')).toContainText('"seconds": 0', { timeout: 15000 });
 });
+
+test('unix-timestamp-converter page keeps fractions of a second', async ({ page }) => {
+  await page.goto('/tools/unix-timestamp-converter/');
+  // JavaScript toISOString() output; new Date('...').getTime() is 1700000000123.
+  await fillText(page, '#in-value', '2023-11-14T22:13:20.123Z');
+  const out = page.locator('#tool-output');
+  await expect(out).toContainText('"milliseconds": 1700000000123', { timeout: 15000 });
+  await expect(out).toContainText('"nanosecond": 123000000');
+});
+
+test('unix-timestamp-converter page explains a date that does not exist', async ({ page }) => {
+  await page.goto('/tools/unix-timestamp-converter/?value=2023-02-29');
+  await expect(page.locator('body')).toContainText('February 2023 has 28 days', { timeout: 15000 });
+});
