@@ -212,8 +212,8 @@ fn all_day_span(input: &Input, start: Written, end: Option<Written>, minutes: Op
         return Err(format!("end ({last}) is before start ({first})."));
     }
     let days = days_between(first, last) + 1;
-    if days > MAX_MINUTES / DAY_MINUTES {
-        return Err(format!("The event would last {days} days. At most 366 are possible: check the years."));
+    if days - 1 > MAX_MINUTES / DAY_MINUTES {
+        return Err(format!("The last day would be {} days after the start. At most 366 are possible: check the years.", days - 1));
     }
     if [start.time, end.and_then(|e| e.time)].iter().flatten().any(|t| *t != midnight) {
         notes.push("This is an all-day event, so the times in start and end were left out.".into());
@@ -309,7 +309,7 @@ fn timed_span(input: &Input, start: Written, end: Option<Written>, minutes: Opti
         }
     };
     if seconds(&from, &to) > MAX_MINUTES * 60 {
-        return Err(format!("The event would last {} days. At most 366 are possible: check the dates.", seconds(&from, &to) / 86_400));
+        return Err("The event would last more than 366 days, the most possible: check the dates.".into());
     }
     for (field, written) in [("start", Some(start)), ("end", end)] {
         if let Some(t) = written.filter(|w| w.bare_hour).and_then(|w| w.time) {
@@ -444,6 +444,8 @@ pub fn generate(input: &Input) -> Result<Links, String> {
     let mut notes = Vec::new();
     let all_day = input.all_day || start.time.is_none();
     let (span, zone) = if all_day {
+        // Not used, but a misspelled zone should not pass as if it were.
+        when::zone(input.timezone)?;
         (all_day_span(input, start, end, minutes, &mut notes)?, None)
     } else {
         let (span, zone) = timed_span(input, start, end, minutes, &mut notes)?;
@@ -515,7 +517,7 @@ pub fn generate(input: &Input) -> Result<Links, String> {
     };
     let longest = links.named().iter().map(|(_, url)| url.len()).max().unwrap_or(0);
     if longest > MAX_LINK {
-        return Err(format!("The longest link would have {longest} characters, and {MAX_LINK} is the most allowed. Shorten the description. Spaces and punctuation take 3 characters in a link, accented letters 6, and emoji 12."));
+        return Err(format!("The longest link would have {longest} characters, and {MAX_LINK} is the most allowed. Shorten the description, title or location. Spaces and punctuation take 3 characters in a link, accented letters 6, and emoji 12."));
     }
     let mut links = links;
     if longest > LONG_LINK {

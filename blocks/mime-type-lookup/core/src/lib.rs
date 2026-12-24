@@ -110,14 +110,20 @@ fn answer_extension(input: &str, ext: &str) -> Option<Answer> {
         .filter_map(|&t| TYPES.get(t).map(|r| OtherType { content_type: t, format: r.name, iana: r.status, same_format: canonical(t) == canonical(main) }))
         .collect();
     let info = TYPES.get(main)?;
+    let mut notes: Vec<String> = row.note.map(String::from).into_iter().collect();
+    if let Some(usual) = info.usual {
+        let which = if TYPES.get(usual).is_some_and(|r| r.status == "registered") { "registered" } else { "usual" };
+        notes.push(format!("The {which} name of this type is {usual}."));
+    }
     Some(Answer {
         input: shown(input),
         content_type: Some(main),
+        preferred_type: info.usual,
         extension: Some(extension),
         format: info.name,
         iana: Some(info.status),
         other_types,
-        notes: row.note.map(String::from).into_iter().collect(),
+        notes,
         ..Default::default()
     })
 }
@@ -296,6 +302,17 @@ fn answer_data_url(input: &str) -> Result<Answer, String> {
     Ok(answer)
 }
 
+/// `index.php` for `index.php?file=a.jpg` or `index.php#top`. A file name may hold
+/// a `#`, so there the text before it has to end in a known extension.
+fn without_query(name: &str) -> &str {
+    let known = |n: &str| after_dot(n).is_some_and(|e| EXTENSIONS.contains_key(e.as_str()));
+    let name = name.split_once('?').map_or(name, |(file, _)| if file.contains('.') { file } else { name });
+    match name.split_once('#') {
+        Some((file, _)) if known(file) && !known(name) => file,
+        _ => name,
+    }
+}
+
 fn answer(input: &str) -> Result<Answer, String> {
     let quoted = unquoted(input);
     let text = quoted.unwrap_or(input).trim();
@@ -334,7 +351,7 @@ fn answer(input: &str) -> Result<Answer, String> {
         }
         return Ok(found);
     }
-    let name = base_name(text);
+    let name = without_query(base_name(text));
     if name.contains('.') || text.contains('\\') {
         return answer_file(input, name);
     }

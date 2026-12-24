@@ -27,7 +27,7 @@ Miles, kilometres, gallons and litres are converted with 1 mile = 1.609344 km, 1
 - **People sharing the cost:** 1 to 100. Count the driver if they pay too.
 - **Units:** choose them in the lists, or type them with the number: `480 km`, `7.5 L/100 km`, `€1.65/L`. A typed unit is used instead of the one in the list, and a note says so.
 - **Pence and cents:** write `145.9p` or `189.9 ct`. `145.9` per litre without a sign is refused, because it could be pence, cents or a currency such as yen. This starts at 50 per litre or gallon and 5 per kWh.
-- **Commas and points:** `1,234.5` and `1.234,5` work. `1,500` km is read as 1500 and `7,5` as 7.5, and a note says so. `1.500` km is refused, because it could be 1500 or 1.5. A price of `1,599` is 1.599 in euros and 1599 in yen; without a currency or with `$` it is refused, and so is `25.000`.
+- **Commas and points:** `1,234.5` and `1.234,5` work. `1,500` km is read as 1500 and `7,5` as 7.5, and a note says so. `1.500` km is refused, because it could be 1500 or 1.5. A price of `1,599` is 1.599 in euros and 1599 in `JPY`; without a currency or with `$` it is refused, and so is `25.000`.
 
 Each field takes one number of at most 100 characters: no sums, no ranges, no exponents, nothing negative. A cost of more than 10^12 is refused.
 
