@@ -41,14 +41,14 @@ fn default_output_format() -> String {
 
 fn descriptor() -> ToolDescriptor {
     ToolDescriptor::new(Input::None)
-        .param(Param::string("expression").required().describe("Expression or worksheet to evaluate. Use one expression per line or separate statements with semicolons; assignments like 'x = 2pi' and 'ans' are supported."))
+        .param(Param::string("expression").required().describe("Expression or worksheet to evaluate. Use one expression per line or separate statements with semicolons; assignments like 'x = 2pi' are supported, and 'ans' is the previous line's result. A capital letter in a name only matters if two names differ in nothing else. -2^2 is -4. Implicit multiplication ranks with * and /, so 1/2pi is (1/2)*pi. % is modulo, not percent: 17 % 5 is 2, while percent-style input such as 20% + 5 is an error, so write 20/100 for 20 percent. Write 1000, not 1,000. Typed decimals and + - * / % are exact, so 0.1 + 0.2 - 0.3 is 0. Nesting is limited to about 1000 levels, and every open bracket, sign and operator counts as one."))
         .param(Param::string("variables").describe("Optional variable assignments evaluated before the expression, one per line, such as 'r = 5' or 'theta = pi/4'."))
-        .param(Param::enumv("angle_unit", ["radians", "degrees", "gradians"]).default("radians").describe("Angle unit for trigonometric functions and inverse-trig results."))
-        .param(Param::integer("precision").default(12).min(1.0).max(200.0).describe("Significant digits to display. Values above 15 preserve interface compatibility but calculations use double precision."))
-        .param(Param::enumv("notation", ["auto", "fixed", "scientific", "engineering"]).default("auto").describe("How real and complex components are formatted."))
-        .param(Param::enumv("complex_form", ["rectangular", "polar"]).default("rectangular").describe("Display complex results as a + bi or magnitude-angle form."))
+        .param(Param::enumv("angle_unit", ["radians", "degrees", "gradians"]).default("radians").describe("Angle unit for trigonometric functions and inverse-trig results. The short forms 'rad', 'deg' and 'grad' work too."))
+        .param(Param::integer("precision").default(12).min(1.0).max(200.0).describe("Significant digits to display (decimal places when notation is 'fixed'). A 5 rounds up, and zeros at the end are left out, so 5.00 shows as 5. An exact result, such as 1/7 or 0.1 + 0.2, shows as many digits as asked for. Other results, such as sqrt(2), show at most 15, the limit of double precision, and fewer if rounding has made the last ones uncertain. Whole numbers known exactly are shown in full at 12 or more."))
+        .param(Param::enumv("notation", ["auto", "fixed", "scientific", "engineering"]).default("auto").describe("How real and complex components are formatted. 'auto' uses an exponent such as 1.6e-19 for very small or large numbers; 'fixed' never does, so tiny values show as 0. 'scientific' always does, so 0 shows as 0e0."))
+        .param(Param::enumv("complex_form", ["rectangular", "polar"]).default("rectangular").describe("Display complex results as a + bi or as magnitude and angle, with the angle in angle_unit. Real results stay plain numbers, such as -5."))
         .param(Param::boolean("group_digits").default(false).describe("Add thousands separators to formatted real numbers."))
-        .param(Param::enumv("output_format", ["text", "json"]).default("text").describe("Return plain text for humans or JSON with numeric real/imaginary fields."))
+        .param(Param::enumv("output_format", ["text", "json"]).default("text").describe("Return plain text for humans or JSON with numeric real/imaginary fields. Those are doubles and do not follow precision: the nearest double of an exact result, otherwise at most 15 significant digits."))
 }
 fn schema_json() -> String {
     descriptor().to_schema_json()
