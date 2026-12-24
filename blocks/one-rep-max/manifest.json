@@ -1,0 +1,54 @@
+{
+  "name": "gizza-ai/one-rep-max",
+  "version": "0.1.0",
+  "interface": "handler@v1",
+  "summary": "Estimate your one-rep max from weight and reps (Epley, Brzycki and five more), with a percentage table",
+  "role": "skill",
+  "tool": {
+    "description": "Estimate a one-rep max (1RM), the heaviest weight someone can lift once, from a weight and the reps done with it. Returns summary, one_rep_max in the unit of the input, the same in the other unit (kg or lb), calculation, all_formulas (the 1RM by Epley, Brzycki, Lombardi, Mayhew, O'Conner, Wathen and Lander), percentage_table (weight at each percentage of the 1RM, with about_reps, the reps the formula expects there; missing above 100% and where it would be over 30), rep_max_table (the most weight for 1 to 12 reps) and notes, which say how an unclear input was read. Weights have 1 decimal, or 2 if the 1RM is below 10. It is an estimate for one exercise: for a single person it is often off by 10%, more above 10 reps. It does not use the exercise, sex, body weight or RPE, and it is not advice to try that weight.",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "formula": {
+          "default": "epley",
+          "description": "Formula for the one-rep max and both tables, with w = weight and r = reps. epley (default): w × (1 + r/30). brzycki: w × 36/(37 − r), lower than Epley below 10 reps, equal at 10. lombardi: w × r^0.1. mayhew: w ÷ (0.522 + 0.419 e^(−0.055 r)). oconner: w × (1 + 0.025 r). wathen: w ÷ (0.488 + 0.538 e^(−0.075 r)). lander: w ÷ (1.013 − 0.0267123 r). The result always lists the one-rep max of all seven.",
+          "enum": [
+            "epley",
+            "brzycki",
+            "lombardi",
+            "mayhew",
+            "oconner",
+            "wathen",
+            "lander"
+          ],
+          "type": "string"
+        },
+        "percentages": {
+          "description": "Optional. Percentages of the one-rep max for the table, such as \"65, 75, 85\": at most 20, each from 10 to 150, separated by commas, spaces, semicolons or slashes. Left out: 100% down to 50% in steps of 5. Use a dot for decimals: \"62.5\", because a comma separates two percentages. Fractions such as 0.65 are an error, and so are ranges such as \"50-100\".",
+          "type": "string"
+        },
+        "reps": {
+          "description": "Full reps completed in one set with that weight, a whole number from 1 to 30. The set must have been to failure, or close to it: with reps left over the estimate is too low. Best is 2 to 10 reps; above 10 the estimate is unreliable, and a note says so. With 1 rep the weight itself is the max, so use 1 if the one-rep max is already known and only the tables are needed. Not sets × reps, and not a range.",
+          "maximum": 30,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "round_to": {
+          "description": "Optional. Adds a column with the weights of both tables rounded to the nearest multiple of this step, half up, for the plates you have: 2.5 for kg, 5 for lb. A number from 0.1 to 50 in the unit of the weight, and not more than the weight. Leave it out, or use 0, for no rounding.",
+          "maximum": 50,
+          "minimum": 0,
+          "type": "number"
+        },
+        "weight": {
+          "description": "The weight lifted, with kg or lb: \"100 kg\", \"225 lb\". The total in one number, with the bar, and with your body weight for pull-ups and dips. From 0.5 to 5000. Without a unit it also works, with a note: the results are then in the same unit, and not converted. Text such as \"1,500\" or \"1.500\" is an error, because it could be 1500 or 1.5; \"102,5\" is read as 102.5, with a note. Errors too: reps or a number of dumbbells in this field (\"100 kg x 5\", \"2 x 30 kg\"), sums, ranges, added weight (\"+20 kg\"), stone, and plates. At most 200 characters, as in every text field.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "weight",
+        "reps"
+      ],
+      "type": "object"
+    }
+  }
+}

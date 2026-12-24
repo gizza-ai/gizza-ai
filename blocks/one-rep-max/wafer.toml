@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "one-rep-max"
+version = "0.1.0"
+abi = 1
+summary = "Estimate your one-rep max from weight and reps (Epley, Brzycki and five more), with a percentage table"

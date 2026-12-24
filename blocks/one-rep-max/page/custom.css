@@ -1,0 +1,5 @@
+#tool-output:not(.error) { font-size: 15px; font-weight: 500; line-height: 1.5; }
+.orm-table { display: block; overflow-x: auto; white-space: pre; font: 13px/1.45 ui-monospace, Menlo, Consolas, monospace; }
+@media (max-width: 600px) { .tool-content table { display: block; overflow-x: auto; } }
+/* Units in capitals look wrong: kg is not KG. */
+.tool-widget label { text-transform: none; }
