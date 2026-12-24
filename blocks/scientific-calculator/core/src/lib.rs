@@ -948,6 +948,12 @@ pub fn evaluate(opts: Options) -> Result<String, String> {
     if !(1..=200).contains(&opts.precision) {
         return Err("precision must be between 1 and 200 significant digits".into());
     }
+    let length = opts.expression.chars().count() + opts.variables.chars().count();
+    if length > MAX_INPUT {
+        return Err(format!(
+            "input is too long: {length} characters (the limit is {MAX_INPUT})"
+        ));
+    }
 
     let mut vars = builtin_vars();
     for (line, stmt) in statements(&opts.variables) {
@@ -1389,6 +1395,10 @@ fn percent_error(token: &Token, text: &str) -> String {
 /// How many brackets, signs, powers and operators may be open at once. The CLI's
 /// wasm runtime traps at about 1006 nested `expr` calls.
 const MAX_NESTING: usize = 1000;
+
+/// Characters in the expression and the variables together. The slowest input of
+/// this length takes a few seconds.
+const MAX_INPUT: usize = 100_000;
 
 const UNDEFINED: &str =
     "result is undefined or too large: check for a division by zero or a value above 1.8e308";
@@ -3292,6 +3302,12 @@ mod tests {
     }
 
     // One bracket of `2(3+2(3+...` keeps a product, a bracket and a sum open.
+    #[test]
+    fn input_length_is_limited() {
+        assert_eq!(run(&format!("1{}", " ".repeat(99_999))).unwrap(), "1");
+        assert!(error(&format!("1{}", " ".repeat(100_000))).contains("the limit is 100000"));
+    }
+
     #[test]
     fn nesting_counts_operators_too() {
         let run = || {

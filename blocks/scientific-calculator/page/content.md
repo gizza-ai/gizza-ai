@@ -33,6 +33,7 @@ Supported functions: `sin`, `cos`, `tan`, `sec`, `csc`, `cot`, `asin`, `acos`, `
 - Names of constants, such as `pi`, cannot be assigned in any spelling. Only `E` and `I` as capitals are free. `X` and `x` are the same variable, unless you assign both.
 - In polar format, real results stay plain numbers, such as `-5`.
 - For a real number outside the usual range of `asin`, `acos`, `atanh` or `acosh`, the result is complex and follows the formulas `asin(z) = -i ln(iz + sqrt(1 - z^2))`, `acos(z) = pi/2 - asin(z)` and `atanh(z) = (ln(1 + z) - ln(1 - z))/2`: `asin(2)` is `1.57079632679 - 1.31695789692i`, `acos(2)` is `1.31695789692i` and `atanh(2)` is `0.549306144334 - 1.57079632679i`. Some other software gives the opposite sign of the imaginary part there (Python's `cmath`, for one). Both are values of the inverse function.
+- The expression and the variables together can hold 100,000 characters.
 - Expressions can be nested about 1000 levels deep. Every open bracket, sign and operator counts as one level: 1000 plain brackets work, but `2(3+2(3+...))` uses three levels per bracket, so about 330 of those fit.
 
 ## FAQ
