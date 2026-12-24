@@ -1,0 +1,39 @@
+{
+  "name": "gizza-ai/linear-system-solver",
+  "version": "0.1.0",
+  "interface": "handler@v1",
+  "summary": "Solve a system of linear equations exactly, from equations or from A and b",
+  "role": "skill",
+  "tool": {
+    "description": "Solve a system of linear equations Ax = b with real numbers, up to 30 equations and 30 unknowns, typed as equations or as a matrix. The number of equations can differ from the number of unknowns. The calculation uses exact fractions, so it is certain whether there is one solution, none or infinitely many. Returns solutions (\"one\", \"none\" or \"infinite\"), unknowns (their names; the order of all lists), rank (of A), rank_augmented (of [A | b]), augmented_matrix (how the input was read, b in the last column; check it) and notes (readings of ambiguous input, warnings). For one solution: solution (numbers, rounded to digits), rounded (false if they are all exact) and solution_exact (fractions such as \"11/5\"; left out with a note if one is longer than 40 characters). For infinitely many: general_solution (such as \"x = 3 - 2 × z\") and free_unknowns, which can be any number. For none, a normal result and not an error: contradiction, such as \"equation 1 - equation 2 gives 0 = -1\"; no least-squares approximation is made. With as many equations as unknowns also determinant and, for one solution, condition_number (1-norm, 3 significant digits; a high value means that small errors in the numbers change the solution a lot).",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "b": {
+          "description": "The right-hand side b, only if system is just the coefficient matrix A: one number per row of A, such as \"8; 1\" or [8, 1]. Separate the numbers with spaces, commas, semicolons or line breaks. A comma always separates, so 1,500 is two numbers. Only one right-hand side. At most 20000 characters. Leave it out, or write none, for equations and for an augmented matrix.",
+          "type": "string"
+        },
+        "digits": {
+          "default": 10,
+          "description": "Significant digits for the decimal values, 2 to 15 (default 10). Whole numbers up to 15 digits are not rounded, and solution_exact is never rounded.",
+          "maximum": 15,
+          "minimum": 2,
+          "type": "integer"
+        },
+        "steps": {
+          "default": false,
+          "description": "Also return the Gauss-Jordan elimination of [A | b] step by step (default false). Only up to 5 equations and 5 unknowns; for larger systems a note says that the steps are left out.",
+          "type": "boolean"
+        },
+        "system": {
+          "description": "The system, up to 30 equations and 30 unknowns, in one of three forms. (1) Equations, one per line or separated by semicolons: \"2x + 3y = 8; x - y = 1\". Name each unknown with one letter and an optional index: x, y, x1, x_2; xy is an error. Unknowns can be on both sides; + - * / and round brackets work. Coefficients go before the unknown: 2x or 2*x. 1/2x means (1/2)x, and x2 is an unknown of its own, not x squared. A number in brackets is a factor: (2)x is 2x. Equations can be numbered as 1) or 1. but not as (1), which is an error if a space follows it. (2) An augmented matrix, with a bar before the right-hand side: \"2 3 | 8; 1 -1 | 1\". Without a bar, the last column is taken as b only if there is one more column than rows. (3) The coefficient matrix A, with b in its own parameter: \"2 3; 1 -1\" or [[2, 3], [1, -1]]. The unknowns are then x1, x2 and so on, and rows go on lines or between semicolons, entries between spaces, commas or tabs. Numbers are real, such as -6, 0.25, 1/3 or 2e-5, and are used exactly as typed, so 0.333 is not 1/3. Write decimals with a point and no thousands separators; write the mixed number 1 1/2 as 3/2. NumPy, MATLAB and LaTeX (cases, aligned, bmatrix, array) notation also work. Not supported: powers, products of unknowns, inequalities, complex numbers, functions such as sqrt(2), constants such as π. At most 20000 characters; each number at most 30 significant digits and, unless 0, from 1e-50 to below 1e50 in size. Large systems whose numbers have very many different denominators or powers of ten are rejected, and so are equations with very long products.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "system"
+      ],
+      "type": "object"
+    }
+  }
+}
