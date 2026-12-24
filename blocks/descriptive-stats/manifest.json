@@ -11,7 +11,7 @@
       "properties": {
         "numbers": {
           "type": "string",
-          "description": "The numbers to summarize, separated by spaces, commas, semicolons, or newlines. Write 45000, not 45,000: a comma separates values. A mix such as 45,000, 52,000 is rejected as unclear, but a lone 45,000 is read as 45 and 0."
+          "description": "The numbers to summarize, separated by spaces, commas, semicolons, or newlines. Write 45000, not 45,000: a comma separates values. 45,000 or 45,500, 52,000 is rejected as unclear, but a lone 45,500 is read as 45 and 500."
         }
       },
       "required": [

@@ -494,9 +494,16 @@ fn match_date(t: &str) -> Result<Option<NaiveDate>, String> {
 
 /// Refuse a year that was not written with at least four digits. chrono's `%Y`
 /// also takes one to three, which reads `12/25/24` as the year 24, `1/2/24` as
-/// 24 February of the year 1 and `Dec 2024` as 20 December of the year 24.
+/// 24 February of the year 1 and `Dec 2024` as 20 December of the year 24. The
+/// year has to be a whole run of digits (or start a `YYYYMMDD`), as `Dec 20240`
+/// would otherwise be 20 December 240. A minus is only a sign at the very start,
+/// as in ISO 8601; in `15 March-2025` it is a dash.
 fn check_year(t: &str, year: i32) -> Result<(), String> {
-    if t.contains(&format!("{:04}", year.unsigned_abs())) {
+    let digits = format!("{:04}", year.unsigned_abs());
+    let written = t
+        .split(|c: char| !c.is_ascii_digit())
+        .any(|run| run == digits || (run.len() == 8 && run.starts_with(&digits)));
+    if written && (year >= 0 || t.starts_with('-')) {
         return Ok(());
     }
     Err(format!(
@@ -1306,6 +1313,11 @@ mod tests {
             "Dec 25, 24",
             "25 Dec 24",
             "Dec 2024",
+            "Dec 20240",
+            "15 March-2025",
+            "Jan 1-2025",
+            "12/25/-2024",
+            "25.12.-2024",
             "December 2024",
             "202-01-15",
             "+24-01-15",
