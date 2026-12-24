@@ -6,10 +6,10 @@
 //! marshals every field as a string, so the numeric ones are parsed to
 //! `Option<f64>` here (blank stays `None`, i.e. "not supplied") and the
 //! checkbox is parsed to a bool. A blank or relative `date` resolves against
-//! the browser's local date (`Date`), since wasm32-unknown-unknown has no
+//! the browser's local clock (`Date`), since wasm32-unknown-unknown has no
 //! std clock.
 use chrono::NaiveDate;
-use gizza_ai_date_add_subtract_core::{shift_json, Inputs};
+use gizza_ai_date_add_subtract_core::{shift_json, Inputs, Now};
 use wasm_bindgen::prelude::*;
 
 /// Parse an optional numeric field. Blank means "not supplied" so the core can
@@ -68,15 +68,22 @@ pub fn run(
         weekend_days: weekend_days.to_string(),
         holidays: holidays.to_string(),
     };
-    shift_json(&inputs, today_local()).map_err(|e| JsValue::from_str(&e))
+    shift_json(&inputs, now_local()).map_err(|e| JsValue::from_str(&e))
 }
 
-/// The browser's current local date (year/month/day), as a `NaiveDate`.
-fn today_local() -> NaiveDate {
+/// The browser's current local time and its offset from UTC.
+fn now_local() -> Now {
     let now = js_sys::Date::new_0();
-    let year = now.get_full_year() as i32;
-    let month = now.get_month() + 1; // JS months are 0-based.
-    let day = now.get_date();
-    NaiveDate::from_ymd_opt(year, month, day)
-        .unwrap_or_else(|| NaiveDate::from_ymd_opt(1970, 1, 1).unwrap())
+    let local = NaiveDate::from_ymd_opt(
+        now.get_full_year() as i32,
+        now.get_month() + 1, // JS months are 0-based.
+        now.get_date(),
+    )
+    .and_then(|d| d.and_hms_opt(now.get_hours(), now.get_minutes(), now.get_seconds()))
+    .unwrap_or_default();
+    Now {
+        local,
+        // JS gives the minutes from local time to UTC: -60 for UTC+1.
+        utc_offset: (now.get_timezone_offset() * -60.0) as i32,
+    }
 }
