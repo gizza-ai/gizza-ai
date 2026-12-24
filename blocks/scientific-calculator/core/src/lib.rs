@@ -2966,8 +2966,8 @@ mod tests {
             assert_eq!(eval(&nested(1000)), "1");
             for expr in [
                 nested(2000),
-                "-".repeat(100_000) + "1",
-                "2^".repeat(50_000) + "1",
+                "-".repeat(99_999) + "1",
+                "2^".repeat(49_999) + "1",
             ] {
                 assert!(error(&expr).contains("nested too deeply"));
             }
