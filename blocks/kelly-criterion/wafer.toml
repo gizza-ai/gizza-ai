@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "kelly-criterion"
+version = "0.1.0"
+abi = 1
+summary = "Calculate the optimal bet or position size with the Kelly criterion"

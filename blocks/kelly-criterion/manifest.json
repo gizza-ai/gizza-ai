@@ -1,0 +1,49 @@
+{
+  "name": "gizza-ai/kelly-criterion",
+  "version": "0.1.0",
+  "interface": "handler@v1",
+  "summary": "Calculate the optimal bet or position size with the Kelly criterion",
+  "role": "skill",
+  "tool": {
+    "description": "Calculate the optimal bet or position size with the Kelly criterion, from the win probability and either the odds (decimal, American, fractional or a contract price) or the percentages a position gains and loses. For a bet: f = p - q / b, with b the profit per 1 staked and q = 1 - p. For a position that loses only part of its value: f = p / loss - q / gain. Returns summary, stake_percent (of the bankroll, after kelly_fraction; 0 means no bet), stake_amount (with a bankroll), full_kelly_percent (before kelly_fraction; negative if the bet loses money on average), break_even_probability_percent, expected_profit_percent (average profit as a percentage of the stake), growth_per_bet_percent (of the bankroll, compounded), risk_percent (of the bankroll, lost if it goes wrong), decimal_odds and american_odds (null for a trade), gain_percent, loss_percent and notes: read them, they say how unclear input was read. With gain and loss percentages the position can be above 100%, which needs borrowed money. For one bet at a time with two outcomes: several bets at once, pushes and commission are not included. The result is only as good as the win probability. Not financial or betting advice.",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "bankroll": {
+          "description": "Optional. All the money set aside for betting or investing, to get the stake as an amount, such as 1000, \"$1,000\", \"1000 EUR\" or \"5k\". From 0.0001 to below 10^12. The currency is only repeated in the result. \"1,500\" is read as 1500, with a note where unclear; the text \"1.500\" is an error, because it could be 1500 or 1.5.",
+          "type": "string"
+        },
+        "kelly_fraction": {
+          "description": "Optional. The part of full Kelly to stake, from 0.001 to 1: \"half\", \"quarter\", \"1/2\", 0.25 or \"25%\". Default 1 (full Kelly). Many people use half or a quarter, because the win probability is only an estimate. 1 is full Kelly, not 1%; above 1 is an error, so write \"25%\" and not 25.",
+          "type": "string"
+        },
+        "odds": {
+          "description": "What a win pays. For a bet that loses the whole stake if it is wrong: decimal odds (\"2.10\", with the stake), American (\"+110\", \"-110\", with the sign), fractional (\"11/10\", \"3 to 1\", \"evens\") or the price of a contract that pays 1 (\"40%\", \"40¢\"); from 1.0001 to 1,000,000 as decimal odds. For a trade or investment that can lose only part of its value: the gain and the loss as percentages of the position, gain first, such as \"20%/10%\" for +20% if it wins and -10% if it does not, for example at the stop-loss; the gain from 0.01% to 1,000,000%, the loss from 0.01% to 100%. A bare number below 100 is read as decimal odds, so 2 is a profit of 1 per 1 staked, not 2 to 1; a note says so where that is unclear. A bare number of 100 or more, a bare number of 1 or less, \"3:1\" and \"6-4\" are errors.",
+          "type": "string"
+        },
+        "odds_format": {
+          "default": "auto",
+          "description": "How odds is written. auto (default) goes by the signs in it. Set it if a bare number is not decimal odds: american (150 is +150), fractional (1.5 is 1.5 to 1, a win/loss or reward-to-risk ratio), price (0.40 or 40 is 40 cents for a payout of 1), decimal (allows bare numbers from 100), gain_loss (20/10 is a gain of 20% or a loss of 10%; a bare number below 1 is an error, because 0.2 could be 20% or 0.2%).",
+          "enum": [
+            "auto",
+            "decimal",
+            "american",
+            "fractional",
+            "price",
+            "gain_loss"
+          ],
+          "type": "string"
+        },
+        "win_probability": {
+          "description": "Your own estimate of the chance of winning, such as \"55%\", 0.55 or \"11/20\"; not the chance implied by the odds. Without a percent sign, a number below 1 is a fraction (0.55 is 55%, 0.5 is 50%) and one above 1 is a percentage (55 is 55%, 1.5 is 1.5%); exactly 1 is an error, because it could be 1% or 100%. 0%, or from 0.0001% to 99.9999%. One number: no ranges. In every field at most 100 characters; a decimal comma works (\"52,4%\"), exponents do not.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "win_probability",
+        "odds"
+      ],
+      "type": "object"
+    }
+  }
+}
