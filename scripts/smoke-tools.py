@@ -29,6 +29,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 CALL_TIMEOUT = 20
 BOOT_TIMEOUT = 300
+# The search for random primes takes from a second to about a minute.
+SLOW_TOOLS = {"generate-rsa-key-pair": 180}
 FETCHING_PARAMS = {"url", "ref", "urls", "refs", "sources", "files"}
 NETWORK_TOOLS = {
     "css-select-extract", "ffmpeg", "graphql-introspect", "http-request", "image-background-remove-ai",
@@ -131,7 +133,7 @@ class Gizza:
 
     def call(self, tool, args):
         """(problem or None, succeeded, text)"""
-        r = self.rpc("tools/call", {"name": tool, "arguments": args}, CALL_TIMEOUT)
+        r = self.rpc("tools/call", {"name": tool, "arguments": args}, SLOW_TOOLS.get(tool, CALL_TIMEOUT))
         if "failure" in r:
             return r["failure"], False, ""
         result = r.get("result", {})
