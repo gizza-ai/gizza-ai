@@ -287,14 +287,21 @@ export function createToolNext({ cfg, incoming, applyField, resolveDefault = Str
       if (reset) reset.addEventListener('click', () => saveToolSettings(cfg.slug, {}));
     },
 
-    /** Put handed-over files in place. Call once everything is wired. */
+    /** Put handed-over files in place, or start on a file chosen while the page
+     * was still loading. Call once everything is wired. */
     async deliver(rerun) {
       // A page that builds its own layout may have cleared the widget.
       const widget = document.querySelector('.tool-widget');
       if (widget && !bar.isConnected) widget.append(bar);
       const files = (incoming && incoming.files) || [];
-      if (!files.length) return;
       const fileInput = hasFile(cfg) && byId(cfg.inputs.find((i) => i.source === 'file').elementId);
+      if (fileInput && fileInput.files.length) {
+        // Its change event came before anything listened. It is the latest
+        // choice, so it also wins over a handed-over file.
+        fileInput.dispatchEvent(new Event('change', { bubbles: true }));
+        return;
+      }
+      if (!files.length) return;
       if (fileInput) {
         setFiles(fileInput, files);
         return;

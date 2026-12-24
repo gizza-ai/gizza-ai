@@ -117,6 +117,41 @@ test('file tools are offered only tools that take the file', async ({ page }) =>
   await expect(page.locator('#tool-output-media')).toBeVisible();
 });
 
+// Holds one of the page's own files back until release() is called, as a slow
+// connection would.
+async function hold(page: Page, glob: string) {
+  let release = () => {};
+  const gate = new Promise<void>((r) => (release = r));
+  let reached = () => {};
+  const waiting = new Promise<void>((r) => (reached = r));
+  await page.route(glob, async (route) => {
+    reached();
+    await gate;
+    await route.continue();
+  });
+  return { release, waiting };
+}
+
+test('a file chosen before the page has finished loading still runs', async ({ page }) => {
+  test.skip(!built('image-drop-shadow'), 'needs the image-drop-shadow page');
+  const slow = await hold(page, '**/_runtime/tool-batch.js');
+  await page.goto('/tools/image-drop-shadow/', { waitUntil: 'commit' });
+  await slow.waiting;
+  await page.locator('input[type=file]').setInputFiles(image('early.png'));
+  slow.release();
+  await expect(page.locator('#tool-output-media')).toBeVisible();
+});
+
+test('a page with its own script also runs a file chosen early', async ({ page }) => {
+  test.skip(!built('red-eye-checker'), 'needs the red-eye-checker page');
+  const slow = await hold(page, '**/red-eye-checker/custom.js');
+  await page.goto('/tools/red-eye-checker/', { waitUntil: 'commit' });
+  await slow.waiting;
+  await page.locator('input[type=file]').setInputFiles(image('early.png'));
+  slow.release();
+  await expect(page.locator('#tool-output')).not.toHaveText(/^(Reading photo…)?$/);
+});
+
 test('several files run with the same settings and download as one zip', async ({ page }) => {
   test.skip(!built('image-drop-shadow'), 'needs the image-drop-shadow page');
   await page.goto('/tools/image-drop-shadow/');
