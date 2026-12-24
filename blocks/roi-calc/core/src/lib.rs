@@ -161,7 +161,8 @@ pub fn calculate(input: &Input) -> Result<Roi, String> {
     let held = match (length, between) {
         (Some(p), Some(d)) => {
             let days = d.days.unwrap_or(0) as f64;
-            if (days - p.years * 365.2425).abs() > MAX_DIFFERENCE {
+            // A period in days was turned into years of 365 days, calendar years are longer.
+            if [DAYS_PER_YEAR, 365.2425].iter().all(|year| (days - p.years * year).abs() > MAX_DIFFERENCE) {
                 return Err(format!("period is {}, but the dates are {} days apart. Clear one of them.", p.text, days));
             }
             notes.push(format!("period and the dates agree, so {} was used.", p.text));
@@ -199,7 +200,7 @@ pub fn calculate(input: &Input) -> Result<Roi, String> {
             notes.push("You lost more than you invested. No yearly rate of growth leads below 0, so there is no annualized ROI.".into());
         } else if rate > MAX_ANNUALIZED {
             reason = "not shown, above 1,000,000% per year";
-            notes.push("The annualized ROI is above 1,000,000% per year, which says nothing useful. The holding period is very short for this return.".into());
+            notes.push("The annualized ROI is above 1,000,000% per year, which says nothing useful. The return is very large for this holding period.".into());
         } else {
             annualized = Some(rate);
         }

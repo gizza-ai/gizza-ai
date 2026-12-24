@@ -71,8 +71,7 @@ pub struct Goal {
     /// Per month or year, as set. None if retirement is now.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub contribution_needed: Option<f64>,
-    /// None if the goal is not reached by age 100.
-    #[serde(skip_serializing_if = "Option::is_none")]
+    /// None, `null` in the output, if the goal is not reached by age 100.
     pub earliest_retirement_age: Option<u32>,
     pub lasts_to_plan_age: bool,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -104,7 +103,6 @@ pub struct Projection {
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub schedule: Vec<Row>,
     pub assumptions: Vec<String>,
-    #[serde(skip_serializing_if = "Vec::is_empty")]
     pub notes: Vec<String>,
     #[serde(skip)]
     report: String,
