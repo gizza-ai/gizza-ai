@@ -23,13 +23,6 @@ label       = "Annual interest rate (%)"
 placeholder = "5"
 default     = "5"
 source      = "field"
-kind        = "slider"
-min         = 0.0
-max         = 20.0
-step        = "0.1"
-[input.labels]
-low  = "0%"
-high = "20%"
 
 [[input]]
 name        = "years"

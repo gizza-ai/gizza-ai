@@ -113,3 +113,32 @@ test('compound-interest deep-link prefills params and computes', async ({ page }
   expect(r.future_value).toBeCloseTo(10068.76, 1);
   expect(r.effective_annual_rate).toBe(7.2508);
 });
+
+test('compound-interest counts whole deposits, stops at zero and takes rates above 20%', async ({ page }) => {
+  await page.goto('/tools/compound-interest-calculator/');
+  await page.fill('#in-principal', '0');
+  await page.fill('#in-annual_rate', '7');
+  await page.fill('#in-years', '10');
+  await page.fill('#in-months', '6');
+  await page.selectOption('#in-compounding', 'annually');
+  await page.fill('#in-contribution', '6000');
+  await page.selectOption('#in-contribution_frequency', 'annually');
+  const out = page.locator('#tool-output');
+
+  // 6000 * (1.07^10 - 1) / 0.07 * 1.07^0.5: ten deposits, not ten and a half.
+  await expect(out).toContainText('"future_value": 85751.07', { timeout: 15000 });
+  expect((await parseOutput(page)).total_contributions).toBe(60000);
+
+  // 1000 at 0% pays 300 + 300 + 300 + 100, then nothing.
+  await page.fill('#in-principal', '1000');
+  await page.fill('#in-annual_rate', '0');
+  await page.fill('#in-contribution', '-300');
+  await expect(out).toContainText('runs out after 4 years (1,000.00 withdrawn', { timeout: 15000 });
+  expect((await parseOutput(page)).future_value).toBe(0);
+
+  // 1000 * 1.24^10.5, no deposits.
+  await page.fill('#in-annual_rate', '24');
+  await page.fill('#in-contribution', '0');
+  await expect(out).toContainText('"future_value": 9570.', { timeout: 15000 });
+  expect(await page.locator('#in-annual_rate').evaluate((e: any) => e.validity.valid)).toBe(true);
+});

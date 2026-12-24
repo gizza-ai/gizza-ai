@@ -11,10 +11,14 @@
 //! - `EAR = e^r - 1`            for continuous compounding, where `r = rate/100`.
 //!
 //! Principal grows by `(1 + EAR)^t` over `t = years + months/12`. Contributions
-//! use the annuity future-value at an equivalent contribution-period rate
-//! `i_c = (1 + EAR)^(1/m) - 1` (`m` = contribution periods/yr), multiplied by
-//! `(1 + i_c)` when deposits are made at the start of each period (annuity-due).
-//! A zero rate falls back to `PMT * n`.
+//! are discrete: only the `k` deposits that fall inside the term count. They use
+//! the annuity future-value at an equivalent contribution-period rate
+//! `i_c = (1 + EAR)^(1/m) - 1` (`m` = contribution periods/yr), and the result
+//! then grows for the time between the last deposit and the end of the term.
+//! A zero rate falls back to `PMT * k`.
+//!
+//! Withdrawals (negative contributions) stop when a balance that started at zero
+//! or above is used up; the last one pays out whatever is left.
 //!
 //! All math is `f64`; money is rounded to 2 decimals and rates to 4 decimals.
 
@@ -41,8 +45,8 @@ pub struct CompoundResult {
     pub future_value: f64,
     /// The initial principal echoed back (money, 2 dp).
     pub principal: f64,
-    /// Sum of all regular contributions over the term, excluding principal
-    /// (money, 2 dp; negative when contributions are net withdrawals).
+    /// Sum of the contributions made within the term, excluding principal
+    /// (money, 2 dp; negative when contributions are withdrawals).
     pub total_contributions: f64,
     /// Future value minus principal minus total contributions (money, 2 dp).
     pub total_interest: f64,
@@ -92,17 +96,29 @@ pub struct Inputs {
 }
 
 fn r2(x: f64) -> f64 {
-    (x * 100.0).round() / 100.0
+    let cents = x * 100.0;
+    if !cents.is_finite() {
+        return x; // far too large to have cents
+    }
+    cents.round() / 100.0 + 0.0 // `+ 0.0` turns -0.0 into 0.0
 }
 
 fn r4(x: f64) -> f64 {
-    (x * 10_000.0).round() / 10_000.0
+    let scaled = x * 10_000.0;
+    if !scaled.is_finite() {
+        return x;
+    }
+    scaled.round() / 10_000.0 + 0.0
 }
 
 /// Format a money value with thousands separators and two decimals for the
-/// summary line (e.g. `12345.6` → `12,345.60`).
+/// summary line (e.g. `12345.6` → `12,345.60`). Amounts whose cents don't fit
+/// a `u128` use the same exponent form as the JSON fields.
 fn money(v: f64) -> String {
     let v = r2(v);
+    if v.abs() >= 1e36 {
+        return format!("{v:e}");
+    }
     let neg = v < 0.0;
     let cents = (v.abs() * 100.0).round() as u128;
     let whole = cents / 100;
@@ -168,29 +184,110 @@ fn normalize(s: &str) -> String {
         .collect()
 }
 
-/// Future value at `t` years for the given effective annual rate, contribution
-/// per period `pmt`, `m` contribution periods/yr, and start-of-period timing.
-fn fv_at(principal: f64, ear: f64, pmt: f64, m: f64, due: bool, t: f64) -> f64 {
-    let growth = (1.0 + ear).powf(t);
-    let fv_principal = principal * growth;
-    let fv_contrib = if pmt == 0.0 {
-        0.0
-    } else {
-        let n = m * t; // number of contribution periods elapsed
-        let i_c = (1.0 + ear).powf(1.0 / m) - 1.0;
-        let annuity = if i_c.abs() < 1e-12 {
-            n
+/// A deposit due within this many years (under an hour) of the end of the term
+/// counts as due exactly then, so a term typed as `1.0833` years still means 13
+/// months.
+const TERM_TOLERANCE: f64 = 1e-4;
+
+/// The account being modelled: a principal plus equal, discrete contributions.
+struct Account {
+    principal: f64,
+    /// Effective annual rate as a fraction.
+    ear: f64,
+    /// Contribution per period; negative = withdrawal.
+    pmt: f64,
+    /// Contribution periods per year.
+    m: f64,
+    /// Contributions land at the start of each period instead of the end.
+    due: bool,
+    /// Set once withdrawals use up the balance.
+    depleted: Option<Depletion>,
+}
+
+struct Depletion {
+    /// 1-based number of the withdrawal that empties the account.
+    k: f64,
+    /// Contributions made by then (zero or negative).
+    contributed: f64,
+    /// Years from the start until the account is empty.
+    at: f64,
+}
+
+impl Account {
+    /// Whole number of contributions made within the first `t` years.
+    fn count(&self, t: f64) -> f64 {
+        if self.due {
+            ((t - TERM_TOLERANCE) * self.m).ceil().max(1.0)
         } else {
-            let base = ((1.0 + i_c).powf(n) - 1.0) / i_c;
-            if due {
-                base * (1.0 + i_c)
-            } else {
-                base
-            }
+            ((t + TERM_TOLERANCE) * self.m).floor()
+        }
+    }
+
+    /// Time of contribution number `k` (1-based), in years.
+    fn time_of(&self, k: f64) -> f64 {
+        (if self.due { k - 1.0 } else { k }) / self.m
+    }
+
+    /// Balance at `t` years when `k` contributions have been made by then,
+    /// ignoring depletion.
+    fn value(&self, t: f64, k: f64) -> f64 {
+        let fv_principal = self.principal * (1.0 + self.ear).powf(t);
+        if self.pmt == 0.0 || k == 0.0 {
+            return fv_principal;
+        }
+        let i_c = (1.0 + self.ear).powf(1.0 / self.m) - 1.0;
+        let annuity = if i_c.abs() < 1e-12 {
+            k
+        } else {
+            ((1.0 + i_c).powf(k) - 1.0) / i_c
         };
-        pmt * annuity
-    };
-    fv_principal + fv_contrib
+        let since_last = t - self.time_of(k);
+        let growth = if since_last < 1e-9 {
+            1.0
+        } else if (since_last - 1.0 / self.m).abs() < 1e-9 {
+            1.0 + i_c // exactly one period, without rounding the exponent
+        } else {
+            (1.0 + self.ear).powf(since_last)
+        };
+        fv_principal + self.pmt * (annuity * growth)
+    }
+
+    /// The first withdrawal within `t` years that the balance can't outlast.
+    /// Accounts that start below zero (a debt) have nothing to run out of.
+    fn find_depletion(&self, t: f64) -> Option<Depletion> {
+        if self.pmt >= 0.0 || self.principal < 0.0 {
+            return None;
+        }
+        for n in 1..=self.count(t) as u32 {
+            let k = f64::from(n);
+            let left = self.value(self.time_of(k), k);
+            if !left.is_finite() {
+                return None; // grows without bound
+            }
+            if left < self.principal * 1e-9 {
+                return Some(Depletion {
+                    k,
+                    // The last withdrawal is short by whatever was missing.
+                    contributed: self.pmt * k - left,
+                    at: if self.principal == 0.0 {
+                        0.0
+                    } else {
+                        self.time_of(k)
+                    },
+                });
+            }
+        }
+        None
+    }
+
+    /// `(balance, contributed so far)` at `t` years.
+    fn at(&self, t: f64) -> (f64, f64) {
+        let k = self.count(t);
+        match &self.depleted {
+            Some(d) if k >= d.k => (0.0, d.contributed),
+            _ => (self.value(t, k), self.pmt * k),
+        }
+    }
 }
 
 /// Compute the compound-interest result from the supplied inputs, applying
@@ -207,7 +304,10 @@ pub fn compute(i: &Inputs) -> Result<CompoundResult, String> {
         .contribution_frequency
         .clone()
         .unwrap_or_else(|| "monthly".into());
-    let timing = i.contribution_timing.clone().unwrap_or_else(|| "end".into());
+    let timing = i
+        .contribution_timing
+        .clone()
+        .unwrap_or_else(|| "end".into());
 
     require_finite("principal", principal)?;
     require_finite("annual_rate", rate_pct)?;
@@ -238,20 +338,42 @@ pub fn compute(i: &Inputs) -> Result<CompoundResult, String> {
 
     let r = rate_pct / 100.0;
     let ear = match compounding_periods(&compounding)? {
+        Some(n) if r < -n => {
+            return Err(format!(
+                "annual_rate {}% is too low: compounded {}, it would lose more than the \
+                 whole balance in one period. Use {}% or higher",
+                trim(rate_pct),
+                normalize(&compounding),
+                trim(-100.0 * n),
+            ))
+        }
         Some(n) => (1.0 + r / n).powf(n) - 1.0,
         None => r.exp() - 1.0,
     };
     if !ear.is_finite() {
-        return Err("the resulting effective rate is not a finite number".into());
+        return Err("annual_rate is too high to calculate — use a lower rate".into());
     }
     let m = contribution_periods(&contrib_freq)?;
 
-    let future_value = fv_at(principal, ear, pmt, m, due, t);
-    if !future_value.is_finite() {
-        return Err("the resulting future value overflowed — reduce the term or rate".into());
-    }
-    let total_contributions = pmt * m * t;
+    let mut account = Account {
+        principal,
+        ear,
+        pmt,
+        m,
+        due,
+        depleted: None,
+    };
+    account.depleted = account.find_depletion(t);
+
+    let (future_value, total_contributions) = account.at(t);
     let total_interest = future_value - principal - total_contributions;
+    if !(future_value.is_finite() && total_contributions.is_finite() && total_interest.is_finite())
+    {
+        return Err(
+            "the resulting future value overflowed — reduce the term, the rate or the amounts"
+                .into(),
+        );
+    }
 
     // Years for the principal alone to double at the effective rate.
     let years_to_double = if ear > 0.0 {
@@ -266,23 +388,44 @@ pub fn compute(i: &Inputs) -> Result<CompoundResult, String> {
     let whole_years = t.floor() as i64;
     let mut y = 1_i64;
     while y <= whole_years && schedule.len() + 1 < MAX_SCHEDULE_ROWS {
-        push_row(&mut schedule, principal, ear, pmt, m, due, y as f64);
+        schedule.push(year_row(&account, y as f64));
         y += 1;
     }
     // Always include the final term boundary (fractional or capped).
     let last_recorded = schedule.last().map(|r| r.year).unwrap_or(0.0);
     if (t - last_recorded).abs() > 1e-9 {
-        push_row(&mut schedule, principal, ear, pmt, m, due, t);
+        schedule.push(year_row(&account, t));
     }
 
+    let outcome = match &account.depleted {
+        Some(d) if d.at == 0.0 => "runs out immediately".into(),
+        Some(d) => format!("runs out after {}", fmt_term(d.at)),
+        None => {
+            let (from, to) = (r2(principal), r2(future_value));
+            let verb = if to > from {
+                "grows to"
+            } else if to < from {
+                "falls to"
+            } else {
+                "stays at"
+            };
+            format!("{verb} {}", money(future_value))
+        }
+    };
+    let (moved, direction) = if pmt < 0.0 {
+        (-total_contributions, "withdrawn")
+    } else {
+        (total_contributions, "contributed")
+    };
     let summary = format!(
-        "{} at {}% compounded {} over {} grows to {} ({} contributed, {} interest)",
+        "{} at {}% compounded {} over {} {} ({} {}, {} interest)",
         money(principal),
         trim(rate_pct),
         normalize(&compounding),
-        fmt_term(years, months),
-        money(future_value),
-        money(total_contributions),
+        fmt_term(t),
+        outcome,
+        money(moved),
+        direction,
         money(total_interest),
     );
 
@@ -299,16 +442,14 @@ pub fn compute(i: &Inputs) -> Result<CompoundResult, String> {
     })
 }
 
-fn push_row(out: &mut Vec<YearRow>, principal: f64, ear: f64, pmt: f64, m: f64, due: bool, t: f64) {
-    let balance = fv_at(principal, ear, pmt, m, due, t);
-    let contributed = pmt * m * t;
-    let interest = balance - principal - contributed;
-    out.push(YearRow {
+fn year_row(account: &Account, t: f64) -> YearRow {
+    let (balance, contributed) = account.at(t);
+    YearRow {
         year: r4(t),
         balance: r2(balance),
         contributions_to_date: r2(contributed),
-        interest_to_date: r2(interest),
-    });
+        interest_to_date: r2(balance - account.principal - contributed),
+    }
 }
 
 /// Trim a trailing `.0` from a whole number, keeping real fractions.
@@ -320,21 +461,27 @@ fn trim(v: f64) -> String {
     }
 }
 
-/// Render the term as "10 years", "6 months", or "10 years 6 months".
-fn fmt_term(years: f64, months: f64) -> String {
-    let y = years.floor() as i64;
-    let extra = (years - y as f64) * 12.0 + months;
-    let mo = extra.round() as i64;
-    match (y, mo) {
-        (0, 0) => "0 months".into(),
-        (y, 0) => format!("{y} year{}", plural(y)),
-        (0, mo) => format!("{mo} month{}", plural(mo)),
-        (y, mo) => format!("{y} year{} {mo} month{}", plural(y), plural(mo)),
+/// Render a term in years as "10 years", "6 months", or "2 years 1.5 months".
+fn fmt_term(t: f64) -> String {
+    let total = r2(t * 12.0);
+    if total == 0.0 {
+        return "less than 0.01 months".into();
+    }
+    let y = (total / 12.0).floor();
+    let mo = r2(total - y * 12.0);
+    let years = format!("{y} year{}", plural(y));
+    let months = format!("{mo} month{}", plural(mo));
+    if mo == 0.0 {
+        years
+    } else if y == 0.0 {
+        months
+    } else {
+        format!("{years} {months}")
     }
 }
 
-fn plural(n: i64) -> &'static str {
-    if n == 1 {
+fn plural(n: f64) -> &'static str {
+    if n == 1.0 {
         ""
     } else {
         "s"
@@ -409,7 +556,10 @@ mod tests {
         let due = compute(&i).unwrap().future_value;
         i.contribution_timing = Some("end".into());
         let ordinary = compute(&i).unwrap().future_value;
-        assert!(due > ordinary, "due {due} should exceed ordinary {ordinary}");
+        assert!(
+            due > ordinary,
+            "due {due} should exceed ordinary {ordinary}"
+        );
     }
 
     #[test]
@@ -560,5 +710,258 @@ mod tests {
         assert!(json.contains("\"future_value\""));
         assert!(json.contains("\"schedule\""));
         assert!(json.contains("\"effective_annual_rate\""));
+    }
+
+    /// Inputs at 5% compounded monthly unless changed by the caller.
+    fn plan(principal: f64, years: f64, months: f64, pmt: f64, freq: &str, timing: &str) -> Inputs {
+        Inputs {
+            principal: Some(principal),
+            years: Some(years),
+            months: Some(months),
+            contribution: Some(pmt),
+            contribution_frequency: Some(freq.into()),
+            contribution_timing: Some(timing.into()),
+            ..inp()
+        }
+    }
+
+    // Unless noted, the expected amounts below come from a separate Python
+    // program that steps through the term one deposit at a time in 50-digit
+    // decimal arithmetic, without using the annuity formula.
+
+    #[test]
+    fn only_whole_deposits_within_the_term_count() {
+        // By hand: 6000 * (1.07^10 - 1) / 0.07 * 1.07^0.5 for the first.
+        for (timing, deposited, fv) in [("end", 60000.0, 85751.07), ("start", 66000.0, 97960.09)] {
+            let mut i = plan(0.0, 10.0, 6.0, 6000.0, "annually", timing);
+            i.annual_rate = Some(7.0);
+            i.compounding = Some("annually".into());
+            let r = compute(&i).unwrap();
+            assert_eq!(
+                (r.total_contributions, r.future_value),
+                (deposited, fv),
+                "{timing}"
+            );
+            let last = r.schedule.last().unwrap();
+            assert_eq!(
+                (last.contributions_to_date, last.balance),
+                (deposited, fv),
+                "{timing}"
+            );
+        }
+        for (i, deposited, fv) in [
+            // 6000 * (1 + 0.05/12)^6
+            (
+                plan(0.0, 0.0, 6.0, 6000.0, "annually", "start"),
+                6000.0,
+                6151.57,
+            ),
+            (plan(0.0, 0.0, 6.0, 6000.0, "annually", "end"), 0.0, 0.0),
+            (
+                plan(1000.0, 5.0, 1.0, 250.0, "quarterly", "end"),
+                5000.0,
+                6955.85,
+            ),
+            (
+                plan(1000.0, 1.0, 1.0, 100.0, "weekly", "end"),
+                5600.0,
+                6807.81,
+            ),
+            (
+                plan(1000.0, 1.0, 1.0, 100.0, "weekly", "start"),
+                5700.0,
+                6913.36,
+            ),
+            (
+                plan(1000.0, 1.0, 1.0, 100.0, "monthly", "end"),
+                1300.0,
+                2388.54,
+            ),
+        ] {
+            let r = compute(&i).unwrap();
+            assert_eq!(
+                (r.total_contributions, r.future_value),
+                (deposited, fv),
+                "{i:?}"
+            );
+        }
+    }
+
+    #[test]
+    fn rounded_decimal_years_still_reach_the_last_deposit() {
+        // 1.0833 years is 13 months to four decimals.
+        for (timing, years) in [("end", 1.0833), ("start", 1.0834)] {
+            let r = compute(&plan(1000.0, years, 0.0, 100.0, "monthly", timing)).unwrap();
+            assert_eq!(r.total_contributions, 1300.0, "{timing}");
+        }
+    }
+
+    #[test]
+    fn withdrawals_stop_when_the_balance_runs_out() {
+        let mut i = plan(200_000.0, 30.0, 0.0, -2000.0, "monthly", "end");
+        i.annual_rate = Some(4.0);
+        let r = compute(&i).unwrap();
+        assert_eq!(
+            (r.future_value, r.total_contributions, r.total_interest),
+            (0.0, -243_684.75, 43_684.75)
+        );
+        assert_eq!(
+            r.summary,
+            "200,000.00 at 4% compounded monthly over 30 years runs out after 10 years 2 months \
+             (243,684.75 withdrawn, 43,684.75 interest)"
+        );
+        assert!(r.schedule[9].balance > 0.0);
+        for row in &r.schedule[10..] {
+            assert_eq!((row.balance, row.contributions_to_date), (0.0, -243_684.75));
+        }
+
+        let r = compute(&plan(10_000.0, 10.0, 0.0, -500.0, "monthly", "end")).unwrap();
+        assert_eq!((r.future_value, r.total_contributions), (0.0, -10_463.17));
+        assert!(
+            r.summary.contains("runs out after 1 year 9 months"),
+            "{}",
+            r.summary
+        );
+    }
+
+    #[test]
+    fn withdrawals_without_interest_pay_out_the_principal() {
+        // 300 + 300 + 300 + 100 = 1000: four withdrawals.
+        for (timing, when) in [("end", "4 months"), ("start", "3 months")] {
+            let mut i = plan(1000.0, 1.0, 0.0, -300.0, "monthly", timing);
+            i.annual_rate = Some(0.0);
+            let r = compute(&i).unwrap();
+            assert_eq!(
+                (r.future_value, r.total_contributions, r.total_interest),
+                (0.0, -1000.0, 0.0)
+            );
+            assert!(
+                r.summary.contains(&format!("runs out after {when} (")),
+                "{}",
+                r.summary
+            );
+        }
+    }
+
+    #[test]
+    fn withdrawals_from_an_empty_account_pay_nothing() {
+        let r = compute(&plan(0.0, 10.0, 0.0, -100.0, "monthly", "end")).unwrap();
+        assert_eq!((r.future_value, r.total_contributions), (0.0, 0.0));
+        assert!(r.summary.contains("runs out immediately"), "{}", r.summary);
+        assert!(!compute_json(&plan(0.0, 1.0, 0.0, -1.0, "monthly", "end"))
+            .unwrap()
+            .contains("-0.0"));
+    }
+
+    #[test]
+    fn withdrawals_the_interest_covers_never_run_out() {
+        // 120000 * 5% / 12 = 500 a month: the balance stays where it is.
+        let r = compute(&plan(120_000.0, 100.0, 0.0, -500.0, "monthly", "end")).unwrap();
+        assert_eq!(
+            (r.future_value, r.total_contributions),
+            (120_000.0, -600_000.0)
+        );
+        assert!(
+            r.summary
+                .contains("stays at 120,000.00 (600,000.00 withdrawn"),
+            "{}",
+            r.summary
+        );
+    }
+
+    #[test]
+    fn a_starting_debt_is_not_treated_as_depleted() {
+        // -1000 * (1 + 0.05/12)^120, the mirror of the default lump sum.
+        let r = compute(&plan(-1000.0, 10.0, 0.0, 0.0, "monthly", "end")).unwrap();
+        assert_eq!(r.future_value, -1647.01);
+        // Zero rate: -1000 - 12 * 100.
+        let mut i = plan(-1000.0, 1.0, 0.0, -100.0, "monthly", "end");
+        i.annual_rate = Some(0.0);
+        assert_eq!(compute(&i).unwrap().future_value, -2200.0);
+    }
+
+    #[test]
+    fn rates_above_20_percent_and_below_zero_work() {
+        for (rate, fv, verb) in [
+            (24.0, 10_765.16, "grows to"),
+            (25.0, 11_873.56, "grows to"),
+            (-1.0, 904.80, "falls to"),
+        ] {
+            let mut i = inp();
+            i.annual_rate = Some(rate);
+            let r = compute(&i).unwrap();
+            assert_eq!(r.future_value, fv);
+            assert!(r.summary.contains(verb), "{}", r.summary);
+        }
+    }
+
+    #[test]
+    fn page_example_matches() {
+        // ln 2 / (12 * ln(1 + 0.05/12)) = 13.89180...
+        assert_eq!(compute(&inp()).unwrap().years_to_double, Some(13.8918));
+        let page = include_str!("../../page/content.md");
+        assert!(page.contains("\"years_to_double\": 13.8918,"));
+    }
+
+    #[test]
+    fn term_is_written_in_normalised_years_and_months() {
+        // Calendar arithmetic: 12 months make a year.
+        for (years, months, text) in [
+            (1.0, 18.0, "over 2 years 6 months "),
+            (1.5, 7.5, "over 2 years 1.5 months "),
+            (0.0, 12.0, "over 1 year "),
+            (0.0, 1.0, "over 1 month "),
+            (0.0833, 0.0, "over 1 month "),
+            (1.99999, 0.0, "over 2 years "),
+            (10.0, 6.0, "over 10 years 6 months "),
+        ] {
+            let r = compute(&plan(1000.0, years, months, 0.0, "monthly", "end")).unwrap();
+            assert!(r.summary.contains(text), "{years} {months}: {}", r.summary);
+        }
+    }
+
+    #[test]
+    fn huge_amounts_agree_between_summary_and_fields() {
+        let mut i = plan(1000.0, 1000.0, 0.0, 100.0, "weekly", "end");
+        i.annual_rate = Some(20.0);
+        i.compounding = Some("daily".into());
+        let r = compute(&i).unwrap();
+        // About 1.844e91.
+        assert!((r.future_value / 1.844e91 - 1.0).abs() < 1e-3);
+        assert!(r.summary.contains("grows to 1.844"), "{}", r.summary);
+        assert!(
+            r.summary.contains("e91 (5,200,000.00 contributed"),
+            "{}",
+            r.summary
+        );
+
+        // Too large for cents, but still a number rather than null.
+        i.principal = Some(1e308);
+        i.annual_rate = Some(0.0);
+        i.contribution = Some(0.0);
+        assert_eq!(compute(&i).unwrap().future_value, 1e308);
+    }
+
+    #[test]
+    fn impossible_rates_are_named_in_the_error() {
+        for (rate, compounding, lowest) in [
+            (-200.0, "annually", "-100%"),
+            (-500.0, "semiannually", "-200%"),
+        ] {
+            let mut i = inp();
+            i.annual_rate = Some(rate);
+            i.years = Some(1.5);
+            i.compounding = Some(compounding.into());
+            let err = compute(&i).unwrap_err();
+            assert!(
+                err.contains("annual_rate") && err.contains("too low"),
+                "{err}"
+            );
+            assert!(err.contains(&format!("Use {lowest} or higher")), "{err}");
+        }
+        let mut i = inp();
+        i.annual_rate = Some(1e308);
+        let err = compute(&i).unwrap_err();
+        assert!(err.contains("annual_rate is too high"), "{err}");
     }
 }
