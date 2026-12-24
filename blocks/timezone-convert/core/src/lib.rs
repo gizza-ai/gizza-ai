@@ -12,6 +12,9 @@ use chrono::{DateTime, Datelike, FixedOffset, LocalResult, NaiveDateTime, Timeli
 use jiff::{civil, tz, Timestamp};
 use serde::Serialize;
 
+/// Most zones accepted in one target list.
+const MAX_TARGETS: usize = 1000;
+
 /// Individual target conversion detail.
 #[derive(Debug, Clone, PartialEq, Serialize)]
 pub struct TargetConversion {
@@ -359,6 +362,14 @@ pub fn convert(datetime: &str, from: &str, to: &str) -> Result<Converted, String
     if target_zones_raw.is_empty() {
         return Err("target timezone is empty".into());
     }
+    // Every zone also adds a cell to each planner row, so a very long list runs
+    // out of memory. The limit leaves room for every zone name there is.
+    if target_zones_raw.len() > MAX_TARGETS {
+        return Err(format!(
+            "too many target timezones: {} (the limit is {MAX_TARGETS})",
+            target_zones_raw.len()
+        ));
+    }
 
     let mut targets = Vec::new();
     let mut resolved_targets = Vec::new();
@@ -555,6 +566,16 @@ mod tests {
 
         let c3 = convert("2024-03-10 02:30:00 pm", "America/New_York", "UTC").unwrap();
         assert_eq!(c3.from, "2024-03-10T14:30:00-04:00");
+    }
+
+    #[test]
+    fn target_list_is_capped() {
+        let list = |n: usize| vec!["Asia/Tokyo"; n].join(",");
+        assert_eq!(convert("2024-01-10 14:30", "UTC", &list(1000)).unwrap().targets.len(), 1000);
+        assert_eq!(
+            convert("2024-01-10 14:30", "UTC", &list(1001)).err().unwrap(),
+            "too many target timezones: 1001 (the limit is 1000)"
+        );
     }
 
     #[test]
