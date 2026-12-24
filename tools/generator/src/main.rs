@@ -515,11 +515,27 @@ mod tests {
         assert!(ONNX_RUNTIME_FILES.contains(&"ort-wasm-simd-threaded.wasm"));
     }
 
-    fn scratch_dir(name: &str) -> PathBuf {
+    /// A temporary folder that is deleted when the test ends, also when it fails.
+    struct ScratchDir(PathBuf);
+
+    impl std::ops::Deref for ScratchDir {
+        type Target = Path;
+        fn deref(&self) -> &Path {
+            &self.0
+        }
+    }
+
+    impl Drop for ScratchDir {
+        fn drop(&mut self) {
+            let _ = fs::remove_dir_all(&self.0);
+        }
+    }
+
+    fn scratch_dir(name: &str) -> ScratchDir {
         let dir = std::env::temp_dir().join(format!("gizza-gen-{name}-{}", std::process::id()));
         let _ = fs::remove_dir_all(&dir);
         fs::create_dir_all(&dir).unwrap();
-        dir
+        ScratchDir(dir)
     }
 
     #[test]
@@ -568,7 +584,8 @@ mod tests {
     #[test]
     fn publish_sd_ort_gzips_the_binary_and_keeps_it_under_the_pages_limit() {
         let dist = scratch_dir("sd-dist");
-        let out = scratch_dir("sd-out").join("ort-sd");
+        let out_dir = scratch_dir("sd-out");
+        let out = out_dir.join("ort-sd");
         for f in SD_ORT_FILES {
             fs::write(dist.join(f), "export default 1;").unwrap();
         }
