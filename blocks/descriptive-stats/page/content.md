@@ -10,8 +10,10 @@ reach for in a stats class or a quick data check:
 - **Position:** min, max, first quartile (Q1) and third quartile (Q3)
 - **Totals:** count and sum
 
-Enter the numbers separated by spaces, commas, semicolons, or newlines. Quartiles
-use the common linear-interpolation method (the numpy default).
+Enter the numbers separated by spaces, commas, semicolons, or newlines. Write
+them without thousands separators and with a decimal point: `45000` and `1.5`,
+not `45,000` or `1,5`. Quartiles use the common linear-interpolation method (the
+numpy default).
 
 ### Privacy
 
@@ -27,7 +29,8 @@ structured JSON).
 The tool reports both conventions: **population** standard deviation divides by
 N (use it when your numbers are the whole population) and **sample** standard
 deviation divides by N−1 (use it when they're a sample of something larger).
-With fewer than 2 numbers the sample figures are undefined and shown as blank.
+With a single number the sample figures are undefined: this page shows *n/a*,
+and the JSON from the CLI and chat leaves them out.
 
 </details>
 
@@ -46,15 +49,30 @@ differences on short lists are expected and not a bug.
 
 If no value appears more than once there is no mode, so the tool says *none*
 rather than picking one arbitrarily. When several values tie for the highest
-frequency, all of them are listed (a multimodal dataset).
+frequency, all of them are listed (a multimodal dataset). In the JSON from the
+CLI and chat, no mode is an empty list.
+
+</details>
+
+<details>
+<summary>Why does it say a number "could be one number or several"?</summary>
+
+A comma separates values here, so `45,000, 52,000` could mean two salaries or
+the four values 45, 0, 52 and 0. The tool asks instead of guessing. Remove the
+thousands separators (`45000, 52000`), or put a space after every comma if they
+really are separate values. One unbroken run such as `120,135,128` is read as a
+list of three values.
 
 </details>
 
 <details>
 <summary>How precise are the results?</summary>
 
-Values are computed in 64-bit floating point and rounded to **6 decimal
-places** for display. Inputs must be finite numbers — `NaN`, `inf` or stray
-text produce an error naming the offending token rather than a silent skip.
+Inputs are read as 64-bit floating point (about 15 significant digits),
+calculated exactly, and each result is rounded once, to **6 decimal places**.
+Results below 0.1 keep 6 significant digits instead, so a small variance does
+not turn into 0, and numbers that lie very close together get more decimals.
+`NaN`, `inf` or stray text produce an error naming the offending token rather
+than a silent skip, and so does a result too large or too small to represent.
 
 </details>
