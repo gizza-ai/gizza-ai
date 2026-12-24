@@ -109,7 +109,7 @@ test('scientific-calculator page explains bad input and deep nesting', async ({ 
   await expect(runWasm(page, nested(1000), '', 'radians')).resolves.toBe('1');
   const message = (expression: string) => runWasm(page, expression, '', 'radians').then(String, String);
   expect(await message(nested(2000))).toContain('nested too deeply');
-  expect(await message('2^'.repeat(50_000) + '1')).toContain('nested too deeply');
+  expect(await message('2^'.repeat(49_999) + '1')).toContain('nested too deeply');
 });
 
 test('scientific-calculator wasm rounds like exact arithmetic', async ({ page }) => {
