@@ -51,3 +51,13 @@ fn help_after_a_tool_name_describes_that_tool() {
     let help = String::from_utf8_lossy(&out.stdout);
     assert!(out.status.success() && help.contains("expr  (string; required)"), "{help}");
 }
+
+#[test]
+fn a_value_of_the_wrong_type_is_explained_without_serde_text() {
+    let out = gizza()
+        .args(["tool", "calculator", "--json", r#"{"expr": 5}"#])
+        .output()
+        .expect("run gizza");
+    assert_eq!(out.status.code(), Some(1));
+    assert_eq!(String::from_utf8_lossy(&out.stdout).trim(), "`expr` must be text, not 5.");
+}
