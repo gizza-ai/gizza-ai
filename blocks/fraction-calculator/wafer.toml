@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "fraction-calculator"
+version = "0.1.0"
+abi = 1
+summary = "Calculate exactly with fractions and mixed numbers, in lowest terms with steps"
