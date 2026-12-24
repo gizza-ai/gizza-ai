@@ -1,0 +1,42 @@
+{
+  "name": "gizza-ai/voltage-divider-calc",
+  "version": "0.1.0",
+  "interface": "handler@v1",
+  "summary": "Solve a resistive voltage divider for the output voltage, a missing resistor or the input voltage",
+  "role": "skill",
+  "tool": {
+    "description": "Solve a voltage divider of two resistors, Vout = Vin × R2 ÷ (R1 + R2), for the output voltage, R1, R2 or the input voltage. R1 is the top resistor (input to output), R2 the bottom one (output to ground). Write \"solve\" for exactly one of vin, r1, r2 and vout. An optional load in parallel with R2 is taken into account. Returns solved_for, result (the answer with its unit), all values in V, Ω, A and W with 6 significant digits (currents without a sign), output_resistance_ohm (R1 and R2 in parallel), calculation and notes. If a resistor is calculated and is from 1 Ω to 10 MΩ, standard_values has the best E24 and E96 value with the output voltage and the error it gives. Read the notes if there are any: they say how an unclear input was read, that a resistor gets more than 1/4 W, or that the load lowers the output by more than 10%. If both resistors are unknown, choose one, such as 10k for r2. It does not do capacitive or inductive dividers, more than two resistors, resistor tolerances, or a divider between two supply voltages.",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "load": {
+          "description": "Optional. Resistance of what is connected to the output, in parallel with R2, such as \"100k\" for the input of a meter. Leave it out, or write \"none\", if nothing or only a very high resistance is connected. Same units and limits as r1. It cannot be calculated. A current such as \"10 mA\" is an error: enter vout divided by the current, such as 330 for 3.3 V and 10 mA.",
+          "type": "string"
+        },
+        "r1": {
+          "description": "Resistance of R1, the top resistor, between input and output, such as \"10k\", or \"solve\" to calculate it. Units: Ω, ohm or R, k for kΩ, M for MΩ, G for GΩ; 4k7 is 4.7 kΩ. Without a unit it is Ω, below 1000 with a note, because 10 could be meant as 10k. A small m is an error (\"10m\", \"10 mΩ\"), because it could be megohms or milliohms: write \"10M\" or \"10 milliohm\". \"4E7\" is an error too, because older markings use E for the decimal point. Above 0, from 0.001 Ω to 1000 GΩ. Leave out the tolerance.",
+          "type": "string"
+        },
+        "r2": {
+          "description": "Resistance of R2, the bottom resistor, between output and ground, such as \"20k\", or \"solve\" to calculate it. The output voltage is the one across R2. Same units and limits as r1.",
+          "type": "string"
+        },
+        "vin": {
+          "description": "Input voltage from ground (0 V), such as \"12 V\", or \"solve\" to calculate it. Units: V, mV, µV or uV, kV; without a unit it is V. 3V3 is 3.3 V. It can be negative, but not 0; from 1 µV to 1000 kV. \"500m\" and \"500 MV\" are errors: write \"500 mV\". For AC, enter the number in V without VAC, Vrms or Vpp, and vout of the same kind; the powers are only right with RMS values. In all fields: use a dot for decimals; \"1,500\" is an error because it could be 1500 or 1.5; \"12,5\" is read as 12.5, with a note; 1.5e-3 and 5 x 10^3 work; no fractions, ranges, percentages, calculations or spaces inside a number; at most 100 characters.",
+          "type": "string"
+        },
+        "vout": {
+          "description": "Output voltage across R2, from ground, such as \"3.3 V\", or \"solve\" to calculate it. With a load, it is the voltage while the load is connected. It must be between 0 V and vin and have the same sign. Same units as vin. Not a percentage of vin.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "vin",
+        "r1",
+        "r2",
+        "vout"
+      ],
+      "type": "object"
+    }
+  }
+}

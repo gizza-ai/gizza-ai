@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "voltage-divider-calc"
+version = "0.1.0"
+abi = 1
+summary = "Solve a resistive voltage divider for the output voltage, a missing resistor or the input voltage"
