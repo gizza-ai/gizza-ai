@@ -16,11 +16,15 @@ pub fn format(json: &str, indent: usize) -> Result<String, String> {
         return Err("no JSON input".into());
     }
     serde_json::from_str::<IgnoredAny>(json).map_err(|e| format!("invalid JSON: {e}"))?;
-    Ok(respace(json, indent.min(8)))
+    respace(json, indent.min(8))
 }
 
+/// Deepest nesting accepted. Each level widens every line inside it, so
+/// without a limit a few KB of brackets grow into gigabytes of spaces.
+const MAX_DEPTH: usize = 128;
+
 /// Re-space already validated JSON.
-fn respace(json: &str, indent: usize) -> String {
+fn respace(json: &str, indent: usize) -> Result<String, String> {
     let mut out = String::with_capacity(json.len());
     let mut depth = 0usize;
     let newline = |out: &mut String, depth: usize| {
@@ -55,6 +59,9 @@ fn respace(json: &str, indent: usize) -> String {
                     out.push(close);
                 } else {
                     depth += 1;
+                    if depth > MAX_DEPTH {
+                        return Err(format!("JSON is nested more than {MAX_DEPTH} levels deep"));
+                    }
                     newline(&mut out, depth);
                 }
             }
@@ -76,7 +83,7 @@ fn respace(json: &str, indent: usize) -> String {
             c => out.push(c),
         }
     }
-    out
+    Ok(out)
 }
 
 #[cfg(test)]
@@ -130,6 +137,15 @@ mod tests {
             "{\n  \"a\": 1,\n  \"a\": 2,\n  \"s\": \"x, {y}: \\\"[z]\\\" \\\\\",\n  \"e\": [],\n  \"o\": {}\n}"
         );
         assert!(format("[1,2", 2).is_err() && format("[1] x", 2).is_err());
+    }
+
+    #[test]
+    fn deep_nesting_is_refused() {
+        let nested = |n: usize| "[".repeat(n) + "1" + &"]".repeat(n);
+        assert!(format(&nested(MAX_DEPTH), 2).is_ok());
+        for n in [MAX_DEPTH + 1, 100_000] {
+            assert!(format(&nested(n), 2).unwrap_err().contains("128 levels"));
+        }
     }
 
     #[test]

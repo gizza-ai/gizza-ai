@@ -31,7 +31,50 @@ function rowHtml(t) {
   );
 }
 
+// ── Launcher (Ctrl/Cmd+K, or anything marked data-open-launcher) ────────────
+
+function openLauncher() {
+  // Absolute: the site also serves this file from its root.
+  import('/tools/_runtime/launcher.js')
+    .then((m) => m.openLauncher())
+    .catch((e) => console.error('[tools] launcher failed to load:', e));
+}
+
+function initLauncher() {
+  document.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      openLauncher();
+    }
+  });
+  document.addEventListener('click', (e) => {
+    if (e.target.closest && e.target.closest('[data-open-launcher]')) openLauncher();
+  });
+}
+
+// ── Offline copies of opened tools (/tools/sw.js) ───────────────────────────
+
+async function initOffline() {
+  if (!location.pathname.startsWith('/tools/') || !('serviceWorker' in navigator)) return;
+  try {
+    // The chat's worker may be in control here too; it keeps no tool pages.
+    const { controller } = navigator.serviceWorker;
+    const first = !controller || !controller.scriptURL.endsWith('/tools/sw.js');
+    await navigator.serviceWorker.register('/tools/sw.js', { scope: '/tools/' });
+    if (!first) return;
+    const { active } = await navigator.serviceWorker.ready;
+    const urls = [location.pathname, ...performance.getEntriesByType('resource').map((r) => r.name)];
+    active.postMessage({ type: 'save', urls });
+  } catch {
+    // Unsupported or blocked: the tools work, just not offline.
+  }
+}
+
 function initHeader() {
+  initLauncher();
+  if (document.readyState === 'complete') initOffline();
+  else window.addEventListener('load', initOffline, { once: true });
+
   const trigger = document.getElementById('explore-trigger');
   const panel = document.getElementById('explore-panel');
 

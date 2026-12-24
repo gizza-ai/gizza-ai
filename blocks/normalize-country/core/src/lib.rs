@@ -580,7 +580,8 @@ pub fn normalize(
             }
             for row in &cells {
                 for (i, c) in row.iter().enumerate() {
-                    widths[i] = widths[i].max(c.chars().count());
+                    // Longer values just overflow: `format!` panics on widths over 65,535.
+                    widths[i] = widths[i].max(c.chars().count().min(80));
                 }
             }
             let mut out = String::new();
@@ -802,5 +803,12 @@ mod tests {
             normalize("de,fr", "alpha2", "iso", "comma", "keep", false, "input", true).unwrap(),
             "DE\nFR"
         );
+    }
+
+    #[test]
+    fn a_very_long_value_is_reported_not_a_panic() {
+        let long = "A".repeat(200_000);
+        let out = normalize(&long, "table", "iso", "auto", "keep", true, "input", true).unwrap();
+        assert!(out.contains(&long) && out.contains("unmatched"));
     }
 }

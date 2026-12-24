@@ -5,6 +5,8 @@
 import { queryPrefill } from "./query-prefill.js";
 import { svgDataUrl } from "./tool-svg.js";
 import { runTool } from "./tool-run.js";
+import { createToolNext, setFiles } from "./tool-next.js";
+import { takeHandoff } from "./tool-handoff.js";
 
 const cfg = window.GIZZA_TOOL;
 const out = document.getElementById(cfg.output.elementId);
@@ -25,11 +27,20 @@ let customCtx = null;
 // SVG source is still what belongs on the clipboard.
 let lastResultText = "";
 
+// Memory, handed-over content and "Send result to…" (tool-next.js); set by
+// main() before anything runs.
+let next = null;
+const announceResult = (result) => next && next.setResult(result);
+
 function showResult(value) {
   out.classList.remove("error");
   if (custom.renderResult && custom.renderResult(value, customCtx)) {
+    // The page shows something other than `value` (a file, a table), so there
+    // is nothing certain to send on.
+    announceResult(null);
     return;
   }
+  announceResult({ text: cfg.format === "number" ? formatNumber(value) : String(value) });
   lastResultText = cfg.format === "number" ? formatNumber(value) : String(value);
   if (cfg.format === "svg") {
     showSvgResult(lastResultText);
@@ -71,6 +82,7 @@ function showError(message) {
   // Layout stability: never resize the widget on errors/keystrokes — nothing
   // may jump under the user's cursor. Wide layouts are the tool-widget--wide
   // class (meta.toml `wide = true`), not a JS width override.
+  announceResult(null);
   if (custom.renderError && custom.renderError(message, customCtx)) {
     return;
   }
@@ -234,6 +246,7 @@ function wireWidgetChrome(rerun) {
       if (dl) dl.hidden = true;
       if (copyImg) copyImg.hidden = true;
       lastResultText = "";
+      announceResult(null);
       // A previous run's error/result must not survive Reset (rerun()
       // early-returns without recomputing when e.g. no file is selected).
       out.classList.remove("error");
@@ -603,6 +616,7 @@ async function setupPromptModel() {
     controller = new AbortController();
     const { signal } = controller;
     setRunning(true);
+    announceResult(null);
     // The previous image must not sit beside a new run's progress (or
     // outlive it if this one fails or is cancelled).
     media.hidden = true;
@@ -630,6 +644,7 @@ async function setupPromptModel() {
       dl.download = result.outName;
       dl.hidden = false;
       if (copyImage) copyImage.hidden = false;
+      announceResult({ file: new File([result.blob], result.outName, { type: result.mime }) });
       out.textContent = `Finished locally with ${result.backend}.`;
     } catch (error) {
       if (error && error.name === "AbortError") {
@@ -648,6 +663,8 @@ async function setupPromptModel() {
     applyField(document.getElementById(field.elementId), field.value);
   }
   applyMetaDefaults();
+  next.prefill();
+  next.watch();
   wireTagLists();
   wireSliders();
   wireColors();
@@ -673,6 +690,8 @@ async function setupPromptModel() {
 }
 
 async function main() {
+  next = createToolNext({ cfg, incoming: await takeHandoff(), applyField, resolveDefault });
+  next.mount();
   wireFileDropzones();
   if (cfg.runtime === "model" && cfg.model && cfg.model.task === "text-to-image") {
     await setupPromptModel();
@@ -710,6 +729,7 @@ async function main() {
       const { signal } = controller;
       const file = fileInput.files && fileInput.files[0];
       clearOutputUrl();
+      announceResult(null);
       if (!file) return;
       media.hidden = true;
       dl.hidden = true;
@@ -736,6 +756,7 @@ async function main() {
         dl.download = result.outName;
         dl.hidden = false;
         if (copyImage) copyImage.hidden = false;
+        announceResult({ file: new File([result.blob], result.outName, { type: result.mime }) });
       } catch (error) {
         if (signal.aborted) return; // superseded (AbortError) — the newer run owns the DOM
         const message = typeof error === "string" ? error : error && error.message;
@@ -769,6 +790,11 @@ async function main() {
 
     const { fields: qpFields, url: qpUrl } = queryPrefill(cfg.inputs, location.search);
     for (const field of qpFields) applyField(document.getElementById(field.elementId), field.value);
+    next.prefill();
+    next.watch();
+    refreshSliders();
+    refreshColors();
+    await next.deliver();
     if (qpUrl) {
       try {
         out.textContent = "Fetching image…";
@@ -792,7 +818,7 @@ async function main() {
   let mod = null;
   if (cfg.runtime !== "wasm-image") {
     try {
-      mod = await import(cfg.module);
+      mod = await import(new URL(cfg.module, document.baseURI).href);
       await mod.default(); // wasm-pack --target web init
     } catch (e) {
       showError("Failed to load tool.");
@@ -801,7 +827,7 @@ async function main() {
   }
   if (cfg.custom) {
     try {
-      custom = await import("./custom.js");
+      custom = await import(new URL("./custom.js", document.baseURI).href);
     } catch (e) {
       custom = {}; // a broken custom module must not take the whole page down
     }
@@ -950,10 +976,41 @@ async function main() {
     // dropped below like any superseded result).
     let runAbort = null;
 
+    // Several files at once, on tools whose page has no wiring of its own.
+    let batch = null;
+    if (fileInput && !cfg.custom) {
+      const { createBatch } = await import("./tool-batch.js");
+      batch = createBatch({
+        slug: cfg.slug,
+        runOne: (file) => runTool(cfg, mod, file, fieldValues(), { execBytes }),
+      });
+      fileInput.multiple = true;
+      out.after(batch.root);
+      fileInput.addEventListener("change", () => batch.setFiles([...fileInput.files]));
+    }
+    const fieldValues = () =>
+      Object.fromEntries(
+        fieldInputs.map((i) => [i.name, readField(document.getElementById(i.elementId))]),
+      );
+
     async function run() {
       const seq = ++runSeq;
       if (runAbort) runAbort.abort();
       runAbort = new AbortController();
+      announceResult(null);
+      if (batch && fileInput.files.length > 1) {
+        // Each file takes a while, so a batch starts from its own button.
+        clearOutputUrl();
+        media.hidden = true;
+        dl.hidden = true;
+        if (copyImage) copyImage.hidden = true;
+        if (outputWf) outputWf.clear();
+        out.classList.remove("error");
+        out.textContent = "";
+        batch.settingsChanged();
+        return;
+      }
+      if (batch) batch.setFiles([]);
       const file = fileInput && fileInput.files && fileInput.files[0];
       if (!file) {
         clearOutputUrl();
@@ -965,9 +1022,7 @@ async function main() {
       dl.hidden = true;
       if (copyImage) copyImage.hidden = true;
       if (outputWf) outputWf.clear();
-      const values = Object.fromEntries(
-        fieldInputs.map((i) => [i.name, readField(document.getElementById(i.elementId))]),
-      );
+      const values = fieldValues();
       let r;
       try {
         r = await runTool(cfg, mod, file, values, { execBytes, signal: runAbort.signal });
@@ -986,6 +1041,7 @@ async function main() {
       dl.href = outputUrl;
       dl.download = r.outName;
       dl.hidden = false;
+      announceResult({ file: new File([r.blob], r.outName, { type: r.mime }) });
       // Reveal "Copy image" only for image results — guard on the MIME so a
       // misconfigured non-image never exposes it (video/audio never render
       // the button at all).
@@ -1009,11 +1065,14 @@ async function main() {
       applyField(document.getElementById(f.elementId), f.value);
     }
     applyMetaDefaults();
+    next.prefill();
+    next.watch();
     wireTagLists();
     wireSliders();
     wireColors();
     wireWidgetChrome(run);
     if (custom.setup && custom.setup({ ...customCtx, run, fileInput, fieldInputs }) === true) {
+      await next.deliver(run);
       return; // custom module owns all wiring for this tool
     }
     await wireWaveforms();
@@ -1045,13 +1104,10 @@ async function main() {
       document.addEventListener("paste", (e) => {
         const files = Array.from((e.clipboardData && e.clipboardData.files) || []);
         const kind = (((fileMeta && fileMeta.accept) || "").split("/")[0] || "");
-        const match = files.find((f) => !kind || (f.type || "").startsWith(kind + "/"));
-        if (!match) return;
+        const matches = files.filter((f) => !kind || (f.type || "").startsWith(kind + "/"));
+        if (!matches.length) return;
         e.preventDefault();
-        const dt = new DataTransfer();
-        dt.items.add(match);
-        fileInput.files = dt.files;
-        fileInput.dispatchEvent(new Event("change"));
+        setFiles(fileInput, matches);
       });
     }
     for (const i of fieldInputs) {
@@ -1061,6 +1117,7 @@ async function main() {
         el.addEventListener("change", run); // <select>/checkbox fire change, not input
       }
     }
+    await next.deliver(run);
     if (qpUrl && fileInput) {
       loadUrlIntoFile(qpUrl).then((ok) => {
         if (ok) fileInput.dispatchEvent(new Event("change"));
@@ -1081,6 +1138,7 @@ async function main() {
       const hasField = cfg.inputs.some((i) => i.source === "field");
       const empty = hasField && gatherArgs().every((a) => a === "" || a == null);
       if (empty) {
+        announceResult(null);
         out.classList.remove("error");
         out.textContent = "";
         lastResultText = "";
@@ -1097,11 +1155,14 @@ async function main() {
     applyField(document.getElementById(f.elementId), f.value);
   }
   applyMetaDefaults();
+  next.prefill();
+  next.watch();
   wireTagLists();
   wireSliders();
   wireColors();
   wireWidgetChrome(compute);
   if (custom.setup && custom.setup({ ...customCtx, compute }) === true) {
+    await next.deliver(compute);
     return; // custom module owns all wiring for this tool
   }
 
@@ -1122,6 +1183,7 @@ async function main() {
   } else {
     compute(); // initial (e.g. prefilled / empty state)
   }
+  await next.deliver(compute);
 }
 
 main();

@@ -319,3 +319,21 @@ a.tool-widget-btn { text-decoration: none; display: inline-block; }
   color: #3730a3;
   font-size: 0.9rem;
 }
+
+/* ---- Pin, "Send result to…", recipes and several files (tool-next.js, tool-batch.js) ---- */
+#tool-pin { margin-top: 14px; }
+#tool-pin[aria-pressed="true"] { border-color: var(--tool-accent, #4f46e5); color: var(--tool-accent, #4f46e5); }
+.tool-next { margin-top: 12px; padding-top: 12px; border-top: 1px solid #e2e8f0; }
+.tool-next-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.tool-next-note { margin: 8px 0 0; font-size: .9rem; color: var(--tool-muted, #6b7280); overflow-wrap: anywhere; }
+.tool-next-note:empty { display: none; }
+.tool-widget-btn.tool-next-primary { border-color: var(--tool-accent, #4f46e5); background: var(--tool-accent, #4f46e5); color: #fff; }
+.tool-recipe { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; margin-top: 12px; }
+.tool-recipe label { flex: 1 0 100%; font-size: .9rem; }
+.tool-recipe .tool-input { flex: 1 1 200px; width: auto; margin: 0; }
+.tool-batch { margin-top: 12px; }
+.tool-batch-list { list-style: none; margin: 10px 0; padding: 0; max-height: 320px; overflow-y: auto; }
+.tool-batch-list li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 14px; padding: 8px 0; border-bottom: 1px solid #e2e8f0; font-size: .92rem; }
+.tool-batch-name { overflow-wrap: anywhere; min-width: 0; }
+.tool-batch-state { color: var(--tool-muted, #6b7280); }
+.tool-batch-state a { color: var(--tool-accent, #4f46e5); }

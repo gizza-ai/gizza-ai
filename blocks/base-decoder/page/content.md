@@ -35,7 +35,8 @@ value without the layer report.
 
 ### Limits & edge cases
 
-- Inputs are capped at 1 MB of encoded text.
+- Inputs are capped at 1 MB of encoded text. Base58 layers are only detected up to
+  16,384 characters, because decoding longer ones gets very slow.
 - Auto-detection is heuristic: ambiguous strings are tried in a fixed order and
   only accepted when the decoded bytes are mostly printable text or match a known
   binary signature.

@@ -65,7 +65,7 @@ export async function ffmpegExecBytes(args, inputs, outputName) {
 `;
 
 test('a stale slow run must not overwrite a newer result', async ({ page }) => {
-  await page.route('**/tools/trim-audio/ffmpeg.js', (route) =>
+  await page.route('**/tools/_runtime/ffmpeg.js', (route) =>
     route.fulfill({ contentType: 'text/javascript', body: STALE_RUN_STUB })
   );
   await page.goto('/tools/trim-audio/');
@@ -86,7 +86,7 @@ test('a stale slow run must not overwrite a newer result', async ({ page }) => {
 });
 
 test('a run resolving after Reset must not repaint the cleared output', async ({ page }) => {
-  await page.route('**/tools/trim-audio/ffmpeg.js', (route) =>
+  await page.route('**/tools/_runtime/ffmpeg.js', (route) =>
     route.fulfill({ contentType: 'text/javascript', body: GATED_STUB })
   );
   await page.goto('/tools/trim-audio/');

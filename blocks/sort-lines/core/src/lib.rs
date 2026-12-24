@@ -63,7 +63,8 @@ pub struct Output {
 
 /// Parse a leading (possibly signed/decimal) number from the start of `s`,
 /// skipping leading whitespace. Returns None when no number is present.
-fn leading_number(s: &str) -> Option<f64> {
+/// `thousands` reads `1,000` as 1000 instead of stopping at the comma.
+fn leading_number(s: &str, thousands: bool) -> Option<f64> {
     let t = s.trim_start();
     let bytes = t.as_bytes();
     let mut end = 0;
@@ -91,7 +92,7 @@ fn leading_number(s: &str) -> Option<f64> {
     let mut number = t[..end].to_string();
     // Thousands groups: `1,000` and `-12,345.6`, but not the list `1,2`.
     let int_digits = number.trim_start_matches(['-', '+']).len();
-    if !seen_dot && (1..=3).contains(&int_digits) {
+    if thousands && !seen_dot && (1..=3).contains(&int_digits) {
         while bytes.get(end) == Some(&b',')
             && bytes.len() >= end + 4
             && bytes[end + 1..end + 4].iter().all(u8::is_ascii_digit)
@@ -118,6 +119,18 @@ fn leading_number(s: &str) -> Option<f64> {
         }
     }
     number.parse::<f64>().ok()
+}
+
+/// Whether the leading number of `s` has commas that are not thousands
+/// separators, as in the rows `2,50` or `1000,200`. One such line means commas
+/// separate fields throughout, so `1,200` is not twelve hundred there either.
+fn has_field_comma(s: &str) -> bool {
+    let t = s.trim_start().trim_start_matches(['-', '+']);
+    let run = t.find(|c: char| !c.is_ascii_digit() && c != ',').unwrap_or(t.len());
+    let mut groups = t[..run].trim_end_matches(',').split(',');
+    let first = groups.next().unwrap_or("");
+    let mut rest = groups.peekable();
+    rest.peek().is_some() && (!(1..=3).contains(&first.len()) || rest.any(|g| g.len() != 3))
 }
 
 /// Compare two digit-runs / non-digit-runs for a natural ordering.
@@ -206,6 +219,8 @@ pub fn sort(
         }
     };
 
+    let thousands = !lines.iter().any(|l| has_field_comma(l));
+
     lines.sort_by(|a, b| {
         let ord = match method {
             Method::Alpha => key(a).cmp(&key(b)),
@@ -219,8 +234,8 @@ pub fn sort(
             }
             Method::Natural => natural_cmp(&key(a), &key(b)),
             Method::Numeric => {
-                let na = leading_number(a);
-                let nb = leading_number(b);
+                let na = leading_number(a, thousands);
+                let nb = leading_number(b, thousands);
                 match (na, nb) {
                     (Some(x), Some(y)) => {
                         x.partial_cmp(&y).unwrap_or(Ordering::Equal).then_with(|| key(a).cmp(&key(b)))
@@ -370,10 +385,10 @@ mod tests {
 
     #[test]
     fn leading_number_parsing() {
-        assert_eq!(leading_number("  -3.5 foo"), Some(-3.5));
-        assert_eq!(leading_number("42"), Some(42.0));
-        assert_eq!(leading_number("foo"), None);
-        assert_eq!(leading_number(""), None);
+        assert_eq!(leading_number("  -3.5 foo", true), Some(-3.5));
+        assert_eq!(leading_number("42", true), Some(42.0));
+        assert_eq!(leading_number("foo", true), None);
+        assert_eq!(leading_number("", true), None);
     }
 
     #[test]
@@ -382,7 +397,18 @@ mod tests {
             ("1,000", 1000.0), ("-12,345.6 kg", -12345.6), ("1e3", 1000.0), ("2.5E-1", 0.25),
             ("1,2", 1.0), ("1,0000", 1.0), ("10 eggs", 10.0), ("3e", 3.0), ("5é", 5.0),
         ] {
-            assert_eq!(leading_number(s), Some(want), "{s}");
+            assert_eq!(leading_number(s, true), Some(want), "{s}");
         }
+        assert_eq!(leading_number("1,200", false), Some(1.0));
+    }
+
+    #[test]
+    fn commas_are_fields_when_any_line_says_so() {
+        let sorted = |t: &str| {
+            sort(t, Method::Numeric, Order::Asc, false, false, false, false).unwrap().result
+        };
+        assert_eq!(sorted("10,5\n3,100\n1,200\n2,50"), "1,200\n2,50\n3,100\n10,5");
+        assert_eq!(sorted("1,200\n950\n-1,000.5\n12,000,000"), "-1,000.5\n950\n1,200\n12,000,000");
+        assert_eq!(sorted("1000,200\n2,300"), "2,300\n1000,200");
     }
 }

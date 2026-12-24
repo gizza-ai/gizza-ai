@@ -418,3 +418,15 @@
     gap: 24px;
   }
 }
+
+/* ── Phones: keep every nav link on screen, without sideways scrolling.
+   The GitHub and Discord links are also in the footer. ── */
+@media (max-width: 560px) {
+  .site-header__icon-link { display: none; }
+  .site-header__nav { gap: 0; }
+  .nav-link,
+  .mega-menu__trigger { padding: 6px 7px; }
+}
+@media (max-width: 360px) {
+  .site-header__brand span { display: none; }
+}

@@ -9,7 +9,7 @@
 //
 // Loaded by the shared tool.js via the generator's page/custom.js hook.
 
-import { ffmpegExec } from "./ffmpeg.js";
+import { ffmpegExec } from "../_runtime/ffmpeg.js";
 
 export function setup(ctx) {
   const { mod, out, helpers, fileInput, fieldInputs, cfg } = ctx;

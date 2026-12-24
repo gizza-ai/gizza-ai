@@ -688,7 +688,8 @@ fn render_text(r: &Report) -> String {
         .map(|x| x.node.chars().count())
         .max()
         .unwrap_or(4)
-        .max(4);
+        // Longer labels just overflow: `format!` panics on widths over 65,535.
+        .clamp(4, 80);
     let score_w = (d + 2).max(8);
     out.push_str(&format!(
         "{:>4}  {:<node_w$}  {:>score_w$}  {:>7}  {:>4}  {:>4}\n",
@@ -1130,5 +1131,10 @@ mod tests {
         }
         let err = compute(&graph, &opts()).unwrap_err();
         assert!(err.contains("too many nodes"), "got: {err}");
+    }
+
+    #[test]
+    fn a_very_long_label_does_not_panic() {
+        assert!(run(&"A".repeat(70_000), &Options::default()).is_ok());
     }
 }

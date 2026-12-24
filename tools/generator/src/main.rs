@@ -52,41 +52,33 @@ const MODEL_RUNTIME_MODULES: &[&str] = &[
     "sd-worker.js",
     "sd-core.js",
 ];
-/// Runtime modules every tool page ships next to its `tool.js`.
-/// (`query-prefill.js` and `ffmpeg.js` come from `js/` and are copied apart.)
-const PAGE_RUNTIME_FILES: &[&str] = &[
-    "tool.js",
-    // tool.js statically imports these on every page: a missing one 404s the
-    // import and aborts the whole module, so none of them is conditional.
-    "tool-svg.js",
-    "tool-run.js",
-    "tool-fields.js",
-    "tool-mime.js",
-    "tool.css",
-    "header.css",
-    "header.js",
-    "tools-index.js",
-];
-
-/// Extra modules a page ships for its runtime; tool-run.js loads them lazily.
-/// Each list must include whatever its modules statically import.
-fn page_runtime_extras(runtime: &str) -> &'static [&'static str] {
-    match runtime {
-        "ffmpeg" => &["tool-ffmpeg.js", "tool-audio.js"],
-        "model" => &["tool-model.js", "janus-builds.js"],
-        "wasm-image" => &["tool-wasm-image.js", "wasm-image-worker.js"],
-        _ => &[],
-    }
-}
 
 /// Cloudflare Pages rejects any single file larger than this.
 const PAGES_MAX_FILE_BYTES: u64 = 25 * 1024 * 1024;
 
-/// Runtime modules published once under `/tools/_runtime/` so pages other than
-/// a tool's own page (e.g. an image editor) can drive any published tool by its
-/// `tool.json` `page` spec with the exact code the tool page runs. Model pages
-/// resolve their worker at `../_model-runtime/` from here as from a tool dir.
+/// Styles and modules published once under `/tools/_runtime/` and linked by
+/// every page: tool, pair, hub and landing pages, and pages elsewhere that
+/// drive a published tool by its `tool.json` `page` spec (e.g. an image
+/// editor). Never copy these per tool: Cloudflare Pages caps a deployment at
+/// 20,000 files, and a copy per page is what once broke the deploy.
+/// The list must include whatever its modules import.
 const SHARED_RUNTIME_FILES: &[&str] = &[
+    "tool.js",
+    "tool.css",
+    "tool-svg.js",
+    "tool-audio.js",
+    "header.css",
+    "header.js",
+    "tools-index.js",
+    "launcher.js",
+    "launcher.css",
+    "tool-memory.js",
+    "tool-handoff.js",
+    "tool-detect.js",
+    "tool-next.js",
+    "tool-suggest.js",
+    "tool-batch.js",
+    "tool-zip.js",
     "tool-run.js",
     "tool-fields.js",
     "tool-ffmpeg.js",
@@ -101,6 +93,8 @@ const SHARED_RUNTIME_FILES: &[&str] = &[
     "tool-wasm-image.js",
     "wasm-image-worker.js",
 ];
+/// Shared modules that live in `js/`, published with [`SHARED_RUNTIME_FILES`].
+const SHARED_JS_FILES: &[&str] = &["query-prefill.js", "ffmpeg.js"];
 
 fn main() {
     if let Err(e) = run() {
@@ -200,6 +194,13 @@ fn run() -> Result<(), String> {
     for name in SHARED_RUNTIME_FILES {
         copy_file(&runtime.join(name), &shared_runtime.join(name))?;
     }
+    for name in SHARED_JS_FILES {
+        copy_file(&root.join("js").join(name), &shared_runtime.join(name))?;
+    }
+
+    // The offline worker sits at /tools/sw.js, not in _runtime/: a service
+    // worker only controls pages under its own directory.
+    copy_file(&runtime.join("sw.js"), &pkg_tools.join("sw.js"))?;
 
     // "X to Y" conversion pair pages nested under the converter tools —
     // enumerated once, linked from each parent's "Popular conversions"
@@ -272,16 +273,6 @@ fn run() -> Result<(), String> {
             eprintln!("warning: web/pkg not found for {} (skipping WASM copy)", m.slug);
         }
 
-        for name in PAGE_RUNTIME_FILES
-            .iter()
-            .chain(page_runtime_extras(&m.runtime))
-        {
-            copy_file(&runtime.join(name), &out.join(name))?;
-        }
-        copy_file(&root.join("js/query-prefill.js"), &out.join("query-prefill.js"))?;
-        if m.runtime == "ffmpeg" {
-            copy_file(&root.join("js/ffmpeg.js"), &out.join("ffmpeg.js"))?;
-        }
         eprintln!("rendered tools/{}/", m.slug);
     }
 
@@ -289,7 +280,7 @@ fn run() -> Result<(), String> {
     // nested under its parent converter (pkg/tools/<parent>/<src>-to-<tgt>/).
     // Rendered after the parent loop so the collision check below sees every
     // file the parent page ships. Assets (tool.css, header.js, …) are linked
-    // from the parent directory — nothing is copied per pair.
+    // from `/tools/_runtime/` — nothing is copied per pair.
     let mut rendered_pairs: Vec<&pairs::PairSpec> = Vec::new();
     for pair in &pair_specs {
         let Some((_, parent)) = metas.iter().find(|(_, m)| m.slug == pair.parent) else {
@@ -351,8 +342,7 @@ fn run() -> Result<(), String> {
 
     // `/tools/` landing page — a build-time card grid of every tool, rendered
     // from the same `metas` as the per-tool pages + `_index.json` (one source of
-    // truth, no drift). Its chrome assets are copied alongside so `./header.css`
-    // etc. resolve when the page is served at `/tools/`.
+    // truth, no drift).
     fs::write(
         pkg_tools.join("index.html"),
         template::render_tools_index(&cfg, &metas_only, &hubs),
@@ -364,17 +354,12 @@ fn run() -> Result<(), String> {
         index::tools_catalog_md(&cfg, &metas_only),
     )
     .map_err(|e| format!("write tools/index.md: {e}"))?;
-    copy_file(&runtime.join("tool.css"), &pkg_tools.join("tool.css"))?;
-    copy_file(&runtime.join("header.css"), &pkg_tools.join("header.css"))?;
-    copy_file(&runtime.join("header.js"), &pkg_tools.join("header.js"))?;
-    copy_file(&runtime.join("tools-index.js"), &pkg_tools.join("tools-index.js"))?;
     fs::write(pkg_tools.join("og.png"), og_renderer.index_card(&cfg, metas_only.len())?)
         .map_err(|e| format!("write tools/og.png: {e}"))?;
     eprintln!("rendered tools/ (landing page, {} tools)", metas_only.len());
 
     // Category hub pages at /tools/<category>/ — a member-card grid with its
-    // own SEO head, OG card and chrome assets (same relative-asset pattern as
-    // the landing page).
+    // own SEO head and OG card.
     for hub in &hubs {
         let out = pkg_tools.join(hub.category.slug);
         fs::create_dir_all(&out).map_err(|e| format!("mkdir {}: {e}", out.display()))?;
@@ -385,9 +370,6 @@ fn run() -> Result<(), String> {
         .map_err(|e| format!("write tools/{}/index.html: {e}", hub.category.slug))?;
         fs::write(out.join("og.png"), og_renderer.hub_card(&cfg, hub.category)?)
             .map_err(|e| format!("write tools/{}/og.png: {e}", hub.category.slug))?;
-        for asset in ["tool.css", "header.css", "header.js", "tools-index.js"] {
-            copy_file(&runtime.join(asset), &out.join(asset))?;
-        }
         eprintln!(
             "rendered tools/{}/ (hub, {} tools)",
             hub.category.slug,
@@ -648,25 +630,48 @@ mod tests {
             .collect()
     }
 
+    /// Same-directory specifiers of lazy imports (`import("./x.js")`).
+    fn lazy_imports(js: &str) -> Vec<String> {
+        js.split("import(\"./")
+            .skip(1)
+            .filter_map(|rest| rest.split('"').next().map(str::to_string))
+            .collect()
+    }
+
+    /// Bespoke page modules load shared code from `_runtime`, never from their
+    /// own directory: nothing shared is copied there.
+    #[test]
+    fn custom_modules_import_only_shared_runtime_files() {
+        let blocks = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../blocks");
+        let mut checked = 0;
+        for entry in fs::read_dir(blocks).unwrap() {
+            let path = entry.unwrap().path().join("page/custom.js");
+            let Ok(js) = fs::read_to_string(&path) else { continue };
+            let own = static_imports(&js).into_iter().chain(lazy_imports(&js));
+            assert_eq!(own.collect::<Vec<_>>(), Vec::<String>::new(), "{}", path.display());
+            for rest in js.split("\"../_runtime/").skip(1) {
+                let name = rest.split('"').next().unwrap();
+                checked += 1;
+                assert!(
+                    SHARED_RUNTIME_FILES.contains(&name) || SHARED_JS_FILES.contains(&name),
+                    "{} imports {name}, which is not published",
+                    path.display()
+                );
+            }
+        }
+        assert!(checked >= 7, "import scan matched only {checked} imports");
+    }
+
     /// A static import that isn't published 404s and aborts the whole module,
     /// leaving a page that renders but does nothing.
     #[test]
     fn every_published_module_ships_its_static_imports() {
         let assets = Path::new(env!("CARGO_MANIFEST_DIR")).join("assets/runtime");
         let js_dir = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../js");
-        let mut dirs: Vec<(String, Vec<&str>)> = vec![
-            ("_runtime".into(), SHARED_RUNTIME_FILES.to_vec()),
-            ("_model-runtime".into(), MODEL_RUNTIME_MODULES.to_vec()),
+        let dirs = [
+            ("_runtime", [SHARED_RUNTIME_FILES, SHARED_JS_FILES].concat()),
+            ("_model-runtime", MODEL_RUNTIME_MODULES.to_vec()),
         ];
-        for runtime in ["wasm", "ffmpeg", "model", "wasm-image"] {
-            let mut files = PAGE_RUNTIME_FILES.to_vec();
-            files.extend(page_runtime_extras(runtime));
-            files.push("query-prefill.js");
-            if runtime == "ffmpeg" {
-                files.push("ffmpeg.js");
-            }
-            dirs.push((format!("{runtime} page"), files));
-        }
         let mut checked = 0;
         for (dir, files) in &dirs {
             for name in files.iter().filter(|f| f.ends_with(".js")) {
@@ -674,9 +679,12 @@ mod tests {
                     .into_iter()
                     .find(|p| p.is_file())
                     .unwrap_or_else(|| panic!("{name} has no source file"));
-                for import in static_imports(&fs::read_to_string(source).unwrap()) {
+                let js = fs::read_to_string(source).unwrap();
+                for import in static_imports(&js).into_iter().chain(lazy_imports(&js)) {
                     // Vendored bundles are copied from node_modules.
-                    if TRANSFORMERS_RUNTIME_FILES.contains(&import.as_str()) {
+                    if TRANSFORMERS_RUNTIME_FILES.contains(&import.as_str())
+                        || import.starts_with("ort-sd/")
+                    {
                         continue;
                     }
                     checked += 1;

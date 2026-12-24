@@ -248,8 +248,10 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          issue="$(gh issue list --state open --author 'app/github-actions' --limit 100 \
-            --json number,title --jq "[.[] | select(.title == env.TITLE)][0].number // empty")"
+          # REST, not `gh issue list --author`: that searches, and does not find
+          # issues opened by the workflow's own token.
+          issue="$(gh api "repos/$GH_REPO/issues?state=open&creator=github-actions%5Bbot%5D&per_page=100" \
+            --jq '[.[] | select(.title == env.TITLE)][0].number // empty')"
           if [ "$OK" = "true" ]; then
             if [ -n "$issue" ]; then
               gh issue close "$issue" --comment "Green again: $RUN_URL"

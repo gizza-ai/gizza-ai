@@ -148,8 +148,11 @@ fn coerce(props: Option<&Map<String, Value>>, key: &str, raw: &str) -> Value {
             .unwrap_or_else(|_| Value::from(raw)),
         Some("number") => raw
             .parse::<f64>()
-            .map(Value::from)
-            .unwrap_or_else(|_| Value::from(raw)),
+            .ok()
+            // JSON has no NaN or infinity: they would become null, and the tool
+            // would quietly use its default instead.
+            .filter(|n| n.is_finite())
+            .map_or_else(|| Value::from(raw), Value::from),
         Some("boolean") => match raw {
             "true" => Value::Bool(true),
             "false" => Value::Bool(false),
@@ -157,6 +160,60 @@ fn coerce(props: Option<&Map<String, Value>>, key: &str, raw: &str) -> Value {
         },
         _ => Value::from(raw),
     }
+}
+
+/// Replace a tool's raw deserializer error (`invalid x args: invalid type:
+/// string "2.5", expected u32 at line 1 column 21`) with one that names the
+/// option. Only applied after the tool has refused the value, because some
+/// tools accept text in a number field on purpose.
+pub fn clarify_type_error(schema: &Value, args: &Value, body: Vec<u8>) -> Vec<u8> {
+    let Ok(mut response) = serde_json::from_slice::<Value>(&body) else {
+        return body;
+    };
+    let field = if response["message"].is_string() {
+        "message"
+    } else {
+        "error"
+    };
+    let raw = response[field].as_str().unwrap_or_default();
+    if response.get("error").is_none() || !raw.contains(" args: invalid type: ") {
+        return body;
+    }
+    let Some(clear) = type_mismatch(schema, args) else {
+        return body;
+    };
+    response[field] = Value::from(clear);
+    serde_json::to_vec(&response).unwrap_or(body)
+}
+
+fn type_mismatch(schema: &Value, args: &Value) -> Option<String> {
+    let props = schema["properties"].as_object()?;
+    let wrong: Vec<String> = args
+        .as_object()?
+        .iter()
+        .filter_map(|(key, value)| {
+            let (expected, fits) = match props.get(key)?["type"].as_str()? {
+                "string" => ("text", value.is_string()),
+                "integer" => ("a whole number", value.is_i64() || value.is_u64()),
+                "number" => ("a number", value.is_number()),
+                "boolean" => ("true or false", value.is_boolean()),
+                "array" => ("a list", value.is_array()),
+                "object" => ("an object", value.is_object()),
+                _ => return None,
+            };
+            if fits || value.is_null() {
+                return None;
+            }
+            let shown = value.to_string();
+            let mut short: String = shown.chars().take(60).collect();
+            if short.len() < shown.len() {
+                short.push('…');
+            }
+            let kind = if value.is_string() { "the text " } else { "" };
+            Some(format!("`{key}` must be {expected}, not {kind}{short}."))
+        })
+        .collect();
+    (!wrong.is_empty()).then(|| wrong.join(" "))
 }
 
 fn validate_required(schema: &Value, body: &Value) -> Result<()> {

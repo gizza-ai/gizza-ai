@@ -94,6 +94,14 @@ impl ToolRuntime {
     ///
     /// Returns the raw response body bytes, or an error if dispatch failed.
     pub async fn run_tool(&self, name: &str, args: serde_json::Value) -> Result<Vec<u8>> {
+        let body = self.dispatch(name, &args).await?;
+        Ok(match self.metas.iter().find(|m| m.name == name) {
+            Some(meta) => crate::args::clarify_type_error(&meta.parameters, &args, body),
+            None => body,
+        })
+    }
+
+    async fn dispatch(&self, name: &str, args: &serde_json::Value) -> Result<Vec<u8>> {
         // Browser-only capabilities the CLI cannot provide: a skill that
         // requires a service block the CLI does not host, and background
         // removal, whose model runs only on its browser tool page.
@@ -119,7 +127,7 @@ impl ToolRuntime {
         }
 
         let short = name.strip_prefix("gizza-ai/").unwrap_or(name);
-        let body = serde_json::to_vec(&args).context("serialize args")?;
+        let body = serde_json::to_vec(args).context("serialize args")?;
         let mut msg = Message::new("http");
         msg.set_meta(META_REQ_ACTION, "create");
         msg.set_meta(META_REQ_RESOURCE, format!("/b/{short}"));
@@ -193,7 +201,7 @@ pub async fn boot() -> Result<ToolRuntime> {
         .register_block(
             "wafer-run/network",
             Arc::new(wafer_core::service_blocks::network::NetworkBlock::new(
-                Arc::new(crate::local_files::LocalFiles(network_service)),
+                Arc::new(crate::local_files::LocalFiles::new(network_service)),
             )),
         )
         .map_err(|e| anyhow::anyhow!("register network: {e}"))?;

@@ -138,15 +138,18 @@ fn fit_text(s: &str, max_w: f64, size: f64, bold: bool) -> String {
     }
     let ell = "...";
     let ell_w = text_width(ell, size, bold);
-    let mut chars: Vec<char> = s.chars().collect();
-    while !chars.is_empty() {
-        chars.pop();
-        let cand: String = chars.iter().collect();
-        if text_width(&cand, size, bold) + ell_w <= max_w {
-            return format!("{cand}{ell}");
+    // Grow the prefix rather than shrink it: re-measuring after each dropped
+    // character is quadratic.
+    let mut width = ell_w;
+    let mut end = 0;
+    for (i, ch) in s.char_indices() {
+        width += glyph_width(ch, bold) as f64 * size / 1000.0;
+        if width > max_w {
+            break;
         }
+        end = i + ch.len_utf8();
     }
-    ell.to_string()
+    format!("{}{ell}", &s[..end])
 }
 
 /// Escape one line for a PDF literal string, folding to Latin-1 (Helvetica's
@@ -612,5 +615,14 @@ mod tests {
         assert!(csv_to_pdf("a,b\n1,2", &o).is_err());
         o.font_size = 200.0;
         assert!(csv_to_pdf("a,b\n1,2", &o).is_err());
+    }
+
+    #[test]
+    fn long_cells_are_cut_to_the_width() {
+        let cut = fit_text(&"é".repeat(200_000), 100.0, 10.0, false);
+        assert!(cut.ends_with("...") && text_width(&cut, 10.0, false) <= 100.0);
+        let longer = format!("é{cut}");
+        assert!(text_width(&longer, 10.0, false) > 100.0, "not cut short");
+        assert_eq!(fit_text("ok", 100.0, 10.0, false), "ok");
     }
 }

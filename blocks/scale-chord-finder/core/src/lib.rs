@@ -770,7 +770,8 @@ fn normalize_quality(raw: &str) -> String {
     let mut out = String::with_capacity(chars.len());
     let mut i = 0;
     while i < chars.len() {
-        let rest: String = chars[i..].iter().collect();
+        // The longest word below has five letters.
+        let rest: String = chars[i..chars.len().min(i + 5)].iter().collect();
         let lower = rest.to_lowercase();
         let word = [
             ("major", "maj"),
@@ -2164,5 +2165,11 @@ mod tests {
         assert!(!truthy("", false));
         assert!(truthy("true", false));
         assert!(!truthy("false", true));
+    }
+
+    #[test]
+    fn a_very_long_token_is_rejected_quickly() {
+        assert!(parse_notes(&"A".repeat(200_000)).is_err());
+        assert_eq!(normalize_quality("minor"), "m");
     }
 }

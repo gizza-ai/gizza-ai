@@ -57,7 +57,7 @@ def value(p, kind):
     if t == "boolean":
         return kind in ("negative", "maximum", "unicode")
     if enum:
-        return {"negative": enum[-1], "maximum": enum[-1], "invalid": "zzz-not-an-enum"}.get(kind, enum[0])
+        return {"maximum": enum[-1], "invalid": "zzz-not-an-enum"}.get(kind, enum[0])
     if t in ("integer", "number"):
         big = 9007199254740993 if t == "integer" else 1e308
         return {

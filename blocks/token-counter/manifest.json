@@ -30,7 +30,7 @@
           "type": "string"
         },
         "text": {
-          "description": "The text to tokenize. Counted with the chosen model's BPE encoding (exact for OpenAI models; an approximation for Anthropic/Google, whose tokenizers are proprietary).",
+          "description": "The text to tokenize. Counted with the chosen model's BPE encoding (exact for OpenAI models; an approximation for Anthropic/Google, whose tokenizers are proprietary). Text with an unbroken run over 4,000 characters is counted approximately.",
           "type": "string"
         }
       },
