@@ -75,6 +75,7 @@ They are double-precision numbers with about 15 to 16 significant digits, and ea
 
 The estimate is not a proof. It can be too careful and hide a digit that was right, and the last digit shown can be off by one. These are the cases it cannot repair:
 
+- `%` and `mod` need exact numbers that large as well: `7^50 % 1000` is an error, because a double of `7^50` does not hold its last digits.
 - A large number that is not exact swallows a small one. `(e^64 + pi) - e^64` gives `0` and not `pi`, because a double near 6e27 has no room for the digits of `pi`. The same happens above the size limit of exact numbers: `1e40 + 1 - 1e40` gives `0`.
 - A remainder that was taken for `0` is `0` in everything that follows, so `sin(pi) + 1e-16` is `1e-16`.
 - When rounding has left no certain digit at all, one digit is still shown, and it can be far from the true value. `sin(1e6 pi)` above is such a result, and so is `(sqrt(89e12) + 63e-10) - sqrt(89e12)`, which shows `0.000000006` where `0.0000000063` is true. A result with a single digit after a subtraction of nearly equal numbers deserves a second look.

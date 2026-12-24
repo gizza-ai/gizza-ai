@@ -788,6 +788,12 @@ impl Value {
         // e^ln(3) % 3 is 0, although the f64 falls a little short of 3.
         let times = (a / b).round();
         let err = self.err.re + times.abs() * rhs.err.re;
+        // Known to within a whole divisor or so: any remainder is possible.
+        if 2.0 * err >= b.abs() {
+            return Err(format!(
+                "{name} needs exact numbers to find a remainder, and these are too large to be known exactly (the limit is about 38 digits)"
+            ));
+        }
         if times != 0.0 && err < 1e-3 * b.abs() && times.mul_add(-b, a).abs() <= err {
             return Ok(Self::int(0));
         }
@@ -900,7 +906,9 @@ fn power(base: Complex64, exp: Complex64) -> Complex64 {
 /// The most that rounding to the `f64` `x` can have changed a number.
 fn half_ulp(x: f64) -> f64 {
     let x = x.abs();
-    if x.is_finite() {
+    if x == f64::MAX {
+        (x - f64::from_bits(x.to_bits() - 1)) / 2.0
+    } else if x.is_finite() {
         (f64::from_bits(x.to_bits() + 1) - x) / 2.0
     } else {
         0.0
@@ -3302,6 +3310,23 @@ mod tests {
     }
 
     // One bracket of `2(3+2(3+...` keeps a product, a bracket and a sum open.
+    #[test]
+    fn remainder_of_an_inexact_large_number_is_refused() {
+        // Python: 7**50 % 1000 == 249; a double of 7^50 cannot know that.
+        for expr in ["7^50 % 1000", "3^200 % 13", "mod(2^200, 1000)", "40! % 1000003"] {
+            assert!(error(expr).contains("too large to be known exactly"), "{expr}");
+        }
+        // Python: pow(2, 100, 7) == 2, pow(7, 44, 1000) == 401.
+        assert_eq!(run("2^100 % 7").unwrap(), "2");
+        assert_eq!(run("7^44 % 1000").unwrap(), "401");
+        assert_eq!(run("e^2 % 2").unwrap(), "1.38905609893");
+    }
+
+    #[test]
+    fn the_largest_double_can_be_typed() {
+        assert_eq!(run("1.7976931348623157e308").unwrap(), "1.79769313486e308");
+    }
+
     #[test]
     fn input_length_is_limited() {
         assert_eq!(run(&format!("1{}", " ".repeat(99_999))).unwrap(), "1");

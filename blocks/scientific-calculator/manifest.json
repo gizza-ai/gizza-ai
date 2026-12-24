@@ -29,7 +29,7 @@
           "type": "string"
         },
         "expression": {
-          "description": "Expression or worksheet to evaluate. Use one expression per line or separate statements with semicolons; assignments like 'x = 2pi' are supported, and 'ans' is the previous line's result. A capital letter in a name only matters if two names differ in nothing else. -2^2 is -4. Implicit multiplication ranks with * and /, so 1/2pi is (1/2)*pi. % is modulo, not percent: 17 % 5 is 2, while percent-style input such as 20% + 5 is an error, so write 20/100 for 20 percent. Write 1000, not 1,000. Typed decimals and + - * / % are exact, so 0.1 + 0.2 - 0.3 is 0. Nesting is limited to about 1000 levels, and every open bracket, sign and operator counts as one.",
+          "description": "Expression or worksheet to evaluate. Use one expression per line or separate statements with semicolons; assignments like 'x = 2pi' are supported, and 'ans' is the previous line's result. A capital letter in a name only matters if two names differ in nothing else. -2^2 is -4. Implicit multiplication ranks with * and /, so 1/2pi is (1/2)*pi. % is modulo, not percent: 17 % 5 is 2, while percent-style input such as 20% + 5 is an error, so write 20/100 for 20 percent. Write 1000, not 1,000. Typed decimals and + - * / % are exact up to about 38 digits, so 0.1 + 0.2 - 0.3 is 0. Nesting is limited to about 1000 levels, and every open bracket, sign and operator counts as one.",
           "type": "string"
         },
         "group_digits": {
