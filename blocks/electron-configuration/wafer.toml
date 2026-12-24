@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "electron-configuration"
+version = "0.1.0"
+abi = 1
+summary = "Electron configuration, noble-gas shorthand and shell diagram of an atom or ion"
