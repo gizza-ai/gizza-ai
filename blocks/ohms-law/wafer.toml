@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "ohms-law"
+version = "0.1.0"
+abi = 1
+summary = "Solve Ohm's law and electrical power: enter any two of voltage, current, resistance and power"

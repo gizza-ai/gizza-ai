@@ -1,0 +1,55 @@
+slug          = "ohms-law"
+title         = "Ohm's Law Calculator: Voltage, Current, Resistance, Power"
+description   = "Enter any two of voltage, current, resistance and power, and get the other two with the formulas. Reads units such as mA, 4.7k and 1/4 W."
+tags          = ["ohm's law calculator", "ohms law", "voltage calculator", "current calculator", "resistance calculator", "power calculator", "watts to amps", "volts amps ohms watts", "electronics", "v = ir"]
+h1            = "Ohm's Law Calculator"
+hero_subtitle = "Enter two of the four values and leave the others empty. They are calculated in your browser."
+wasm          = "gizza_ai_ohms_law_web"
+export        = "run"
+live          = false
+output_label  = "Result"
+format        = "text"
+
+[[input]]
+name        = "voltage"
+label       = "Voltage V (V, mV, kV)"
+placeholder = "12 V"
+source      = "field"
+
+[[input]]
+name        = "current"
+label       = "Current I (A, mA, µA)"
+placeholder = "solve"
+source      = "field"
+
+[[input]]
+name        = "resistance"
+label       = "Resistance R (Ω, k, M)"
+placeholder = "330"
+source      = "field"
+
+[[input]]
+name        = "power"
+label       = "Power P (W, mW, kW)"
+placeholder = "solve"
+source      = "field"
+
+[[example]]
+label  = "5 V across 330 Ω"
+params = { voltage = "5 V", current = "", resistance = "330", power = "" }
+
+[[example]]
+label  = "Resistance from 12 V and 200 mA"
+params = { voltage = "12 V", current = "200 mA", resistance = "", power = "" }
+
+[[example]]
+label  = "60 W bulb at 120 V"
+params = { voltage = "120 V", current = "", resistance = "", power = "60 W" }
+
+[[example]]
+label  = "Highest voltage for a 1k, 1/4 W resistor"
+params = { voltage = "", current = "", resistance = "1k", power = "1/4 W" }
+
+[[example]]
+label  = "75 mV shunt at 50 A"
+params = { voltage = "75 mV", current = "50 A", resistance = "", power = "" }
