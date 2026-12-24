@@ -1,0 +1,41 @@
+{
+  "name": "gizza-ai/break-even",
+  "version": "0.1.0",
+  "interface": "handler@v1",
+  "summary": "Calculate the break-even point in units and revenue from fixed costs, price and variable cost",
+  "role": "skill",
+  "tool": {
+    "description": "Calculate how many units of one product must be sold to cover all costs: fixed costs ÷ (price − variable cost per unit), and the revenue at that point. Optionally also the units and revenue for a target profit, and the profit or loss, margin of safety and lowest price without a loss at an expected number of units. Returns summary, break_even_units (rounded up to whole units), break_even_units_exact, break_even_revenue (for the exact units; break_even_revenue_whole_units is for the rounded ones), variable_cost_per_unit, contribution_margin_per_unit, contribution_margin_percent (of the price), target, expected, currency if one was given, calculation and notes. Read the notes if there are any: they say how an unclear number was read. In expected, a negative profit is a loss, and a negative margin of safety is what is missing to break even. Totals are rounded to the decimals of the currency, 2 if none is given. If the price is not higher than the variable cost, there is no break-even point and the result is an error that says so. More than 10^15 units is an error too. Price and costs are assumed to be the same for every unit: no discounts by quantity, no steps in fixed costs, and one product, not a mix. For the break-even ROAS of ads use roas-calc.",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "expected_units": {
+          "description": "Optional. Units you sell or expect to sell in the same period as the fixed costs, such as \"300\". Adds the profit or loss at that number, the margin of safety and the lowest price without a loss, rounded up to the next cent or as finely as the price is given. A number of units, not revenue; 0 and decimals such as 2.5 are possible. \"1,200\" is read as 1200, with a note; the text \"1.200\" is an error. Same limits as fixed_costs, no sum.",
+          "type": "string"
+        },
+        "fixed_costs": {
+          "description": "Costs that stay the same however much is sold, such as rent and salaries, for one period such as a month: \"18000\". Several costs can be added up with +, at most 20: \"1200 + 450 + 300\". target_profit and expected_units must be for the same period. In all amounts: a currency sign or ISO code is optional (\"$1,234.50\", \"1.234,50 €\", \"EUR 100\") and must be the same everywhere; k is thousand (\"50k\"), M is an error because it can be a thousand or a million. \"1,500\" is read as 1500, with a note; \"12,5\" as 12.5, with a note. The text \"1.500\" is an error, because it could be 1500 or 1.5: write 1500, or 1.5000; a JSON number 1.125 is fine. No plain spaces inside a number, no ranges, no words such as \"per month\", no cents (\"50c\"). Nothing negative. At most 12 digits before the decimal point, 6 decimals and 200 characters.",
+          "type": "string"
+        },
+        "price": {
+          "description": "Selling price of one unit, such as \"100\" or \"49.99\", above 0 and higher than the variable cost. Enter it without sales tax or VAT and after discounts. Same formats and limits as fixed_costs, but one amount only, no sum.",
+          "type": "string"
+        },
+        "target_profit": {
+          "description": "Optional. Profit you want in the same period as the fixed costs, before tax, such as \"5000\". Adds the units and revenue needed for it. An amount, not a percentage; for a profit of 10% of revenue, leave this out and add 10% to variable_cost: \"20 + 10%\". For a profit after tax, divide it by (1 − tax rate) first. Same formats and limits as fixed_costs, but no sum.",
+          "type": "string"
+        },
+        "variable_cost": {
+          "description": "Cost of making and selling one more unit, such as material, packaging and fees: \"20\". This is per unit, not the total. A percentage is a part of the price: \"40%\". Amounts and percentages can be added up, at most 20: \"12 + 2.9% + 0.30\" for a card fee. Without a % sign, 40 is an amount of money. Enter 0 if there is none. Same formats and limits as fixed_costs.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "fixed_costs",
+        "price",
+        "variable_cost"
+      ],
+      "type": "object"
+    }
+  }
+}

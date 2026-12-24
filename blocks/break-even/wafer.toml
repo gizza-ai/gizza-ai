@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "break-even"
+version = "0.1.0"
+abi = 1
+summary = "Calculate the break-even point in units and revenue from fixed costs, price and variable cost"
