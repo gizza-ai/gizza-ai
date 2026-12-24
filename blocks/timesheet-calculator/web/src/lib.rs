@@ -7,10 +7,9 @@ use wasm_bindgen::prelude::*;
 /// billing increment in minutes as a string ("0", "6", …).
 #[wasm_bindgen]
 pub fn run(log: &str, rate: f64, rates: &str, currency: &str, round: &str) -> Result<String, JsValue> {
-    let round_min: i64 = match round.trim() {
-        "" => 0,
-        v => v.parse().unwrap_or(0),
-    };
-    gizza_ai_timesheet_calculator_core::compute_json(log, rate, rates, currency, round_min)
+    gizza_ai_timesheet_calculator_core::parse_round(round)
+        .and_then(|round_min| {
+            gizza_ai_timesheet_calculator_core::compute_json(log, rate, rates, currency, round_min)
+        })
         .map_err(|e| JsValue::from_str(&e))
 }

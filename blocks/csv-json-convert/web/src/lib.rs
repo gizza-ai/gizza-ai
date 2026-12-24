@@ -7,6 +7,9 @@
 use gizza_ai_csv_json_convert_core::{convert, Direction};
 use wasm_bindgen::prelude::*;
 
+/// Largest result in bytes. A browser tab has more memory than the CLI/chat block.
+const MAX_OUTPUT: usize = 256 * 1024 * 1024;
+
 #[wasm_bindgen]
 pub fn run(
     data: &str,
@@ -22,7 +25,8 @@ pub fn run(
     let headers = parse_bool(headers, true);
     let pretty = parse_bool(pretty, false);
     let flatten = parse_bool(flatten, false);
-    convert(data, dir, delimiter, headers, pretty, flatten).map_err(|e| JsValue::from_str(&e))
+    convert(data, dir, delimiter, headers, pretty, flatten, MAX_OUTPUT)
+        .map_err(|e| JsValue::from_str(&e))
 }
 
 fn parse_bool(s: &str, default: bool) -> bool {

@@ -10,7 +10,7 @@
       "additionalProperties": false,
       "properties": {
         "date": {
-          "description": "Required. Start date or datetime. Accepts YYYY-MM-DD, YYYY-MM-DDTHH:MM[:SS], YYYY/MM/DD, MM/DD/YYYY, DD.MM.YYYY, month-name forms, or today/tomorrow/yesterday.",
+          "description": "Required. Start date or datetime, with a four-digit year. Accepts YYYY-MM-DD, YYYYMMDD, YYYY/MM/DD, MM/DD/YYYY (slashes are month first), DD.MM.YYYY and month-name forms, each optionally followed by a time such as 14:30, 14:30:00 or 2:30 PM, or today/tomorrow/yesterday (by the UTC date, at midnight), or now (the current UTC time when hours, minutes or seconds are given, otherwise the same as today). An empty value means today. A UTC offset or Z after the time only affects result_unix. Fractions of a second are dropped.",
           "type": "string"
         },
         "days": {
@@ -19,7 +19,7 @@
           "type": "number"
         },
         "holidays": {
-          "description": "Optional comma, semicolon, or newline separated holiday dates to skip in business-day mode. Use YYYY-MM-DD or another supported date-only format.",
+          "description": "Optional comma, semicolon, or newline separated holiday dates to skip in business-day mode. Use YYYY-MM-DD or another supported date-only format, with a four-digit year and no comma inside the date.",
           "type": "string"
         },
         "hours": {
@@ -53,12 +53,12 @@
         },
         "skip_weekends": {
           "default": false,
-          "description": "When true, day and week steps count only Monday-Friday, and a result landing on a weekend rolls in the direction of travel.",
+          "description": "When true, day and week steps count only working days, skipping weekend_days. With no day or week steps, a date on a non-working day rolls to the nearest working day in the direction of travel; with no amounts at all, subtract rolls back and add rolls forward. Hours, minutes and seconds are added after that roll and can still end on a weekend; leave this off for a plain clock offset.",
           "type": "boolean"
         },
         "weekend_days": {
           "default": "sat-sun",
-          "description": "Which days count as the weekend when skip_weekends is enabled. Use sat-sun for the common Saturday/Sunday weekend, fri-sat for Gulf schedules, or none to skip only listed holidays.",
+          "description": "Which days count as the weekend, both for skip_weekends and for is_weekend in the result. Use sat-sun for the common Saturday/Sunday weekend, fri-sat for Gulf schedules, or none to skip only listed holidays.",
           "enum": [
             "sat-sun",
             "fri-sat",
@@ -71,7 +71,7 @@
         },
         "weeks": {
           "default": 0.0,
-          "description": "Whole weeks to shift. In business-day mode, each week means seven working-day steps.",
+          "description": "Whole weeks to shift. In business-day mode, each week means seven working-day steps, not five.",
           "type": "number"
         },
         "years": {

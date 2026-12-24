@@ -17,6 +17,10 @@ Under the hood every combination of frequencies is reduced to one effective annu
 contribution-period rate — with a start-of-period (annuity-due) option when you deposit at the
 beginning of each period. A negative contribution models a regular withdrawal.
 
+Only deposits that fall inside the term count. With a yearly deposit over 10 years and 6 months,
+end-of-period timing makes **10** deposits and start-of-period timing makes **11**; the balance
+then earns interest until the term ends.
+
 ### Example
 
 Enter principal **1000**, rate **5**, **10** years, compounding **monthly**, contribution
@@ -29,7 +33,7 @@ Enter principal **1000**, rate **5**, **10** years, compounding **monthly**, con
   "total_contributions": 0.0,
   "total_interest": 647.01,
   "effective_annual_rate": 5.1162,
-  "years_to_double": 13.892,
+  "years_to_double": 13.8918,
   "years": 10.0,
   "schedule": [ ... ],
   "summary": "1,000.00 at 5% compounded monthly over 10 years grows to 1,647.01 (0.00 contributed, 647.01 interest)"
@@ -46,12 +50,16 @@ the future value climbs past **79,000** as the annuity stacks on top of the grow
   term **10 years**, **monthly** compounding, **no** contributions, deposits at **end** of
   period).
 - The rate is a **nominal** annual percent; the tool reports the **effective** annual rate
-  (APY) separately so you can compare accounts quoted either way.
+  (APY) separately so you can compare accounts quoted either way. Any rate works, such as **24**
+  for a credit card, and a negative rate shrinks the balance; the lowest is −100% per compounding
+  period.
+- Withdrawals stop when the balance reaches **0**. The last one pays out whatever is left, and the
+  summary says when the money ran out.
 - Term is capped at **1000 years** and the schedule is capped at **121 rows** (the final term
   boundary is always included).
 - Money is rounded to **2 decimals** and rates to **4**; figures are estimates for planning and
   your institution's exact rounding, fees and day-count may differ.
-- Enter amounts as plain numbers — no currency symbols or thousands separators.
+- Enter amounts as plain numbers — no currency symbols, thousands separators or % signs.
 
 ## FAQ
 
@@ -76,7 +84,7 @@ quarterly, semi-annually or annually) and each deposit is valued as an annuity t
 the account. **Timing** chooses when in each period the deposit lands: **end of period**
 (ordinary annuity, the default) or **start of period** (annuity-due). Depositing at the start
 gives every contribution one extra period of growth, so it always ends slightly higher. A
-**negative** contribution models a regular withdrawal.
+**negative** contribution models a regular withdrawal, until the balance runs out.
 
 </details>
 

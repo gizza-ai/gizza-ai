@@ -23,7 +23,7 @@ fn descriptor() -> ToolDescriptor {
         .param(
             Param::string("datetime")
                 .required()
-                .describe("The wall-clock date/time to convert, in the 'from' zone. Supports ISO formats (e.g. '2024-03-10 14:30'), slash separators (e.g. '2024/03/10'), and AM/PM time (e.g. '2:30 PM' or '2:30PM'). Date-only assumes midnight. Do NOT include a 'Z' or offset."),
+                .describe("The wall-clock date/time to convert, in the 'from' zone. Supports ISO formats (e.g. '2024-03-10 14:30'), slash separators (e.g. '2024/03/10'), and AM/PM times (e.g. '2024-03-10 2:30 PM'). The date is required, with a four-digit year first; date-only assumes midnight. Do NOT include a 'Z' or offset."),
         )
         .param(
             Param::string("from")
@@ -51,7 +51,7 @@ struct Tool;
     interface = "handler@v1",
     summary = "Convert a date/time between timezones, with DST handling.",
     skill(
-        description = "Convert a wall-clock date/time from one IANA timezone to another, correctly handling daylight saving time (DST). Give 'datetime' as a plain ISO time like '2024-03-10 14:30' (interpreted in the 'from' zone, no trailing Z/offset), and 'from'/'to' as IANA zone names like 'America/New_York', 'Europe/London', 'Asia/Tokyo', 'Asia/Kolkata', or 'UTC'. Returns the converted time (ISO 8601 with offset) plus the offsets, the difference in hours/minutes, the target weekday, whether the target is in DST, and the Unix timestamp. A time that falls in a spring-forward DST gap (which never occurs) is rejected.",
+        description = "Convert a wall-clock date/time from one IANA timezone to another, correctly handling daylight saving time (DST). Give 'datetime' as a plain ISO time like '2024-03-10 14:30' (interpreted in the 'from' zone, no trailing Z/offset), and 'from'/'to' as IANA zone names like 'America/New_York', 'Europe/London', 'Asia/Tokyo', 'Asia/Kolkata', or 'UTC'. Returns the converted time (ISO 8601 with offset) plus the offsets, the difference in hours/minutes, the target weekday, whether the target is in DST, and the Unix timestamp. 'to' can be a comma-separated list: 'targets' has the result for each zone, and the top-level fields repeat the first. 'meeting_planner' lists every hour of the source day in all zones, rated Business, Leisure or Rest (23 or 25 rows instead of 24 on days the source clocks change). A time that never occurs because the clocks skip it (spring-forward DST gap) is rejected; one that occurs twice (fall-back) is read as the first, earlier occurrence.",
         parameters = schema_json()
     ),
 )]
@@ -79,7 +79,7 @@ mod tests {
             r#"{
                 "type": "object",
                 "properties": {
-                    "datetime": { "type": "string", "description": "The wall-clock date/time to convert, in the 'from' zone. Supports ISO formats (e.g. '2024-03-10 14:30'), slash separators (e.g. '2024/03/10'), and AM/PM time (e.g. '2:30 PM' or '2:30PM'). Date-only assumes midnight. Do NOT include a 'Z' or offset." },
+                    "datetime": { "type": "string", "description": "The wall-clock date/time to convert, in the 'from' zone. Supports ISO formats (e.g. '2024-03-10 14:30'), slash separators (e.g. '2024/03/10'), and AM/PM times (e.g. '2024-03-10 2:30 PM'). The date is required, with a four-digit year first; date-only assumes midnight. Do NOT include a 'Z' or offset." },
                     "from": { "type": "string", "description": "Source IANA timezone name, e.g. 'America/New_York', 'Europe/London', 'Asia/Tokyo', or 'UTC'." },
                     "to": { "type": "string", "description": "Target IANA timezone name (or comma-separated list, e.g. 'Asia/Kolkata, Europe/London, UTC')." }
                 },

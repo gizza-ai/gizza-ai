@@ -5,4 +5,5 @@ edition = "2021"
 rust-version = "1.82"
 
 [dependencies]
+num-bigint = "0.4"
 serde = { version = "1", features = ["derive"] }

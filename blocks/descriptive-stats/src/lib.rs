@@ -16,7 +16,7 @@ fn descriptor() -> ToolDescriptor {
     ToolDescriptor::new(Input::None).param(
         Param::string("numbers")
             .required()
-            .describe("The numbers to summarize, separated by spaces, commas, semicolons, or newlines."),
+            .describe("The numbers to summarize, separated by spaces, commas, semicolons, or newlines. Write 45000, not 45,000: a comma separates values. 45,000 or 45,500, 52,000 is rejected as unclear, but a lone 45,500 is read as 45 and 500."),
     )
 }
 
@@ -34,7 +34,7 @@ struct DescriptiveStats;
     interface = "handler@v1",
     summary = "Descriptive statistics for a list of numbers",
     skill(
-        description = "Compute descriptive statistics for a list of numbers (separated by spaces, commas, semicolons, or newlines): count, sum, mean, median, mode (most frequent value(s)), min, max, range, quartiles Q1/Q3 and IQR (numpy-linear), and both population and sample variance & standard deviation. Runs locally.",
+        description = "Compute descriptive statistics for a list of numbers (separated by spaces, commas, semicolons, or newlines): count, sum, mean, median, mode (most frequent value(s); empty when no value repeats), min, max, range, quartiles Q1/Q3 and IQR (numpy-linear), and both population and sample variance & standard deviation (sample figures are omitted for a single number). Results are rounded to 6 decimals, or 6 significant digits when smaller. Runs locally.",
         parameters = schema_json()
     ),
 )]
@@ -59,7 +59,7 @@ mod tests {
             r#"{
                 "type": "object",
                 "properties": {
-                    "numbers": { "type": "string", "description": "The numbers to summarize, separated by spaces, commas, semicolons, or newlines." }
+                    "numbers": { "type": "string", "description": "The numbers to summarize, separated by spaces, commas, semicolons, or newlines. Write 45000, not 45,000: a comma separates values. 45,000 or 45,500, 52,000 is rejected as unclear, but a lone 45,500 is read as 45 and 500." }
                 },
                 "required": ["numbers"],
                 "additionalProperties": false

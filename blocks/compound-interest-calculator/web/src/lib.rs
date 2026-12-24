@@ -15,9 +15,12 @@ fn parse_opt(label: &str, s: &str) -> Result<Option<f64>, String> {
     if t.is_empty() {
         return Ok(None);
     }
-    t.parse::<f64>()
-        .map(Some)
-        .map_err(|_| format!("{label} must be a number (got '{t}')"))
+    t.parse::<f64>().map(Some).map_err(|_| {
+        format!(
+            "{label} must be a plain number such as 1000 or 4.5, without thousands \
+                 separators, currency symbols or a % sign (got '{t}')"
+        )
+    })
 }
 
 /// Optional string field: blank → `None` (core supplies the default).

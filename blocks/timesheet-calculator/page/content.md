@@ -5,17 +5,23 @@ per line as a start–stop time range, tag it with a project, and the tool total
 project and multiplies them by your hourly rate to get the billable amount. It runs entirely in your
 browser — your log never leaves your device.
 
-Each line follows a simple, forgiving format:
+Each line follows a simple format:
 
 ```
 [YYYY-MM-DD]  START-END  PROJECT  [notes]
 ```
 
-- **Times** can be 24-hour (`9:00`, `17:15`) or 12-hour with am/pm (`9am`, `5:30pm`).
+- **Times** can be 24-hour (`9:00`, `17:15`) or 12-hour with am/pm (`9am`, `5:30pm`). Write the
+  range without spaces.
+- **am/pm on one side only** also covers the other side: `1-5pm` is 13:00–17:00 and `9am-5` is
+  09:00–17:00. With no am/pm at all, `9-5` is rejected, because as 24-hour times it would be a
+  20-hour shift.
 - **Overnight shifts** are handled automatically: if the end is earlier than the start, the entry
   rolls past midnight — `22:00-02:00` is 4 hours.
 - The **project/tag** is the word right after the time range; a leading `#` is stripped, so `#Acme`
-  and `Acme` are the same project. Anything after the project is kept as notes.
+  and `Acme` are the same project. `Acme` and `acme` are totalled separately. Anything after the
+  project is kept as notes.
+- **One entry per line.** A second time range on a line is an error, unless it is in brackets.
 - Lines that are blank or start with `#` or `//` are treated as comments and skipped.
 - An optional **date** at the start of the line is recorded but does not affect the totals.
 
@@ -51,9 +57,15 @@ the grand total is 8.75 h and $875.
 
 Set a single **default hourly rate**, or give per-project overrides in the *Per-project rate
 overrides* field as `Project=amount` pairs (`Acme=150, Beta=90`) — any project not listed falls back
-to the default. Choose a **rounding increment** to bill in whole blocks: `6 minutes` is the
+to the default. Names in this field match whatever the case and with or without `#`; if both `Acme` and
+`acme` are listed, the exact match wins. Amounts cannot be negative, and names that match no project
+are listed at the end of the summary. Choose a **rounding increment** to bill in whole blocks: `6 minutes` is the
 tenth-of-an-hour standard used in legal billing, and `15`/`30`/`60` minutes are common in payroll.
 Each entry's duration is rounded to the nearest multiple before it is costed.
+
+Each project's amount is its total time × rate, rounded to the cent, and the grand total is the sum of
+those project amounts. The amounts on single entries are rounded one by one, so adding them up can
+differ by a few cents.
 
 ## FAQ
 
@@ -64,14 +76,22 @@ Times can be written 24-hour (`9:00`, `13:45`, `17:15`) or 12-hour with a meridi
 `5:30pm`). A bare hour like `9am` is treated as `9:00`. Each entry is a `START-END` range with no
 space inside the range token, for example `9:00-12:30` or `8am-4:30pm`.
 
+If only one side has am/pm, the other side gets whichever of am or pm makes the entry 12 hours or less,
+so `9-5pm` starts at 9am and `1-5pm` at 1pm. The result shows the times that were used.
+
 </details>
 
 <details>
 <summary>How are overnight or past-midnight shifts handled?</summary>
 
 If the end time is earlier than the start time, the tool assumes the entry crosses midnight and adds
-24 hours. So `22:00-02:00` and `10pm-2am` both come out to 4 hours. This means a single entry can be
-at most 24 hours long.
+24 hours. So `22:00-02:00` and `10pm-2am` both come out to 4 hours. A single entry is always under
+24 hours: when start and end are the same it counts as 0 minutes, and the summary says so. Split a
+24-hour shift into two entries.
+
+Two times from 1 to 12 with no am/pm that would run past midnight, such as `9-5`, are rejected, because
+they usually mean a daytime shift. Write `9:00-17:00` or `9am-5pm` for the day, or `9am-5am` for a real
+20-hour shift.
 
 </details>
 
@@ -109,7 +129,7 @@ to a server, so it is safe for confidential client and payroll data.
 
 Minutes must be `00`–`59` and 24-hour hours `0`–`23` (12-hour hours `1`–`12`). A line with no
 recognizable `START-END` range, or an out-of-range time, is reported as an error naming the line
-number. A line with no project token is grouped under `(no project)`. The date prefix is optional and
+number. The date must be a real one in `YYYY-MM-DD` form. A line with no project token is grouped under `(no project)`. The date prefix is optional and
 only recorded — totals are computed purely from the time ranges, so entries on different dates with
 the same project are still summed together.
 

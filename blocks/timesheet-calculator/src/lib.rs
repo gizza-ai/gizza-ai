@@ -28,9 +28,13 @@ fn descriptor() -> ToolDescriptor {
              e.g. `9:00-12:30 Acme kickoff call` or `2024-01-15 13:00-17:15 #Beta`. \
              Times are HH:MM 24-hour or 12-hour with am/pm (`9am`, `5:30pm`); if the \
              end is earlier than the start the entry rolls past midnight (`10pm-2am`). \
-             The token after the time range is the project/tag (a leading `#` is \
-             stripped); anything after it is notes. Blank lines and lines starting \
-             with `#` or `//` are ignored.",
+             If only one side has am/pm, the other gets the reading that makes the \
+             entry 12 hours or less (`1-5pm` is 13:00-17:00). `9-5` with no am/pm is \
+             rejected as ambiguous. Equal start and end count as 0 minutes. Write the \
+             range without spaces. The token after the time range is the project/tag (a \
+             leading `#` is stripped); anything after it is notes. A second time range \
+             on the same line is an error unless it is in brackets. Blank lines and \
+             lines starting with `#` or `//` are ignored.",
         ))
         .param(
             Param::number("rate")
@@ -43,8 +47,10 @@ fn descriptor() -> ToolDescriptor {
         )
         .param(Param::string("rates").describe(
             "Optional per-project hourly rate overrides as `Project=amount` pairs, \
-             separated by commas or newlines, e.g. `Acme=150, Beta=90`. A project not \
-             listed here uses `rate`.",
+             separated by commas or newlines, e.g. `Acme=150, Beta=90`. Names match \
+             whatever the case and with or without `#`; an exact match wins. Amounts \
+             must not be negative. A project not listed here uses `rate`; names that \
+             match no project are listed in `summary`.",
         ))
         .param(
             Param::string("currency")
@@ -65,13 +71,6 @@ fn schema_json() -> String {
     descriptor().to_schema_json()
 }
 
-fn round_to_i64(s: &str) -> i64 {
-    match s.trim() {
-        "" => 0,
-        v => v.parse().unwrap_or(0),
-    }
-}
-
 #[cfg(target_arch = "wasm32")]
 struct Tool;
 
@@ -89,14 +88,17 @@ struct Tool;
 impl Tool {
     fn handle(_msg: Message, body: Vec<u8>) -> GuestResult {
         match run_skill(&body, "timesheet-calculator", |a: Args| {
-            gizza_ai_timesheet_calculator_core::compute(
-                &a.log,
-                a.rate,
-                &a.rates,
-                &a.currency,
-                round_to_i64(&a.round),
-            )
-            .map_err(SkillError::InvalidArgs)
+            gizza_ai_timesheet_calculator_core::parse_round(&a.round)
+                .and_then(|round| {
+                    gizza_ai_timesheet_calculator_core::compute(
+                        &a.log,
+                        a.rate,
+                        &a.rates,
+                        &a.currency,
+                        round,
+                    )
+                })
+                .map_err(SkillError::InvalidArgs)
         }) {
             Ok(v) => GuestResult::respond(v),
             Err(e) => GuestResult::error(e.into()),
@@ -116,9 +118,9 @@ mod tests {
             r#"{
                 "type": "object",
                 "properties": {
-                    "log": { "type": "string", "description": "The work log, one entry per line: `[YYYY-MM-DD] START-END PROJECT [notes]`, e.g. `9:00-12:30 Acme kickoff call` or `2024-01-15 13:00-17:15 #Beta`. Times are HH:MM 24-hour or 12-hour with am/pm (`9am`, `5:30pm`); if the end is earlier than the start the entry rolls past midnight (`10pm-2am`). The token after the time range is the project/tag (a leading `#` is stripped); anything after it is notes. Blank lines and lines starting with `#` or `//` are ignored." },
+                    "log": { "type": "string", "description": "The work log, one entry per line: `[YYYY-MM-DD] START-END PROJECT [notes]`, e.g. `9:00-12:30 Acme kickoff call` or `2024-01-15 13:00-17:15 #Beta`. Times are HH:MM 24-hour or 12-hour with am/pm (`9am`, `5:30pm`); if the end is earlier than the start the entry rolls past midnight (`10pm-2am`). If only one side has am/pm, the other gets the reading that makes the entry 12 hours or less (`1-5pm` is 13:00-17:00). `9-5` with no am/pm is rejected as ambiguous. Equal start and end count as 0 minutes. Write the range without spaces. The token after the time range is the project/tag (a leading `#` is stripped); anything after it is notes. A second time range on the same line is an error unless it is in brackets. Blank lines and lines starting with `#` or `//` are ignored." },
                     "rate": { "type": "number", "minimum": 0, "default": 0.0, "description": "Fallback hourly billing rate applied to every project (default 0 = hours only, no money). Override individual projects with `rates`." },
-                    "rates": { "type": "string", "description": "Optional per-project hourly rate overrides as `Project=amount` pairs, separated by commas or newlines, e.g. `Acme=150, Beta=90`. A project not listed here uses `rate`." },
+                    "rates": { "type": "string", "description": "Optional per-project hourly rate overrides as `Project=amount` pairs, separated by commas or newlines, e.g. `Acme=150, Beta=90`. Names match whatever the case and with or without `#`; an exact match wins. Amounts must not be negative. A project not listed here uses `rate`; names that match no project are listed in `summary`." },
                     "currency": { "type": "string", "default": "$", "description": "Currency symbol/prefix for amounts (default `$`)." },
                     "round": { "type": "string", "enum": ["0", "6", "10", "15", "30", "60"], "default": "0", "description": "Billing increment in minutes — each entry's duration is rounded to the nearest multiple. `0` = exact (no rounding); `6` = tenths of an hour (the legal-billing standard); `15`/`30`/`60` for payroll." }
                 },

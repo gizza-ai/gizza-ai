@@ -52,3 +52,22 @@ test('csv-json-convert page: query-param deep-link prefills + computes', async (
     timeout: 15000,
   });
 });
+
+test('csv-json-convert page: prices with trailing zeros are numbers', async ({ page }) => {
+  await page.goto('/tools/csv-json-convert/');
+  // Same values as Python float('5.00'), float('12.50'), float('19.99').
+  await page.fill('#in-data', 'item,price\nWidget,5.00\nGadget,12.50\nThing,19.99');
+  await expect(page.locator('#tool-output')).toHaveText(
+    '[{"item":"Widget","price":5.0},{"item":"Gadget","price":12.5},{"item":"Thing","price":19.99}]',
+    { timeout: 15000 },
+  );
+});
+
+test('csv-json-convert page: repeated headers and short rows lose nothing', async ({ page }) => {
+  await page.goto('/tools/csv-json-convert/');
+  await page.fill('#in-data', 'a,a,b\n1,2,3\n4');
+  await expect(page.locator('#tool-output')).toHaveText(
+    '[{"a":1,"a_2":2,"b":3},{"a":4,"a_2":null,"b":null}]',
+    { timeout: 15000 },
+  );
+});

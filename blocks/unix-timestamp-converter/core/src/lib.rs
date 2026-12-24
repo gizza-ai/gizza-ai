@@ -7,15 +7,22 @@
 //!     `unit`) and render the UTC date, ISO 8601 / RFC 2822 strings, and a full
 //!     calendar breakdown.
 //!   * date -> timestamp: read a date/time string in almost any common format
-//!     (delegated to the `parse-datetime` core) and return the Unix timestamp in
-//!     seconds, milliseconds, microseconds, and nanoseconds. A bare offset-less
+//!     (see `read_date`, built on the `parse-datetime` core) and return the Unix
+//!     timestamp in seconds, milliseconds, microseconds, and nanoseconds,
+//!     keeping fractions of a second. A bare offset-less
 //!     wall-clock is interpreted as UTC (flagged via `assumed_utc`).
 //!
 //! `mode = "auto"` (the default) picks the direction: a numeric token converts
 //! timestamp -> date, anything else date -> timestamp.
 
-use chrono::{DateTime, Datelike, NaiveDate, NaiveTime, TimeZone, Timelike, Utc};
+mod read_date;
+
+use chrono::{DateTime, Datelike, Timelike, Utc};
 use serde_json::{json, Value};
+
+/// Longest accepted `value`, in characters. Real dates and timestamps are far
+/// shorter; the cap keeps a pasted document out of the parser and the output.
+pub const MAX_VALUE_CHARS: usize = 1_000;
 
 const MONTHS: [&str; 12] = [
     "January", "February", "March", "April", "May", "June", "July", "August",
@@ -110,6 +117,16 @@ fn detect_unit(int_magnitude: i128) -> Unit {
     }
 }
 
+/// `s` as quoted in an error message, cut when it is long.
+fn shorten(s: &str) -> String {
+    const LIMIT: usize = 80;
+    let s = s.trim();
+    match s.char_indices().nth(LIMIT) {
+        Some((cut, _)) => format!("{}…", &s[..cut]),
+        None => s.to_string(),
+    }
+}
+
 /// Is `s` a plain numeric token (optional sign, digits, optional single dot)?
 fn is_numeric_token(s: &str) -> bool {
     let t = s.trim();
@@ -143,7 +160,7 @@ fn token_to_nanos(value: &str, unit: Unit) -> Result<(i128, Unit), String> {
     } else {
         int_part
             .parse::<i128>()
-            .map_err(|_| format!("timestamp '{value}' is out of range"))?
+            .map_err(|_| format!("timestamp '{}' is out of range", shorten(value)))?
     };
     let resolved = match unit {
         Unit::Auto => detect_unit(int_mag),
@@ -156,7 +173,7 @@ fn token_to_nanos(value: &str, unit: Unit) -> Result<(i128, Unit), String> {
         .ok_or_else(|| "timestamp out of range".to_string())?;
     if !frac_part.is_empty() {
         if !frac_part.bytes().all(|b| b.is_ascii_digit()) {
-            return Err(format!("invalid timestamp '{value}'"));
+            return Err(format!("invalid timestamp '{}'", shorten(value)));
         }
         total = total
             .checked_add(frac_to_nanos(frac_part, nanos_per))
@@ -233,9 +250,12 @@ fn rfc2822_safe(dt: &DateTime<Utc>) -> Option<String> {
 
 fn timestamp_to_date(value: &str, unit: Unit) -> Result<Value, String> {
     if !is_numeric_token(value) {
-        return Err(format!(
-            "'{value}' is not a numeric Unix timestamp; set mode to to-timestamp to convert a date string"
-        ));
+        return Err(read_date::number_hint(value).unwrap_or_else(|| {
+            format!(
+                "'{}' is not a numeric Unix timestamp; set mode to to-timestamp to convert a date string",
+                shorten(value)
+            )
+        }));
     }
     let (nanos, resolved) = token_to_nanos(value, unit)?;
     let dt = datetime_from_nanos(nanos)?;
@@ -254,38 +274,13 @@ fn timestamp_to_date(value: &str, unit: Unit) -> Result<Value, String> {
 }
 
 fn date_to_timestamp(value: &str) -> Result<Value, String> {
-    let parsed = gizza_ai_parse_datetime_core::parse(value)
-        .map_err(|e| format!("could not parse date '{value}': {e}"))?;
-    if parsed.kind == "time" {
-        return Err(format!(
-            "'{value}' is a time of day with no date, so it has no Unix timestamp — include a date"
-        ));
-    }
-    let year = parsed.year.ok_or("the parsed date has no year")?;
-    let month = parsed.month.unwrap_or(1);
-    let day = parsed.day.unwrap_or(1);
-    let hour = parsed.hour.unwrap_or(0);
-    let minute = parsed.minute.unwrap_or(0);
-    let second = parsed.second.unwrap_or(0);
-
-    let date = NaiveDate::from_ymd_opt(year, month, day)
-        .ok_or_else(|| format!("invalid calendar date {year}-{month:02}-{day:02}"))?;
-    let time = NaiveTime::from_hms_opt(hour, minute, second)
-        .ok_or_else(|| format!("invalid time {hour:02}:{minute:02}:{second:02}"))?;
-    let naive = date.and_time(time);
-
-    // A wall clock written with an offset is shifted to UTC; an offset-less time
-    // is taken as already UTC.
-    let offset_secs = parsed.utc_offset_seconds.unwrap_or(0);
-    let utc_naive = naive - chrono::Duration::seconds(offset_secs as i64);
-    let dt: DateTime<Utc> = Utc.from_utc_datetime(&utc_naive);
-
-    let nanos = dt.timestamp() as i128 * 1_000_000_000 + dt.timestamp_subsec_nanos() as i128;
+    let read_date::Instant { nanos, offset } = read_date::read(value)?;
+    let dt = datetime_from_nanos(nanos)?;
     Ok(json!({
         "direction": "date-to-timestamp",
         "input": value.trim(),
-        "assumed_utc": parsed.utc_offset_seconds.is_none(),
-        "utc_offset_seconds": offset_secs,
+        "assumed_utc": offset.is_none(),
+        "utc_offset_seconds": offset.unwrap_or(0),
         "timestamp": timestamps_value(nanos),
         "utc": dt.format("%Y-%m-%d %H:%M:%S UTC").to_string(),
         "iso8601": dt.to_rfc3339(),
@@ -303,6 +298,12 @@ pub fn run(value: &str, mode: &str, unit: &str) -> Result<String, String> {
     let v = value.trim();
     if v.is_empty() {
         return Err("value is required".into());
+    }
+    let length = v.chars().count();
+    if length > MAX_VALUE_CHARS {
+        return Err(format!(
+            "value is {length} characters long; the limit is {MAX_VALUE_CHARS} — give one date or timestamp"
+        ));
     }
     let effective = match direction {
         Direction::Auto => {
@@ -436,5 +437,202 @@ mod tests {
         assert!(run("1700000000", "bogus-mode", "auto").is_err());
         assert!(run("1700000000", "to-date", "fortnights").is_err());
         assert!(run("hello", "to-date", "auto").is_err()); // non-numeric for to-date
+    }
+
+    // Expected values below come from Python's `datetime`, `calendar.timegm` or
+    // GNU `date -u -d`, not from this tool.
+
+    fn nanos(value: &str) -> Value {
+        j(value, "auto", "auto")["timestamp"]["nanoseconds"].clone()
+    }
+
+    fn seconds(value: &str) -> Value {
+        j(value, "auto", "auto")["timestamp"]["seconds"].clone()
+    }
+
+    fn error(value: &str, mode: &str) -> String {
+        run(value, mode, "auto").unwrap_err()
+    }
+
+    #[test]
+    fn date_keeps_fraction_of_a_second() {
+        let v = j("2023-11-14T22:13:20.123Z", "auto", "auto");
+        assert_eq!(v["timestamp"]["seconds"], 1700000000i64);
+        assert_eq!(v["timestamp"]["milliseconds"], 1700000000123i64);
+        assert_eq!(v["timestamp"]["nanoseconds"], 1700000000123000000i64);
+        assert_eq!(v["components"]["nanosecond"], 123000000);
+        assert_eq!(v["iso8601"], "2023-11-14T22:13:20.123+00:00");
+        assert_eq!(nanos("2023-11-14T22:13:20.999999+02:00"), 1699992800999999000i64);
+        assert_eq!(nanos("2023-11-14 22:13:20.5"), 1700000000500000000i64);
+        assert_eq!(nanos("2023-11-14T22:13:20,5Z"), 1700000000500000000i64);
+        assert_eq!(nanos("Nov 14, 2023 10:13:20.5 PM"), 1700000000500000000i64);
+        assert_eq!(nanos("1969-12-31T23:59:59.25Z"), -750000000i64);
+    }
+
+    #[test]
+    fn both_directions_agree_on_fractions() {
+        for digits in ["123456789", "000000001", "9999999999", "1234567895"] {
+            assert_eq!(
+                nanos(&format!("2023-11-14T22:13:20.{digits}Z")),
+                nanos(&format!("1700000000.{digits}")),
+                "{digits}"
+            );
+        }
+    }
+
+    #[test]
+    fn second_60_is_the_next_second() {
+        for value in [
+            "2016-12-31T23:59:60Z",
+            "2016-12-31 23:59:60",
+            "2016-12-31T18:59:60-05:00",
+            "Sat, 31 Dec 2016 23:59:60 +0000",
+            "20161231T235960Z",
+        ] {
+            assert_eq!(seconds(value), 1483228800i64, "{value}");
+        }
+        assert_eq!(j("2016-12-31T23:59:60Z", "auto", "auto")["utc"], "2017-01-01 00:00:00 UTC");
+        assert!(run("2016-12-31T23:59:61Z", "auto", "auto").is_err());
+    }
+
+    #[test]
+    fn own_output_reads_back() {
+        for epoch in ["1700000000", "0", "-1", "-62135596800", "253402300799"] {
+            let v = j(epoch, "to-date", "seconds");
+            for field in ["utc", "iso8601", "rfc2822"] {
+                let text = v[field].as_str().unwrap();
+                assert_eq!(seconds(text).to_string(), epoch, "{text}");
+            }
+        }
+    }
+
+    #[test]
+    fn zone_after_a_space() {
+        for (value, expected) in [
+            ("2023-11-14 22:13:20 UTC", 1700000000i64),
+            ("2023-11-14 22:13:20 GMT", 1700000000),
+            ("2023-11-14 22:13:20 Z", 1700000000),
+            ("2023-11-14 22:13:20 EST", 1700018000),
+            ("2023-11-14 10:13:20 PM EST", 1700018000),
+            ("2023-11-14 22:13:20 +0200", 1699992800),
+            ("2023-11-14 22:13:20 +02:00", 1699992800),
+            ("2023-11-14 22:13:20 +02", 1699992800),
+        ] {
+            let v = j(value, "auto", "auto");
+            assert_eq!(v["timestamp"]["seconds"], expected, "{value}");
+            assert_eq!(v["assumed_utc"], false, "{value}");
+        }
+        // Names RFC 2822 does not define are ambiguous, so they are refused.
+        assert!(run("2023-11-14 22:13:20 IST", "auto", "auto").is_err());
+        assert!(run("2023-11-14 22:13:20 +2500", "auto", "auto").is_err());
+    }
+
+    #[test]
+    fn common_formats() {
+        for (value, expected) in [
+            ("Tuesday, November 14, 2023", 1699920000i64),
+            ("Tue Nov 14 22:13:20 UTC 2023", 1700000000),
+            ("Tue Nov 14 10:13:20 PM UTC 2023", 1700000000),
+            ("Tue Nov 14 22:13:20 2023", 1700000000),
+            ("14-Nov-2023", 1699920000),
+            ("14-Nov-2023 22:13:20", 1700000000),
+            ("20231114T221320Z", 1700000000),
+            ("20231114T2213Z", 1699999980),
+            ("20231114T221320+0200", 1699992800),
+            ("2023-11-14T24:00:00", 1700006400),
+            ("2023-11-14 24:00", 1700006400),
+            ("November 2023", 1698796800),
+            // Browsers put a narrow no-break space before AM/PM.
+            ("11/14/2023 10:13:20\u{202f}PM", 1700000000),
+        ] {
+            assert_eq!(seconds(value), expected, "{value}");
+        }
+        assert!(run("2023-11-14T24:00:01", "auto", "auto").is_err());
+        assert!(run("2023-11-14 24:00 PM", "auto", "auto").is_err());
+    }
+
+    #[test]
+    fn documented_day_and_month_order() {
+        let date = |v: &str| j(v, "auto", "auto")["utc"].as_str().unwrap()[..10].to_string();
+        assert_eq!(date("03/04/2023"), "2023-03-04");
+        assert_eq!(date("03-04-2023"), "2023-03-04");
+        assert_eq!(date("03.04.2023"), "2023-04-03");
+        assert_eq!(date("14/11/2023"), "2023-11-14");
+        assert_eq!(date("1/2/69"), "2069-01-02");
+        assert_eq!(date("1/2/70"), "1970-01-02");
+        // The page has to state the rule, since the output cannot show it.
+        let page = include_str!("../../page/content.md");
+        assert!(page.contains("month first") && page.contains("day first"));
+        assert!(page.contains("00–69") && page.contains("70–99"));
+    }
+
+    #[test]
+    fn unclear_years_are_refused() {
+        // These were read as the years 3, 23, 1995 and 2023.
+        for value in ["03-04-23", "23-11-14", "1/2/-5", "1/2/4294969319"] {
+            assert!(run(value, "auto", "auto").is_err(), "{value}");
+        }
+        assert_eq!(j("0023-11-14", "auto", "auto")["components"]["year"], 23);
+    }
+
+    #[test]
+    fn errors_say_what_to_do() {
+        for (value, mode, expected) in [
+            ("1,700,000,000", "auto", "plain digits: 1700000000"),
+            ("1,700,000,000", "to-date", "plain digits: 1700000000"),
+            ("1e9", "auto", "scientific notation"),
+            ("now", "auto", "does not read the clock"),
+            ("2023-02-29", "auto", "February 2023 has 28 days"),
+            ("2023-02-29T10:00:00Z", "auto", "February 2023 has 28 days"),
+            ("Feb 30, 2024", "auto", "February 2024 has 29 days"),
+            ("31/04/2023", "auto", "April 2023 has 30 days"),
+            ("2023-13-01", "auto", "there is no month 13"),
+            ("2023-11-14 25:00", "auto", "the time '25:00' is not valid"),
+            ("Mon, 14 Nov 2023 22:13:20 +0000", "auto", "is a Tuesday, not a Monday"),
+            ("Mon, 14 Nov 2023 22:13:20 +0000 (UTC)", "auto", "is a Tuesday, not a Monday"),
+            ("1700000000", "to-timestamp", "set mode to to-date"),
+            ("1700000000.5", "to-timestamp", "set mode to to-date"),
+            ("not a date", "auto", "use a form such as 2023-11-14"),
+        ] {
+            let message = error(value, mode);
+            assert!(message.contains(expected), "{value}: {message}");
+        }
+    }
+
+    #[test]
+    fn digit_only_dates_and_far_seconds_have_a_way_through() {
+        // Auto keeps its documented reading of plain digits...
+        assert_eq!(j("20231114", "auto", "auto")["utc"], "1970-08-23 03:45:14 UTC");
+        assert_eq!(j("253402300799", "auto", "auto")["detected_unit"], "milliseconds");
+        // ...and the settings the page points to give the other one.
+        let v = j("20231114", "to-timestamp", "auto");
+        assert_eq!(v["timestamp"]["seconds"], 1699920000i64);
+        let v = j("253402300799", "auto", "seconds");
+        assert_eq!(v["utc"], "9999-12-31 23:59:59 UTC");
+    }
+
+    #[test]
+    fn long_input_is_refused_briefly() {
+        let nines = |n: usize| format!("1.{}", "9".repeat(n - 2));
+        assert!(run(&nines(MAX_VALUE_CHARS), "auto", "auto").is_ok());
+        let message = error(&nines(MAX_VALUE_CHARS + 1), "auto");
+        assert!(message.contains("1001 characters") && message.contains("limit is 1000"));
+        for mode in ["auto", "to-date", "to-timestamp"] {
+            assert!(error(&"x".repeat(100_000), mode).len() < 400);
+            assert!(error(&"é".repeat(MAX_VALUE_CHARS), mode).len() < 400);
+            assert!(error(&"9".repeat(MAX_VALUE_CHARS), mode).len() < 400);
+        }
+    }
+
+    #[test]
+    fn odd_text_never_panics() {
+        for value in [
+            "2023-11-14 22:13:20+1é1",
+            "+262142-12-31T23:59:59-05:00",
+            "-262143-01-01T00:00:00+05:00",
+            "20231114é", "T:", ":", "24:", "::60.5", "Nov : 2023", "+", "Mon", "- - -",
+        ] {
+            let _ = run(value, "to-timestamp", "auto");
+        }
     }
 }

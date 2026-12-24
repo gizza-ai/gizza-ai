@@ -6,7 +6,7 @@ members = [".", "core", "web"]
 name = "gizza-ai-timezone-convert-block"
 version = "0.1.0"
 edition = "2021"
-rust-version = "1.82"
+rust-version = "1.85"
 
 [lib]
 crate-type = ["cdylib", "rlib"]

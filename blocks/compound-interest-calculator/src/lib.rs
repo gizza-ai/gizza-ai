@@ -72,20 +72,14 @@ const TIMING: [&str; 2] = ["end", "start"];
 /// falls back to the documented default, so the tool always returns a result.
 fn descriptor() -> ToolDescriptor {
     ToolDescriptor::new(Input::None)
-        .param(
-            Param::number("principal")
-                .default(1000.0)
-                .describe("Initial principal / starting balance in your currency. Default 1000."),
-        )
-        .param(
-            Param::number("annual_rate")
-                .default(5.0)
-                .min(0.0)
-                .max(20.0)
-                .describe(
-                    "Nominal annual interest rate as a percent, e.g. 5 for 5%. Default 5.",
-                ),
-        )
+        .param(Param::number("principal").default(1000.0).describe(
+            "Initial principal / starting balance in your currency, as a plain number \
+                     (no currency symbol or thousands separators). Default 1000.",
+        ))
+        .param(Param::number("annual_rate").default(5.0).describe(
+            "Nominal annual interest rate as a percent, e.g. 5 for 5% (no % sign). \
+                     A negative rate shrinks the balance. Default 5.",
+        ))
         .param(
             Param::number("years")
                 .default(10.0)
@@ -107,14 +101,12 @@ fn descriptor() -> ToolDescriptor {
                      monthly, weekly, daily, or continuously. Default monthly.",
                 ),
         )
-        .param(
-            Param::number("contribution")
-                .default(0.0)
-                .describe(
-                    "Regular contribution added each contribution period. Use a negative \
-                     number for periodic withdrawals. Default 0 (lump sum only).",
-                ),
-        )
+        .param(Param::number("contribution").default(0.0).describe(
+            "Regular contribution added each contribution period. Only whole \
+                     contributions that fall within the term count. Use a negative number for \
+                     periodic withdrawals, which stop when the balance runs out. Default 0 \
+                     (lump sum only).",
+        ))
         .param(
             Param::enumv("contribution_frequency", CONTRIB_FREQ)
                 .default("monthly")
@@ -147,7 +139,7 @@ struct Tool;
     interface = "handler@v1",
     summary = "Future value with compound interest plus optional regular contributions.",
     skill(
-        description = "Compute the future value of a lump sum plus optional regular contributions growing with compound interest. Pass principal (starting balance), annual_rate (nominal percent), years (+ optional months) for the term, compounding (annually/semiannually/quarterly/monthly/weekly/daily/continuously), and optionally contribution + contribution_frequency (annually/semiannually/quarterly/monthly/biweekly/weekly) + contribution_timing (end or start of period). Every parameter is optional with a sensible default. Returns future_value, principal, total_contributions, total_interest, effective_annual_rate (APY), years_to_double, a per-year schedule, and a plain-language summary. Contributions may be negative to model withdrawals.",
+        description = "Compute the future value of a lump sum plus optional regular contributions growing with compound interest. Pass principal (starting balance), annual_rate (nominal percent), years (+ optional months) for the term, compounding (annually/semiannually/quarterly/monthly/weekly/daily/continuously), and optionally contribution + contribution_frequency (annually/semiannually/quarterly/monthly/biweekly/weekly) + contribution_timing (end or start of period). Every parameter is optional with a sensible default. Returns future_value, principal, total_contributions, total_interest, effective_annual_rate (APY), years_to_double, a per-year schedule, and a plain-language summary. Only whole contributions that fall within the term count. Contributions may be negative to model withdrawals, which stop when the balance runs out.",
         parameters = schema_json()
     ),
 )]
@@ -175,12 +167,12 @@ mod tests {
             r#"{
                 "type": "object",
                 "properties": {
-                    "principal": { "type": "number", "default": 1000.0, "description": "Initial principal / starting balance in your currency. Default 1000." },
-                    "annual_rate": { "type": "number", "minimum": 0, "maximum": 20, "default": 5.0, "description": "Nominal annual interest rate as a percent, e.g. 5 for 5%. Default 5." },
+                    "principal": { "type": "number", "default": 1000.0, "description": "Initial principal / starting balance in your currency, as a plain number (no currency symbol or thousands separators). Default 1000." },
+                    "annual_rate": { "type": "number", "default": 5.0, "description": "Nominal annual interest rate as a percent, e.g. 5 for 5% (no % sign). A negative rate shrinks the balance. Default 5." },
                     "years": { "type": "number", "minimum": 0, "maximum": 1000, "default": 10.0, "description": "Whole or partial years in the term. Default 10 (max 1000)." },
                     "months": { "type": "number", "minimum": 0, "default": 0.0, "description": "Extra months added on top of years. Default 0." },
                     "compounding": { "type": "string", "enum": ["annually","semiannually","quarterly","monthly","weekly","daily","continuously"], "default": "monthly", "description": "How often interest compounds: annually, semiannually, quarterly, monthly, weekly, daily, or continuously. Default monthly." },
-                    "contribution": { "type": "number", "default": 0.0, "description": "Regular contribution added each contribution period. Use a negative number for periodic withdrawals. Default 0 (lump sum only)." },
+                    "contribution": { "type": "number", "default": 0.0, "description": "Regular contribution added each contribution period. Only whole contributions that fall within the term count. Use a negative number for periodic withdrawals, which stop when the balance runs out. Default 0 (lump sum only)." },
                     "contribution_frequency": { "type": "string", "enum": ["annually","semiannually","quarterly","monthly","biweekly","weekly"], "default": "monthly", "description": "How often the contribution is made: annually, semiannually, quarterly, monthly, biweekly, or weekly. Default monthly." },
                     "contribution_timing": { "type": "string", "enum": ["end","start"], "default": "end", "description": "Whether each contribution is made at the end (ordinary annuity) or start (annuity-due) of the period. Default end." }
                 },
