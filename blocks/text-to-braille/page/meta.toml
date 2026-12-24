@@ -1,0 +1,60 @@
+slug          = "text-to-braille"
+title         = "Text to Braille Translator: Grade 1 UEB, Unicode, BRF and Dots"
+description   = "Translate text into Grade 1 Unified English Braille. Copy it as Unicode braille, save BRF for an embosser, or show dot numbers. Capitals and numbers included."
+tags          = ["text to braille", "braille translator", "braille converter", "grade 1 braille", "uncontracted braille", "unified english braille", "unicode braille", "brf", "accessibility", "text"]
+h1            = "Text to Braille Translator"
+hero_subtitle = "Type or paste text to get uncontracted (Grade 1) Unified English Braille, with the signs for capitals and numbers. Your text stays in your browser."
+wasm          = "gizza_ai_text_to_braille_web"
+export        = "run"
+live          = false
+output_label  = "Braille"
+format        = "text"
+wide          = true
+
+[[input]]
+name        = "text"
+label       = "Text"
+placeholder = "Hello World 123"
+source      = "field"
+multiline   = true
+
+[[input]]
+name   = "format"
+label  = "Format"
+source = "field"
+
+[input.labels]
+unicode = "Braille characters (⠓⠊)"
+brf     = "BRF for embossers (,HI)"
+dots    = "Dot numbers (125-24)"
+
+[[input]]
+name   = "capitals"
+label  = "Write the signs for capital letters"
+source = "field"
+
+[[input]]
+name        = "cells_per_line"
+label       = "Cells per line (20 to 100, or 0 to keep your lines)"
+placeholder = "40"
+source      = "field"
+
+[[example]]
+label  = "Hello World 123"
+params = { text = "Hello World 123", format = "unicode", capitals = "true", cells_per_line = "0" }
+
+[[example]]
+label  = "Sign in capitals"
+params = { text = "WARNING: DO NOT ENTER", format = "unicode", capitals = "true", cells_per_line = "0" }
+
+[[example]]
+label  = "Quotation and price"
+params = { text = "“The café costs $4.50,” she said.", format = "unicode", capitals = "true", cells_per_line = "0" }
+
+[[example]]
+label  = "Embosser file, 40 cells"
+params = { text = "The quick brown fox jumps over the lazy dog. It is 3:45 pm.", format = "brf", capitals = "true", cells_per_line = "40" }
+
+[[example]]
+label  = "Dot numbers"
+params = { text = "Braille", format = "dots", capitals = "true", cells_per_line = "0" }
