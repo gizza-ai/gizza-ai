@@ -1,0 +1,54 @@
+{
+  "name": "gizza-ai/sales-tax-calc",
+  "version": "0.1.0",
+  "interface": "handler@v1",
+  "summary": "Add sales tax, VAT or GST to a price, or take it out of a price that includes it",
+  "role": "skill",
+  "tool": {
+    "description": "Add sales tax, VAT or GST to a price, take it out of a price that includes it (reverse sales tax), or find the price from the amount of tax, for a rate you give. Returns summary (one sentence that says how the amount was read), net (without tax), tax and gross (with tax) as decimal text without the currency, rate_percent, calculation, parts (the tax of each rate, if several were added up; each is rounded on its own) and notes. Read the notes if there are any: they say how separators, the ¥ sign or the rate were read, and explain rounding differences. net + tax is always exactly gross. The arithmetic is exact decimal, and only the calculated amount is rounded. It does not know the tax rate of a country, state or product, or which goods are taxed, and it does not convert currencies.",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "amount": {
+          "description": "One amount of money: the price without tax for mode add, the price with tax for mode remove, or the tax itself for mode from-tax. A number such as \"49.99\", optionally with a currency sign or ISO code before or after it: \"$1,234.50\", \"1.234,50 €\", \"100 GBP\". A leading + is allowed. Thousands separators can be commas, points, spaces or apostrophes, also in Indian style (12,34,567). Bare digits with a space (\"50 100\") are an error, because they could be two amounts; with a currency or decimals (\"1 500 EUR\", \"1 234,50\") they are one number, with a note. \"1,500\" is read as 1500, with a note. The text \"1.500\" is an error, because it could be 1500 or 1.5: write 1500, or 1.5000. That does not apply to a JSON number, or to amounts with BHD, JOD, KWD, LYD, OMR or TND, which have 3 decimals; for those \"1,500\" is the error. A negative amount (-50) is a refund. At most 15 digits before the decimal point, 6 decimals and 100 characters. Send amounts with 16 or more digits, counting the cents, as text: a JSON number that long can lose digits on the way, which gives an error, or a note if only decimals after the cents could be missing. No words such as \"net\", no calculations.",
+          "type": "string"
+        },
+        "decimals": {
+          "description": "Decimals of the results, a whole number from 0 to 6, and not fewer than the amount has. Leave it out for automatic: 2, or 0 for BIF, CLP, DJF, GNF, ISK, JPY, KMF, KRW, PYG, RWF, UGX, VND, VUV, XAF, XOF and XPF, or 3 for BHD, JOD, KWD, LYD, OMR and TND, or as many as the amount has if that is more. The sign ¥ is read as yen, with 0 decimals, unless the amount is written with decimals, also .00; then it is yuan, with 2. Write CNY for yuan.",
+          "maximum": 6,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "mode": {
+          "default": "add",
+          "description": "What the amount is. add (default): the price without tax (net); tax is added. remove: the price with tax (gross); the tax in it is taken out, which is gross × rate ÷ (100 + rate) and not rate % of the gross. from-tax: the amount of tax; the net and gross prices are calculated from it.",
+          "enum": [
+            "add",
+            "remove",
+            "from-tax"
+          ],
+          "type": "string"
+        },
+        "rate": {
+          "description": "Tax rate in percent: \"20\" or \"20%\" is 20%, \"8.875\" is 8.875%. There is no default and no table of rates, so look up the rate that applies. Not a fraction: 0.2 without a % sign is an error, because it could be 0.2% or 20%. The same goes for a sum of rates that are all below 1: write \"0.5% + 0.5%\". Several rates on the same price can be added up, at most 10: \"5 + 9.975\" for GST and QST in Quebec, or state + county + city. A tax charged on top of another tax needs two calculations. A comma is a decimal mark here. From 0 to 1000, with at most 6 decimals.",
+          "type": "string"
+        },
+        "rounding": {
+          "default": "nearest",
+          "description": "How a calculated tax is rounded. nearest (default): half a cent and more goes up, as is usual for US sales tax and UK VAT. down: the rest is dropped, as many Japanese shops do. up: any rest counts as a full cent. A refund is rounded like the sale. from-tax calculates the net price instead, which is always rounded to the nearest unit. The tax is rounded once, on the amount given: a receipt that rounds the tax per item can differ by a few cents.",
+          "enum": [
+            "nearest",
+            "down",
+            "up"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "amount",
+        "rate"
+      ],
+      "type": "object"
+    }
+  }
+}
