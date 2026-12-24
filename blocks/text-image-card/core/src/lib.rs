@@ -204,10 +204,21 @@ pub struct Card<'a> {
     pub bg_color: &'a str,
 }
 
+/// Longest text or author accepted. Fitting measures every glyph once per font
+/// size tried, and more text than this is unreadable on a card.
+pub const MAX_CHARS: usize = 10_000;
+
 /// Render the card to PNG bytes.
 pub fn render(card: &Card) -> Result<Vec<u8>, String> {
     if card.text.trim().is_empty() {
         return Err("text is empty".into());
+    }
+    for (name, value) in [("text", card.text), ("author", card.author)] {
+        if value.chars().nth(MAX_CHARS).is_some() {
+            return Err(format!(
+                "{name} is too long: a card holds at most {MAX_CHARS} characters"
+            ));
+        }
     }
     let w = card.width.clamp(200, 4000);
     let h = card.height.clamp(200, 4000);
@@ -378,6 +389,17 @@ mod tests {
         c.height = 600;
         let png = render(&c).unwrap();
         assert_eq!(dims(&png), (600, 600));
+    }
+
+    #[test]
+    fn text_past_the_limit_is_refused() {
+        assert!(render(&default_card(&"é".repeat(MAX_CHARS))).is_ok());
+        let long = "A".repeat(MAX_CHARS + 1);
+        let err = render(&default_card(&long)).unwrap_err();
+        assert_eq!(err, "text is too long: a card holds at most 10000 characters");
+        let mut card = default_card("hi");
+        card.author = &long;
+        assert!(render(&card).unwrap_err().starts_with("author is too long"));
     }
 
     #[test]
