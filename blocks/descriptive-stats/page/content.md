@@ -60,8 +60,8 @@ CLI and chat, no mode is an empty list.
 A comma separates values here, so `45,000, 52,000` could mean two salaries or
 the four values 45, 0, 52 and 0. The tool asks instead of guessing. Remove the
 thousands separators (`45000, 52000`), or put a space after every comma if they
-really are separate values. One unbroken run such as `120,135,128` is read as a
-list of three values.
+really are separate values. If the whole input is one unbroken run such as
+`120,135,128`, it is read as a list of three values.
 
 </details>
 

@@ -16,7 +16,7 @@ fn descriptor() -> ToolDescriptor {
     ToolDescriptor::new(Input::None).param(
         Param::string("numbers")
             .required()
-            .describe("The numbers to summarize, separated by spaces, commas, semicolons, or newlines. Write 45000, not 45,000: thousands separators and decimal commas are rejected."),
+            .describe("The numbers to summarize, separated by spaces, commas, semicolons, or newlines. Write 45000, not 45,000: a comma separates values. A mix such as 45,000, 52,000 is rejected as unclear, but a lone 45,000 is read as 45 and 0."),
     )
 }
 
@@ -59,7 +59,7 @@ mod tests {
             r#"{
                 "type": "object",
                 "properties": {
-                    "numbers": { "type": "string", "description": "The numbers to summarize, separated by spaces, commas, semicolons, or newlines. Write 45000, not 45,000: thousands separators and decimal commas are rejected." }
+                    "numbers": { "type": "string", "description": "The numbers to summarize, separated by spaces, commas, semicolons, or newlines. Write 45000, not 45,000: a comma separates values. A mix such as 45,000, 52,000 is rejected as unclear, but a lone 45,000 is read as 45 and 0." }
                 },
                 "required": ["numbers"],
                 "additionalProperties": false

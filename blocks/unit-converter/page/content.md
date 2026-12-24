@@ -91,7 +91,7 @@ Results show up to 12 decimal places, and more for small numbers so that at leas
 of the calculation. Trailing zeros are trimmed, and extreme magnitudes (10¹⁵ and
 up, or below 10⁻⁹) switch to scientific notation.
 The underlying factors are the exact defined values where one exists, so
-round-trips like metres → feet → metres come back to the number you started
-with.
+converting metres → feet → metres gives the number you started with, apart from
+rounding in the last digits shown.
 
 </details>

@@ -129,7 +129,7 @@ const DATA: &[Unit] = &[
 // ---- Time (base: second) ----
 const TIME: &[Unit] = &[
     unit!("second", ["seconds", "s", "sec", "secs"], 1.0),
-    unit!("millisecond", ["milliseconds", "ms"], 0.001),
+    unit!("millisecond", ["milliseconds", "ms", "msec", "msecs"], 0.001),
     unit!("microsecond", ["microseconds", "us", "µs"], 1e-6),
     unit!("nanosecond", ["nanoseconds", "ns"], 1e-9),
     unit!("minute", ["minutes", "min", "mins"], 60.0),
@@ -806,6 +806,7 @@ mod tests {
         line(1.0, "m³", "l", "1 cubic-metre = 1000 litre");
         line(100.0, "℃", "℉", "100 celsius = 212 fahrenheit");
         line(1.0, "mm", "\u{03bc}m", "1 millimetre = 1000 micrometre");
+        line(1.0, "sec", "msec", "1 second = 1000 millisecond");
         line(1.0, "ms", "\u{03bc}s", "1 millisecond = 1000 microsecond");
         line(36.0, "km/hr", "m/sec", "36 kilometre-per-hour = 10 metre-per-second");
         line(1.852, "kmph", "kts", "1.852 kilometre-per-hour = 1 knot");
