@@ -25,6 +25,9 @@ env:
   # GB, and the shared dir runs to tens of GB (the nightly block sweep failed
   # with "Disk quota exceeded" there).
   CARGO_TARGET_DIR: /home/runner/shared-cargo-target
+  # Every page that tool_pages.spec.ts or launcher.spec.ts opens. A page left
+  # out is not tested on PRs, and on main it has no wasm, so its test hangs.
+  TESTED_PAGES: calculator clock word-count json-beautify hash-text image-drop-shadow image-resize red-eye-checker
 
 jobs:
   # ---------------------------------------------------------------------------
@@ -336,7 +339,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          for block in calculator clock word-count json-beautify hash-text image-drop-shadow image-resize; do
+          for block in $TESTED_PAGES; do
             wasm-pack build "blocks/$block/web" --target web --release --out-dir pkg
           done
 
@@ -349,7 +352,9 @@ jobs:
           set -euo pipefail
           root="$(mktemp -d)"
           mkdir "$root/blocks"
-          ln -s "$PWD"/blocks/{calculator,clock,word-count,json-beautify,hash-text,image-drop-shadow,image-resize} "$root/blocks/"
+          for block in $TESTED_PAGES; do
+            ln -s "$PWD/blocks/$block" "$root/blocks/"
+          done
           ln -s "$PWD"/{js,tools,docs,tests} "$root/"
           cargo run --manifest-path tools/generator/Cargo.toml -- "$root"
           rm -rf pkg
