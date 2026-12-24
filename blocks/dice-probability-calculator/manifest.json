@@ -1,0 +1,34 @@
+{
+  "name": "gizza-ai/dice-probability-calculator",
+  "version": "0.1.0",
+  "interface": "handler@v1",
+  "summary": "Calculate the exact probability distribution and statistics of a dice roll such as 3d6 or 4d6dl1",
+  "role": "skill",
+  "tool": {
+    "description": "Calculate the exact probability of every total of a dice roll in dice notation, such as 3d6, 2d20kh1 + 5 or 4d6dl1, and the chance to reach a target. It counts all outcomes and does not roll or simulate dice. Returns roll (how the notation was read; check it), average, standard_deviation, variance, min, max, median, most_likely, outcomes (number of equally likely outcomes, as text), target (chances in percent, if a target was given), distribution (for each possible total: ways, which is left out above 2^53 outcomes, and exactly, at least and at most in percent) and notes. Numbers are rounded to 10 significant digits. Read the notes if there are any: they say how doubtful notation was read, or that the list was shortened. All dice are fair and independent.",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "dice": {
+          "description": "The roll in dice notation: number of dice, d, number of faces, e.g. \"3d6\". Join parts with + and -, e.g. \"2d6 + 1d8 - 1\". Multiply a total with *, e.g. \"5d4*10\". Directly after the dice: kh (keep highest), kl (keep lowest), dh (drop highest) or dl (drop lowest) with a number, e.g. \"4d6dl1\"; only dl and dh can be combined, e.g. \"5d6dl1dh1\". Advantage is \"2d20kh1\", disadvantage \"2d20kl1\". d% is d100 and dF a Fate die (-1, 0, 1). Faces count from 1, so the 0 of a d10 is 10. \"4d6d1\" is read as dl1, \"4d6k3\" as kh3, kh without a number as kh1, and d66 as a die with 66 faces, each with a note. Errors: exploding dice (!, x), rerolls (r), counting successes (5d10>=8), division, brackets, decimals and thousands separators. Limits: 200 characters, 100 dice in all, 1000 faces, numbers up to 1000000, highest total at most 10000 above the lowest; dice with keep or drop: 20 in all, with at most 100 faces.",
+          "type": "string"
+        },
+        "max_rows": {
+          "default": 200,
+          "description": "Largest number of totals to list in the distribution, 1 to 10001, default 200. If more totals are possible, the most likely ones are listed and a note says so. The statistics and the target always use all totals.",
+          "maximum": 10001,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "target": {
+          "description": "Optional total to compare with, such as a difficulty class: one whole number, e.g. \"15\", from -1000000000 to 1000000000, without >=. The result then has the chances for at least, more than, exactly, at most and less than this total. Include bonuses in dice, not here. Special rules for a natural 1 or 20 are not considered.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "dice"
+      ],
+      "type": "object"
+    }
+  }
+}

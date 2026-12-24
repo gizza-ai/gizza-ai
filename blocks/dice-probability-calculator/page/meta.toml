@@ -1,0 +1,62 @@
+slug          = "dice-probability-calculator"
+title         = "Dice Probability Calculator for Dice Notation"
+description   = "Calculate the exact probability of every total for rolls such as 3d6, 2d20kh1 + 5 or 4d6dl1, with average, standard deviation and the chance to reach a target."
+tags          = ["dice probability calculator", "dice notation", "dice odds", "probability distribution", "4d6 drop lowest", "advantage", "d20", "3d6", "rpg", "statistics"]
+h1            = "Dice Probability Calculator"
+hero_subtitle = "Enter a roll such as 4d6dl1 to get the exact chance of every total."
+wasm          = "gizza_ai_dice_probability_calculator_web"
+export        = "run"
+live          = false
+output_label  = "Result"
+format        = "text"
+wide          = true
+
+[[input]]
+name        = "dice"
+label       = "Roll in dice notation"
+placeholder = "4d6dl1"
+source      = "field"
+
+[[input]]
+name        = "target"
+label       = "Target total (optional)"
+placeholder = "15"
+source      = "field"
+
+[[input]]
+name        = "max_rows"
+label       = "Totals to list (at most 10001)"
+placeholder = "200"
+source      = "field"
+
+[[example]]
+label  = "3d6"
+params = { dice = "3d6", target = "", max_rows = "200" }
+
+[[example]]
+label  = "Ability score: 4d6, drop lowest"
+params = { dice = "4d6dl1", target = "15", max_rows = "200" }
+
+[[example]]
+label  = "Advantage + 5 against 15"
+params = { dice = "2d20kh1 + 5", target = "15", max_rows = "200" }
+
+[[example]]
+label  = "Disadvantage + 5 against 15"
+params = { dice = "2d20kl1 + 5", target = "15", max_rows = "200" }
+
+[[example]]
+label  = "Fireball: 8d6"
+params = { dice = "8d6", target = "28", max_rows = "200" }
+
+[[example]]
+label  = "Mixed dice"
+params = { dice = "2d6 + 1d8 + 3", target = "", max_rows = "200" }
+
+[[example]]
+label  = "Four Fate dice"
+params = { dice = "4dF", target = "2", max_rows = "200" }
+
+[[example]]
+label  = "Starting gold: 5d4 × 10"
+params = { dice = "5d4*10", target = "", max_rows = "200" }

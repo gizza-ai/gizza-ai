@@ -1,0 +1,9 @@
+[package]
+name = "gizza-ai-dice-probability-calculator-core"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.82"
+
+[dependencies]
+num-bigint = "0.4"
+num-traits = "0.2"
