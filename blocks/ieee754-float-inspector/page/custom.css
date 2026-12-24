@@ -1,0 +1,2 @@
+#tool-output:not(.error) { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 14px; font-weight: 400; line-height: 1.6; overflow-wrap: anywhere; }
+@media (max-width: 600px) { .tool-content table { display: block; overflow-x: auto; } }

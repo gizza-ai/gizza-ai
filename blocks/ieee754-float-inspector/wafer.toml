@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "ieee754-float-inspector"
+version = "0.1.0"
+abi = 1
+summary = "Show the sign, exponent and mantissa bits, hex and exact value of a 32- or 64-bit float"
