@@ -1,0 +1,62 @@
+slug          = "led-resistor-calc"
+title         = "LED Resistor Calculator: Series Resistor and E-Series Value"
+description   = "Calculate the series resistor for one LED or several in series from supply voltage, forward voltage and current, with the nearest E12, E24 or E96 value."
+tags          = ["led resistor calculator", "led series resistor", "current limiting resistor", "led calculator", "forward voltage", "e12", "e24", "e96", "standard resistor values", "electronics", "ohm"]
+h1            = "LED Resistor Calculator"
+hero_subtitle = "Enter the supply voltage, the forward voltage and the current. It is calculated in your browser."
+wasm          = "gizza_ai_led_resistor_calc_web"
+export        = "run"
+live          = false
+output_label  = "Result"
+format        = "text"
+
+[[input]]
+name        = "supply"
+label       = "Supply voltage, DC (V)"
+placeholder = "12 V"
+source      = "field"
+
+[[input]]
+name        = "forward_voltage"
+label       = "Forward voltage of one LED (V)"
+placeholder = "2 V"
+source      = "field"
+
+[[input]]
+name        = "current"
+label       = "LED current (mA, A)"
+placeholder = "20 mA"
+source      = "field"
+
+[[input]]
+name        = "leds"
+label       = "LEDs in series"
+placeholder = "1"
+source      = "field"
+
+[[input]]
+name        = "e_series"
+label       = "Standard resistor values"
+source      = "field"
+
+[input.labels]
+E12 = "E12 (±10%)"
+E24 = "E24 (±5%)"
+E48 = "E48 (±2%)"
+E96 = "E96 (±1%)"
+
+[[example]]
+label  = "Red LED on 5 V"
+params = { supply = "5 V", forward_voltage = "2 V", current = "20 mA", leds = "1", e_series = "E24" }
+
+[[example]]
+label  = "Red LED on a 9 V battery, E12"
+params = { supply = "9 V", forward_voltage = "2 V", current = "20 mA", leds = "1", e_series = "E12" }
+
+[[example]]
+label  = "3 white LEDs on 12 V"
+params = { supply = "12 V", forward_voltage = "3.2 V", current = "20 mA", leds = "3", e_series = "E24" }
+
+[[example]]
+label  = "Indicator in a car, 14.5 V"
+params = { supply = "14.5 V", forward_voltage = "2.1 V", current = "10 mA", leds = "1", e_series = "E24" }

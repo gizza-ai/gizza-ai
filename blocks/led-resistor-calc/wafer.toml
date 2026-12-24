@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "led-resistor-calc"
+version = "0.1.0"
+abi = 1
+summary = "Calculate the series resistor for an LED, with the nearest E-series value, real current and power"
