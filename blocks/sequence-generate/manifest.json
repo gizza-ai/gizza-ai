@@ -1,0 +1,77 @@
+{
+  "name": "gizza-ai/sequence-generate",
+  "version": "0.1.0",
+  "interface": "handler@v1",
+  "summary": "Generate number sequences: arithmetic, geometric, Fibonacci, primes, triangular and more",
+  "role": "skill",
+  "tool": {
+    "description": "List the terms of a number sequence exactly: arithmetic, geometric, Fibonacci, primes, triangular, squares, cubes, factorials, Lucas, tribonacci, Pell, Catalan, pentagonal or hexagonal numbers. Give a count (the first 20 Fibonacci numbers), a largest value (primes up to 100), or a start_index (the 100th prime). Returns type, terms (one text, joined by separator), count, first_index and last_index (the numbers of the first and last term), last_term, sum (of the listed terms), formula and notes. Terms and sum are text, exact at any size, without rounding. Read the notes if there are any: they say where the sequence starts when lists differ (Fibonacci from 0 or from 1), how a number such as 1,500 was read, and whether count ended the list before up_to.",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "count": {
+          "description": "How many terms to list, a whole number from 1 to 10000. Without count and up_to there are 20; with only up_to, all terms up to that value (an error if there are more than 10000). With both, the list ends at whichever comes first. The list can be at most 200000 characters, which with the default start and separator is enough for 1373 Fibonacci numbers or 446 factorials, and no term can have more than 10000 digits (in a fraction, both parts together); beyond that you get an error that says how many terms fit.",
+          "maximum": 10000,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "difference": {
+          "description": "What is added each time, for arithmetic only (required there). Same number forms as first_term. Negative for a falling sequence, 0 for a constant one.",
+          "type": "string"
+        },
+        "first_term": {
+          "description": "First term, for arithmetic and geometric only (required there): one number such as \"3\", \"-2.5\", \"1/3\" or \"1e6\", not 0 for geometric, at most 100 characters; exponents from -100 to 100. This is a value, not the number of terms. If any of first_term, difference or ratio is a fraction, terms are written as fractions, otherwise as exact decimals. 1,500 is read as 1500 and 1.500 as 1.5, with a note; 1,5 and 50% are rejected.",
+          "type": "string"
+        },
+        "ratio": {
+          "description": "What each term is multiplied by, for geometric only (required there). Same number forms as first_term, not 0. Growth of 5% per term is 1.05; halving is 0.5 or 1/2. A negative ratio alternates the sign.",
+          "type": "string"
+        },
+        "separator": {
+          "default": "comma",
+          "description": "What to put between the terms: comma (comma and space, the default), newline (one term per line, to paste into a spreadsheet column) or space.",
+          "enum": [
+            "comma",
+            "newline",
+            "space"
+          ],
+          "type": "string"
+        },
+        "start_index": {
+          "description": "The number of the first listed term, a whole number from 0 to 10000. Use it to begin later: fibonacci with start_index 100 and count 1 gives F(100), primes with start_index 100 and count 1 gives the 100th prime. Default 0 for fibonacci (F(0) = 0), lucas, tribonacci, pell, catalan and factorials (0! = 1), 1 for the others; 0 is not possible for arithmetic, geometric and primes. Set 1 for Fibonacci numbers that begin 1, 1, 2, 3 or factorials that begin 1, 2, 6.",
+          "maximum": 10000,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "type": {
+          "description": "Which sequence. arithmetic (add a fixed difference) and geometric (multiply by a fixed ratio) need first_term and difference or ratio. The others need nothing else: fibonacci 0, 1, 1, 2; primes 2, 3, 5, 7; triangular 1, 3, 6, 10; squares; cubes; factorials 1, 1, 2, 6; lucas 2, 1, 3, 4; tribonacci 0, 0, 1, 1, 2; pell 0, 1, 2, 5; catalan 1, 1, 2, 5; pentagonal 1, 5, 12; hexagonal 1, 6, 15. Even numbers: arithmetic with first_term 2, difference 2. Powers of 2: geometric with first_term 1, ratio 2.",
+          "enum": [
+            "fibonacci",
+            "arithmetic",
+            "geometric",
+            "primes",
+            "triangular",
+            "squares",
+            "cubes",
+            "factorials",
+            "lucas",
+            "tribonacci",
+            "pell",
+            "catalan",
+            "pentagonal",
+            "hexagonal"
+          ],
+          "type": "string"
+        },
+        "up_to": {
+          "description": "Stop at this value; a term equal to it is still listed. Type primes with up_to 100 gives the 25 primes up to 100. It is a value, not a number of terms. In a falling sequence it is the smallest value that can be listed. Not possible with a negative ratio or a sequence whose terms are all the same. Same number forms as first_term.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "type": "object"
+    }
+  }
+}

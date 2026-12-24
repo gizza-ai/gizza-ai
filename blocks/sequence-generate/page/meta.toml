@@ -1,0 +1,97 @@
+slug          = "sequence-generate"
+title         = "Number Sequence Generator: Fibonacci, Primes and More"
+description   = "List arithmetic, geometric, Fibonacci, prime, triangular and other number sequences: the first N terms or all up to a value, with exact terms, sum and formula."
+tags          = ["math", "algebra", "number sequence", "sequence generator", "fibonacci", "arithmetic sequence", "geometric sequence", "prime numbers", "triangular numbers", "factorials"]
+h1            = "Number Sequence Generator"
+hero_subtitle = "Choose a sequence and how far it should go. The terms are exact at any size and are calculated in your browser."
+wasm          = "gizza_ai_sequence_generate_web"
+export        = "run"
+live          = false
+output_label  = "Result"
+format        = "text"
+
+[[input]]
+name        = "type"
+label       = "Sequence"
+placeholder = "fibonacci"
+source      = "field"
+[input.labels]
+fibonacci  = "Fibonacci: 0, 1, 1, 2, 3"
+arithmetic = "Arithmetic: add a fixed number"
+geometric  = "Geometric: multiply by a number"
+primes     = "Prime numbers: 2, 3, 5, 7"
+triangular = "Triangular numbers: 1, 3, 6, 10"
+squares    = "Square numbers: 1, 4, 9, 16"
+cubes      = "Cube numbers: 1, 8, 27, 64"
+factorials = "Factorials: 1, 1, 2, 6, 24"
+lucas      = "Lucas numbers: 2, 1, 3, 4, 7"
+tribonacci = "Tribonacci: 0, 0, 1, 1, 2, 4"
+pell       = "Pell numbers: 0, 1, 2, 5, 12"
+catalan    = "Catalan numbers: 1, 1, 2, 5, 14"
+pentagonal = "Pentagonal numbers: 1, 5, 12, 22"
+hexagonal  = "Hexagonal numbers: 1, 6, 15, 28"
+
+[[input]]
+name        = "first_term"
+label       = "First term"
+placeholder = "3"
+source      = "field"
+
+[[input]]
+name        = "difference"
+label       = "Common difference (added each time)"
+placeholder = "5"
+source      = "field"
+
+[[input]]
+name        = "ratio"
+label       = "Common ratio, such as 2, 0.5 or 1/2"
+placeholder = "2"
+source      = "field"
+
+[[input]]
+name        = "count"
+label       = "How many terms (up to 10,000)"
+placeholder = "20"
+source      = "field"
+
+[[input]]
+name        = "up_to"
+label       = "Stop at this value (optional)"
+placeholder = "100"
+source      = "field"
+
+[[input]]
+name        = "start_index"
+label       = "Start at term number (optional)"
+placeholder = "1"
+source      = "field"
+
+[[input]]
+name        = "separator"
+label       = "Between the terms"
+source      = "field"
+[input.labels]
+comma   = "Comma"
+newline = "New line (for a spreadsheet column)"
+space   = "Space"
+
+[[example]]
+label  = "First 20 Fibonacci numbers"
+params = { type = "fibonacci", first_term = "", difference = "", ratio = "", count = "20", up_to = "", start_index = "", separator = "comma" }
+
+[[example]]
+label  = "Primes up to 100"
+params = { type = "primes", first_term = "", difference = "", ratio = "", count = "", up_to = "100", start_index = "", separator = "comma" }
+
+[[example]]
+label  = "Start at 3, add 5"
+params = { type = "arithmetic", first_term = "3", difference = "5", ratio = "", count = "10", up_to = "", start_index = "", separator = "comma" }
+
+[[example]]
+label  = "Powers of 2"
+params = { type = "geometric", first_term = "1", difference = "", ratio = "2", count = "16", up_to = "", start_index = "", separator = "comma" }
+
+[[example]]
+label  = "100th prime"
+params = { type = "primes", first_term = "", difference = "", ratio = "", count = "1", up_to = "", start_index = "100", separator = "comma" }
