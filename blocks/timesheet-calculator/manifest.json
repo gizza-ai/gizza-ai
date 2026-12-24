@@ -15,7 +15,7 @@
           "type": "string"
         },
         "log": {
-          "description": "The work log, one entry per line: `[YYYY-MM-DD] START-END PROJECT [notes]`, e.g. `9:00-12:30 Acme kickoff call` or `2024-01-15 13:00-17:15 #Beta`. Times are HH:MM 24-hour or 12-hour with am/pm (`9am`, `5:30pm`); if the end is earlier than the start the entry rolls past midnight (`10pm-2am`). The token after the time range is the project/tag (a leading `#` is stripped); anything after it is notes. Blank lines and lines starting with `#` or `//` are ignored.",
+          "description": "The work log, one entry per line: `[YYYY-MM-DD] START-END PROJECT [notes]`, e.g. `9:00-12:30 Acme kickoff call` or `2024-01-15 13:00-17:15 #Beta`. Times are HH:MM 24-hour or 12-hour with am/pm (`9am`, `5:30pm`); if the end is earlier than the start the entry rolls past midnight (`10pm-2am`). If only one side has am/pm, the other gets the reading that makes the entry 12 hours or less (`1-5pm` is 13:00-17:00). `9-5` with no am/pm is rejected as ambiguous. Equal start and end count as 0 minutes. Write the range without spaces. The token after the time range is the project/tag (a leading `#` is stripped); anything after it is notes. A second time range on the same line is an error unless it is in brackets. Blank lines and lines starting with `#` or `//` are ignored.",
           "type": "string"
         },
         "rate": {
@@ -25,7 +25,7 @@
           "type": "number"
         },
         "rates": {
-          "description": "Optional per-project hourly rate overrides as `Project=amount` pairs, separated by commas or newlines, e.g. `Acme=150, Beta=90`. A project not listed here uses `rate`.",
+          "description": "Optional per-project hourly rate overrides as `Project=amount` pairs, separated by commas or newlines, e.g. `Acme=150, Beta=90`. Names match whatever the case and with or without `#`; an exact match wins. Amounts must not be negative. A project not listed here uses `rate`; names that match no project are listed in `summary`.",
           "type": "string"
         },
         "round": {
