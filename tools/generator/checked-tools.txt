@@ -1,0 +1,22 @@
+# Everyday tools with cases in scripts/check-everyday-tools.py, in the order
+# the launcher and the front page show them.
+image-compress
+image-resize
+image-convert
+video-compress
+json-beautify
+password-generator
+calculator
+unit-converter
+percentage-calculator
+word-count
+text-diff
+json-diff
+csv-cleaner
+unix-timestamp-converter
+url-encode
+jwt-decode
+regex-tester
+cron-next-runs
+hash-text
+generate-uuid

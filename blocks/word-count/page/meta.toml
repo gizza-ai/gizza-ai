@@ -15,3 +15,4 @@ name        = "text"
 label       = "Text"
 placeholder = "Paste text…"
 source      = "field"
+multiline   = true

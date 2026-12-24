@@ -29,8 +29,15 @@ export const test = base.extend<object, { persistentContext: BrowserContext }>({
   context: async ({ persistentContext }, use) => {
     await use(persistentContext);
   },
-  page: async ({ persistentContext }, use) => {
+  page: async ({ persistentContext, baseURL }, use) => {
     const page = persistentContext.pages()[0] ?? (await persistentContext.newPage());
+    // Tool pages remember their settings; one test's must not reach the next.
+    if (baseURL) {
+      await page.goto('about:blank'); // a page saves its settings as it closes
+      const cdp = await persistentContext.newCDPSession(page);
+      await cdp.send('Storage.clearDataForOrigin', { origin: new URL(baseURL).origin, storageTypes: 'local_storage' });
+      await cdp.detach();
+    }
     await use(page);
   },
 });

@@ -10,9 +10,9 @@ never uploaded to a server.
 - **JPEG / WebP** are lossy: a lower quality throws away more detail for a
   smaller file. Quality **80** (the default) is a good size/quality balance;
   drop to 50–60 for a noticeably smaller file.
-- **PNG** is lossless, so quality never changes how the image looks — it only
-  tells the encoder how hard to compress. PNG savings are limited; if you need a
-  much smaller file, convert it to WebP or JPEG first.
+- **PNG** is lossless: the picture never changes, and the quality setting has no
+  effect on it. PNG savings are limited; if you need a much smaller file,
+  convert it to WebP or JPEG first.
 
 ### Tips
 
@@ -35,10 +35,9 @@ them to one of the three supported formats first.
 <details>
 <summary>I lowered the quality but my PNG looks identical — is it working?</summary>
 
-Yes. PNG is a lossless format, so quality can't change the pixels. Instead it
-tunes the encoder's effort: a *lower* quality value asks for *harder*
-compression (quality 1 maps to the maximum compression level 9), which trades
-CPU time for a somewhat smaller file.
+Yes. PNG is a lossless format, so the pixels stay exactly the same and the
+quality setting does nothing. The file gets smaller only by being packed as
+tightly as possible.
 
 </details>
 
@@ -57,7 +56,6 @@ which usually beats JPEG and PNG at the same visual quality.
 
 For JPEG, the 1–100 scale is mapped onto ffmpeg's `-q:v` 31 (worst) to 2
 (best), so 80 lands around 8 — a solid size/quality balance. For WebP the
-value is passed to the encoder directly, and for PNG it selects the
-compression effort.
+value is passed to the encoder directly. PNG ignores it.
 
 </details>

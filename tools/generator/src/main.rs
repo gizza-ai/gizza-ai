@@ -70,6 +70,15 @@ const SHARED_RUNTIME_FILES: &[&str] = &[
     "header.css",
     "header.js",
     "tools-index.js",
+    "launcher.js",
+    "launcher.css",
+    "tool-memory.js",
+    "tool-handoff.js",
+    "tool-detect.js",
+    "tool-next.js",
+    "tool-suggest.js",
+    "tool-batch.js",
+    "tool-zip.js",
     "tool-run.js",
     "tool-fields.js",
     "tool-ffmpeg.js",
@@ -188,6 +197,10 @@ fn run() -> Result<(), String> {
     for name in SHARED_JS_FILES {
         copy_file(&root.join("js").join(name), &shared_runtime.join(name))?;
     }
+
+    // The offline worker sits at /tools/sw.js, not in _runtime/: a service
+    // worker only controls pages under its own directory.
+    copy_file(&runtime.join("sw.js"), &pkg_tools.join("sw.js"))?;
 
     // "X to Y" conversion pair pages nested under the converter tools —
     // enumerated once, linked from each parent's "Popular conversions"
