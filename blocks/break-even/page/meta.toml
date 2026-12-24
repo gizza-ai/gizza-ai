@@ -1,0 +1,57 @@
+slug          = "break-even"
+title         = "Break-Even Calculator: Units, Revenue and Target Profit"
+description   = "Find how many units you must sell to break even, and the revenue. Add a target profit or expected sales to see profit or loss, margin of safety and lowest price."
+tags          = ["break-even calculator", "break even point", "break-even analysis", "contribution margin", "fixed costs", "variable costs", "target profit", "margin of safety", "break-even revenue", "small business"]
+h1            = "Break-Even Calculator"
+hero_subtitle = "See how many units you must sell to cover your costs. Your numbers stay in your browser."
+wasm          = "gizza_ai_break_even_web"
+export        = "run"
+live          = false
+output_label  = "Result"
+format        = "text"
+
+[[input]]
+name        = "fixed_costs"
+label       = "Fixed costs per period, such as a month"
+placeholder = "18000"
+source      = "field"
+
+[[input]]
+name        = "price"
+label       = "Price per unit"
+placeholder = "100"
+source      = "field"
+
+[[input]]
+name        = "variable_cost"
+label       = "Variable cost per unit, or % of the price"
+placeholder = "20"
+source      = "field"
+
+[[input]]
+name        = "target_profit"
+label       = "Target profit per period (optional)"
+placeholder = "16000"
+source      = "field"
+
+[[input]]
+name        = "expected_units"
+label       = "Units you expect to sell per period (optional)"
+placeholder = "300"
+source      = "field"
+
+[[example]]
+label  = "Product with a target profit"
+params = { fixed_costs = "$18000", price = "$100", variable_cost = "$20", target_profit = "$16000", expected_units = "300" }
+
+[[example]]
+label  = "Coffee shop"
+params = { fixed_costs = "$8000", price = "$5.50", variable_cost = "$2.20", target_profit = "", expected_units = "2800" }
+
+[[example]]
+label  = "Online shop with card fees"
+params = { fixed_costs = "1200 + 450 + 300", price = "50", variable_cost = "12 + 2.9% + 0.30", target_profit = "", expected_units = "" }
+
+[[example]]
+label  = "Variable cost in percent"
+params = { fixed_costs = "6000", price = "100", variable_cost = "30%", target_profit = "", expected_units = "" }

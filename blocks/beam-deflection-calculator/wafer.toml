@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "beam-deflection-calculator"
+version = "0.1.0"
+abi = 1
+summary = "Calculate beam deflection, bending moment, shear and reactions, with diagrams"

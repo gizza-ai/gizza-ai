@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "ph-calc"
+version = "0.1.0"
+abi = 1
+summary = "Calculate pH, pOH, [H+] and [OH-] from any one of them, or from a strong or weak acid or base"

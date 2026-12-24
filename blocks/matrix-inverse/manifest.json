@@ -1,0 +1,35 @@
+{
+  "name": "gizza-ai/matrix-inverse",
+  "version": "0.1.0",
+  "interface": "handler@v1",
+  "summary": "Invert a square matrix exactly, or show that it is singular",
+  "role": "skill",
+  "tool": {
+    "description": "Compute the inverse of a square matrix of real numbers, up to 30 × 30, or report that it is singular. The calculation uses exact fractions, so invertible is certain and not a guess from a small determinant. Returns invertible, size, matrix (how the input was read; check it), determinant (exact, or rounded with a note if it is longer than 40 characters) and rank. If invertible: inverse (numbers, rounded to digits), rounded (false if they are all exact), inverse_exact (fractions such as \"-7/10\"; left out with a note if an entry is longer than 40 characters) and condition_number (1-norm, 3 significant digits; a high value means that small errors in the entries change the inverse a lot). A singular matrix is a normal result, not an error: invertible is false and singular_because names the reason, such as \"row 3 = -row 1 + 2 × row 2\". With steps, each step has operations and the augmented matrix after them. A matrix that is not square is an error. No pseudoinverse and no inverse modulo a number.",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "digits": {
+          "default": 10,
+          "description": "Significant digits for the decimal entries of the inverse, 2 to 15 (default 10). Whole numbers up to 15 digits are not rounded, and inverse_exact is never rounded.",
+          "maximum": 15,
+          "minimum": 2,
+          "type": "integer"
+        },
+        "matrix": {
+          "description": "The square matrix, up to 30 × 30: \"4 7; 2 6\", one row per line, or a nested list such as [[4, 7], [2, 6]]. Separate entries in a row with spaces, commas or tabs. Entries are real numbers such as -6, 0.25, 1/3 or 2e-5 and are used exactly as typed, so 0.333 is not 1/3. Write decimals with a point and no thousands separators: a comma always separates entries, so \"1,500; 2,300\" is a 2 × 2 matrix. A space separates too: write the mixed number 1 1/2 as 3/2, and 1-2 as -1. LaTeX (bmatrix, pmatrix, matrix) and np.array(...) also work. Not supported: complex numbers, symbols, functions such as sqrt(2). At most 20000 characters; each number at most 30 significant digits and, unless 0, from 1e-50 to below 1e50 in size. Large matrices whose entries have very many different denominators are rejected.",
+          "type": "string"
+        },
+        "steps": {
+          "default": false,
+          "description": "Also return the Gauss-Jordan elimination of [A | I] step by step (default false). Only up to 5 × 5; for larger matrices a note says that the steps are left out.",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "matrix"
+      ],
+      "type": "object"
+    }
+  }
+}

@@ -1,0 +1,65 @@
+slug          = "one-rep-max"
+title         = "One-Rep Max Calculator: 1RM and Percentage Table"
+description   = "Estimate your one-rep max from the weight and reps of one set with Epley, Brzycki and five other formulas, and get a table of training weights from 50% to 100%."
+tags          = ["one rep max calculator", "1rm calculator", "epley formula", "brzycki formula", "bench press max", "squat max", "deadlift max", "percentage of 1rm", "rep max table", "strength training"]
+h1            = "One-Rep Max Calculator"
+hero_subtitle = "Enter the weight and reps of a hard set. Your max and training weights are calculated in your browser."
+wasm          = "gizza_ai_one_rep_max_web"
+export        = "run"
+live          = false
+output_label  = "Result"
+format        = "text"
+
+[[input]]
+name        = "weight"
+label       = "Weight lifted, with kg or lb"
+placeholder = "100 kg"
+source      = "field"
+
+[[input]]
+name        = "reps"
+label       = "Reps completed (1 to 30, best 2 to 10)"
+placeholder = "5"
+source      = "field"
+
+[[input]]
+name   = "formula"
+label  = "Formula"
+source = "field"
+
+[input.labels]
+epley    = "Epley"
+brzycki  = "Brzycki"
+lombardi = "Lombardi"
+mayhew   = "Mayhew"
+oconner  = "O'Conner"
+wathen   = "Wathen"
+lander   = "Lander"
+
+[[input]]
+name        = "round_to"
+label       = "Round weights to a multiple of (optional)"
+placeholder = "2.5"
+source      = "field"
+
+[[input]]
+name        = "percentages"
+label       = "Percentages for the table (optional)"
+placeholder = "65, 75, 85"
+source      = "field"
+
+[[example]]
+label  = "100 kg for 5 reps"
+params = { weight = "100 kg", reps = "5", formula = "epley", round_to = "", percentages = "" }
+
+[[example]]
+label  = "225 lb for 8, Brzycki, 5 lb steps"
+params = { weight = "225 lb", reps = "8", formula = "brzycki", round_to = "5", percentages = "" }
+
+[[example]]
+label  = "Table for a known max of 140 kg"
+params = { weight = "140 kg", reps = "1", formula = "epley", round_to = "2.5", percentages = "" }
+
+[[example]]
+label  = "Only 65%, 75% and 85%"
+params = { weight = "80 kg", reps = "6", formula = "epley", round_to = "2.5", percentages = "65, 75, 85" }

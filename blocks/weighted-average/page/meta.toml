@@ -1,0 +1,62 @@
+slug          = "weighted-average"
+title         = "Weighted Average Calculator for Grades, Prices and Portfolios"
+description   = "Calculate a weighted average from pasted values and weights: grades, credit hours, prices or portfolio returns. Shows each item's share and the calculation."
+tags          = ["weighted average", "weighted mean", "weighted average calculator", "weighted grade", "average price", "portfolio return", "credit hours", "average cost"]
+h1            = "Weighted Average Calculator"
+hero_subtitle = "Enter one value and its weight per line. The calculation runs in your browser."
+wasm          = "gizza_ai_weighted_average_web"
+export        = "run"
+live          = false
+output_label  = "Result"
+format        = "text"
+wide          = true
+
+[[input]]
+name        = "data"
+label       = "One item per line: label (optional), value, weight"
+placeholder = "Homework, 90, 30%\nMidterm, 75, 20%\nFinal exam, 82, 50%"
+source      = "field"
+multiline   = true
+
+[[input]]
+name   = "order"
+label  = "Order of the two numbers"
+source = "field"
+
+[input.labels]
+auto         = "Value first, or as the header row says"
+value-first  = "Value, then weight"
+weight-first = "Weight, then value"
+
+[[input]]
+name   = "comma"
+label  = "A comma directly between two digits, as in 1,500"
+source = "field"
+
+[input.labels]
+auto      = "Work it out, or ask if it is not clear"
+separator = "Separates two numbers (1 and 500)"
+thousands = "Separates thousands (1500)"
+decimal   = "Is the decimal mark (1.5)"
+
+[[input]]
+name        = "decimals"
+label       = "Decimals (0 to 15; blank for automatic)"
+placeholder = "automatic"
+source      = "field"
+
+[[example]]
+label  = "Course grade"
+params = { data = "Homework, 90, 20%\nMidterm, 75, 30%\nFinal exam, 82, 50%", order = "auto", comma = "auto", decimals = "" }
+
+[[example]]
+label  = "Grade points by credits"
+params = { data = "Math, 3.0, 4\nHistory, 4.0, 3\nBiology, 3.7, 4\nArt, 3.3, 3", order = "auto", comma = "auto", decimals = "2" }
+
+[[example]]
+label  = "Average purchase price"
+params = { data = "Quantity, Price\n5, $19.99\n3, $13.99\n2, $25.00", order = "auto", comma = "auto", decimals = "2" }
+
+[[example]]
+label  = "Portfolio return"
+params = { data = "Stocks, 8%, 60%\nBonds, 3%, 30%\nCash, 1%, 10%", order = "auto", comma = "auto", decimals = "" }

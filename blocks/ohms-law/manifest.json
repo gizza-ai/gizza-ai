@@ -1,0 +1,38 @@
+{
+  "name": "gizza-ai/ohms-law",
+  "version": "0.1.0",
+  "interface": "handler@v1",
+  "summary": "Solve Ohm's law and electrical power: enter any two of voltage, current, resistance and power",
+  "role": "skill",
+  "tool": {
+    "description": "Solve Ohm's law (V = I × R) and electrical power (P = V × I) from any two of voltage, current, resistance and power. Give exactly two and write \"solve\" for the other two. Returns solved_for, result (both answers with units), voltage_v, current_a, resistance_ohm and power_w with 6 significant digits, calculation (the two formulas with numbers) and, if there are any, notes that say how an unclear input was read. For resistors and loads that act like one (heaters, filament lamps at their working point), with DC or with RMS values for AC. It does not do motors, capacitors, inductors or a power factor, LEDs and other semiconductors, or resistance that changes with temperature. Open circuits (a voltage without current) and short circuits (a voltage over 0 Ω) are errors, because the answer would be infinite.",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "current": {
+          "description": "Current through the resistor, such as \"20 mA\", or \"solve\" to calculate it. Units: A, mA, µA or uA, kA; without a unit it is A, from 10 with a note, because 20 could be meant as 20 mA. \"20m\" and \"20 MA\" are errors: write \"20 mA\" (or \"20 megaamp\"). For AC enter the RMS value. mAh is the charge of a battery, not a current.",
+          "type": "string"
+        },
+        "power": {
+          "description": "Power that the resistor turns into heat, such as \"60 W\" or \"1/4 W\", or \"solve\" to calculate it. Units: W, mW, µW or uW, kW, MW; without a unit it is W. \"5 MW\" is read as megawatts, with a note. Horsepower, BTU/h, VA and energy (Wh, J) are errors that say how to convert. Never negative. With power and resistance given, voltage and current are returned as positive, with a note. It is not checked whether a part, wire or fuse can stand the power or current.",
+          "type": "string"
+        },
+        "resistance": {
+          "description": "Resistance, such as \"330\" or \"4.7k\", or \"solve\" to calculate it. Units: Ω, ohm or R, mΩ, k for kΩ, M for MΩ, G for GΩ; without a unit it is Ω; 4k7 is 4.7 kΩ. \"10m\" is an error, because it could be megohms or milliohms; \"10 mΩ\" is read as milliohms, with a note. \"4E7\" is an error too, because older markings use E for the decimal point. Never negative. 0 does not work with a voltage or a power. It is taken as constant, although it changes with temperature. Only for resistors and loads that act like one, not for motors, capacitors, inductors, a power factor, LEDs or other semiconductors. Combine several resistors into one value first.",
+          "type": "string"
+        },
+        "voltage": {
+          "description": "Voltage across the resistor, such as \"12 V\", or \"solve\" to calculate it. Give exactly two of voltage, current, resistance and power, and \"solve\" for the other two. Units: V, mV, µV or uV, kV; without a unit it is V; 3V3 is 3.3 V. \"500m\" and \"500 MV\" are errors: write \"500 mV\" (or \"500 megavolt\"). \"230 VAC\" and \"230 Vrms\" are read as RMS, with a note; peak and peak-to-peak values are errors. A minus sign only gives the direction; voltage and current must have the same sign. A voltage together with 0 A, 0 W or 0 Ω is an error (open or short circuit). In all fields: a dot is always the decimal point, so \"1.500\" is 1.5; \"1,500\" is an error because it could be 1500 or 1.5; \"1,234.5\" is 1234.5; \"12,5\" is read as 12.5, with a note; 1.5e-3 and 5 x 10^3 work; no ranges, percentages, tolerances, calculations or spaces inside a number; 0, or a size from 1e-15 to 1e15 in the base unit; at most 100 characters.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "voltage",
+        "current",
+        "resistance",
+        "power"
+      ],
+      "type": "object"
+    }
+  }
+}

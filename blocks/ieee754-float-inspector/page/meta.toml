@@ -1,0 +1,61 @@
+slug          = "ieee754-float-inspector"
+title         = "IEEE 754 Float Inspector: Bits, Hex and Exact Value"
+description   = "Split a 32- or 64-bit float into sign, exponent and mantissa bits. Enter a decimal number, hex or binary and get the hex, exact value and rounding error."
+tags          = ["ieee 754 converter", "float to hex", "hex to float", "float to binary", "double to hex", "floating point", "sign exponent mantissa", "single precision", "double precision", "float32", "float64"]
+h1            = "IEEE 754 Float Inspector"
+hero_subtitle = "Enter a number or its bits to see the sign, exponent, mantissa, hex and exact value. Calculated in your browser."
+wasm          = "gizza_ai_ieee754_float_inspector_web"
+export        = "run"
+live          = false
+output_label  = "Result"
+format        = "text"
+wide          = true
+
+[[input]]
+name        = "value"
+label       = "Number, or bits as hex (with 0x) or binary"
+placeholder = "0.1"
+source      = "field"
+
+[[input]]
+name        = "format"
+label       = "Format"
+placeholder = "auto"
+source      = "field"
+[input.labels]
+auto    = "Auto: both for a number, by length for bits"
+float32 = "float32 (single, C float)"
+float64 = "float64 (double, JavaScript, Python)"
+
+[[input]]
+name        = "byte_order"
+label       = "Byte order, only for bits"
+placeholder = "big"
+source      = "field"
+[input.labels]
+big    = "Big-endian: sign byte first (0x40490FDB)"
+little = "Little-endian: PC memory (DB 0F 49 40)"
+
+[[example]]
+label  = "0.1"
+params = { value = "0.1", format = "auto", byte_order = "big" }
+
+[[example]]
+label  = "Pi as hex"
+params = { value = "0x40490FDB", format = "auto", byte_order = "big" }
+
+[[example]]
+label  = "Bytes from memory"
+params = { value = "DB 0F 49 40", format = "auto", byte_order = "little" }
+
+[[example]]
+label  = "Binary fields"
+params = { value = "1 10000101 11011010100000000000000", format = "auto", byte_order = "big" }
+
+[[example]]
+label  = "Smallest double"
+params = { value = "0x0000000000000001", format = "auto", byte_order = "big" }
+
+[[example]]
+label  = "NaN"
+params = { value = "nan", format = "float32", byte_order = "big" }

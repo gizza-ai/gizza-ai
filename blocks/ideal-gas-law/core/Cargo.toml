@@ -1,0 +1,9 @@
+[package]
+name = "gizza-ai-ideal-gas-law-core"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.82"
+
+[dependencies]
+# Checks chemical formulas and turns them into molar masses, with its error messages.
+gizza-ai-molarity-calc-core = { path = "../../molarity-calc/core" }

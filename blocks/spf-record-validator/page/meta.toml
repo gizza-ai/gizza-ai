@@ -1,0 +1,41 @@
+slug          = "spf-record-validator"
+title         = "SPF Record Validator: Syntax and 10-Lookup Limit Check"
+description   = "Paste an SPF record to check its syntax, qualifiers and risky settings, and to count its DNS lookups against the limit of 10 before you publish it."
+tags          = ["spf validator", "spf record checker", "spf syntax check", "spf lookup limit", "10 dns lookups", "too many dns lookups", "spf permerror", "v=spf1", "email authentication", "txt record", "dns"]
+h1            = "SPF Record Validator"
+hero_subtitle = "Paste the text of an SPF record. It is checked in your browser, without DNS queries, so it also works for a record that is not published yet."
+wasm          = "gizza_ai_spf_record_validator_web"
+export        = "run"
+live          = false
+output_label  = "Result"
+format        = "text"
+
+[[input]]
+name        = "record"
+label       = "SPF record"
+placeholder = "v=spf1 include:_spf.example.com ip4:192.0.2.0/24 ~all"
+source      = "field"
+multiline   = true
+
+[[input]]
+name        = "included_records"
+label       = "Records behind include and redirect (optional, one per line)"
+placeholder = "_spf.example.com v=spf1 a mx ~all"
+source      = "field"
+multiline   = true
+
+[[example]]
+label  = "Valid record"
+params = { record = "v=spf1 include:_spf.example.com ip4:192.0.2.0/24 ~all", included_records = "_spf.example.com v=spf1 a mx ~all" }
+
+[[example]]
+label  = "Too many lookups"
+params = { record = "v=spf1 a mx include:one.example include:two.example include:three.example include:four.example ~all", included_records = "one.example v=spf1 a mx ~all\ntwo.example v=spf1 include:five.example ~all\nfive.example v=spf1 a a:mail.five.example ~all" }
+
+[[example]]
+label  = "Common mistakes"
+params = { record = "v=spf1 ipv4:192.0.2.1 a:192.0.2.7 include=example.com include:example.org/24 +all mx", included_records = "" }
+
+[[example]]
+label  = "Line from a zone file"
+params = { record = "example.com. 3600 IN TXT \"v=spf1 include:_spf.exam\" \"ple.com -all\"", included_records = "" }

@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "pregnancy-due-date"
+version = "0.1.0"
+abi = 1
+summary = "Calculate the due date, gestational age and trimester from the last period, conception or an IVF transfer"

@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "spf-record-validator"
+version = "0.1.0"
+abi = 1
+summary = "Validate the text of an SPF record: syntax, qualifiers, risky settings and the limit of 10 DNS lookups"

@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "significant-figures-rounder"
+version = "0.1.0"
+abi = 1
+summary = "Round a number or a list to significant figures and keep the zeros that count"

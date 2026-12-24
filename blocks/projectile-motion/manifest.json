@@ -1,0 +1,62 @@
+{
+  "name": "gizza-ai/projectile-motion",
+  "version": "0.1.0",
+  "interface": "handler@v1",
+  "summary": "Solve projectile motion: range, maximum height, flight time and a plot of the path",
+  "role": "skill",
+  "tool": {
+    "description": "Solve 2D projectile motion without air resistance. From a launch speed and angle it calculates the range, maximum height, flight time, impact speed and angle, velocity components, the equation of the path, and the angle for the longest range. The launch and landing heights can differ, and gravity can be that of another planet. It can also calculate the speed or the angles needed to hit a target at a distance and height, or the height at a distance. Returns text with numbers to 6 significant digits, and an SVG picture of the path. Read the notes at the end of the text if there are any: they say how doubtful input was read. Flat ground and constant gravity are assumed; air resistance, wind, spin and the curve of the planet are ignored, so fast or light objects such as bullets, golf balls and shuttlecocks fly very differently in air.",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "angle": {
+          "description": "Launch angle above the horizontal in degrees, from -90 to 90, e.g. \"45\"; 0 is horizontal, 90 straight up, negative is downward. Radians need the unit: \"0.785 rad\" or \"pi/4\". Write \"solve\" to calculate the angles that hit a target; that needs speed and distance. There are usually two, a low and a high one.",
+          "type": "string"
+        },
+        "distance": {
+          "description": "Optional horizontal distance from the launch point, more than 0; same format as height. With both speed and angle: the result also has the height of the projectile there, e.g. to check if it clears a wall. With speed or angle set to \"solve\": the distance of the target, whose height is landing_height. A calculated flight ends at the target, also if it is hit on the way up.",
+          "type": "string"
+        },
+        "gravity": {
+          "default": "earth",
+          "description": "Gravity, default earth, which is standard gravity, 9.80665 m/s². Textbooks often use 9.8, 9.81 or 10: enter that number to get their results. A number from 0.01 to 1000 m/s² (ft/s² if units is imperial), a number with m/s2, ft/s2 or g, or a name: earth, moon (1.62), mars (3.71), mercury (3.7), venus (8.87), jupiter (24.79), saturn (10.44), uranus (8.87), neptune (11.15), pluto (0.62). 32.2 without a unit is an error if units is metric, and so is 9.81 if units is imperial.",
+          "type": "string"
+        },
+        "height": {
+          "default": "0",
+          "description": "Launch height, default 0, measured from the same level as landing_height. A number, or a number with m, cm, mm, km, ft, in, yd or mi, or \"5 ft 6 in\"; without a unit it is m, or ft if units is imperial. For a throw from a cliff or a hand, enter the height above the ground, as a positive number. A negative height is an error unless landing_height is given. Up to 10000 km.",
+          "type": "string"
+        },
+        "landing_height": {
+          "description": "Height at which the projectile lands, or the height of the target, default 0; same format as height. If it is above the launch height, the result is for the second time the projectile is at this height, on the way down. It is an error if the projectile never gets that high.",
+          "type": "string"
+        },
+        "speed": {
+          "description": "Launch speed: a number, or a number with m/s, km/h, mph, ft/s, knots, km/s or cm/s, e.g. \"20\" or \"60 mph\". Without a unit it is m/s, or ft/s if units is imperial. 0 to 100000 m/s; not negative. Write \"solve\" to calculate the speed that hits a target; that needs angle and distance. In all number fields, use a dot for decimals and no thousands separators: 1,500 is an error because it could be 1.5. At most 60 characters per field.",
+          "type": "string"
+        },
+        "table_points": {
+          "default": 0,
+          "description": "Number of points of the path to list as comma-separated time, x, y, vx, vy and speed, at equal time steps from launch to landing: 2 to 500. 0 (default) for no table.",
+          "maximum": 500,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "units": {
+          "default": "metric",
+          "description": "Units of the result, and of numbers without a unit. metric (default): m, m/s and m/s². imperial: ft, ft/s and ft/s².",
+          "enum": [
+            "metric",
+            "imperial"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "speed",
+        "angle"
+      ],
+      "type": "object"
+    }
+  }
+}

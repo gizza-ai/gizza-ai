@@ -1,0 +1,73 @@
+slug          = "julian-date"
+title         = "Julian Date Converter: Calendar Date to JD, MJD and Back"
+description   = "Convert a calendar date and time to the astronomical Julian Date, Modified Julian Date and Julian Day Number, or a JD to a date. Handles BC years, UTC offsets and lists."
+tags          = ["julian date converter", "julian date", "julian day number", "modified julian date", "mjd to date", "jd to calendar date", "astronomy", "2451545", "gregorian calendar"]
+h1            = "Julian Date Converter"
+hero_subtitle = "Enter a date to get its Julian Date, or a Julian Date to get the calendar date. The conversion runs in your browser."
+wasm          = "gizza_ai_julian_date_web"
+export        = "run"
+live          = false
+output_label  = "Result"
+format        = "text"
+wide          = true
+
+[[input]]
+name        = "input"
+label       = "Date and time (UT) or Julian Date, or a list with one per line"
+placeholder = "2000-01-01 12:00"
+source      = "field"
+multiline   = true
+
+[[input]]
+name   = "number_type"
+label  = "Numbers without JD or MJD are"
+source = "field"
+
+[input.labels]
+auto = "JD, but ask if it could be an MJD"
+jd   = "Julian Dates (JD)"
+mjd  = "Modified Julian Dates (MJD)"
+
+[[input]]
+name   = "calendar"
+label  = "Calendar"
+source = "field"
+
+[input.labels]
+historical = "Julian until 4 Oct 1582, then Gregorian"
+gregorian  = "Gregorian for all dates (ISO 8601)"
+julian     = "Julian for all dates"
+
+[[input]]
+name   = "date_order"
+label  = "Order in dates such as 03/04/2024"
+source = "field"
+
+[input.labels]
+auto = "Ask if it is not clear"
+mdy  = "Month first (March 4)"
+dmy  = "Day first (3 April)"
+
+[[example]]
+label  = "Now"
+params = { input = "now", number_type = "auto", calendar = "historical", date_order = "auto" }
+
+[[example]]
+label  = "2000-01-01 12:00"
+params = { input = "2000-01-01 12:00", number_type = "auto", calendar = "historical", date_order = "auto" }
+
+[[example]]
+label  = "JD 2460310.75"
+params = { input = "2460310.75", number_type = "auto", calendar = "historical", date_order = "auto" }
+
+[[example]]
+label  = "MJD 60310"
+params = { input = "MJD 60310", number_type = "auto", calendar = "historical", date_order = "auto" }
+
+[[example]]
+label  = "15 March 44 BC"
+params = { input = "15 March 44 BC", number_type = "auto", calendar = "historical", date_order = "auto" }
+
+[[example]]
+label  = "The change of calendar in 1582"
+params = { input = "1582-10-04\n1582-10-15", number_type = "auto", calendar = "historical", date_order = "auto" }

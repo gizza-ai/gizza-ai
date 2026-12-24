@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "dice-probability-calculator"
+version = "0.1.0"
+abi = 1
+summary = "Calculate the exact probability distribution and statistics of a dice roll such as 3d6 or 4d6dl1"

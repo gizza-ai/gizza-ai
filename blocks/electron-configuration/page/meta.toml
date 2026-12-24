@@ -1,0 +1,53 @@
+slug          = "electron-configuration"
+title         = "Electron Configuration Calculator for Atoms and Ions"
+description   = "Get the full electron configuration, noble-gas shorthand, shell diagram and orbital boxes of any element or ion, with exceptions such as Cr and Cu."
+tags          = ["electron configuration", "electron configuration calculator", "noble gas notation", "shell diagram", "Bohr model", "orbital diagram", "ion electron configuration", "aufbau principle", "unpaired electrons", "chemistry"]
+h1            = "Electron Configuration Calculator"
+hero_subtitle = "Enter an element or ion to see its configuration, shells and orbitals. The calculation runs in your browser."
+wasm          = "gizza_ai_electron_configuration_web"
+export        = "run"
+live          = false
+output_label  = "Electron configuration"
+format        = "text"
+wide          = true
+
+[[input]]
+name        = "element"
+label       = "Element or ion: symbol, name or atomic number"
+placeholder = "Fe"
+source      = "field"
+
+[[input]]
+name        = "charge"
+label       = "Charge, if not entered above (optional)"
+placeholder = "3+"
+source      = "field"
+
+[[input]]
+name   = "order"
+label  = "Order of subshells"
+source = "field"
+
+[input.labels]
+shell   = "By shell: 3d⁶ 4s²"
+filling = "By filling order: 4s² 3d⁶"
+
+[[example]]
+label  = "Iron"
+params = { element = "Fe", charge = "", order = "shell" }
+
+[[example]]
+label  = "Iron(III) ion"
+params = { element = "Fe^3+", charge = "", order = "shell" }
+
+[[example]]
+label  = "Oxide ion"
+params = { element = "O", charge = "2-", order = "shell" }
+
+[[example]]
+label  = "Chromium, an exception"
+params = { element = "chromium", charge = "", order = "filling" }
+
+[[example]]
+label  = "Uranium"
+params = { element = "92", charge = "", order = "shell" }

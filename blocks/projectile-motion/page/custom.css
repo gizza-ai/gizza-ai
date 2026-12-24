@@ -1,0 +1,6 @@
+.pm-picture { margin: 0 0 12px; overflow-x: auto; }
+/* Keep the labels readable on a phone; the box around the picture scrolls. */
+.pm-picture img { display: block; width: 100%; min-width: 540px; max-width: 720px; height: auto; margin: 0 auto; border-radius: 8px; }
+.pm-picture a { display: inline-block; margin-top: 6px; font-size: 14px; }
+#tool-output:not(.error) { font-size: 15px; font-weight: 500; line-height: 1.5; max-height: 80vh; overflow: auto; }
+@media (max-width: 600px) { .tool-content table { display: block; overflow-x: auto; } }

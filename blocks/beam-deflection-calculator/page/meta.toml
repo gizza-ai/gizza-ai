@@ -1,0 +1,110 @@
+slug          = "beam-deflection-calculator"
+title         = "Beam Deflection Calculator with Shear and Moment Diagrams"
+description   = "Calculate the deflection, bending moment, shear and reactions of simply supported, cantilever and fixed beams under any mix of loads, with diagrams."
+tags          = ["beam deflection calculator", "beam calculator", "bending moment", "shear force", "bending moment diagram", "shear force diagram", "cantilever beam", "simply supported beam", "structural engineering", "mechanics of materials", "beam reactions", "engineering"]
+h1            = "Beam Deflection Calculator"
+hero_subtitle = "Enter a span and one or more loads to get the deflection, bending moment, shear and reactions, with diagrams."
+wasm          = "gizza_ai_beam_deflection_calculator_web"
+export        = "run"
+live          = false
+output_label  = "Result"
+format        = "text"
+wide          = true
+
+[[input]]
+name        = "span"
+label       = "Span between the supports, or cantilever length (m if no unit)"
+placeholder = "6 m"
+source      = "field"
+
+[[input]]
+name        = "loads"
+label       = "Loads, one per line, with units; positions from the left end"
+placeholder = "10 kN at 2 m; 5 kN/m"
+source      = "field"
+multiline   = true
+
+[[input]]
+name   = "support"
+label  = "Supports"
+source = "field"
+
+[input.labels]
+simply-supported   = "Simply supported (pin and roller)"
+cantilever         = "Cantilever (fixed at 0, free end)"
+fixed-fixed        = "Fixed at both ends"
+propped-cantilever = "Propped cantilever (fixed at 0, roller)"
+
+[[input]]
+name        = "overhang"
+label       = "Overhang past the right support (0 for none)"
+placeholder = "0"
+source      = "field"
+
+[[input]]
+name        = "elastic_modulus"
+label       = "Elastic modulus E, with a unit (optional)"
+placeholder = "200 GPa"
+source      = "field"
+
+[[input]]
+name        = "section"
+label       = "Section: second moment of area I, or a shape (optional)"
+placeholder = "8196 cm4"
+source      = "field"
+
+[[input]]
+name        = "depth"
+label       = "Section depth, for the bending stress (only with I)"
+placeholder = "300 mm"
+source      = "field"
+
+[[input]]
+name        = "limit"
+label       = "Deflection limit to check (optional)"
+placeholder = "L/360"
+source      = "field"
+
+[[input]]
+name        = "position"
+label       = "Also show the values at this position (optional)"
+placeholder = "2 m"
+source      = "field"
+
+[[input]]
+name   = "units"
+label  = "Units of the result"
+source = "field"
+
+[input.labels]
+auto     = "Same as the span"
+metric   = "Metric (m, kN, mm)"
+imperial = "Imperial (ft, lb, in)"
+
+[[example]]
+label  = "Uniform load"
+params = { support = "simply-supported", span = "6 m", overhang = "0", loads = "5 kN/m", elastic_modulus = "210 GPa", section = "8500 cm4", depth = "", limit = "L/360", position = "", units = "auto" }
+
+[[example]]
+label  = "Point and uniform load"
+params = { support = "simply-supported", span = "6 m", overhang = "0", loads = "10 kN at 2 m; 5 kN/m", elastic_modulus = "200 GPa", section = "8196 cm4", depth = "300 mm", limit = "L/360", position = "midspan", units = "auto" }
+
+[[example]]
+label  = "Cantilever, end load"
+params = { support = "cantilever", span = "3 m", overhang = "0", loads = "8 kN at free end", elastic_modulus = "210 GPa", section = "3200 cm4", depth = "", limit = "L/180", position = "", units = "auto" }
+
+[[example]]
+label  = "Fixed at both ends"
+params = { support = "fixed-fixed", span = "8 m", overhang = "0", loads = "12 kN/m", elastic_modulus = "200 GPa", section = "8196 cm4", depth = "", limit = "", position = "", units = "auto" }
+
+[[example]]
+label  = "Propped, triangular load"
+params = { support = "propped-cantilever", span = "5 m", overhang = "0", loads = "6 to 0 kN/m", elastic_modulus = "200 GPa", section = "2000 cm4", depth = "", limit = "", position = "", units = "auto" }
+
+[[example]]
+label  = "Overhang"
+params = { support = "simply-supported", span = "5 m", overhang = "1 m", loads = "50 kN at 2 m; 30 kN at 6 m", elastic_modulus = "200 GPa", section = "8196 cm4", depth = "", limit = "", position = "", units = "auto" }
+
+[[example]]
+label  = "Wooden joist in feet"
+params = { support = "simply-supported", span = "12 ft", overhang = "0", loads = "80 lb/ft", elastic_modulus = "1600 ksi", section = "rectangle 1.5 x 9.25 in", depth = "", limit = "L/360", position = "", units = "auto" }

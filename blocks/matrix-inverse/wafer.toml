@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "matrix-inverse"
+version = "0.1.0"
+abi = 1
+summary = "Invert a square matrix exactly, or show that it is singular"

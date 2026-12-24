@@ -1,0 +1,50 @@
+{
+  "name": "gizza-ai/weighted-average",
+  "version": "0.1.0",
+  "interface": "handler@v1",
+  "summary": "Weighted average of values and weights, for grades, prices or portfolios",
+  "role": "skill",
+  "tool": {
+    "description": "Compute the weighted average (weighted mean) of value and weight pairs: the sum of value × weight divided by the total weight. For grades with percentage weights, grade points with credit hours, average purchase price by quantity, portfolio return by allocation, or loan rates by balance. Returns weighted_average (a number, in percent if the values have a % sign), text (the same with its unit), rounded (true if digits were dropped), total_weight, calculation, simple_average (with equal weights), count, items (label, value, weight, share_percent of the total weight, and contribution, which is value × share; at most the first 100 items) and notes. Read the notes if there are any: they say how ambiguous commas, points or columns were read, and when percentage weights do not add up to 100%. The arithmetic is exact and only the results are rounded. It does not convert letter grades (use grade-to-gpa-parser) or work out the grade needed on a final exam.",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "comma": {
+          "default": "auto",
+          "description": "What a comma directly between two digits means. A comma followed by a space always separates. auto (default): the reading that gives every item a value and a weight. \"90,30\" is two numbers, \"1,500 30\" is 1500 and 30, and \"90,5 30\" is 90.5 and 30; a note says which reading was used. Text that stays unclear, such as \"1,500\" alone, is an error. separator: two numbers. thousands: 1,500 is 1500. decimal: 1,5 is 1.5, and a point then separates thousands (1.500 is 1500).",
+          "enum": [
+            "auto",
+            "separator",
+            "thousands",
+            "decimal"
+          ],
+          "type": "string"
+        },
+        "data": {
+          "description": "The values and their weights, one item per line or with a semicolon after each item. An item is an optional label, the value and the weight, separated by commas, tabs, | (as in a Markdown table) or spaces: \"Homework, 90, 30%; Exam, 80, 70%\" or \"90 3; 80 4\". Every item needs a weight; none is assumed. Put a space after each comma: \"90, 30\". The value comes first unless order or a header row such as \"Item, Weight, Value\" says otherwise. A header row must name both the value and the weight column; with more than 3 columns it is required. Scores with their maximum (18 of 20) are not divided: enter the percentage as the value. With only spaces between them, the last two numbers of a line are the value and the weight, so \"Exam 1 90 30%\" has the label \"Exam 1\". Two items on one line without a semicolon between them are an error. Put a colon after a label that is only a number: \"1: 90 30\". Weights are relative and need not add up to 100% or 1: the sum is divided by the total weight, and a note says so if percentages do not add up to 100%. Weights can be 0 or negative (short positions), but their total must be above 0. Numbers may have a minus sign, a % sign, a currency sign ($12.50), thousands commas (1,500) or an exponent (1e6). All values need the same unit, and so do all weights: 90% and 0.9 cannot be mixed. Not accepted: letter grades (convert them to points first), fractions and calculations such as 45/50, numbers in brackets, units such as \"3 credits\", rows with totals (a label such as Total or Average), and JSON. A label with a comma needs double quotes. At most 10000 items, 500000 characters, and 30 digits per number.",
+          "type": "string"
+        },
+        "decimals": {
+          "description": "Decimals in the averages and contributions, a whole number from 0 to 15. Halves round away from zero. Leave it out for automatic: up to 4 decimals, or more if a small number needs them to show 4 significant digits, without zeros at the end.",
+          "maximum": 15,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "order": {
+          "default": "auto",
+          "description": "Which number of an item comes first. auto (default): the value, unless a header row says otherwise. auto returns an error if the first numbers look like weights, because they add up to exactly 100 or 1 and the second ones do not, or if plain numbers are followed by amounts of money, as in \"100 $12.50\". value-first: the value, then the weight. weight-first: the weight, then the value, as in \"30% 90\" or a quantity and a price.",
+          "enum": [
+            "auto",
+            "value-first",
+            "weight-first"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "data"
+      ],
+      "type": "object"
+    }
+  }
+}

@@ -1,0 +1,65 @@
+slug          = "ideal-gas-law"
+title         = "Ideal Gas Law Calculator: Solve PV = nRT"
+description   = "Solve the ideal gas law PV = nRT for pressure, volume, moles or temperature. Enter values in atm, kPa, psi, L, ft³, °C, °F or grams; units are converted for you."
+tags          = ["ideal gas law calculator", "pv=nrt", "gas law", "pressure", "volume", "moles", "temperature", "molar mass of a gas", "gas density", "chemistry", "physics", "thermodynamics"]
+h1            = "Ideal Gas Law Calculator"
+hero_subtitle = "Enter three values with their units and leave one empty. It is calculated in your browser."
+wasm          = "gizza_ai_ideal_gas_law_web"
+export        = "run"
+live          = false
+output_label  = "Result"
+format        = "text"
+
+[[input]]
+name        = "pressure"
+label       = "Absolute pressure P (atm, kPa, bar, mmHg, psi, psig)"
+placeholder = "1 atm"
+source      = "field"
+
+[[input]]
+name        = "volume"
+label       = "Volume V (L, mL, m3, ft3)"
+placeholder = "solve"
+source      = "field"
+
+[[input]]
+name        = "amount"
+label       = "Amount n (mol, mmol), or mass (g, kg, lb)"
+placeholder = "2 mol"
+source      = "field"
+
+[[input]]
+name        = "temperature"
+label       = "Temperature T (°C or C, K, °F or F)"
+placeholder = "25 °C"
+source      = "field"
+
+[[input]]
+name        = "molar_mass"
+label       = "Molar mass in g/mol, formula or gas (only for a mass or density)"
+placeholder = "CO2"
+source      = "field"
+
+[[example]]
+label  = "Volume of 1 mol at 0 °C and 1 atm"
+params = { pressure = "1 atm", volume = "", amount = "1 mol", temperature = "0 °C", molar_mass = "" }
+
+[[example]]
+label  = "Pressure of 5 g of O2 in 10 L"
+params = { pressure = "", volume = "10 L", amount = "5 g", temperature = "25 °C", molar_mass = "O2" }
+
+[[example]]
+label  = "Air in a tire at 32 psig"
+params = { pressure = "32 psig", volume = "0.4 ft3", amount = "", temperature = "70 °F", molar_mass = "air" }
+
+[[example]]
+label  = "Temperature of 0.5 mol"
+params = { pressure = "150 kPa", volume = "8 L", amount = "0.5 mol", temperature = "", molar_mass = "" }
+
+[[example]]
+label  = "Molar mass of an unknown gas"
+params = { pressure = "0.984 atm", volume = "1.00 L", amount = "1.56 g", temperature = "50 °C", molar_mass = "" }
+
+[[example]]
+label  = "Density of CO2"
+params = { pressure = "1 atm", volume = "1 L", amount = "", temperature = "20 °C", molar_mass = "CO2" }

@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "sales-tax-calc"
+version = "0.1.0"
+abi = 1
+summary = "Add sales tax, VAT or GST to a price, or take it out of a price that includes it"

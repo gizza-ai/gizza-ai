@@ -1,0 +1,61 @@
+slug          = "voltage-divider-calc"
+title         = "Voltage Divider Calculator: Vout, R1, R2 and Load"
+description   = "Calculate the output voltage of a voltage divider, a missing resistor or the input voltage. With load, power, current and the nearest standard resistors."
+tags          = ["voltage divider calculator", "voltage divider", "resistor divider", "potential divider", "vout", "r1 r2 calculator", "loaded voltage divider", "standard resistor values", "electronics", "ohm"]
+h1            = "Voltage Divider Calculator"
+hero_subtitle = "Enter three of the four values and leave one empty. It is calculated in your browser."
+wasm          = "gizza_ai_voltage_divider_calc_web"
+export        = "run"
+live          = false
+output_label  = "Result"
+format        = "text"
+
+[[input]]
+name        = "vin"
+label       = "Input voltage Vin (V, mV, kV)"
+placeholder = "12 V"
+source      = "field"
+
+[[input]]
+name        = "r1"
+label       = "R1, top: input to output (Ω, k, M)"
+placeholder = "10k"
+source      = "field"
+
+[[input]]
+name        = "r2"
+label       = "R2, bottom: output to ground (Ω, k, M)"
+placeholder = "solve"
+source      = "field"
+
+[[input]]
+name        = "vout"
+label       = "Output voltage Vout, across R2 (V, mV, kV)"
+placeholder = "3.3 V"
+source      = "field"
+
+[[input]]
+name        = "load"
+label       = "Load parallel to R2, if any (Ω, k, M)"
+placeholder = "none"
+source      = "field"
+
+[[example]]
+label  = "Output of 5 V over 10k and 20k"
+params = { vin = "5 V", r1 = "10k", r2 = "20k", vout = "", load = "" }
+
+[[example]]
+label  = "R2 for 12 V to 3.3 V"
+params = { vin = "12 V", r1 = "10k", r2 = "", vout = "3.3 V", load = "" }
+
+[[example]]
+label  = "R1 for 9 V to 5 V"
+params = { vin = "9 V", r1 = "", r2 = "10k", vout = "5 V", load = "" }
+
+[[example]]
+label  = "With a load of 1k"
+params = { vin = "5 V", r1 = "1k", r2 = "1k", vout = "", load = "1k" }
+
+[[example]]
+label  = "Battery voltage from an ADC reading"
+params = { vin = "", r1 = "100k", r2 = "33k", vout = "2.98 V", load = "" }

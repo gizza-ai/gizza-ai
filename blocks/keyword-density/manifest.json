@@ -1,0 +1,89 @@
+{
+  "name": "gizza-ai/keyword-density",
+  "version": "0.1.0",
+  "interface": "handler@v1",
+  "summary": "Keyword and phrase density of a text or page, with under/over-optimization flags",
+  "role": "skill",
+  "tool": {
+    "description": "Analyze the keyword density of a text or HTML page: how often a target keyword or phrase is used, whether that is under-optimized, within the range or over-optimized (default range 0.5% to 3%, a rule of thumb, not a Google limit), and tables of the most used words and phrases. density_percent is uses ÷ all words × 100, stop words included, also for phrases; share_of_words_percent multiplies by the words in the phrase. Per keyword it returns count, status (not_found, under, within, over), uses_in_range (lowest and highest number of uses within the range at this length, or null), first_word_position, for HTML in_title, in_meta_description and in_h1, other_forms that were not counted (plurals, spellings), and notes on how unclear input was read. Below 100 words the percentages say little, and a note says so. Counts words only: it does not judge quality, synonyms or ranking. It does not fetch pages; pass the text or HTML.",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "format": {
+          "default": "auto",
+          "description": "How to read text: auto (default) takes it as HTML if it starts with an HTML tag, has a closing tag such as </p>, or has a <br> right after a word, otherwise as plain text, with a note if it has other tags or codes such as &rarr;. A lone <title>, <script> or other tag whose content is left out does not make it HTML. text counts the letters of tags and codes as words; html reads them as a browser does. read_as in the result says which was used.",
+          "enum": [
+            "auto",
+            "text",
+            "html"
+          ],
+          "type": "string"
+        },
+        "keyword": {
+          "default": "",
+          "description": "Target keyword or phrase to rate as under-optimized, within the range or over-optimized, such as \"running shoes\". Up to 10, separated by commas, semicolons or line breaks (\"2024,2025\" is 2 keywords, but \"1,500\" and a number with a comma that is in the text are 1; use semicolons to separate such numbers), with at most 10 words each and 1000 characters in total. Put a phrase with a comma in double quotes: \"\\\"New York, NY\\\"\"; in a list, a quotation mark without a partner is an error, except for inches as in 27\". Only the exact words in this order count, without punctuation other than hyphens and similar signs between them. Plurals, accents and spellings such as \"ecommerce\" for \"e-commerce\" are listed as other_forms and not counted; add them as keywords of their own if needed. Leave empty to get only the tables.",
+          "type": "string"
+        },
+        "language": {
+          "default": "english",
+          "description": "Language of the stop words (the, of, and) that are left out of the tables: single stop words, and phrases that start or end with one. They still count as words of the text, and a target keyword can contain them. With french and italian, l'eau is 2 words, but aujourd'hui is 1. none shows every word.",
+          "enum": [
+            "english",
+            "spanish",
+            "french",
+            "german",
+            "italian",
+            "portuguese",
+            "dutch",
+            "russian",
+            "none"
+          ],
+          "type": "string"
+        },
+        "max_density": {
+          "default": 3.0,
+          "description": "Highest density in percent that is not over-optimized, from 0.01 to 100 (3 means 3%, 0.03 means 0.03%). A single use is never flagged as over.",
+          "maximum": 100,
+          "minimum": 0.01,
+          "type": "number"
+        },
+        "max_phrase": {
+          "default": 3,
+          "description": "Longest phrase for the tables in words, from 1 to 5. The default 3 gives tables of single words, 2-word and 3-word phrases. Phrases do not cross punctuation or empty lines.",
+          "maximum": 5,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "min_count": {
+          "default": 2,
+          "description": "Leave out of the tables what is used fewer times than this, from 1 to 1000.",
+          "maximum": 1000,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "min_density": {
+          "default": 0.5,
+          "description": "Lowest density in percent that is not under-optimized, from 0 to 100 (0.5 means 0.5%). The default range of 0.5 to 3 is a rule of thumb of SEO tools; Google publishes no number.",
+          "maximum": 100,
+          "minimum": 0,
+          "type": "number"
+        },
+        "text": {
+          "description": "The text, or the HTML source of a page, at most 500000 characters. Not a web address: pages are not fetched, so get the page first (for example with web-fetch) and pass its HTML or text. In HTML only the visible text counts. Left out are comments, alt texts and other attributes, and everything inside script, style, title, textarea, iframe, noscript, noembed, noframes, template, canvas, video, audio, datalist, svg and math elements, and object elements with a data attribute. If the closing tag of such an element is missing, the text after it can be lost, with a note. Text hidden by CSS does count, and so do menus and footers, with a note. Capitals are ignored. Hyphens separate words (\"long-tail\" is 2 words); \"don't\", \"1,500\", \"C++\" and \"C#\" are 1 word; + and # after longer words are ignored (\"Disney+\" is \"disney\"), except in names such as \"Notepad++\". Web addresses in the text are left out. Chinese, Japanese, Thai, Lao, Khmer and Burmese need spaces between the words.",
+          "type": "string"
+        },
+        "top": {
+          "default": 10,
+          "description": "Rows per table, from 1 to 100, most used first.",
+          "maximum": 100,
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "type": "object"
+    }
+  }
+}

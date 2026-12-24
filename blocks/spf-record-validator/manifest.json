@@ -1,0 +1,27 @@
+{
+  "name": "gizza-ai/spf-record-validator",
+  "version": "0.1.0",
+  "interface": "handler@v1",
+  "summary": "Validate the text of an SPF record: syntax, qualifiers, risky settings and the limit of 10 DNS lookups",
+  "role": "skill",
+  "tool": {
+    "description": "Validate the text of an SPF record against RFC 7208: syntax of every mechanism and modifier, qualifiers, risky settings (+all, ?all, ptr, no all, private or very large address ranges), terms that are never reached, length, and the limit of 10 DNS lookups. Returns valid (false if receivers would return permerror or ignore the record), summary, findings (error, warning or info, each with a fix), lookups (count, limit, complete, not_followed, status), other_senders (the result for senders that nothing matches, permerror if not valid) and terms (each term explained, with its lookups). include, a, mx, ptr, exists and redirect count as one lookup each, plus the lookups inside included records if you give those in included_records; otherwise, or if a term cannot be read, lookups.complete is false and the real number can be higher. Terms after all, and redirect next to all, are not counted, because receivers skip them. It does not query DNS: it cannot say whether a domain has this record, whether the names in it exist, or whether more than 2 lookups come back empty, which also fails. It does not test a sender address, and does not check DKIM or DMARC.",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "included_records": {
+          "description": "Optional: the SPF records behind include and redirect, to count their DNS lookups too. One per line: the domain, a space and its record, such as _spf.example.com v=spf1 a mx ~all, or lines from dig. Records inside those records can be added the same way. Without them the count is only a minimum, and lookups.not_followed lists the missing domains. Names with macros such as %{d} cannot be followed. At most 50,000 characters.",
+          "type": "string"
+        },
+        "record": {
+          "description": "Text of one SPF record, such as v=spf1 include:_spf.example.com ip4:192.0.2.0/24 ~all. Not a domain name: DNS is not queried, so look up the TXT record first. Also accepts the record in quotes, a zone file or dig line (example.com. 300 IN TXT \"v=spf1 -all\"), and several quoted parts, which are joined without a space as DNS does. Other quoted TXT records in the input are left out, with a note. Errors: two SPF records, a record wrapped over several lines without quotes, and any other text around it. Read as written, with a finding: include=example.com (an unknown modifier, which receivers ignore), a comma inside a domain, ip4:192.0.2.5/24 (the whole network), a zone line without quotes. Warnings start at 8 lookups, more than 450 characters, more than 255 characters without quotes, + ranges larger than /12 (IPv4) or /20 (IPv6), and private addresses. A single quoted part over 255 characters is an error. Counting stops at 100 lookups, and at most 100 terms and 50 findings are listed. International domain names must be in xn-- form. At most 10,000 characters.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "record"
+      ],
+      "type": "object"
+    }
+  }
+}

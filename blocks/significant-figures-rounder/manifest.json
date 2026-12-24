@@ -1,0 +1,60 @@
+{
+  "name": "gizza-ai/significant-figures-rounder",
+  "version": "0.1.0",
+  "interface": "handler@v1",
+  "summary": "Round a number or a list to significant figures and keep the zeros that count",
+  "role": "skill",
+  "tool": {
+    "description": "Round a number, or a list of numbers, to a given count of significant figures, keeping significant zeros: 0.04999 to 2 figures is 0.050. Returns figures (the count used) and results, one per value in the order given, each with input, rounded (text in the chosen notation), e_notation (the same result as 1.23e4, where every digit is significant) and note. rounded is text because a JSON number would lose the zeros. Read the note if there is one: it says when zeros are ambiguous (1000 to 2 figures), when zeros were added, when the other rounding rule gives a different result, or how commas were read. Zero has no significant figures and is returned as entered. For decimal places use round-decimals. Does not do arithmetic or apply the significant-figure rules for calculations.",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "comma": {
+          "default": "auto",
+          "description": "What a comma inside the input means when no space follows it. auto (default) accepts it only if the reading is clear: 1,234,567 and 1,234.5 are read with thousands separators, with a note, and 1.5,2.5 as a list, but 1,500, 1,5 and 1,234,56 are rejected. thousands: 1,500 is 1500; the Indian 12,34,567 works too. decimal: 1,5 is 1.5 and 1.234,5 is 1234.5. separator: 1,500 is the two numbers 1 and 500. A comma followed by a space or a line end always separates values.",
+          "enum": [
+            "auto",
+            "thousands",
+            "decimal",
+            "separator"
+          ],
+          "type": "string"
+        },
+        "figures": {
+          "default": 3,
+          "description": "How many significant figures to keep, a whole number from 1 to 100. Default 3. This is not the number of decimal places: 0.012345 to 3 figures is 0.0123. If a number has fewer digits, zeros are added (5 becomes 5.00) and a note says so.",
+          "maximum": 100,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "input": {
+          "description": "The number to round, such as \"1234.5\", \"-0.00456\", \"6.022e23\" or \"1.2 x 10^-4\", or a list: use separate lines, tabs or semicolons, as in \"1234.5; 0.00456\". Spaces and commas also separate values where that is the only possible reading, as in \"1.5, 2.25\" or \"1.5 2.25\"; \"1 500\" is rejected because it could be one number or two, and for commas see the comma parameter. A dot is the decimal mark, so \"1.234\" is a little over one. Send text, not a JSON number, to keep trailing zeros and more than 15 digits. No units, currency signs, percent signs, fractions or calculations. Sizes from 1e-300 up to 9.99e300. At most 2000 values and 100000 characters; blank lines are skipped. If one value is wrong, the whole call fails and the error names it.",
+          "type": "string"
+        },
+        "notation": {
+          "default": "decimal",
+          "description": "How the field rounded is written. decimal (default): 1230 or 0.00123, never with an exponent. scientific: 1.23 × 10^3. e-notation: 1.23e3. In decimal, zeros at the end of a whole number do not show whether they are significant; a note says so when it matters. Zero is never written with an exponent.",
+          "enum": [
+            "decimal",
+            "scientific",
+            "e-notation"
+          ],
+          "type": "string"
+        },
+        "rounding": {
+          "default": "half-up",
+          "description": "What to do when the dropped part is exactly half. half-up (default) rounds away from zero, as taught in most schools: 2.5 to 1 figure is 3 and -2.5 is -3. half-even rounds to the even digit, as in NIST SP 811: 2.5 is 2 and 3.5 is 4. If the choice changes a result, a note gives the other one. The digits are rounded as written, without binary floating-point errors.",
+          "enum": [
+            "half-up",
+            "half-even"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "input"
+      ],
+      "type": "object"
+    }
+  }
+}

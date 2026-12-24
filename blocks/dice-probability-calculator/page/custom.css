@@ -1,0 +1,4 @@
+#tool-output:not(.error) { font-size: 15px; font-weight: 500; line-height: 1.5; }
+.dice-table { display: block; overflow-x: auto; white-space: pre; font: 13px/1.35 ui-monospace, Menlo, Consolas, monospace; }
+@media (max-width: 600px) { .tool-content table { display: block; overflow-x: auto; } }
+.tool-widget label { text-transform: none; }

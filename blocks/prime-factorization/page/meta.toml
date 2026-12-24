@@ -1,0 +1,39 @@
+slug          = "prime-factorization"
+title         = "Prime Factorization Calculator with All Divisors"
+description   = "Factor any whole number up to 39 digits into prime powers. See its divisors, their count and sum, Euler's totient, the division steps, and if it is prime."
+tags          = ["prime factorization", "prime factors", "factor calculator", "divisors", "is it prime", "number of divisors", "sum of divisors", "euler totient", "integer factorization"]
+h1            = "Prime Factorization Calculator"
+hero_subtitle = "Enter a whole number to get its prime factors and divisors. The calculation runs in your browser."
+wasm          = "gizza_ai_prime_factorization_web"
+export        = "run"
+live          = false
+output_label  = "Result"
+format        = "text"
+
+[[input]]
+name        = "number"
+label       = "Whole number (up to 39 digits)"
+placeholder = "360"
+source      = "field"
+
+[[input]]
+name        = "max_divisors"
+label       = "Divisors to list at most (1 to 10,000; blank for 1000)"
+placeholder = "1000"
+source      = "field"
+
+[[example]]
+label  = "360"
+params = { number = "360", max_divisors = "1000" }
+
+[[example]]
+label  = "A prime: 2147483647"
+params = { number = "2147483647", max_divisors = "1000" }
+
+[[example]]
+label  = "600851475143"
+params = { number = "600851475143", max_divisors = "1000" }
+
+[[example]]
+label  = "38 digits: 2^126 - 1"
+params = { number = "85070591730234615865843651857942052863", max_divisors = "20" }

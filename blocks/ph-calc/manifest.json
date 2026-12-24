@@ -1,0 +1,50 @@
+{
+  "name": "gizza-ai/ph-calc",
+  "version": "0.1.0",
+  "interface": "handler@v1",
+  "summary": "Calculate pH, pOH, [H+] and [OH-] from any one of them, or from a strong or weak acid or base",
+  "role": "skill",
+  "tool": {
+    "description": "Calculate pH, pOH, [H+] and [OH-] of a solution in water at 25 °C (pH + pOH = 14). Start from any one of them, or from the concentration of a strong acid, strong base, weak acid (with Ka or pKa) or weak base (with Kb or pKb). Weak acids and bases are solved exactly, without the 5% shortcut, and the H+ and OH- of water itself count for very dilute acids and bases. Returns result (all four in one line), ph and poh with 3 decimals, h_molar and oh_molar in mol/L with 4 significant digits, solution (acidic, neutral or basic), percent_ionized for weak ones, given, calculation (the steps) and, if there are any, notes that say how an unclear input was read. It uses concentrations, not activities, so from about 1 M a measured pH can differ clearly. It does not do buffers, mixtures, titrations, later steps of polyprotic acids, or other temperatures, and does not check whether that much of a substance dissolves.",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "constant": {
+          "default": "none",
+          "description": "Only for weak_acid and weak_base, where it is needed: the ionization constant at 25 °C with its name, such as \"Ka 1.8e-5\", \"pKa 4.76\", \"Kb 1.8e-5\" or \"pKb 4.75\". For everything else leave it out or write \"none\"; another value is an error. Without a name, a number below 0.1 is read as Ka (or Kb for a base), and for a weak acid a number from 1 as pKa, both with a note. From 0.1 to below 1 it is an error, and for a weak base from 1 too, because tables often list the pKa of the conjugate acid. Write \"pKa 9.25\" for that, and it is converted, as is Kb for an acid. Ka or Kb from 1e-20 to 1 (pK 0 to 20). Substance names are not known. For acids with several steps enter the first constant; later steps are ignored.",
+          "type": "string"
+        },
+        "from": {
+          "description": "What value is: ph, poh, h for [H+] (hydronium), oh for [OH-] (hydroxide), or the concentration of a strong_acid, strong_base, weak_acid or weak_base. [H+] and the concentration of an acid differ: a weak acid releases only part of its H+. Strong acids: HCl, HBr, HI, HNO3, HClO4. Strong bases: NaOH, KOH, LiOH, Ca(OH)2, Ba(OH)2. Weak acids: acetic, formic, HF, carbonic. Weak base: ammonia. One acid or base alone in water: no buffers, mixtures or titrations.",
+          "enum": [
+            "ph",
+            "poh",
+            "h",
+            "oh",
+            "strong_acid",
+            "strong_base",
+            "weak_acid",
+            "weak_base"
+          ],
+          "type": "string"
+        },
+        "ions": {
+          "default": 1,
+          "description": "Only for strong_acid and strong_base: H+ or OH- per formula unit. 1 (default) for HCl or NaOH, 2 for Ca(OH)2, Ba(OH)2 or H2SO4. With 2 for an acid, both H+ are counted as fully released; the real pH of sulfuric acid is up to 0.3 higher, and a note says so. Leave it at 1 for everything else.",
+          "maximum": 2,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "value": {
+          "description": "The known value. For ph and poh a number from -1.5 to 15.5, such as \"7.4\"; numbers with an exponent or below 0.1 (other than 0) are errors, because they could be a concentration, unless written \"pH 0.05\". For the others a concentration, such as \"0.1 M\", \"2.5e-4\" or \"25 mM\". Units: M or mol/L, mM or mmol/L, µM or uM, nM, pM; without a unit it is M, from 1 with a note. For h and oh, 1 to 14 without a unit is an error, because it could be a pH: write \"2 M\". Range: h and oh 3.2e-16 to 31 M, acids and bases 1e-15 to 30 M, never 0. Errors: \"5 m\", \"5 MM\", \"0.1 N\", percent, g/L, and names or formulas such as \"0.1 M HCl\". In value and constant: a dot is the decimal point; \"1,500\" is an error because it could be 1500 or 1.5; \"7,4\" is read as 7.4, with a note; 1.5e-3, 1.5 x 10^-3 and 1.5 x 10-3 work, but not 10-3; no ranges, fractions or spaces inside a number; at most 100 characters.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "from",
+        "value"
+      ],
+      "type": "object"
+    }
+  }
+}

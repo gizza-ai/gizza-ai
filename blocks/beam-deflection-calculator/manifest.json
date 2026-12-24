@@ -1,0 +1,74 @@
+{
+  "name": "gizza-ai/beam-deflection-calculator",
+  "version": "0.1.0",
+  "interface": "handler@v1",
+  "summary": "Calculate beam deflection, bending moment, shear and reactions, with diagrams",
+  "role": "skill",
+  "tool": {
+    "description": "Calculate a single-span beam under one or more loads: largest deflection, bending moment and shear with their positions, support reactions, end slopes and bending stress, and optionally the values at one position and a check against a deflection limit such as L/360. Supports: simply supported (also with an overhang), cantilever, fixed at both ends, propped cantilever. Loads: point loads, uniform and linearly varying loads on all or part of the beam, and moments, in any combination, metric or imperial. Exact Euler-Bernoulli formulas for a beam of constant section: linear elastic, small deflections, no shear deformation, no self-weight. Not for beams on three or more supports, frames or buckling, and it does not check the strength of the material; a structural engineer has to verify real structures. Returns text with numbers to 6 significant digits, and an SVG picture with the shear, moment and deflection diagrams. Read the notes at the end of the text if there are any: they say how doubtful input was read.",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "depth": {
+          "description": "Overall depth of the section with a unit, e.g. \"300 mm\", to also get the bending stress if section is a second moment of area. The bending axis is assumed at half the depth. Leave it empty if section is a shape. At most 100 m.",
+          "type": "string"
+        },
+        "elastic_modulus": {
+          "description": "Elastic (Young's) modulus E, with a unit: GPa, MPa, N/mm2, Pa, psi or ksi, e.g. \"200 GPa\" or \"29000 ksi\"; or steel (200 GPa, or 29000 ksi with imperial units; Eurocode 3 uses 210 GPa) or aluminum (70 GPa or 10100 ksi). From 0.1 MPa to 2000 GPa. Without E or section, the result has the reactions, shear and moment, and the deflection as a number to divide by EI.",
+          "type": "string"
+        },
+        "limit": {
+          "description": "Optional allowed deflection to check: \"L/360\" (or 360), where L is the span, or the length of the cantilever or overhang; or a length such as \"10 mm\". Some building codes use twice the length for cantilevers.",
+          "type": "string"
+        },
+        "loads": {
+          "description": "One to 20 loads, separated by semicolons. The unit decides the kind. Point load: \"10 kN at 2 m\" (N, kN, MN, lb, kip, or kg as a weight). Uniform load: \"5 kN/m\" for the whole beam or \"5 kN/m from 1 m to 3 m\" (N/m, kN/m, N/mm, lb/ft, lb/in, kip/ft, plf, klf). Linearly varying load: \"0 to 6 kN/m\" (left value, right value), also with from ... to. Moment: \"4 kNm clockwise at 2 m\" (N·m, kN·m, lb-ft, kip-ft, lb-in). A unit is required. Loads act down; add \"up\" for an upward load, minus signs are refused. Positions are measured from the left end, which is the fixed end of a cantilever and of a propped cantilever, and use the unit of span if they have none, but a number that fits the beam in mm or cm and in m, or in inches and in feet, is refused; also accepted: midspan, L/3, \"1 m from the free end\". A point load without a position goes to midspan, or to the free end of a cantilever. Loads per area (kN/m2, psf) must first be multiplied by the width carried. Add self-weight as a uniform load.",
+          "type": "string"
+        },
+        "overhang": {
+          "default": "0",
+          "description": "How far the beam extends past the right support, default 0; only for simply-supported. It adds to span, and positions on it are larger than span. At most 10 times the span. A uniform load without from ... to also covers the overhang.",
+          "type": "string"
+        },
+        "position": {
+          "description": "Optional position for which to also give the deflection, moment, shear and slope, e.g. \"2 m\", \"midspan\" or \"L/4\"; same format as the positions in loads.",
+          "type": "string"
+        },
+        "section": {
+          "description": "Cross-section: the second moment of area I about the bending axis with a unit, e.g. \"8196 cm4\", \"285 in4\" or \"82e6 mm4\", or a shape: \"rectangle 50 x 200 mm\" (width x depth, depth is vertical), \"round 40 mm\" (solid, diameter), \"square 50 mm\" (solid), \"tube 60 x 3 mm\" (outside diameter x wall) or \"box 100 x 200 x 5 mm\" (width x depth x wall, sharp corners). Standard profile names such as W12x35 or IPE 300 are not built in: look up I and enter it. Lumber sizes are used as real sizes: a 2x10 is really 1.5 x 9.25 in.",
+          "type": "string"
+        },
+        "span": {
+          "description": "Length between the supports; for a cantilever its length. A number with m, cm, mm, ft, in or yd, or \"5 ft 6 in\". Without a unit it is m (ft if units is imperial). From 0.001 mm to 1000 m. In all fields, use a dot for decimals and no thousands separators: 1,500 is an error because it could be 1.5. At most 60 characters per field, 1000 in loads.",
+          "type": "string"
+        },
+        "support": {
+          "default": "simply-supported",
+          "description": "How the beam is held. simply-supported (default): a pin and a roller, free to rotate; can have an overhang. cantilever: fixed at 0, free at the other end. fixed-fixed: both ends fixed. propped-cantilever: fixed at 0, on a roller at the other end. For a beam fixed on the right, mirror the positions.",
+          "enum": [
+            "simply-supported",
+            "cantilever",
+            "fixed-fixed",
+            "propped-cantilever"
+          ],
+          "type": "string"
+        },
+        "units": {
+          "default": "auto",
+          "description": "Units of the result. auto (default): the system of span. metric: m, kN, kN·m, mm and MPa. imperial: ft, lb or kip, in and psi or ksi. Also sets the unit of a span without a unit: ft for imperial, otherwise m.",
+          "enum": [
+            "auto",
+            "metric",
+            "imperial"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "span",
+        "loads"
+      ],
+      "type": "object"
+    }
+  }
+}

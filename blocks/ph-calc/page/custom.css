@@ -1,0 +1,4 @@
+#tool-output:not(.error) { font-size: 15px; font-weight: 500; line-height: 1.5; }
+@media (max-width: 600px) { .tool-content table { display: block; overflow-x: auto; } }
+/* In capitals, pH and mM would be wrong. */
+.tool-widget label { text-transform: none; }

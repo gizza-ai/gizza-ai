@@ -1,0 +1,8 @@
+.ec-picture { margin: 0 0 12px; text-align: center; }
+.ec-picture img { display: block; width: 100%; max-width: 380px; height: auto; margin: 0 auto; border-radius: 8px; }
+.ec-picture a { display: inline-block; margin-top: 6px; font-size: 14px; }
+.tool-output:not(.error) { font: 500 14px/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+@media (max-width: 600px) {
+  .tool-output:not(.error) { font-size: 12px; }
+  .tool-content table { display: block; overflow-x: auto; }
+}

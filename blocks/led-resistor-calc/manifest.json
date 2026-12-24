@@ -1,0 +1,51 @@
+{
+  "name": "gizza-ai/led-resistor-calc",
+  "version": "0.1.0",
+  "interface": "handler@v1",
+  "summary": "Calculate the series resistor for an LED, with the nearest E-series value, real current and power",
+  "role": "skill",
+  "tool": {
+    "description": "Calculate the series (current-limiting) resistor for one LED or several equal LEDs in series on a DC supply: R = (supply - leds × forward_voltage) ÷ current. Returns result (short text), resistance_ohm (calculated) and two standard values of the chosen E-series: nearest (nearest in ohms; it can be lower than calculated, which gives more current than wanted) and next_higher (the lowest value that does not exceed the wanted current, the safer choice), which are the same if the nearest value is not lower. Each has the current it gives, its error and the power in the resistor. Also the voltages, the power in the resistor, per LED and in total, efficiency_percent (the part of the power that reaches the LEDs), resistor_rating_w (the smallest common power rating of at least twice the power; missing above 10 W), calculation and notes. All values are in V, A, Ω and W with 6 significant digits. Read the notes if there are any: they say how an unclear input was read, that too little voltage is left for the resistor to keep the current steady, that the resistor gets hot (over 1 W) or that the supply is dangerous (over 60 V). It does not do AC or mains, LEDs in parallel on one resistor, LED driver circuits, or the current for a given resistor.",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "current": {
+          "description": "Current you want through the LED, such as \"20 mA\". Units: mA, A, µA or uA. Without a unit it is mA, with a note; below 1 without a unit is an error, because 0.02 could be amps. From 1 µA to 10 A. Small LEDs are often rated for 20 mA and are bright enough at 5 to 10 mA. For a power in W, divide it by the forward voltage first.",
+          "type": "string"
+        },
+        "e_series": {
+          "default": "E24",
+          "description": "Series of standard resistor values for nearest and next_higher: E12 (±10%), E24 (±5%), E48 (±2%) or E96 (±1%). Standard values are given from 0.1 Ω to 10 MΩ.",
+          "enum": [
+            "E12",
+            "E24",
+            "E48",
+            "E96"
+          ],
+          "type": "string"
+        },
+        "forward_voltage": {
+          "description": "Forward voltage of ONE LED at the wanted current, from its datasheet, such as \"2.1 V\". Not the sum for several LEDs. Same units as supply, from 0.1 V to 1000 V. A colour such as \"red\" is an error. If there is no datasheet, estimate: red 2 V, orange, yellow or simple green 2.1 V, bright green 3 V, blue or white 3.2 V, infrared 1.2 V. For LEDs of different types in series, enter the sum here and leave leds at 1.",
+          "type": "string"
+        },
+        "leds": {
+          "default": 1,
+          "description": "How many equal LEDs are in series with this one resistor, a whole number from 1 to 100. Not LEDs in parallel: give each parallel LED or string its own resistor and calculate one string.",
+          "maximum": 100,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "supply": {
+          "description": "DC supply voltage, such as \"12 V\". Units: V, mV or kV; without a unit it is V. 3V3 is 3.3 V. From 0.1 V to 1000 V, above the forward voltage of all LEDs in series together. For a supply that varies, enter the highest voltage, such as 14.5 V in a car. AC (\"12 VAC\") is an error. In supply, forward_voltage and current: use a dot for decimals; \"1,500\" is an error because it could be 1500 or 1.5; \"2,1\" is read as 2.1, with a note; 2e-2 and 2 x 10^-2 work; no ranges, tolerances, percentages, fractions, calculations, zero, minus signs or spaces inside a number; at most 100 characters.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "supply",
+        "forward_voltage",
+        "current"
+      ],
+      "type": "object"
+    }
+  }
+}

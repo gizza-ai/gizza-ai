@@ -1,0 +1,47 @@
+{
+  "name": "gizza-ai/haversine-distance",
+  "version": "0.1.0",
+  "interface": "handler@v1",
+  "summary": "Great-circle distance and initial bearing between two latitude/longitude points",
+  "role": "skill",
+  "tool": {
+    "description": "Calculate the great-circle distance (as the crow flies, haversine formula) and the initial bearing between two latitude/longitude points. Returns summary, distance in the chosen unit, distance_km, distance_mi, distance_nmi, initial_bearing_deg (degrees clockwise from true north, 0 to below 360, 2 decimals) with initial_compass (one of 16 compass points), final_bearing_deg on arrival, midpoint, from and to as they were read, and, if there are any, notes that say how an unclear input was read. Distances have 3 decimals, or 6 significant digits below 1. The Earth is taken as a sphere, so distances differ by up to about 0.6% from the real, slightly flattened shape. Not for surveying, road or travel distances, height differences or magnetic compass headings. Bearings are null if both points are the same; bearings and midpoint are null if the points are exactly opposite each other. Coordinates only: place names are not looked up.",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "from": {
+          "description": "Start point as latitude, then longitude, such as \"51.5074, -0.1278\". South and west are negative, or use letters: \"51.5074 N, 0.1278 W\". Degrees, minutes and seconds work too: 51°30'27\"N 0°7'40\"W or \"51 30 27 N, 0 7 40 W\"; only the last part can have decimals. With N, S, E, W or the labels lat and lon, either order works. Without them the first number is always the latitude, and a swapped pair is only noticed if the latitude is outside -90 to 90, so check from and to in the result. \"[51.5, -0.12]\" is read as [latitude, longitude], with a note; GeoJSON has the longitude first. Use a dot for decimals: \"51,5074 -0,1278\" is read as decimal commas, with a note; \"51,5074,-0,1278\" is an error. \"52,13\" is latitude 52 and longitude 13, with a note. A direction on only one number, a sign together with a letter, O for west or east, exponents such as 1e-5, and \"51.5 - 0.12\" are errors. Longitude is -180 to 180; 180 to 360 without a letter is converted, with a note. One point per field, at most 200 characters. No place names, addresses, map links, UTM or geohash codes. On the command line, write a value that starts with a minus sign with its name: 'from=-33.8688, 151.2093'.",
+          "type": "string"
+        },
+        "radius_km": {
+          "default": 6371.0088,
+          "description": "Radius of the sphere in kilometers, from 1 to 100000. The default 6371.0088 is the mean radius of the Earth. Use 6371 to compare with calculators that round it, or 3389.5 for Mars.",
+          "maximum": 100000,
+          "minimum": 1,
+          "type": "number"
+        },
+        "to": {
+          "description": "End point, in the same formats as from, such as \"40.7128, -74.0060\". The initial bearing is the direction from the start point to this one.",
+          "type": "string"
+        },
+        "unit": {
+          "default": "km",
+          "description": "Unit of distance: km (default), mi (miles of 1609.344 m), nmi (nautical miles of 1852 m), m (meters) or ft (feet of 0.3048 m). Kilometers, miles and nautical miles are always returned as well.",
+          "enum": [
+            "km",
+            "mi",
+            "nmi",
+            "m",
+            "ft"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "from",
+        "to"
+      ],
+      "type": "object"
+    }
+  }
+}

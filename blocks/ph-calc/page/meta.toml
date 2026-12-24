@@ -1,0 +1,68 @@
+slug          = "ph-calc"
+title         = "pH Calculator: pH, pOH, [H+] and [OH-]"
+description   = "Convert between pH, pOH, [H+] and [OH-], or get the pH of a strong or weak acid or base from its concentration and Ka, pKa, Kb or pKb, with the steps."
+tags          = ["ph calculator", "poh calculator", "h+ concentration", "oh- concentration", "hydronium ion", "weak acid ph", "strong acid ph", "ka to ph", "pka", "percent ionization", "acid base chemistry"]
+h1            = "pH Calculator"
+hero_subtitle = "Enter one value to get pH, pOH, [H+] and [OH-] at 25 °C. Calculated in your browser."
+wasm          = "gizza_ai_ph_calc_web"
+export        = "run"
+live          = false
+output_label  = "Result"
+format        = "text"
+
+[[input]]
+name        = "from"
+label       = "Calculate from"
+placeholder = "ph"
+source      = "field"
+[input.labels]
+ph          = "pH"
+poh         = "pOH"
+h           = "[H+] concentration"
+oh          = "[OH-] concentration"
+strong_acid = "Strong acid (concentration)"
+strong_base = "Strong base (concentration)"
+weak_acid   = "Weak acid (concentration and Ka)"
+weak_base   = "Weak base (concentration and Kb)"
+
+[[input]]
+name        = "value"
+label       = "Value: pH or pOH, or concentration (M, mM, µM)"
+placeholder = "7.4"
+source      = "field"
+
+[[input]]
+name        = "constant"
+label       = "Constant, only for weak acids and bases (Ka 1.8e-5 or pKa 4.76)"
+placeholder = "none"
+source      = "field"
+
+[[input]]
+name        = "ions"
+label       = "Ions per formula unit, only for strong acids and bases (2 for Ba(OH)2)"
+placeholder = "1"
+source      = "field"
+
+[[example]]
+label  = "pH 7.4"
+params = { from = "ph", value = "7.4", constant = "", ions = "1" }
+
+[[example]]
+label  = "[H+] of 2.5e-4 M"
+params = { from = "h", value = "2.5e-4 M", constant = "", ions = "1" }
+
+[[example]]
+label  = "0.01 M HCl"
+params = { from = "strong_acid", value = "0.01 M", constant = "", ions = "1" }
+
+[[example]]
+label  = "0.025 M Ba(OH)2"
+params = { from = "strong_base", value = "0.025 M", constant = "", ions = "2" }
+
+[[example]]
+label  = "0.1 M acetic acid"
+params = { from = "weak_acid", value = "0.1 M", constant = "Ka 1.8e-5", ions = "1" }
+
+[[example]]
+label  = "0.15 M ammonia"
+params = { from = "weak_base", value = "0.15 M", constant = "Kb 1.8e-5", ions = "1" }

@@ -1,0 +1,118 @@
+slug          = "keyword-density"
+title         = "Keyword Density Checker: Words, Phrases and Target Keywords"
+description   = "Check the keyword density of a text or HTML page. Rates your target keyword as under-optimized, in range or over-optimized and lists the top phrases."
+tags          = ["keyword density", "keyword density checker", "keyword stuffing", "phrase density", "seo", "on-page seo", "target keyword", "keyword frequency", "n-grams", "content optimization"]
+h1            = "Keyword Density Checker"
+hero_subtitle = "Paste a text or the HTML of a page and enter a target keyword. Everything is counted in your browser."
+wasm          = "gizza_ai_keyword_density_web"
+export        = "run"
+live          = false
+output_label  = "Result"
+format        = "text"
+
+[[input]]
+name        = "text"
+label       = "Text or HTML source, not the address (at most 500,000 characters)"
+placeholder = "Our standing desk fits a home office. A standing desk saves space, and this standing desk is quiet."
+source      = "field"
+multiline   = true
+
+[[input]]
+name        = "keyword"
+label       = "Target keywords, separated by commas or semicolons (optional)"
+placeholder = "standing desk, home office"
+source      = "field"
+multiline   = true
+
+[[input]]
+name        = "min_density"
+label       = "Under-optimized below (%)"
+placeholder = "0.5"
+source      = "field"
+
+[[input]]
+name        = "max_density"
+label       = "Over-optimized above (%)"
+placeholder = "3"
+source      = "field"
+
+[[input]]
+name        = "format"
+label       = "Read as"
+source      = "field"
+[input.labels]
+auto = "Detect"
+text = "Plain text"
+html = "HTML source"
+
+[[input]]
+name        = "language"
+label       = "Stop words left out of the tables"
+source      = "field"
+[input.labels]
+english    = "English"
+spanish    = "Spanish"
+french     = "French"
+german     = "German"
+italian    = "Italian"
+portuguese = "Portuguese"
+dutch      = "Dutch"
+russian    = "Russian"
+none       = "None, show every word"
+
+[[input]]
+name        = "max_phrase"
+label       = "Longest phrase (1 to 5 words)"
+placeholder = "3"
+source      = "field"
+
+[[input]]
+name        = "min_count"
+label       = "Show what is used at least … times"
+placeholder = "2"
+source      = "field"
+
+[[input]]
+name        = "top"
+label       = "Rows per table (1 to 100)"
+placeholder = "10"
+source      = "field"
+
+[[example]]
+label  = "Keyword used too often"
+[example.params]
+text = "A standing desk lets you work on your feet. Our standing desk is the best standing desk for a home office, because a standing desk saves space. Buy a standing desk today and get a mat for your standing desk. Many people sit for most of the day. Changing position every half hour helps against a stiff back, and a short walk after lunch does even more. Set the top at the height of your elbows, keep the screen at eye level, and wear shoes with a soft sole. Start with twenty minutes in the morning and add a little every week. If your feet hurt, sit down again. A quiet motor is worth the extra money in a shared room."
+keyword = "standing desk"
+min_density = "0.5"
+max_density = "3"
+format = "auto"
+language = "english"
+max_phrase = "3"
+min_count = "2"
+top = "10"
+
+[[example]]
+label  = "HTML page, two keywords"
+[example.params]
+text = "<title>Choosing a standing desk</title><h1>Choosing a standing desk</h1><p>A <strong>standing desk</strong> lets you work on your feet. The best standing desk for a home&nbsp;office is stable, quiet and easy to adjust.</p><ul><li>Check the height range of the standing desk.</li><li>Measure the room.</li></ul><p>A desk in the home office also needs light. Standing, desk or not, take breaks.</p>"
+keyword = "standing desk, home office"
+min_density = "0.5"
+max_density = "3"
+format = "auto"
+language = "english"
+max_phrase = "3"
+min_count = "2"
+top = "10"
+
+[[example]]
+label  = "Only the tables, every word"
+[example.params]
+text = "We can not dedicate, we can not consecrate, we can not hallow this ground. Government of the people, by the people, for the people, shall not perish from the earth."
+keyword = ""
+min_density = "0.5"
+max_density = "3"
+format = "text"
+language = "none"
+max_phrase = "3"
+min_count = "2"
+top = "5"

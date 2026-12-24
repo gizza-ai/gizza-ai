@@ -1,0 +1,69 @@
+slug          = "sales-tax-calc"
+title         = "Sales Tax and VAT Calculator: Add or Remove Tax"
+description   = "Add sales tax, VAT or GST to a price, or take it out of a total. Enter any rate, or add up several, to get the net price, the tax and the gross price."
+tags          = ["sales tax calculator", "vat calculator", "reverse sales tax", "remove vat", "add vat", "gst calculator", "net to gross", "gross to net", "price before tax", "tax inclusive price"]
+h1            = "Sales Tax and VAT Calculator"
+hero_subtitle = "Add tax to a price, or find the price before tax. The calculation runs in your browser."
+wasm          = "gizza_ai_sales_tax_calc_web"
+export        = "run"
+live          = false
+output_label  = "Result"
+format        = "text"
+
+[[input]]
+name        = "amount"
+label       = "Amount (a currency such as $ or EUR is optional)"
+placeholder = "49.99"
+source      = "field"
+
+[[input]]
+name        = "rate"
+label       = "Tax rate in percent (add up several with +)"
+placeholder = "20"
+source      = "field"
+
+[[input]]
+name   = "mode"
+label  = "The amount is"
+source = "field"
+
+[input.labels]
+add      = "The price without tax: add tax"
+remove   = "The price with tax: take tax out"
+from-tax = "The tax: find the price"
+
+[[input]]
+name   = "rounding"
+label  = "Round the tax"
+source = "field"
+
+[input.labels]
+nearest = "To the nearest cent (half goes up)"
+down    = "Down"
+up      = "Up"
+
+[[input]]
+name        = "decimals"
+label       = "Decimals (0 to 6; blank for automatic)"
+placeholder = "automatic"
+source      = "field"
+
+[[example]]
+label  = "Add 20% VAT to £100"
+params = { amount = "£100", rate = "20", mode = "add", rounding = "nearest", decimals = "" }
+
+[[example]]
+label  = "Take 20% VAT out of £180"
+params = { amount = "£180", rate = "20", mode = "remove", rounding = "nearest", decimals = "" }
+
+[[example]]
+label  = "$858 with 7.25% sales tax"
+params = { amount = "$858", rate = "7.25", mode = "remove", rounding = "nearest", decimals = "" }
+
+[[example]]
+label  = "GST + QST on $49.99"
+params = { amount = "$49.99", rate = "5 + 9.975", mode = "add", rounding = "nearest", decimals = "" }
+
+[[example]]
+label  = "Yen, rounded down"
+params = { amount = "1985 JPY", rate = "10", mode = "add", rounding = "down", decimals = "" }

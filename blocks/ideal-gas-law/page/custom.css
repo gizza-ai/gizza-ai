@@ -1,0 +1,4 @@
+#tool-output:not(.error) { font-size: 15px; font-weight: 500; line-height: 1.5; }
+@media (max-width: 600px) { .tool-content table { display: block; overflow-x: auto; } }
+/* Units in capitals would be wrong: mL is not ML. */
+.tool-widget label { text-transform: none; }

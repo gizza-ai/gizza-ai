@@ -1,0 +1,47 @@
+{
+  "name": "gizza-ai/pregnancy-due-date",
+  "version": "0.1.0",
+  "interface": "handler@v1",
+  "summary": "Calculate the due date, gestational age and trimester from the last period, conception or an IVF transfer",
+  "role": "skill",
+  "tool": {
+    "description": "Calculate the estimated due date of a pregnancy, and how far along it is on a given day, from the first day of the last period, the conception date, an IVF embryo transfer or a known due date. Returns due_date and due_weekday, gestational_age on as_of (complete weeks and days, counted from the last period, so about 2 weeks more than the time since conception), trimester (1, 2 or 3), days_until_due (negative after the due date), counted_from (week 0 day 0: the start of the last period in a 28-day cycle), conception_date (an estimate unless entered) and the dates on which the second trimester (14 weeks 0 days), third trimester (28 weeks), early term (37), full term (39) and postterm (42) start. All dates are YYYY-MM-DD. gestational_age and trimester are null if the pregnancy has not started on as_of or started 44 weeks or more before it. Read the notes: they say how the input was read and what to check. Some sources start the second or third trimester up to about a week earlier. This is an estimate, not medical advice: only about 4% of babies are born on the due date, and a due date set by a midwife or doctor, for example after an early ultrasound scan, takes precedence.",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "as_of": {
+          "description": "The date to give the gestational age, trimester and days until the due date for, in the same forms as date. Default: today in UTC, which can be a day off from the user's own date, so set it if you know their date.",
+          "type": "string"
+        },
+        "cycle_length": {
+          "default": 28,
+          "description": "Only for last_period: the usual number of days from the first day of one period to the day before the next, a whole number from 20 to 45. Not the days of bleeding. The due date and the gestational age move by the difference from 28 days; a note also gives the results without this. Leave it at 28 if unknown.",
+          "maximum": 45,
+          "minimum": 20,
+          "type": "integer"
+        },
+        "date": {
+          "description": "The date to count from; method says what it is. Best as YYYY-MM-DD, such as 2026-09-16; 16 Sep 2026, 16/09/2026 and 20260916 also work. 03/04/2026 is an error, because it could be 4 March or 3 April. English month names, a year of four digits from 1900 to 2200, no time of day, at most 40 characters.",
+          "type": "string"
+        },
+        "method": {
+          "default": "last_period",
+          "description": "What date is. last_period (default): the FIRST day of the last menstrual period, due 280 days later in a 28-day cycle. conception: the day of conception (ovulation or insemination), due 266 days later; after intercourse, conception can be up to about 5 days later. ivf_day3, ivf_day5, ivf_day6: the day an IVF embryo of that age in days was transferred, fresh or frozen, due 263, 261 or 260 days later. due_date: a due date you already have, for example from an ultrasound scan, to get the gestational age and trimester.",
+          "enum": [
+            "last_period",
+            "conception",
+            "ivf_day3",
+            "ivf_day5",
+            "ivf_day6",
+            "due_date"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "date"
+      ],
+      "type": "object"
+    }
+  }
+}

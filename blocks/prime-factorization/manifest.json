@@ -1,0 +1,30 @@
+{
+  "name": "gizza-ai/prime-factorization",
+  "version": "0.1.0",
+  "interface": "handler@v1",
+  "summary": "Factor a whole number into prime powers and list its divisors",
+  "role": "skill",
+  "tool": {
+    "description": "Factor a whole number of up to 39 digits into prime powers, test whether it is prime, and list its divisors: 360 = 2^3 × 3^2 × 5 with 24 divisors. Returns number (as it was read), factorization (text), factors (prime and exponent, smallest prime first), is_prime, divisor_count, divisor_sum (all divisors including the number itself), proper_divisor_sum (without the number itself, the aliquot sum; equal to the number for a perfect number), totient (Euler's phi), divisors (sorted, including 1 and the number, cut off at max_divisors), divisors_complete and notes. Numbers that can be large are text, so no digits are lost. Read the notes if there are any: they say how grouped digits were read or that the divisor list was cut off. For a negative number the factorization starts with -1 and is_prime is false; the divisors, sum and totient are those of the number without its sign. 1 has no prime factors and is not prime. Results are exact. Primes from 3317044064679887385961981 (25 digits) up are identified with the Baillie-PSW test, which has no known exception but is not a proof; a note says so.",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "max_divisors": {
+          "default": 1000,
+          "description": "How many divisors to list at most, smallest first, a whole number from 1 to 10000. Default 1000. If the number has more, a note says so and divisors_complete is false; the count and the sum always cover all divisors. Use a small value if you do not need the list.",
+          "maximum": 10000,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "number": {
+          "description": "The whole number to factor, in decimal digits, such as \"360\" or \"600851475143\". One number per call, not a list. From 1 to 2^128 - 1 = 340282366920938463463374607431768211455 (39 digits), or the same with a minus sign (on the command line write number=-12, as a bare -12 is read as an option); 0 has no factorization and is rejected. Send it as text: a JSON number loses digits above 9007199254740992. Digits grouped in threes, as in 1,500 or 1 234 567, are read as one number, and so is 1e6; a note says so. A point followed only by zeros, as in 360.0 or 1,500.00, is read as a whole number, with a note. 1.500 is rejected because it could be 1500 or 1.5, and so are 12,34,567, other decimals such as 2.5, fractions, hexadecimal and calculations such as 2^64-1: work out the value first. At most 200 characters. Most numbers take well under a second; the hardest, products of two primes of about 19 digits each, take up to about 2 seconds in a browser and up to about 30 seconds, rarely more, in the command-line tool. Results are exact; a prime factor of 25 digits or more is identified by the Baillie-PSW test, which has no known exception but is not a proof, and a note says so.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "number"
+      ],
+      "type": "object"
+    }
+  }
+}

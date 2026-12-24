@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "julian-date"
+version = "0.1.0"
+abi = 1
+summary = "Convert calendar dates to Julian Date, MJD and Julian Day Number, and back"
