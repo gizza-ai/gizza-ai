@@ -1,0 +1,62 @@
+slug          = "pregnancy-due-date"
+title         = "Pregnancy Due Date Calculator: Weeks, Days and Trimester"
+description   = "Calculate your due date from your last period, conception date or IVF transfer. See how many weeks and days pregnant you are and your trimester. Private."
+tags          = ["due date calculator", "pregnancy calculator", "how many weeks pregnant am i", "gestational age calculator", "last menstrual period", "conception date", "ivf due date", "trimester", "edd", "lmp"]
+h1            = "Pregnancy Due Date Calculator"
+hero_subtitle = "Enter the first day of your last period, a conception date or an IVF transfer. Your dates stay in your browser."
+wasm          = "gizza_ai_pregnancy_due_date_web"
+export        = "run"
+live          = false
+output_label  = "Result"
+format        = "text"
+wide          = true
+
+[[input]]
+name        = "date"
+label       = "Date"
+placeholder = "2026-09-16"
+source      = "field"
+kind        = "date"
+
+[[input]]
+name   = "method"
+label  = "This date is"
+source = "field"
+
+[input.labels]
+last_period = "First day of my last period"
+conception  = "Conception (ovulation, insemination)"
+ivf_day3    = "IVF transfer of a day-3 embryo"
+ivf_day5    = "IVF transfer of a day-5 embryo"
+ivf_day6    = "IVF transfer of a day-6 embryo"
+due_date    = "Due date I already have"
+
+[[input]]
+name        = "cycle_length"
+label       = "Cycle length in days (last period only)"
+placeholder = "28"
+source      = "field"
+
+[[input]]
+name        = "as_of"
+label       = "Show weeks and trimester on"
+placeholder = "2026-12-24"
+source      = "field"
+kind        = "date"
+default     = "today"
+
+[[example]]
+label  = "Last period 16 Sep 2026"
+params = { date = "2026-09-16", method = "last_period", cycle_length = "28", as_of = "2026-12-24" }
+
+[[example]]
+label  = "32-day cycle"
+params = { date = "2026-09-16", method = "last_period", cycle_length = "32", as_of = "2026-12-24" }
+
+[[example]]
+label  = "Conception 15 Jun 2026"
+params = { date = "2026-06-15", method = "conception", cycle_length = "28", as_of = "2026-12-24" }
+
+[[example]]
+label  = "Day-5 transfer 1 Mar 2026"
+params = { date = "2026-03-01", method = "ivf_day5", cycle_length = "28", as_of = "2026-07-01" }
