@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "keyword-density"
+version = "0.1.0"
+abi = 1
+summary = "Keyword and phrase density of a text or page, with under/over-optimization flags"

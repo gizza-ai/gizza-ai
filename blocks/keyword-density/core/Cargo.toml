@@ -1,0 +1,13 @@
+[package]
+name = "gizza-ai-keyword-density-core"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.82"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+unicode-normalization = "0.1"
+# The stop-word lists of the eight languages.
+gizza-ai-stopword-filter-core = { path = "../../stopword-filter/core" }
+# The named character references of the HTML standard.
+entities = "1.0"
