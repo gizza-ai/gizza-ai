@@ -63,8 +63,12 @@ async function initOffline() {
     await navigator.serviceWorker.register('/tools/sw.js', { scope: '/tools/' });
     if (!first) return;
     const { active } = await navigator.serviceWorker.ready;
-    const urls = [location.pathname, ...performance.getEntriesByType('resource').map((r) => r.name)];
-    active.postMessage({ type: 'save', urls });
+    const save = (urls) => active.postMessage({ type: 'save', urls });
+    save([location.pathname]);
+    // A file is listed once it has arrived, and the tool's own engine often
+    // arrives after this point, so keep listening.
+    new PerformanceObserver((list) => save(list.getEntries().map((r) => r.name)))
+      .observe({ type: 'resource', buffered: true });
   } catch {
     // Unsupported or blocked: the tools work, just not offline.
   }

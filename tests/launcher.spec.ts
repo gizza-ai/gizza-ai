@@ -214,6 +214,53 @@ test('a tool opened once works offline; one never opened explains itself', async
   await context.close();
 });
 
+test('a first visit is saved for offline use even when the engine arrives late', async ({ browser }) => {
+  const context = await browser.newContext({ serviceWorkers: 'allow', baseURL: test.info().project.use.baseURL ?? 'http://localhost:8001' });
+  const page = await context.newPage();
+  const slow = await hold(page, '**/word-count/*.wasm');
+  await page.goto('/tools/word-count/');
+  await slow.waiting;
+  const saved = (end: string) => page.evaluate(async (e) =>
+    (await (await caches.open('gizza-tools-v1')).keys()).some((r) => new URL(r.url).pathname.endsWith(e)), end);
+  await expect.poll(() => saved('/_runtime/tool.js')).toBe(true); // the page has sent its list
+  slow.release();
+  await expect.poll(() => saved('.wasm')).toBe(true);
+  await context.close();
+});
+
+test('an example clicked early is used for the file chosen after it', async ({ page }) => {
+  test.skip(!built('image-drop-shadow'), 'needs the image-drop-shadow page');
+  const slow = await hold(page, '**/_runtime/tool-batch.js');
+  await page.goto('/tools/image-drop-shadow/', { waitUntil: 'commit' });
+  await slow.waiting;
+  await page.getByRole('button', { name: 'Long cast shadow' }).click();
+  await page.locator('input[type=file]').setInputFiles(image('early.png'));
+  slow.release();
+  await expect(page.locator('#in-offset_x')).toHaveValue('40');
+  await expect(page.locator('#tool-output-media')).toBeVisible();
+});
+
+test('Reset works when clicked before the page is ready', async ({ page }) => {
+  const slow = await hold(page, '**/hash-text/*.wasm');
+  await page.goto('/tools/hash-text/', { waitUntil: 'commit' });
+  await slow.waiting;
+  await page.locator('#in-text').fill('gone after Reset');
+  await page.locator('#tool-reset').click();
+  slow.release();
+  await expect(page.locator('#in-text')).toHaveValue('');
+});
+
+test('what is typed after an early Reset stays', async ({ page }) => {
+  const slow = await hold(page, '**/hash-text/*.wasm');
+  await page.goto('/tools/hash-text/', { waitUntil: 'commit' });
+  await slow.waiting;
+  await page.locator('#tool-reset').click();
+  await page.locator('#in-text').fill('abc');
+  slow.release();
+  await expect(page.locator('#tool-output')).toContainText('ba7816bf');
+  await expect(page.locator('#in-text')).toHaveValue('abc');
+});
+
 test('a link means its own settings, and "Copy link" keeps them', async ({ page, context }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   await page.goto('/tools/hash-text/');
