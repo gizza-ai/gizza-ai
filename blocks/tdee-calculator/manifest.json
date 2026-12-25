@@ -5,7 +5,7 @@
   "summary": "Estimate BMR and total daily energy expenditure from age, sex, weight, height and activity.",
   "role": "skill",
   "tool": {
-    "description": "Estimate Basal Metabolic Rate (BMR) and Total Daily Energy Expenditure (TDEE). Pass age, sex (male/female), weight and height (units=metric for kg/cm or imperial for lb/inches), activity (sedentary/light/moderate/very_active/extra_active), and optionally formula (mifflin_st_jeor default, harris_benedict, or katch_mcardle with body_fat) and energy_unit (calories or kilojoules). Every parameter is optional with a sensible default. Returns bmr, tdee, the activity multiplier, bmi + bmi_category, calorie goals for cutting/maintaining/bulking (goals), tdee at all five activity levels (tdee_by_activity), and a plain-language summary. Estimates for planning, not medical advice.",
+    "description": "Estimate Basal Metabolic Rate (BMR) and Total Daily Energy Expenditure (TDEE). Pass age, sex (male/female), weight and height (units=metric for kg/cm or imperial for lb/inches), activity (sedentary/light/moderate/very_active/extra_active), and optionally formula (mifflin_st_jeor default, harris_benedict, or katch_mcardle with body_fat) and energy_unit (calories or kilojoules). Every parameter is optional with a sensible default. Returns bmr, tdee, the activity multiplier, bmi + bmi_category (null under 20 years), calorie goals for cutting/maintaining/bulking (goals), tdee at all five activity levels (tdee_by_activity), a plain-language summary, and notes, such as a target that is too low. Estimates for planning, not medical advice.",
     "parameters": {
       "additionalProperties": false,
       "properties": {
@@ -56,7 +56,7 @@
         },
         "height": {
           "default": 175.0,
-          "description": "Height, in cm when units=metric or total inches when units=imperial (e.g. 5'10\" = 70). Default 175.",
+          "description": "Height, in cm when units=metric or total inches when units=imperial (e.g. 5'10\" = 70), from 45 to 280 cm. Default 175 cm.",
           "minimum": 0,
           "type": "number"
         },
@@ -80,7 +80,7 @@
         },
         "weight": {
           "default": 70.0,
-          "description": "Body weight, in kg when units=metric or lb when units=imperial. Default 70.",
+          "description": "Body weight, in kg when units=metric or lb when units=imperial (2 to 700 kg). Default 70 kg.",
           "minimum": 0,
           "type": "number"
         }

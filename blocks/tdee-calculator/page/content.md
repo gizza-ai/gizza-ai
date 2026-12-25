@@ -41,12 +41,13 @@ Enter age **30**, sex **male**, weight **70**, height **175**, units **metric**,
     "gain": 3056.0
   },
   "tdee_by_activity": [ ... ],
-  "summary": "BMR 1649 kcal (mifflin-st-jeor); TDEE 2556 kcal/day at moderate activity (×1.55)"
+  "summary": "BMR 1649 kcal (mifflin-st-jeor); TDEE 2556 kcal/day at moderate activity (×1.55)",
+  "notes": []
 }
 ```
 
-Mifflin-St Jeor gives BMR = `10×70 + 6.25×175 − 5×30 + 5 = 1649` kcal, and moderate activity
-lifts that to `1649 × 1.55 = 2556` kcal/day. To lose about half a kilo (one pound) a week, eat
+Mifflin-St Jeor gives BMR = `10×70 + 6.25×175 − 5×30 + 5 = 1648.75` kcal, and moderate activity
+lifts that to `1648.75 × 1.55 = 2555.56` kcal/day. Both are shown rounded, as 1649 and 2556. To lose about half a kilo (one pound) a week, eat
 around the **loss** target of **2056** kcal; to gain, aim near the **gain** target of **3056**.
 
 ### Limits & notes
@@ -54,13 +55,17 @@ around the **loss** target of **2056** kcal; to gain, aim near the **gain** targ
 - Every field is optional and falls back to a sensible default (age **30**, **male**, **70**
   kg, **175** cm, **moderate** activity, **Mifflin-St Jeor**, **metric**, **Calories**).
 - With imperial units, enter **weight in pounds** and **height in total inches** (e.g. 5'10" =
-  **70**). BMI is reported for every formula.
+  **70**). BMI is reported for every formula. Weights outside 2–700 kg and heights outside
+  45–280 cm are errors, because they are usually a unit mistake.
+- The formulas and the BMI categories are for **adults**. Under 20 there is no category, because
+  BMI is then compared with others of the same age and sex.
 - The activity multipliers (1.2–1.9) and goal offsets (±250, ±500, −1000 kcal/day) are the widely
   used industry conventions; goal targets are floored at 0 and are **estimates for planning, not
-  medical advice**. Very low calorie targets are not automatically safe.
+  medical advice**. A note names the targets under 1,200 kcal (female) or 1,500 kcal (male) a day,
+  which are too low without medical supervision.
 - **Macronutrient (protein/carb/fat) splits are not included** — there is no single standard
   ratio; use the calorie targets with your own preferred split.
-- These are population averages with a typical error of a few percent; individual metabolism
+- These are population averages and can be 10% off or more for one person; individual metabolism
   varies. Track your weight for a couple of weeks and adjust.
 
 ## FAQ
