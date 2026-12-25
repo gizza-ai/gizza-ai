@@ -1,0 +1,92 @@
+slug          = "meeting-cost-calc"
+title         = "Meeting Cost Calculator: Per Meeting and Per Year"
+description   = "Work out what a meeting costs from the number of attendees, their hourly rate or salary and its length, with overhead, preparation and yearly totals."
+tags          = ["meeting cost calculator", "cost of meetings", "meeting cost", "hourly rate", "salary", "attendees", "productivity", "math"]
+h1            = "Meeting Cost Calculator"
+hero_subtitle = "See what a meeting costs in working time, once and over a year. Use hourly rates or salaries, for one group or several. The numbers stay in your browser."
+wasm          = "gizza_ai_meeting_cost_calc_web"
+export        = "run"
+live          = false
+output_label  = "Result"
+format        = "text"
+
+[[input]]
+name        = "attendees"
+label       = "Number of people"
+placeholder = "8"
+source      = "field"
+
+[[input]]
+name        = "rate"
+label       = "Pay per person, such as $60/hour or $120,000/year"
+placeholder = "$60/hour"
+source      = "field"
+
+[[input]]
+name        = "duration"
+label       = "Length, such as 45 min, 1.5 h or 1:30"
+placeholder = "45 min"
+source      = "field"
+
+[[input]]
+name        = "other_attendees"
+label       = "More people with other pay, one group per line"
+placeholder = "2 x $120/hour\nCEO: 1 x $250,000/year"
+source      = "field"
+multiline   = true
+
+[[input]]
+name        = "frequency"
+label       = "How often"
+source      = "field"
+[input.labels]
+once          = "Once"
+every_workday = "Every workday (260 per year)"
+weekly        = "Every week (52 per year)"
+every_2_weeks = "Every 2 weeks (26 per year)"
+monthly       = "Every month (12 per year)"
+quarterly     = "Every quarter (4 per year)"
+
+[[input]]
+name        = "meetings_per_year"
+label       = "Or meetings per year"
+placeholder = "46"
+source      = "field"
+
+[[input]]
+name        = "overhead"
+label       = "Overhead on top of pay (%)"
+placeholder = "30"
+default     = "0"
+source      = "field"
+
+[[input]]
+name        = "prep_time"
+label       = "Preparation per person"
+placeholder = "10 min"
+source      = "field"
+
+[[input]]
+name        = "extra_costs"
+label       = "Extra costs per meeting (room, food)"
+placeholder = "$150"
+source      = "field"
+
+[[input]]
+name        = "hours_per_year"
+label       = "Paid hours per year, for salaries"
+placeholder = "2080"
+default     = "2080"
+source      = "field"
+
+[[example]]
+label  = "Weekly team meeting"
+params = { attendees = "8", rate = "$60/hour", duration = "1 h", other_attendees = "", frequency = "weekly", meetings_per_year = "", overhead = "0", prep_time = "", extra_costs = "", hours_per_year = "2080" }
+
+[[example]]
+label  = "Daily stand-up on salaries"
+params = { attendees = "8", rate = "$80,000/year", duration = "15 min", other_attendees = "", frequency = "every_workday", meetings_per_year = "", overhead = "40", prep_time = "", extra_costs = "", hours_per_year = "2080" }
+
+[[example]]
+label  = "Workshop with managers and a room"
+params = { attendees = "10", rate = "€45/hour", duration = "3 h", other_attendees = "Managers: 2 x €104,000/year\nConsultant: 1 x €150/hour", frequency = "once", meetings_per_year = "", overhead = "0", prep_time = "30 min", extra_costs = "€250", hours_per_year = "2080" }

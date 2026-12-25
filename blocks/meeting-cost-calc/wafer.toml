@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "meeting-cost-calc"
+version = "0.1.0"
+abi = 1
+summary = "Estimate what a meeting costs from the attendees, their pay and its length"
