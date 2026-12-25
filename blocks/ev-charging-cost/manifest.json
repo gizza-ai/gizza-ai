@@ -1,0 +1,78 @@
+{
+  "name": "gizza-ai/ev-charging-cost",
+  "version": "0.1.0",
+  "interface": "handler@v1",
+  "summary": "Estimate what charging an electric car costs, the range it adds and how long it takes",
+  "role": "skill",
+  "tool": {
+    "description": "Estimate what one charging session of an electric car costs, how much range it adds and how long it takes, from the battery size, battery levels, price per kWh, charger power and consumption or full range. Only battery is required; each of cost, range and time appears when its input is given. Returns summary, energy_from_charger_kwh (what is paid for), energy_into_battery_kwh, cost (total, currency, per_100km, per_100mi, empty_to_full), range (added_km, added_mi, per hour of charging), time (text, hours, power_kw) and notes: read them, they name assumed values and say how unclear input was read. It does not know current prices or car models: get those first, and tell the user what you assumed. The time is for constant power, so real DC fast charging takes longer. Cold weather is not included. For the electricity cost of a trip by distance use fuel-cost.",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "battery": {
+          "description": "Usable battery capacity in kWh, such as 75 or \"75 kWh\". From 0.1 to 1000 kWh; Wh works if written, kW and Ah are errors. Look up the car if the user names only a model. In all numbers: a decimal comma as in \"7,4\" is read as 7.4 with a note; where \"1,500\" or \"1.500\" could be 1500 or 1.5, the reading that fits the limits is used, with a note for thousands, and if both fit it is an error (a JSON number is never ambiguous). No sums, ranges or exponents. At most 100 characters per field.",
+          "type": "string"
+        },
+        "car_max_power": {
+          "description": "Optional. The highest power in kW that the car accepts from this kind of charger, such as 11 for many cars on AC. The lower of this and charger_power is used. From 0.1 to 1000 kW.",
+          "type": "string"
+        },
+        "charger_power": {
+          "description": "Optional. Power of the charger in kW, such as 11 or \"7.4 kW\", or volts and amps of a single phase, such as \"240 V 32 A\". Without it there is no charging time. From 0.1 to 1000 kW; W works if written. For three phases enter kW: 16 A is 11 kW, 32 A is 22 kW. The time assumes this power from start to end. Above 22 kW (DC fast charging) cars slow down, most of all above about 80%, so enter the average power, not the peak.",
+          "type": "string"
+        },
+        "charging_efficiency": {
+          "default": "90",
+          "description": "Percent of the electricity paid for that reaches the battery, 50 to 100. Default 90, a common figure for AC charging, named in notes when it was assumed; a household socket is often lower, DC fast charging somewhat higher. 100 ignores losses. For losses of 10% enter 90. 0.9 is read as 90%, with a note. It changes the cost and the time.",
+          "type": "string"
+        },
+        "consumption": {
+          "description": "Optional. What the car uses, such as \"18 kWh/100 km\", \"3.5 mi/kWh\" or \"280 Wh/mi\", or its range on a full battery, such as \"300 miles\" or \"500 km\". Without it there is no added range. The unit must be here or in consumption_unit; \"28 kWh/100\" is an error. From 0.1 to 1000, for Wh/km and Wh/mi 2 to 5000, for MPGe 1 to 1000, for a full range 5 to 5000. A value that is unusual for a car gets a note.",
+          "type": "string"
+        },
+        "consumption_includes_losses": {
+          "default": false,
+          "description": "true if consumption is an official figure measured at the socket, such as EPA kWh/100 mi or WLTP kWh/100 km: these already count charging losses. false (default) for the figure on the car's display, which counts only the battery. Ignored for a full range.",
+          "type": "boolean"
+        },
+        "consumption_unit": {
+          "description": "Unit of consumption: mi_per_kwh, km_per_kwh, kwh_per_100mi, kwh_per_100km, wh_per_mi, wh_per_km, mpge (33.7 kWh per US gallon, always counted with charging losses), or full_range_mi and full_range_km if consumption is the range on a full battery. Not needed if consumption has its unit. A different unit written in consumption is used instead, with a note.",
+          "enum": [
+            "mi_per_kwh",
+            "km_per_kwh",
+            "kwh_per_100mi",
+            "kwh_per_100km",
+            "wh_per_mi",
+            "wh_per_km",
+            "mpge",
+            "full_range_mi",
+            "full_range_km"
+          ],
+          "type": "string"
+        },
+        "price": {
+          "description": "Optional. Price of one kWh, such as 0.17, \"$0.17\", \"€0.30/kWh\", \"28p\" or \"17 ct\"; 0 if it is free. Without it there is no cost. The currency sign or ISO code is optional and nothing is converted. Pence, cents and öre need p, ct or öre: a bare 5 or more is an error, because 17 could be cents, pence or a currency such as yen; with $, € or £ it is used, with a warning, and so is 10 or more in kr. \"1,500\" is 1.5 for currencies such as EUR and GBP and otherwise an error. Prices per minute are not supported. With a cheaper night rate, calculate each part of the session on its own. From 0 to 1000000.",
+          "type": "string"
+        },
+        "session_fee": {
+          "description": "Optional. Fixed amount added once per session, such as \"$1\", \"€0.50\" or \"50p\", in the currency of price. Needs price. Parking and idle fees can be added here. \"1,500\" and \"1.500\" are errors, because they could be 1500 or 1.5. From 0 to 1000000.",
+          "type": "string"
+        },
+        "start": {
+          "default": "20",
+          "description": "Battery level before charging in percent, 0 to 100, below target. Default 20, named in notes when it was assumed. Write 20 or \"20%\"; 0.2 without a percent sign is an error, because it could be 0.2% or 20%.",
+          "type": "string"
+        },
+        "target": {
+          "default": "80",
+          "description": "Battery level after charging in percent, up to 100, above start. Default 80, named in notes when it was assumed. 0.8 and 1 without a percent sign are errors.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "battery"
+      ],
+      "type": "object"
+    }
+  }
+}

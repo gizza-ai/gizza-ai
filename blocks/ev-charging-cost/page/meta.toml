@@ -1,0 +1,100 @@
+slug          = "ev-charging-cost"
+title         = "EV Charging Cost Calculator: Cost, Range and Time"
+description   = "Work out what it costs to charge an electric car, how much range you add and how long it takes, from battery size, price per kWh and charger power."
+tags          = ["ev charging cost calculator", "electric car", "ev charging time", "cost to charge", "price per kwh", "added range", "mi/kwh", "kwh/100km", "wallbox", "math"]
+h1            = "EV Charging Cost Calculator"
+hero_subtitle = "See what a charge costs, how much range it adds and how long it takes. Charging losses are included. Your numbers stay in your browser."
+wasm          = "gizza_ai_ev_charging_cost_web"
+export        = "run"
+live          = false
+output_label  = "Result"
+format        = "text"
+
+[[input]]
+name        = "battery"
+label       = "Battery size, usable (kWh)"
+placeholder = "75"
+source      = "field"
+
+[[input]]
+name        = "start"
+label       = "Battery level now (%)"
+placeholder = "20"
+default     = "20"
+source      = "field"
+
+[[input]]
+name        = "target"
+label       = "Charge to (%)"
+placeholder = "80"
+default     = "80"
+source      = "field"
+
+[[input]]
+name        = "price"
+label       = "Price per kWh"
+placeholder = "$0.17"
+source      = "field"
+
+[[input]]
+name        = "charger_power"
+label       = "Charger power (kW)"
+placeholder = "7.4"
+source      = "field"
+
+[[input]]
+name        = "car_max_power"
+label       = "Most the car accepts (kW), if lower"
+placeholder = "11"
+source      = "field"
+
+[[input]]
+name        = "consumption"
+label       = "Consumption, or range on a full battery"
+placeholder = "3.5 mi/kWh or 300 miles"
+source      = "field"
+
+[[input]]
+name        = "consumption_unit"
+label       = "That number is in"
+source      = "field"
+[input.labels]
+mi_per_kwh    = "miles/kWh"
+km_per_kwh    = "km/kWh"
+kwh_per_100mi = "kWh/100 miles"
+kwh_per_100km = "kWh/100 km"
+wh_per_mi     = "Wh/mile"
+wh_per_km     = "Wh/km"
+mpge          = "MPGe"
+full_range_mi = "Miles on a full battery"
+full_range_km = "Kilometres on a full battery"
+
+[[input]]
+name        = "consumption_includes_losses"
+label       = "Official figure (EPA, WLTP) that already counts charging losses"
+source      = "field"
+
+[[input]]
+name        = "charging_efficiency"
+label       = "Electricity that reaches the battery (%)"
+placeholder = "90"
+default     = "90"
+source      = "field"
+
+[[input]]
+name        = "session_fee"
+label       = "Fixed fee per session"
+placeholder = "$1.00"
+source      = "field"
+
+[[example]]
+label  = "Overnight at home"
+params = { battery = "75", start = "20", target = "80", price = "$0.17", charger_power = "7.4", car_max_power = "", consumption = "3", consumption_unit = "mi_per_kwh", consumption_includes_losses = "false", charging_efficiency = "90", session_fee = "" }
+
+[[example]]
+label  = "Fast charger with a fee"
+params = { battery = "77", start = "10", target = "80", price = "€0.59", charger_power = "100", car_max_power = "", consumption = "18", consumption_unit = "kwh_per_100km", consumption_includes_losses = "false", charging_efficiency = "93", session_fee = "€1" }
+
+[[example]]
+label  = "UK night rate to 100%"
+params = { battery = "60", start = "30", target = "100", price = "7p", charger_power = "7.4", car_max_power = "", consumption = "240", consumption_unit = "full_range_mi", consumption_includes_losses = "false", charging_efficiency = "90", session_fee = "" }
