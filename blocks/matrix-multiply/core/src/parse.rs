@@ -47,7 +47,7 @@ struct Row {
 
 pub fn parse(input: &str, name: &str) -> Result<Matrix, String> {
     if input.chars().count() > MAX_CHARS {
-        return Err(format!("{name} is longer than {MAX_CHARS} characters."));
+        return Err(format!("{name} is longer than {MAX_CHARS} characters. Use entries with fewer digits, or a smaller matrix."));
     }
     let text = normalize(input)?;
     let (text, is_latex) = unwrap(text.trim(), name)?;

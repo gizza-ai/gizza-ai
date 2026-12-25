@@ -234,7 +234,8 @@ pub fn calculate(input: &Input) -> Result<BodyFat, String> {
     if !(MIN_PERCENT..=MAX_PERCENT).contains(&percent) {
         let used = [("height", Some(height)), ("neck", Some(neck)), ("waist", Some(waist)), ("hip", hip)];
         let used: Vec<String> = used.iter().filter_map(|(name, l)| l.map(|l| format!("{name} {}", l.shown()))).collect();
-        return Err(format!("These measurements give {percent}% body fat, which is outside the {MIN_PERCENT} to {MAX_PERCENT}% where the equation can be right. They were read as {}. Check the numbers, their units and the sex.", used.join(", ")));
+        let lean = if percent < MIN_PERCENT { " It also gives too little for very lean people." } else { "" };
+        return Err(format!("These measurements give {percent}% body fat, which is outside the {MIN_PERCENT} to {MAX_PERCENT}% where the equation can be right. They were read as {}. Check the numbers, their units and the sex.{lean}", used.join(", ")));
     }
 
     let (heights, percents) = sex.table();
@@ -243,6 +244,9 @@ pub fn calculate(input: &Input) -> Result<BodyFat, String> {
         notes.push(format!("This is outside the Navy's printed table for {}, which has heights of {} to {} in ({} to {} cm) and {} to {}% body fat, so the estimate is less certain than usual.", sex.people(), heights[0], heights[1], round(heights[0] * 2.54, 0), round(heights[1] * 2.54, 0), percents[0], percents[1]));
     }
     let (category, category_range) = category(sex, percent);
+    if category != self::category(sex, percent.floor()).0 {
+        notes.push(format!("The chart has whole percentages, so {percent}% counts as {whole}%."));
+    }
     if category == "below essential fat" {
         notes.push("Women need about 10 to 13% essential fat, so this result is probably too low. Measure again.".into());
     }

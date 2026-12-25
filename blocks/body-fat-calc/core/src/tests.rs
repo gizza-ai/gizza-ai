@@ -275,3 +275,12 @@ fn category_matches_the_shown_percentage() {
         assert_eq!(r.category, category(Sex::Male, r.percent).0, "{waist}");
     }
 }
+
+#[test]
+fn rounding_into_the_next_range_is_explained() {
+    let go = |waist| calculate(&Input { sex: "male", height: "5 ft 10 in", neck: "15 in", waist, ..Default::default() }).unwrap();
+    assert!(go("34 in").notes.iter().any(|n| n.contains("17.5% counts as 18%")));
+    assert!(!go("36 in").notes.iter().any(|n| n.contains("counts as")));
+    let lean = Input { sex: "male", height: "185", neck: "40", waist: "72", ..Default::default() };
+    assert!(calculate(&lean).err().unwrap().contains("very lean"));
+}

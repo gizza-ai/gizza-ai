@@ -46,13 +46,21 @@ pub fn power(a: &[Vec<Q>], power: u32) -> Result<Vec<Vec<Fraction>>, String> {
     let base: Vec<Vec<BigInt>> = list.chunks(n).map(<[BigInt]>::to_vec).collect();
     // No entry of the power has more bits than the largest row sum to that power.
     let largest = base.iter().map(|r| r.iter().map(Signed::abs).sum::<BigInt>().bits()).max().unwrap_or(0);
-    let words = |bits: u64| bits as f64 * f64::from(power) / 64.0;
-    let (top, bottom) = (words(largest), if d.is_one() { 0.0 } else { words(d.bits()) });
+    let words = |power: u32| {
+        let words = |bits: u64| bits as f64 * f64::from(power) / 64.0;
+        (words(largest), if d.is_one() { 0.0 } else { words(d.bits()) })
+    };
     let size = n as f64;
-    // Multiplications, then reducing each fraction.
-    let work = size.powi(3) * (30.0 + (top / 2.0 + 1.0).powi(2)) + size.powi(2) * 100.0 * bottom * (top + bottom);
-    if work > MAX_WORK {
-        return Err(format!("This power of a {n} × {n} matrix takes too long, because its exact entries have up to about {} digits. Use a power below {power}, or entries with fewer digits.", ((top + bottom) * 64.0 * std::f64::consts::LOG10_2).ceil()));
+    let too_long = |power: u32| {
+        let (top, bottom) = words(power);
+        // Multiplications, then reducing each fraction.
+        size.powi(3) * (30.0 + (top / 2.0 + 1.0).powi(2)) + size.powi(2) * 100.0 * bottom * (top + bottom) > MAX_WORK
+    };
+    if too_long(power) {
+        let (top, bottom) = words(power);
+        let highest = (2..power).rev().find(|p| !too_long(*p));
+        let advice = highest.map_or("Use".into(), |p| format!("Use a power of at most {p}, or"));
+        return Err(format!("This power of a {n} × {n} matrix takes too long, because its exact entries have up to about {} digits. {advice} entries with fewer digits.", ((top + bottom) * 64.0 * std::f64::consts::LOG10_2).ceil()));
     }
     let times = |x: &[Vec<BigInt>], y: &[Vec<BigInt>]| -> Vec<Vec<BigInt>> {
         x.iter().map(|r| (0..n).map(|j| dot(r.iter(), y.iter().map(|s| &s[j]))).collect()).collect()

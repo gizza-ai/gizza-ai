@@ -475,3 +475,13 @@ fn comments_are_named() {
         assert!(multiply(a, Some(ID), Transpose::None, None, None, false).err().unwrap().contains("comment"), "{a}");
     }
 }
+
+/// The power that the message names works, and the next one does not.
+#[test]
+fn the_highest_power_is_named() {
+    let row = "0.17 0.17 0.17 0.17 0.16 0.16;".repeat(6);
+    let go = |power: f64| multiply(&row, None, Transpose::None, Some(power), None, false).err();
+    let e = go(1000.0).unwrap();
+    let highest: f64 = e.split("at most ").nth(1).unwrap().split(',').next().unwrap().parse().unwrap();
+    assert!(go(highest).is_none() && go(highest + 1.0).is_some(), "{e}");
+}
