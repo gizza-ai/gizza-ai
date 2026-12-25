@@ -1,0 +1,62 @@
+slug          = "note-frequency-converter"
+title         = "Note to Frequency Converter: Notes, Hz, MIDI and Cents"
+description   = "Convert note names and MIDI numbers to Hz, or find the nearest note to a frequency and how many cents it is off. Works with A4 = 440, 442, 432 or your own."
+tags          = ["note to frequency", "frequency to note", "hz to note", "note frequency chart", "midi to frequency", "cents calculator", "a4 tuning", "432 hz", "music", "audio", "pitch"]
+h1            = "Note Frequency Converter"
+hero_subtitle = "Enter notes, frequencies or MIDI numbers. You get the frequency in Hz, the nearest note and the cents between them, calculated in your browser."
+wasm          = "gizza_ai_note_frequency_converter_web"
+export        = "run"
+live          = false
+output_label  = "Result"
+format        = "text"
+wide          = true
+
+[[input]]
+name        = "input"
+label       = "Notes, frequencies or MIDI numbers"
+placeholder = "A4, Bb3, 442.5 Hz, MIDI 60"
+source      = "field"
+multiline   = true
+
+[[input]]
+name        = "a4"
+label       = "A4 tuning (Hz)"
+placeholder = "440"
+source      = "field"
+
+[[input]]
+name   = "middle_c"
+label  = "Middle C (MIDI 60) is called"
+source = "field"
+[input.labels]
+C4 = "C4 (standard)"
+C3 = "C3 (Yamaha and some music programs)"
+C5 = "C5 (MIDI 0 is C0)"
+
+[[input]]
+name   = "spelling"
+label  = "Names for black keys"
+source = "field"
+[input.labels]
+sharps = "Sharps (C#4)"
+flats  = "Flats (Db4)"
+
+[[example]]
+label  = "Middle C"
+params = { input = "C4", a4 = "440", middle_c = "C4", spelling = "sharps" }
+
+[[example]]
+label  = "Which note is 450 Hz?"
+params = { input = "450 Hz", a4 = "440", middle_c = "C4", spelling = "sharps" }
+
+[[example]]
+label  = "Guitar strings"
+params = { input = "E2, A2, D3, G3, B3, E4", a4 = "440", middle_c = "C4", spelling = "sharps" }
+
+[[example]]
+label  = "One octave at A4 = 432 Hz"
+params = { input = "C4, C#4, D4, D#4, E4, F4, F#4, G4, G#4, A4, A#4, B4, C5", a4 = "432", middle_c = "C4", spelling = "sharps" }
+
+[[example]]
+label  = "MIDI numbers, orchestra at 442 Hz"
+params = { input = "MIDI 60, MIDI 64, MIDI 67", a4 = "442", middle_c = "C4", spelling = "sharps" }
