@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "body-fat-calc"
+version = "0.1.0"
+abi = 1
+summary = "Estimate body-fat percentage from height, neck, waist and hip with the U.S. Navy circumference method"

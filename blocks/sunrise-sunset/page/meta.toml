@@ -1,0 +1,66 @@
+slug          = "sunrise-sunset"
+title         = "Sunrise and Sunset Calculator: Twilight and Day Length"
+description   = "Get sunrise, sunset, day length and civil, nautical and astronomical twilight for any latitude, longitude and date. Handles midnight sun and polar night."
+tags          = ["sunrise sunset calculator", "sunrise time", "sunset time", "day length", "civil twilight", "nautical twilight", "astronomical twilight", "solar noon", "midnight sun", "polar night", "dawn and dusk", "astronomy", "physics", "date"]
+h1            = "Sunrise and Sunset Calculator"
+hero_subtitle = "Enter coordinates and a date to see when the Sun rises and sets, how long the day is, and when twilight starts and ends. It runs in your browser."
+wasm          = "gizza_ai_sunrise_sunset_web"
+export        = "run"
+live          = false
+output_label  = "Sun times"
+format        = "text"
+wide          = true
+
+[[input]]
+name        = "latitude"
+label       = "Latitude (south is negative)"
+placeholder = "51.5074"
+source      = "field"
+
+[[input]]
+name        = "longitude"
+label       = "Longitude (west is negative)"
+placeholder = "-0.1278"
+source      = "field"
+
+[[input]]
+name        = "date"
+label       = "Date"
+placeholder = "2026-06-21"
+source      = "field"
+kind        = "date"
+default     = "today"
+
+[[input]]
+name        = "time_zone"
+label       = "Time zone of the place, or a UTC offset such as -05:00"
+placeholder = "Europe/London"
+source      = "field"
+options     = "timezones"
+default     = "local-timezone"
+
+[[input]]
+name        = "days"
+label       = "Days to list (1 to 366)"
+placeholder = "1"
+source      = "field"
+
+[[example]]
+label  = "London, longest day of 2026"
+params = { latitude = "51.5074", longitude = "-0.1278", date = "2026-06-21", time_zone = "Europe/London", days = "1" }
+
+[[example]]
+label  = "New York, all of 2027"
+params = { latitude = "40.7128", longitude = "-74.0060", date = "2027-01-01", time_zone = "America/New_York", days = "365" }
+
+[[example]]
+label  = "Sydney, first week of 2027"
+params = { latitude = "-33.8688", longitude = "151.2093", date = "2027-01-01", time_zone = "Australia/Sydney", days = "7" }
+
+[[example]]
+label  = "Tromsø, polar night"
+params = { latitude = "69.6492", longitude = "18.9553", date = "2026-12-21", time_zone = "Europe/Oslo", days = "1" }
+
+[[example]]
+label  = "Tromsø, end of the midnight sun"
+params = { latitude = "69.6492", longitude = "18.9553", date = "2026-07-24", time_zone = "Europe/Oslo", days = "7" }

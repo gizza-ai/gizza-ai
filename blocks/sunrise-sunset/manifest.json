@@ -1,0 +1,44 @@
+{
+  "name": "gizza-ai/sunrise-sunset",
+  "version": "0.1.0",
+  "interface": "handler@v1",
+  "summary": "Get sunrise, sunset, twilight and day length for any coordinates and date",
+  "role": "skill",
+  "tool": {
+    "description": "Calculate sunrise, sunset, day length, solar noon and civil, nautical and astronomical twilight for a latitude, longitude and date. Works offline for any date from 1600 to 2600; no place names, weather or API. Returns sunrise, sunset and solar_noon as local time with UTC offset (2026-06-21T04:43+01:00, to the minute, or null if there is none), day_length (HH:MM) and day_length_minutes, sun_status, the direction of sunrise and sunset in degrees from true north, solar_noon_altitude_degrees (as seen, so with the bending of light by the air), civil_twilight, nautical_twilight and astronomical_twilight (each with dawn, dusk and status), table (if days is more than 1) and notes. sun_status is rises_and_sets, up_all_day (midnight sun, 24:00), down_all_day (polar night, 00:00), or, on a day between those, rises_only or sets_only. Twilight status is normal, all_night (the Sun does not get that far below the horizon, so there is no dawn or dusk), none (it stays further below all day), dawn_only or dusk_only. A day here is the 24 hours around solar noon, so with a late sunset, or a time zone far from the place, a time can be on the date before or after: read the date in each time. Sunrise and sunset are when the upper edge of the Sun touches a flat sea-level horizon in average air (center at -0.833 degrees); twilights are at -6, -12 and -18 degrees. Tables of the US Naval Observatory agree to within a minute, but close to polar day or night, where the Sun moves almost along the horizon, real times can be many minutes off (a note says when). Mountains, buildings and the height of the observer are not included. Not included either: moonrise and golden hour. Read the notes: they say how the input was read.",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "date": {
+          "description": "The date at the place, from 1600-01-01 to 2600-12-31 in the Gregorian calendar, such as \"2026-06-21\", \"20260621\", \"21 June 2026\" or \"Jun 21, 2026\" (English month names), or \"today\", \"tomorrow\" or \"yesterday\" in time_zone. The year needs four digits. 21/6/2026 is accepted, but 3/4/2026 is an error, because it could be March or April. No time of day.",
+          "type": "string"
+        },
+        "days": {
+          "default": 1,
+          "description": "How many days to list, starting with date: 1 (default) to 366. With more than 1, the result also has table, with sunrise, sunset and day length for each day; twilight and the rest are for the first date only.",
+          "maximum": 366,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "latitude": {
+          "description": "Latitude of the place, -90 to 90, south negative: decimal degrees such as \"51.5074\" or \"-33.8688\", or with a direction or minutes, such as \"33.8688 S\" or \"51°30'27\\\"N\". 51.30 is decimal degrees, not 51°30'. Place names are not looked up: enter the coordinates. At most 100 characters, like every text field here.",
+          "type": "string"
+        },
+        "longitude": {
+          "description": "Longitude of the place, -180 to 180, west negative: such as \"-0.1278\", \"151.2093\", \"0.1278 W\" or \"0°7'40\\\"W\". New York is -74.006, not 74.006. On the command line, write a negative number with its name: longitude=-0.1278, and the same for latitude.",
+          "type": "string"
+        },
+        "time_zone": {
+          "description": "Time zone for all times in the result, normally that of the place: an IANA name such as \"Europe/London\" or \"America/New_York\", which follows daylight-saving time, or a UTC offset with its sign, such as \"-05:00\" or \"+5:30\" (up to 14 hours), which stays the same all year. Default: UTC, with a note. Abbreviations such as EST or IST are errors, because they are ambiguous.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "latitude",
+        "longitude",
+        "date"
+      ],
+      "type": "object"
+    }
+  }
+}

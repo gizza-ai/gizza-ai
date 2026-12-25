@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "sunrise-sunset"
+version = "0.1.0"
+abi = 1
+summary = "Get sunrise, sunset, twilight and day length for any coordinates and date"

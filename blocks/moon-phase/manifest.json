@@ -1,0 +1,50 @@
+{
+  "name": "gizza-ai/moon-phase",
+  "version": "0.1.0",
+  "interface": "handler@v1",
+  "summary": "Get the moon phase and illumination for any date, and the next new and full moons",
+  "role": "skill",
+  "tool": {
+    "description": "Get the Moon's phase and illumination for a date, and the dates and times of the next New Moon, Full Moon and other phases. Uses the true phases (Meeus, Astronomical Algorithms), not an average 29.53-day cycle. Returns phase, illumination_percent, waxing, the moment they are for (date, time, utc_offset, weekday, time_zone, utc), exact_phase_on_date (the phase that falls on this date, or null), age_days (days since the last New Moon), moon_sun_angle_degrees (0 New Moon, 90 First Quarter, 180 Full Moon, 270 Last Quarter), distance_km (from the Earth's center, to 100 km), last_new_moon, next_new_moon, next_full_moon, upcoming (a list) and notes. Each phase has its date, time, utc_offset and weekday in time_zone, and utc. Set time_zone: the date of a phase depends on it. A date on which one of the four main phases falls is named after it for the whole day; other dates are Waxing Crescent, Waxing Gibbous, Waning Gibbous or Waning Crescent. Phase times agree with the US Naval Observatory to about a minute, so close to midnight another source can give the neighboring date (a note says when); from 2150 on, they can be off by several minutes or more, because the Earth's rotation cannot be predicted. Read the notes: they say how the input was read. Illumination is as seen from the Earth's center and nearly the same everywhere. Not included: moonrise and moonset, eclipses, supermoons, names such as Harvest Moon, and zodiac signs.",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "count": {
+          "default": 4,
+          "description": "How many phases go in upcoming, 1 to 100; default 4, one full cycle if list is all. For the phases of a year, enter 1 January and 50; for its Full Moons, list full and 13. The list does not stop at the end of the year.",
+          "maximum": 100,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "date": {
+          "description": "One date from 1600-01-01 to 2600-12-31 in the Gregorian calendar, such as \"2026-01-03\", \"20260103\", \"3 January 2026\" or \"Jan 3, 2026\" (English month names), or \"now\", \"today\", \"tomorrow\" or \"yesterday\" in time_zone. The year needs four digits. 13/1/2026 is accepted, but 3/4/2026 is an error, because it could be March or April. A time can follow, also with a UTC offset: \"2026-01-03 22:30\", \"2026-01-03T22:30:00-05:00\". Month names alone, Julian Dates and Unix timestamps are not accepted. At most 100 characters, like every text field here.",
+          "type": "string"
+        },
+        "list": {
+          "default": "all",
+          "description": "Which phases go in upcoming: all (default: New Moon, First Quarter, Full Moon and Last Quarter in turn), or only new, first_quarter, full or last_quarter. The next New Moon and the next Full Moon are always returned.",
+          "enum": [
+            "all",
+            "new",
+            "first_quarter",
+            "full",
+            "last_quarter"
+          ],
+          "type": "string"
+        },
+        "time": {
+          "description": "Optional. Time of day on that date in time_zone, such as \"22:30\" or \"10:30 pm\"; without am or pm it is a 24-hour time. Not allowed if date already has a time. Without a time, illumination, age and distance are for 12:00 noon, and the next phases are counted from the start of the date, so a Full Moon at 05:00 that day is still the next one. With a time, they are counted from that time.",
+          "type": "string"
+        },
+        "time_zone": {
+          "description": "Time zone of the date entered and of all dates returned: a UTC offset with its sign, such as \"-05:00\" or \"+5:30\" (up to 14 hours), or an IANA name, such as \"America/New_York\", which also follows daylight-saving time. It matters: the same Full Moon can fall on two dates in two zones. Default: the offset written in date, otherwise UTC, with a note. A fixed offset stays the same all year. Abbreviations such as EST or IST are errors, because they are ambiguous.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "date"
+      ],
+      "type": "object"
+    }
+  }
+}

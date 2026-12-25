@@ -1,0 +1,65 @@
+slug          = "moon-phase"
+title         = "Moon Phase Calculator: Phase on Any Date, Next Full Moon"
+description   = "See the moon phase and illumination for any date from 1600 to 2600, with the next New Moon and Full Moon in your time zone. Lists up to 100 phases."
+tags          = ["moon phase", "moon phase calculator", "next full moon", "next new moon", "full moon dates", "moon illumination", "moon age", "lunar phase", "astronomy", "physics", "date"]
+h1            = "Moon Phase Calculator"
+hero_subtitle = "Pick a date to see the phase of the Moon, how much of it is lit, and when the next New Moon and Full Moon are in your time zone. It runs in your browser."
+wasm          = "gizza_ai_moon_phase_web"
+export        = "run"
+live          = false
+output_label  = "Moon phase"
+format        = "text"
+wide          = true
+
+[[input]]
+name        = "date"
+label       = "Date"
+placeholder = "2026-01-03"
+source      = "field"
+kind        = "date"
+default     = "today"
+
+[[input]]
+name        = "time"
+label       = "Time (optional; noon if empty)"
+placeholder = "22:30"
+source      = "field"
+kind        = "time"
+
+[[input]]
+name        = "time_zone"
+label       = "Time zone: a place, or a UTC offset such as -05:00"
+placeholder = "America/New_York"
+source      = "field"
+options     = "timezones"
+default     = "local-timezone"
+
+[[input]]
+name   = "list"
+label  = "Phases to list"
+source = "field"
+
+[input.labels]
+all           = "All four main phases"
+new           = "New Moons only"
+first_quarter = "First Quarters only"
+full          = "Full Moons only"
+last_quarter  = "Last Quarters only"
+
+[[input]]
+name        = "count"
+label       = "How many to list (1 to 100)"
+placeholder = "4"
+source      = "field"
+
+[[example]]
+label  = "Full Moons of 2027"
+params = { date = "2027-01-01", time = "", list = "full", count = "12" }
+
+[[example]]
+label  = "All phases of 2027"
+params = { date = "2027-01-01", time = "", list = "all", count = "49" }
+
+[[example]]
+label  = "Moon landing, 20 July 1969"
+params = { date = "1969-07-20", time = "20:17", time_zone = "UTC", list = "all", count = "4" }

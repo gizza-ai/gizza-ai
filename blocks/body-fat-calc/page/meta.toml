@@ -1,0 +1,76 @@
+slug          = "body-fat-calc"
+title         = "Body Fat Calculator: U.S. Navy Tape Method"
+description   = "Estimate your body-fat percentage from height, neck, waist and hip with the U.S. Navy circumference method, in cm or inches, with fat mass and lean mass."
+tags          = ["body fat calculator", "navy body fat", "body fat percentage", "tape test", "circumference method", "lean body mass", "fat mass", "fitness", "health", "math"]
+h1            = "Body Fat Calculator (U.S. Navy Method)"
+hero_subtitle = "Enter a few tape measurements. The estimate is calculated in your browser, and nothing is uploaded."
+wasm          = "gizza_ai_body_fat_calc_web"
+export        = "run"
+live          = false
+output_label  = "Result"
+format        = "text"
+
+[[input]]
+name        = "sex"
+label       = "Sex"
+placeholder = "male"
+source      = "field"
+
+[input.labels]
+male   = "Male"
+female = "Female"
+
+[[input]]
+name   = "units"
+label  = "Units, where you do not write one"
+source = "field"
+
+[input.labels]
+metric   = "cm and kg"
+imperial = "inches and lb"
+
+[[input]]
+name        = "height"
+label       = "Height, such as 180 cm or 5 ft 11 in"
+placeholder = "180 cm"
+source      = "field"
+
+[[input]]
+name        = "neck"
+label       = "Neck, just below the larynx"
+placeholder = "38 cm"
+source      = "field"
+
+[[input]]
+name        = "waist"
+label       = "Waist (men: at the navel, women: narrowest point)"
+placeholder = "90 cm"
+source      = "field"
+
+[[input]]
+name        = "hip"
+label       = "Hip, widest point (women only)"
+placeholder = "98 cm"
+source      = "field"
+
+[[input]]
+name        = "weight"
+label       = "Weight (optional, for fat and lean mass)"
+placeholder = "80 kg"
+source      = "field"
+
+[[example]]
+label  = "Man, 180 cm"
+params = { sex = "male", units = "metric", height = "180", neck = "38", waist = "90", hip = "", weight = "80" }
+
+[[example]]
+label  = "Woman, 165 cm"
+params = { sex = "female", units = "metric", height = "165", neck = "32", waist = "70", hip = "95", weight = "" }
+
+[[example]]
+label  = "Man, 5 ft 10 in"
+params = { sex = "male", units = "imperial", height = "5 ft 10 in", neck = "15", waist = "34", hip = "", weight = "175" }
+
+[[example]]
+label  = "Woman, 5 ft 4 in"
+params = { sex = "female", units = "imperial", height = "5 ft 4 in", neck = "12 1/2", waist = "29", hip = "38", weight = "140" }
