@@ -5,10 +5,11 @@
 import { queryPrefill } from "./query-prefill.js";
 import { svgDataUrl } from "./tool-svg.js";
 import { runTool } from "./tool-run.js";
-import { createToolNext, setFiles } from "./tool-next.js";
+import { createToolNext, setFiles, watchEarlyClicks } from "./tool-next.js";
 import { takeHandoff } from "./tool-handoff.js";
 
 const cfg = window.GIZZA_TOOL;
+const replayClick = watchEarlyClicks();
 const out = document.getElementById(cfg.output.elementId);
 
 // Per-tool escape hatch (cfg.custom → ./custom.js, which the generator copies
@@ -687,10 +688,11 @@ async function setupPromptModel() {
       if (!controller) generate();
     }
   });
+  replayClick();
 }
 
 async function main() {
-  next = createToolNext({ cfg, incoming: await takeHandoff(), applyField, resolveDefault });
+  next = createToolNext({ cfg, incoming: await takeHandoff(), applyField, resolveDefault, replayClick });
   next.mount();
   wireFileDropzones();
   if (cfg.runtime === "model" && cfg.model && cfg.model.task === "text-to-image") {
