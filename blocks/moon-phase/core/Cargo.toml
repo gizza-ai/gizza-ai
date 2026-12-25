@@ -1,0 +1,12 @@
+[package]
+name = "gizza-ai-moon-phase-core"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+# Calendar arithmetic, and the clock changes in the data below.
+jiff = { version = "1.1", default-features = false, features = ["alloc"] }
+# The IANA time zone database. Raise this when IANA publishes new rules.
+jiff-tzdb = "1.0.0"

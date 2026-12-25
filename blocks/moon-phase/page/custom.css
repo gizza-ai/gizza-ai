@@ -1,0 +1,17 @@
+/* The list of phases lines up. */
+#tool-output {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.95rem;
+  font-weight: 400;
+}
+.moon-figure {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 10px 0 0;
+}
+.moon-figure[hidden] { display: none; }
+.moon-figure svg { flex: none; width: 96px; height: 96px; }
+.moon-figure figcaption { font-size: 0.85rem; color: #64748b; }
+.moon-dark { fill: #334155; }
+.moon-lit { fill: #fef3c7; }

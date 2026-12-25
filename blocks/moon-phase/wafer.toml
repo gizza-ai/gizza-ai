@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "moon-phase"
+version = "0.1.0"
+abi = 1
+summary = "Get the moon phase and illumination for any date, and the next new and full moons"
