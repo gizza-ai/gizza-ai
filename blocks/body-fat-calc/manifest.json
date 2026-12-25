@@ -1,0 +1,59 @@
+{
+  "name": "gizza-ai/body-fat-calc",
+  "version": "0.1.0",
+  "interface": "handler@v1",
+  "summary": "Estimate body-fat percentage from height, neck, waist and hip with the U.S. Navy circumference method",
+  "role": "skill",
+  "tool": {
+    "description": "Estimate the body-fat percentage of an adult with the U.S. Navy circumference method (Hodgdon and Beckett 1984), from sex, height, neck and waist, and for women also the hip. Returns summary, body_fat_percent, likely_range_percent (one standard error down and up: 3.5 points for men, 3.7 for women), category (range on the chart of the American Council on Exercise, for the percentage rounded to a whole number), mass (fat and lean, if a weight is given), equation, calculation, other_equation_percent, measurements_cm and notes, which say how unclear input was read. The method is published as one equation for centimeters and one for inches. If all lengths are in inches or feet, the one for inches is used, otherwise the one for centimeters; other_equation_percent is the result of the other one, usually within 1 point, more for very low or high results. A result below 2% or above 70% is an error. It is an estimate, not a measurement or medical advice, not valid in pregnancy, less certain for very lean, very muscular or very heavy people, and not an official military test.",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "height": {
+          "description": "Height without shoes, from 120 to 230 cm. With a unit: \"180 cm\", \"1.80 m\", \"71 in\" or \"5 ft 11 in\" (also 5'11\"). A plain number is in cm, or in inches with units=imperial. Feet with decimals such as \"5.11 ft\" are an error, because it could mean 5 ft 11 in. In every measurement \"38,5\" is read as 38.5, with a note, and ranges are an error. At most 100 characters.",
+          "type": "string"
+        },
+        "hip": {
+          "description": "Required for women, not used for men. Hip circumference at the widest point of the buttocks, from 60 to 220 cm, such as \"98 cm\" or \"38.5 in\". Must be larger than the neck.",
+          "type": "string"
+        },
+        "neck": {
+          "description": "Neck circumference just below the larynx (Adam's apple), from 24 to 70 cm, such as \"38 cm\", \"15.5 in\" or \"15 1/2 in\". A plain number is in cm, or in inches with units=imperial. A plain neck, waist, hip or weight is an error if another length has a unit of the other system.",
+          "type": "string"
+        },
+        "sex": {
+          "description": "male or female. The method has one equation for each, and the one for women also needs the hip. The equations were made with adults.",
+          "enum": [
+            "male",
+            "female"
+          ],
+          "type": "string"
+        },
+        "units": {
+          "default": "metric",
+          "description": "What numbers without a unit are: metric (default) for cm and kg, imperial for inches and lb. A unit written with a number always counts more than this.",
+          "enum": [
+            "metric",
+            "imperial"
+          ],
+          "type": "string"
+        },
+        "waist": {
+          "description": "Waist circumference on bare skin after a normal breath out, from 45 to 200 cm, such as \"90 cm\" or \"35.5 in\". Men: at the navel. Women: at the narrowest point. Not the trouser size. Must be larger than the neck.",
+          "type": "string"
+        },
+        "weight": {
+          "description": "Optional, only to split the body weight into fat and lean mass; it does not change the percentage. From 30 to 350 kg, such as \"80 kg\" or \"176 lb\". A plain number is in kg, or in lb with units=imperial. Not in stone.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "sex",
+        "height",
+        "neck",
+        "waist"
+      ],
+      "type": "object"
+    }
+  }
+}
