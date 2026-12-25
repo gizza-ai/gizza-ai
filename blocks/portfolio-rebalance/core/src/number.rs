@@ -118,7 +118,8 @@ pub fn number(s: &str, kind: Kind, style: Style, sure: bool, notes: &mut Vec<Str
             } else {
                 return unclear();
             };
-            let note = format!("\"{s}\" was read as {value}.");
+            let short = if value.contains('.') { value.trim_end_matches('0').trim_end_matches('.') } else { &value };
+            let note = format!("\"{s}\" was read as {short}.");
             if !quiet && !notes.contains(&note) {
                 notes.push(note);
             }

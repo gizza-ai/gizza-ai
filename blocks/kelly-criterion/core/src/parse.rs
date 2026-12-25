@@ -75,6 +75,9 @@ fn number(text: &str, three: Three) -> Result<f64, String> {
                     (_, Three::Decimals) => return Err(format!("could be {thousands} or {decimals}. Write it without a comma")),
                     (_, Three::Thousands) => return Err(format!("could be {thousands} or {decimals}. Write {thousands} for the first, or {decimals}0 for the second")),
                 }
+            } else if sign == ',' && fraction.len() > 3 && matches!(three, Three::Thousands) {
+                // 1,5000 is more likely a typing error than 1.5.
+                return Err("has a comma in an unusual place. Write it without thousands separators".into());
             } else {
                 format!("{whole}.{fraction}")
             }

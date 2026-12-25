@@ -67,7 +67,7 @@ A note also lists holdings that end more than 1 percentage point from their targ
 
 - `1,500` is read as 1500, and the result says so where it is unclear.
 - `1,5` as money to add is read as 1.5, with a note.
-- `1.500` as a value is refused, because it could be 1500 or 1.5, unless your other numbers settle it. As a number of shares or a price it is 1.5, with a note.
+- `1.500` as a value is refused, because it could be 1500 or 1.5, unless your other numbers settle it. As a number of shares or a price it is 1.5, with a note where that is unclear.
 - `Stocks, 70000, 60` is refused. Write `60%` for a target, or `@` between shares and price.
 - `S&P 500,100` could be S&P 500 with 100, or S&P with 500,100. Put a space after the comma that ends the name.
 - `Stocks 33,3%` is refused in a target. Write `33.3%`.

@@ -80,10 +80,11 @@ fn commas(digits: &str) -> String {
     if fraction.is_empty() { text } else { format!("{text}.{fraction}") }
 }
 
-/// Rounded half up; the factor lifts values that floating point stores just below a half.
+/// Rounded half up; the lift is for values that floating point stores just below a half.
 fn round(size: f64, places: usize) -> f64 {
     let step = 10_f64.powi(places as i32);
-    (size * step * (1.0 + 2e-15)).round() / step
+    let steps = size * step;
+    (steps + (steps * 1e-13).min(1e-3)).round() / step
 }
 
 fn sized(v: f64, places: usize) -> String {

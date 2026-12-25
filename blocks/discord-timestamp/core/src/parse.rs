@@ -513,7 +513,7 @@ fn date_and_time(text: &str, today: Today, notes: &mut Vec<String>) -> Result<Mo
         match end_time(f, end) {
             EndTime::Likely(offset) => {
                 return Err(format!(
-                    "{} could be a start and an end, or a time with a UTC offset. For a start and an end, make one code for each. For the offset write {start} UTC{}.",
+                    "{} could be a start and an end, or a time with a UTC offset. For a start and an end, make one code for each. For the offset write {start} UTC{} after the date.",
                     quoted(&format!("{start}{end}")), offset_text(offset)
                 ));
             }
@@ -551,6 +551,9 @@ fn date_and_time(text: &str, today: Today, notes: &mut Vec<String>) -> Result<Mo
             "yesterday" => Some(-1),
             _ => None,
         };
+        if token == "tonight" && found.is_none() {
+            return Err("tonight needs a time. Write it like tonight 8pm or tonight 20:00.".to_string());
+        }
         if token == "tonight" && found.as_ref().is_some_and(|f| f.time.hour() < 12) {
             return Err("that time tonight could be in the evening or after midnight. Write today or tomorrow, and PM or a 24-hour time.".to_string());
         }

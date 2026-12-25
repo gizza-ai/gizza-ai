@@ -280,6 +280,7 @@ fn ambiguous_time_of_day() {
     has(&error("2027-03-10 24:00", ""), &["next day"]);
     has(&error("tomorrow at 8", ""), &["2026-12-26 08:00 or 20:00"]);
     has(&error("tonight 1:00", ""), &["evening or after midnight"]);
+    has(&error("tonight", "Asia/Tokyo"), &["tonight needs a time"]);
     has(&error("2027-03-10 14:00 PM", ""), &["mixes"]);
     has(&error("2027-03-10 0:30 am", ""), &["mixes"]);
 }
@@ -322,7 +323,7 @@ fn ambiguous_ranges_and_units() {
     ] {
         has(&error(text, ""), &["could be a start and an end", " UTC-"]);
     }
-    has(&error("2027-03-10 9:00-11:00", ""), &["write 9:00 UTC-11:00."]);
+    has(&error("2027-03-10 9:00-11:00", ""), &["write 9:00 UTC-11:00 after the date."]);
     for text in ["2027-03-10 14:00 - 15:00", "2027-03-10 14:00 to 15:00", "2027-03-10 2pm-4pm"] {
         has(&error(text, ""), &["more than one time"]);
     }
