@@ -113,7 +113,7 @@ pub fn parse(input: &str, from: Option<u32>) -> Result<Parsed, String> {
     if int.contains(['(', ')']) {
         return Err("Parentheses are only for repeating digits after the point, as in 0.1(6) for 0.1666...".into());
     }
-    let hint = Hint { auto: from.is_none(), whole: rest, base };
+    let hint = Hint { auto: from.is_none() && base == 10, whole: rest, base };
     let (int_digits, spaced_int) = ungroup(int, base, false, &hint)?;
     let (frac_digits, spaced_frac) = ungroup(frac, base, true, &hint)?;
     let (rep_digits, spaced_rep) = ungroup(rep, base, true, &hint)?;

@@ -35,7 +35,8 @@ fn named(d: u32) -> String {
 pub fn steps(p: &Parsed, value: &Value, targets: &[u32], bit_step: Option<String>, notes: &mut Vec<String>) -> Vec<String> {
     let whole = &value.num / &value.den;
     if p.int.len() + p.frac.len() + p.rep.len() > MAX_DIGITS || whole.bits() > MAX_WHOLE_BITS {
-        notes.push(format!("Steps are only shown for numbers of at most {MAX_DIGITS} digits with a whole part below 2^{MAX_WHOLE_BITS}."));
+        let what = if bit_step.is_some() { "numbers and bit patterns" } else { "numbers" };
+        notes.push(format!("Steps are only shown for {what} of at most {MAX_DIGITS} digits with a whole part below 2^{MAX_WHOLE_BITS}."));
         return Vec::new();
     }
     let mut out = Vec::new();

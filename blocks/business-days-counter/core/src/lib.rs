@@ -133,13 +133,14 @@ pub fn calculate(input: &Input, today: Option<NaiveDate>) -> Result<Count, Strin
     if let Some((text, date)) = seen.dots {
         notes.push(format!("Dates with dots are read as day.month.year: {text} is {date}."));
     }
+    seen.relative.dedup();
     for (word, date) in seen.relative {
         notes.push(format!("{word} is {date}."));
     }
     if seen.time {
         notes.push("Times of day are ignored. Whole days are counted, on the dates as written, without converting time zones.".into());
     }
-    if end < start {
+    if business_days < 0 {
         notes.push("The end date is before the start date, so the count is negative, as in NETWORKDAYS.".into());
     }
     if start == end && include != "both" {

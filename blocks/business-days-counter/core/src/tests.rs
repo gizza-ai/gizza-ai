@@ -329,8 +329,8 @@ fn bad_dates() {
         ("2026-01-00", "not 0"),
         ("1582-12-31", "from 1583 to 9999"),
         ("0000-01-01", "from 1583 to 9999"),
-        ("12026-01-05", "no year with four digits"),
-        ("99999999999999999999-01-05", "no year with four digits"),
+        ("12026-01-05", "from 1583 to 9999"),
+        ("99999999999999999999-01-05", "from 1583 to 9999"),
         ("-2026-01-05", "cannot be read"),
         ("2026-01/05", "cannot be read"),
         ("2026", "not a full date"),
@@ -424,4 +424,18 @@ fn size_limits() {
     assert!(custom(&long).unwrap_err().contains("longer than 100"));
     assert!(go(Input { weekend_days: &long, ..span("2026-01-05", "2026-01-05", "") }).unwrap_err().contains("longer than 100"));
     assert!(go(Input { include_dates: &long, ..span("2026-01-05", "2026-01-05", "") }).unwrap_err().len() < 200);
+}
+
+#[test]
+fn errors_and_notes_name_the_real_problem() {
+    let e = go(span("2026-01-01", "2026-12-31", "Saturday, July 3, 2026")).unwrap_err();
+    assert!(e.contains("is a Friday, not a Saturday"), "{e}");
+    let e = go(span("2026-01-01", "10000-01-01", "")).unwrap_err();
+    assert!(e.contains("from 1583 to 9999"), "{e}");
+    let e = go(span("99999999999/1/2026", "2026-01-01", "")).unwrap_err();
+    assert!(!e.contains("4294967295"), "{e}");
+    let r = go(span("2026-01-11", "2026-01-10", "")).unwrap();
+    assert!(r.business_days == 0 && !r.notes.iter().any(|n| n.contains("negative")));
+    let r = go(span("today", "today", "")).unwrap();
+    assert_eq!(r.notes.iter().filter(|n| n.starts_with("today is")).count(), 1);
 }

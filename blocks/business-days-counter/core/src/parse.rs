@@ -108,6 +108,11 @@ pub fn holidays(text: &str, seen: &mut Readings) -> Result<Vec<NaiveDate>, Strin
                     .filter_map(|n| Some((read_date(&parts.get(i..i + n)?.join(", "), seen).ok()?, n)))
                     .next()
                     .ok_or_else(|| {
+                        // "Saturday, July 3, 2026" is a Friday: say that, not that "Saturday" is no date.
+                        let e = (2..=3)
+                            .filter_map(|n| read_date(&parts.get(i..i + n)?.join(", "), seen).err())
+                            .find(|e| e.contains("leave out the weekday"))
+                            .unwrap_or(e);
                         format!("holidays, date {}: {e} The list takes full dates only, separated by commas, semicolons or new lines, without names, ranges or countries.", dates.len() + 1)
                     })?,
             };
@@ -155,8 +160,14 @@ fn day_number(word: &str) -> Option<usize> {
 fn read_date(all: &str, seen: &mut Readings) -> Result<NaiveDate, String> {
     let q = quote(all);
     let bad = || format!("{q} cannot be read as one date. Write it as 2026-01-05 or 5 January 2026.");
-    let no_year = || format!("{q} has no year with four digits. Write a full date, such as 2026-01-05.");
     let (text, time) = split_time(all)?;
+    let far_year = text.split(|c: char| !c.is_ascii_digit()).any(|n| n.len() > 4);
+    let no_year = || {
+        if far_year {
+            return format!("{q}: the year must be from {MIN_YEAR} to {MAX_YEAR}. Write the date as 2026-01-05.");
+        }
+        format!("{q} has no year with four digits. Write a full date, such as 2026-01-05.")
+    };
 
     let mut numbers: Vec<&str> = Vec::new();
     let mut marks: Vec<char> = Vec::new();
@@ -235,6 +246,9 @@ fn read_date(all: &str, seen: &mut Readings) -> Result<NaiveDate, String> {
         _ => return Err(bad()),
     };
 
+    if d > 31 {
+        return Err(format!("{q}: there is no day {}. Write the date as year-month-day, such as 2026-01-31.", if d == u32::MAX { "with that many digits".into() } else { d.to_string() }));
+    }
     let date = real_date(&q, y, m, d)?;
     if let Some(name) = day_name.filter(|n| *n != date.weekday().num_days_from_monday() as usize) {
         return Err(format!("{q}: {date} is a {}, not a {}. Correct the date, or leave out the weekday.", date.format("%A"), DAY_NAMES[name]));

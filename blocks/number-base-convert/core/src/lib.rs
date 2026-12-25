@@ -346,7 +346,7 @@ fn expand(value: &Value, base: u32, max_digits: u32, width: Option<u32>, group: 
         rest = r;
     }
     // Only ASCII digits, so byte positions are safe.
-    let repeating = period.map(|end| format!("{sign}{int}.{}({})", &frac[..before as usize], &frac[before as usize..end]));
+    let repeating = period.filter(|end| *end <= MAX_REPEATING).map(|end| format!("{sign}{int}.{}({})", &frac[..before as usize], &frac[before as usize..end]));
     let shown = &frac[..wanted];
     let point = if shown.is_empty() { "" } else { "." };
     let digits = format!("{sign}{int}{point}{shown}");
@@ -360,7 +360,7 @@ fn expand(value: &Value, base: u32, max_digits: u32, width: Option<u32>, group: 
             format!("That is more than the limit of {MAX_FRACTION_DIGITS}.")
         };
         let zero = if only_zeros { NOT_ZERO } else { "" };
-        notes.push(format!("In base {base} the exact value has {before} digits after the point. {} {more}{zero}", cut_off(max_digits)));
+        notes.push(format!("In base {base} the exact value has {before} digit{} after the point. {} {more}{zero}", if before == 1 { "" } else { "s" }, cut_off(max_digits)));
     }
     Converted { base, name, digits, exact, repeating }
 }
