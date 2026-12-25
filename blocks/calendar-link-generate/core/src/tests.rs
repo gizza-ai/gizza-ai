@@ -208,7 +208,7 @@ fn all_day() {
     assert!(err(Input { duration_minutes: "90", ..days("2027-03-10", "") }).contains("whole days"));
     assert!(err(days("2027-03-10", "2027-03-09")).contains("before start"));
     assert_eq!(ok(days("2027-01-01", "2028-01-01")).when.rsplit_once('(').unwrap().1, "366 days)");
-    assert!(err(days("2027-01-01", "2028-01-02")).contains("367 days"));
+    assert!(err(days("2027-01-01", "2028-01-03")).contains("367 days"));
     assert!(err(days("2027-03-10T00:00:00Z", "")).contains("only the date"));
     // A time zone does not matter.
     assert_eq!(ok(days("2027-03-10", "")), ok(Input { timezone: "Asia/Tokyo", ..days("2027-03-10", "") }));
@@ -306,7 +306,7 @@ fn durations() {
         assert!(err(with(bad)).contains("whole number from 1 to 527040"), "{bad}");
     }
     assert!(ok(Input { duration_minutes: "60", ..timed("2027-03-10 14:00", "15:00", NY) }).notes.is_empty());
-    assert!(err(timed("2027-03-10 14:00", "2028-03-11 14:00", NY)).contains("367 days"));
+    assert!(err(timed("2027-03-10 14:00", "2028-03-11 14:00", NY)).contains("more than 366 days"));
     assert!(err(timed("2027-03-10 14:00", "14:00", NY)).contains("the same"));
 }
 
@@ -356,4 +356,13 @@ fn time_zone_release_is_named() {
     let page = include_str!("../../page/content.md");
     let block = include_str!("../../src/lib.rs");
     assert!([page, block].iter().all(|text| text.contains(&format!("release {}", jiff_tzdb::VERSION))));
+}
+
+#[test]
+fn all_day_events_check_the_zone_and_reach_366_days() {
+    assert!(err(Input { timezone: "Nowhere/City", ..days("2027-03-10", "") }).contains("Nowhere/City"));
+    ok(Input { timezone: NY, ..days("2027-03-10", "") });
+    ok(days("2027-01-01", "2028-01-02"));
+    assert!(err(days("2027-01-01", "2028-01-03")).contains("367 days after the start"));
+    assert!(err(timed("2027-01-01 10:00", "2028-01-02 10:01", "UTC")).contains("more than 366 days"));
 }

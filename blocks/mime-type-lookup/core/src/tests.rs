@@ -370,6 +370,29 @@ fn one_edit_apart() {
 }
 
 #[test]
+fn a_query_or_fragment_is_not_the_extension() {
+    for (input, expected) in [
+        ("file.php?file=a.jpg", content_type("php")),
+        ("file.html?download=1", "text/html"),
+        ("index.html#section.two", "text/html"),
+        ("notes #2.pdf", "application/pdf"),
+        ("a.b#c.pdf", "application/pdf"),
+    ] {
+        assert_eq!(content_type(input), expected, "{input}");
+    }
+}
+
+#[test]
+fn an_extension_with_an_unregistered_type_names_the_preferred_one() {
+    for (ext, usual) in [("mkd", "text/markdown"), ("mks", "video/matroska"), ("ecma", "text/javascript"), ("asx", "application/vnd.ms-asf")] {
+        let a = one(ext);
+        assert_eq!(a.preferred_type, Some(usual), "{ext}");
+        assert!(a.notes.iter().any(|n| n.contains(usual)), "{ext}");
+    }
+    assert_eq!(one("png").preferred_type, None);
+}
+
+#[test]
 fn tables_are_consistent() {
     assert!(TYPES.len() > 3000 && EXTENSIONS.len() > 1900);
     for (ext, row) in EXTENSIONS.iter() {

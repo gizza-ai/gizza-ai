@@ -843,7 +843,7 @@ lz4	application/x-lz4
 lzh	application/x-lzh-compressed application/x-lzh	
 lzma	application/x-lzma	
 lzx	application/x-lzx	
-m	application/vnd.wolfram.mathematica.package	.m is Objective-C or MATLAB source.
+m	application/vnd.wolfram.mathematica.package	This type is for a Mathematica package. Objective-C and MATLAB source files also end in .m and have no registered type.
 m13	application/x-msmediaview	
 m14	application/x-msmediaview	
 m1v	video/mpeg	

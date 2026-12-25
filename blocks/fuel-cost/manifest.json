@@ -51,7 +51,7 @@
           "type": "integer"
         },
         "price": {
-          "description": "Optional. Price of one litre, gallon or kWh, such as \"3.50\", \"$3.599/US gal\", \"€1.65/L\" or \"28p/kWh\". Without it only the fuel is calculated. The unit must be here or in price_unit. A currency sign or ISO code is optional and nothing is converted between currencies. Pence and cents work with p or ct: \"145.9p\" is £1.459, with a note. Without a currency, 50 or more per litre or gallon, or 5 or more per kWh, is an error, because it could be pence, cents or a currency such as yen. \"1,599\" is 1.599 for euros and 1599 for yen, with a note; without a currency or with $ it is an error, and so is \"25.000\". From 0 to 1000000; a cost above 10^12 is an error.",
+          "description": "Optional. Price of one litre, gallon or kWh, such as \"3.50\", \"$3.599/US gal\", \"€1.65/L\" or \"28p/kWh\". Without it only the fuel is calculated. The unit must be here or in price_unit. A currency sign or ISO code is optional and nothing is converted between currencies. Pence and cents work with p or ct: \"145.9p\" is £1.459, with a note. Without a currency, 50 or more per litre or gallon, or 5 or more per kWh, is an error, because it could be pence, cents or a currency such as yen. \"1,599\" is 1.599 for euros and 1599 for JPY, with a note; without a currency or with $ it is an error, and so is \"25.000\". From 0 to 1000000; a cost above 10^12 is an error.",
           "type": "string"
         },
         "price_unit": {

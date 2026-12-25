@@ -287,4 +287,8 @@ fn period_with_dates() {
         assert!(r.notes[0].contains("agree"), "{:?}", r.notes);
     }
     assert!(both("3 years", "2020-01-01", "2022-01-01").unwrap_err().contains("period is 3 years, but the dates are 731 days apart"));
+    // 1096 days apart, and 3 days of difference are allowed either way.
+    for (period, accepted) in [("1092 days", false), ("1093 days", true), ("1099 days", true), ("1100 days", false)] {
+        assert_eq!(both(period, "2021-03-31", "2024-03-31").is_ok(), accepted, "{period}");
+    }
 }
