@@ -130,6 +130,8 @@ fn input_with_two_readings() {
     assert!(error("0x1F", "10").contains("means hexadecimal (base 16), but"));
     // Scientific notation or hexadecimal.
     assert!(error("1e5", "auto").contains("scientific notation or a hexadecimal number"));
+    assert!(error("1e-5", "auto").contains("is not supported"));
+    assert!(error("1.5e3", "auto").contains("is not supported"));
     assert_eq!(one("1e5", "16", "10"), "485");
     assert!(error("1.5E-3", "10").contains("Write out all digits"));
     // One number or several.

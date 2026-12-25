@@ -132,6 +132,9 @@ fn unwrap(text: &str, name: &str) -> Result<(String, bool), String> {
         }
         closed = matches!(c, ']' | ')' | '}');
     }
+    if text.contains('#') || text.contains("//") || text.split('%').skip(1).any(|after| after.trim_start().starts_with(char::is_alphabetic)) {
+        return Err(format!("{name} seems to contain a comment. Enter only the numbers."));
+    }
     if text.contains('^') {
         return Err(format!("{name} contains \"^\". Use the transpose or power option for the whole matrix, and write 10^3 as 1e3."));
     }

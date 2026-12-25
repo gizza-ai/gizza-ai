@@ -76,7 +76,7 @@ It makes no difference to the count. A repeated date is used once, and a holiday
 <details>
 <summary>Can I find the date that is 10 business days from now?</summary>
 
-Not with this tool, which counts the days between two dates you know. Use a date calculator that adds business days for that.
+Not with this tool, which counts the days between two dates you know. Use [date-add-subtract](/tools/date-add-subtract/) for that.
 
 </details>
 

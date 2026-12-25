@@ -326,3 +326,17 @@ fn page_example() {
     let example = page.split("```").nth(1).unwrap().trim();
     assert_eq!(sun("51.5074", "-0.1278", "2026-06-21", "Europe/London").report(), example);
 }
+
+#[test]
+fn zone_names_without_a_slash() {
+    assert!(sun("35.68", "139.69", "2026-06-21", "Japan").sunrise.is_some_and(|t| t.ends_with("+09:00")));
+    error("0", "0", "2026-06-21", "EST");
+    error("0", "0", "2026-06-21", "Factory");
+}
+
+#[test]
+fn the_table_ends_with_the_last_year() {
+    let go = |date, days| calculate(&Input { latitude: "0", longitude: "0", date, days: Some(days), ..Default::default() }, None);
+    assert_eq!(go("2600-12-30", 2.0).unwrap().table.len(), 2);
+    assert!(go("2600-12-30", 3.0).unwrap_err().contains("Enter fewer days"));
+}

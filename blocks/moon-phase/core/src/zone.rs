@@ -66,7 +66,9 @@ impl Zone {
         }
         let q = quote(&text);
         let name = text.replace(' ', "_");
-        if name.contains('/') {
+        // Short names without a slash, such as EST, are mostly abbreviations; Japan and EST5EDT are not.
+        let full = name.contains('/') || name.len() > 4 && !name.eq_ignore_ascii_case("Factory") || ["Cuba", "Eire", "Iran"].iter().any(|n| name.eq_ignore_ascii_case(n));
+        if full {
             if let Some((name, tz)) = jiff_tzdb::get(&name).and_then(|(n, data)| Some((n, TimeZone::tzif(n, data).ok()?))) {
                 if name.starts_with("Etc/GMT") && name.contains(['+', '-']) {
                     let zone = Zone { name: name.into(), tz };

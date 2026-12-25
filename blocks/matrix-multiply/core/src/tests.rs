@@ -468,3 +468,10 @@ B, as it was read (2 × 2)
     let long = report(&ok(ID, "1,500\n2,300"));
     assert!(long.contains("Note: In B, \"1,500\"") && long.lines().all(|l| l.chars().count() <= 72), "{long}");
 }
+
+#[test]
+fn comments_are_named() {
+    for a in ["1 2; 3 4 % comment", "1 2 # first\n3 4", "1 2 // first\n3 4"] {
+        assert!(multiply(a, Some(ID), Transpose::None, None, None, false).err().unwrap().contains("comment"), "{a}");
+    }
+}

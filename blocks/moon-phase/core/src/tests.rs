@@ -414,3 +414,12 @@ Dates and times are in the time zone America/New_York.
 Note: No time was entered, so illumination, age and distance are for 12:00 (noon). The illumination is 99.8% at the start of this date and 99.0% at the end."
     );
 }
+
+#[test]
+fn zone_names_without_a_slash() {
+    assert_eq!(moon("2026-01-03", "japan").time_zone, moon("2026-01-03", "Japan").time_zone);
+    for bad in ["EST", "Factory", "Paris", "Tokio"] {
+        let r = calculate(&Input { date: "2026-01-03", time_zone: bad, ..Default::default() }, None);
+        assert!(r.is_err(), "{bad}");
+    }
+}

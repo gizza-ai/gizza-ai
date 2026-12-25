@@ -35,7 +35,7 @@ Negative numbers get a minus sign: -5 is `-101` in binary. Computers mostly stor
 ### What you can type
 
 - One number of at most 10,000 characters, with a point before the fraction.
-- Single spaces or `_` between groups of digits, as in `1111 0000` or `1 234 567`. Groups must have the same length, and three digits in decimal.
+- Single spaces or `_` between groups of digits, as in `1111 0000` or `1 234 567`. With spaces, the groups must have the same length, and three digits in decimal.
 - `1,234,567` is accepted, but `1,500` is refused, because it could be 1500 or 1.5.
 - Scientific notation such as `1e5`, calculations and lists are refused.
 

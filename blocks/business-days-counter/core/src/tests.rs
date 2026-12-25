@@ -358,7 +358,11 @@ fn relative_dates() {
     let c = go(span("yesterday", "Tomorrow", "")).unwrap();
     assert_eq!((c.start_date.as_str(), c.end_date.as_str()), ("2026-12-24", "2026-12-26"));
     assert!(noted(&c, "tomorrow is 2026-12-26"));
-    assert_eq!(go(span("today", "now", "")).unwrap().start_date, "2026-12-25");
+    assert_eq!(go(span("today", "today", "")).unwrap().start_date, "2026-12-25");
+    assert!(go(span("today", "now", "")).is_err());
+    // Dots mean day first, always.
+    assert!(go(span("1.13.2026", "2026-01-30", "")).unwrap_err().contains("no month 13"));
+    assert_eq!(go(span("13.1.2026", "2026-01-30", "")).unwrap().start_date, "2026-01-13");
     assert!(calculate(&span("today", "2026-01-05", ""), None).unwrap_err().contains("not available"));
 }
 

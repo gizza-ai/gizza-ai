@@ -62,7 +62,7 @@ pub fn end_point(text: &str, name: &str, today: Option<NaiveDate>, seen: &mut Re
         return Err(format!("Enter {name}, such as 2026-01-05."));
     }
     let relative = match text.to_ascii_lowercase().as_str() {
-        "today" | "now" => Some(("today", 0)),
+        "today" => Some(("today", 0)),
         "tomorrow" => Some(("tomorrow", 1)),
         "yesterday" => Some(("yesterday", -1)),
         _ => None,
@@ -217,13 +217,13 @@ fn read_date(all: &str, seen: &mut Readings) -> Result<NaiveDate, String> {
                     let (a, b, year) = (number(a), number(b), number(c));
                     let possible = |n: u32| (1..=12).contains(&n);
                     match (possible(a), possible(b)) {
-                        (true, true) if a != b && marks[0] != '.' => {
-                            return Err(format!("{q} could be {year:04}-{a:02}-{b:02} (month first) or {year:04}-{b:02}-{a:02} (day first). Write the one you mean in that form."));
-                        }
                         // Countries that write dates with dots put the day first.
-                        (true, true) => {
-                            dotted = a != b;
+                        _ if marks[0] == '.' => {
+                            dotted = a != b && possible(a) && possible(b);
                             (year, b, a)
+                        }
+                        (true, true) if a != b => {
+                            return Err(format!("{q} could be {year:04}-{a:02}-{b:02} (month first) or {year:04}-{b:02}-{a:02} (day first). Write the one you mean in that form."));
                         }
                         (true, false) => (year, a, b),
                         _ => (year, b, a),

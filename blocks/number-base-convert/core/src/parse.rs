@@ -88,7 +88,8 @@ pub fn parse(input: &str, from: Option<u32>) -> Result<Parsed, String> {
     }
     let sign = if negative { "-" } else { "" };
     if base == 10 && is_scientific(body) {
-        return Err(if from.is_none() {
+        let hex = body.chars().all(|c| c.is_ascii_hexdigit());
+        return Err(if from.is_none() && hex {
             format!("\"{sign}{body}\" can be scientific notation or a hexadecimal number. Write out all digits for the first, or set the base of the number (from_base) to 16 for the second.")
         } else {
             format!("Scientific notation such as {sign}{body} is not supported. Write out all digits.")

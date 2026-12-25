@@ -74,7 +74,7 @@ These are the ranges of the American Council on Exercise (ACE). The tool rounds 
 - It is less certain for very lean, very muscular or very heavy people. A note appears when the result is outside the Navy's printed table: 60 to 79.5 in and 9 to 32% for men, 58 to 77.5 in and 21 to 43% for women.
 - Results below 2% or above 70% are refused, because the equations do not work there.
 - It was made with adults, and it is not valid in pregnancy.
-- It is not an official military test. Official tests have their own rounding rules, and the US services now use the [waist-to-height ratio](https://www.army.mil/article/293753/army_modifies_body_composition_program_adopts_waist_to_height_ratio).
+- It is not an official military test. Official tests have their own rounding rules, and the US Army replaced its tape test with the [waist-to-height ratio](https://www.army.mil/article/293753/army_modifies_body_composition_program_adopts_waist_to_height_ratio) in 2026.
 
 ## FAQ
 

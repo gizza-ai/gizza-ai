@@ -235,6 +235,10 @@ pub fn calculate(input: &Input, now_unix: Option<i64>) -> Result<Sun, String> {
     if !(MIN_YEAR..=MAX_YEAR).contains(&date.year()) {
         return Err(format!("The year must be from {MIN_YEAR} to {MAX_YEAR}, not {}.", date.year()));
     }
+    let last = date.checked_add((days as i64 - 1).days()).map_err(|_| "The date is out of range.")?;
+    if last.year() > MAX_YEAR {
+        return Err(format!("The table would run to {last}, but the last year is {MAX_YEAR}. Enter fewer days or an earlier date."));
+    }
     let skipped = |date: Date| format!("{date} did not exist in {}: the clocks there skipped it.", zone.name);
 
     let near = zone.noon(date).ok_or_else(|| format!("{} Enter the date before or after.", skipped(date)))?;

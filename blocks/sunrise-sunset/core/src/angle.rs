@@ -89,7 +89,8 @@ pub fn read(axis: Axis, text: &str, notes: &mut Vec<String>) -> Result<f64, Stri
                 }
                 let digits: String = chars[start..i].iter().collect();
                 let Ok(n) = digits.parse::<f64>() else {
-                    return Err(format!("The {name} {q} has a number with more than one dot. {formats}"));
+                    let wrong = if digits == "." { "a dot without digits" } else { "a number with more than one dot" };
+                    return Err(format!("The {name} {q} has {wrong}. {formats}"));
                 };
                 parts.push((n, digits.contains('.'), None));
             }
