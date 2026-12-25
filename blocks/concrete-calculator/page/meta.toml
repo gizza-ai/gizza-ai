@@ -1,0 +1,79 @@
+slug          = "concrete-calculator"
+title         = "Concrete Calculator: Volume and Bags for Slabs and Columns"
+description   = "Work out how much concrete a slab, footing or column needs, in cubic yards and cubic meters, and how many 80 lb, 60 lb or 20 kg bags to buy, with waste included."
+tags          = ["concrete calculator", "concrete bags", "cubic yards", "slab calculator", "footing calculator", "column calculator", "construction", "math"]
+h1            = "Concrete Calculator"
+hero_subtitle = "Enter the size of a slab, footing or column. You get the volume, the number of bags and the ready-mix order."
+wasm          = "gizza_ai_concrete_calculator_web"
+export        = "run"
+live          = false
+output_label  = "Result"
+format        = "text"
+
+[[input]]
+name        = "shape"
+label       = "What are you pouring?"
+placeholder = "slab"
+source      = "field"
+[input.labels]
+slab         = "Slab, patio or driveway"
+footing      = "Footing or wall"
+column       = "Rectangular column"
+round_column = "Round column, tube or post hole"
+round_slab   = "Round slab"
+
+[[input]]
+name        = "size"
+label       = "Size, with units"
+placeholder = "10 ft x 12 ft x 4 in"
+source      = "field"
+
+[[input]]
+name        = "quantity"
+label       = "How many of these"
+placeholder = "1"
+source      = "field"
+
+[[input]]
+name        = "waste_percent"
+label       = "Extra for waste (%)"
+placeholder = "10"
+source      = "field"
+
+[[input]]
+name        = "bag_size"
+label       = "Bag size"
+source      = "field"
+[input.labels]
+auto   = "Usual size: 80 lb, or 20 kg for metric"
+"80lb" = "80 lb"
+"60lb" = "60 lb"
+"50lb" = "50 lb"
+"40lb" = "40 lb"
+"90lb" = "90 lb"
+"20kg" = "20 kg"
+"25kg" = "25 kg"
+"30kg" = "30 kg"
+"40kg" = "40 kg"
+
+[[input]]
+name        = "bag_yield"
+label       = "Yield per bag (optional, printed on the bag)"
+placeholder = "0.6 cu ft"
+source      = "field"
+
+[[example]]
+label  = "10 × 12 ft patio, 4 in thick"
+params = { shape = "slab", size = "10 ft x 12 ft x 4 in", quantity = "1", waste_percent = "10", bag_size = "auto", bag_yield = "" }
+
+[[example]]
+label  = "40 ft footing"
+params = { shape = "footing", size = "40 ft x 16 in x 8 in", quantity = "1", waste_percent = "10", bag_size = "auto", bag_yield = "" }
+
+[[example]]
+label  = "8 deck piers, 12 in tubes"
+params = { shape = "round_column", size = "12 in x 4 ft", quantity = "8", waste_percent = "10", bag_size = "60lb", bag_yield = "" }
+
+[[example]]
+label  = "3 × 3 m slab, 100 mm thick"
+params = { shape = "slab", size = "3 m x 3 m x 100 mm", quantity = "1", waste_percent = "10", bag_size = "auto", bag_yield = "" }
