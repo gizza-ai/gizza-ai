@@ -1,0 +1,72 @@
+{
+  "name": "gizza-ai/meeting-cost-calc",
+  "version": "0.1.0",
+  "interface": "handler@v1",
+  "summary": "Estimate what a meeting costs from the attendees, their pay and its length",
+  "role": "skill",
+  "tool": {
+    "description": "Estimate what a meeting costs in working time, from the number of attendees, what they are paid (per hour, day, week, month or year) and how long it lasts. Can mix groups with different pay and add overhead, preparation time, fixed costs such as a room, and the cost per year of a repeated meeting. Returns summary, cost_per_meeting, currency, cost_per_minute (without preparation and extra costs), cost_per_person, people, person_hours (with preparation), breakdown (meeting_time, preparation, overhead, extra_costs, which add up to the cost before rounding), groups, per_year (meetings, cost, person_hours; only for a repeated meeting) and notes: read them, they name assumed values and say how unclear input was read. It does not know typical salaries: ask for the pay or tell the user what you assumed. Overhead is 0 unless given. To convert a salary into other periods use salary-convert.",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "attendees": {
+          "description": "Number of people who cost the same, such as 8. A whole number from 1 to 100000. If people have different pay, enter the first group here and the others in other_attendees.",
+          "type": "string"
+        },
+        "duration": {
+          "description": "Length of the meeting with its unit: \"45 min\", \"1.5 h\", \"1 h 30 min\" or \"1:30\" (hours and minutes). From 1 min to 100 h. A number without a unit is minutes from 15 up, with a note; below 15 it is an error, because 1 or 2 could be hours. For several days enter the working hours, such as \"16 h\". Not a start and end time.",
+          "type": "string"
+        },
+        "extra_costs": {
+          "description": "Optional. Fixed costs of one meeting in total, not per person, such as \"$150\" for a room, food or travel. In the currency of rate. \"1.500\" is an error, because it could be 1500 or 1.5. No overhead is added. From 0 to 10000000000.",
+          "type": "string"
+        },
+        "frequency": {
+          "default": "once",
+          "description": "How often the meeting takes place, to get the cost per year: once (default, no yearly cost), every_workday (260 per year), weekly (52), every_2_weeks (26), monthly (12) or quarterly (4). No holidays or vacation are taken off; use meetings_per_year for that or for any other rhythm.",
+          "enum": [
+            "once",
+            "every_workday",
+            "weekly",
+            "every_2_weeks",
+            "monthly",
+            "quarterly"
+          ],
+          "type": "string"
+        },
+        "hours_per_year": {
+          "default": "2080",
+          "description": "Hours that pay per week, month or year covers in one year. Default 2080 (40 hours for 52 weeks), named in notes when it was assumed. Use 1950 for 37.5 hours a week, 2087 for US federal pay, or about 1800 to count only hours really worked, without vacation and holidays. A whole number from 500 to 4000. Not used for pay per hour or day.",
+          "type": "string"
+        },
+        "meetings_per_year": {
+          "description": "Optional. Number of meetings in a year, such as 46 for a weekly meeting with 6 weeks off. A whole number from 1 to 10000. Used instead of frequency.",
+          "type": "string"
+        },
+        "other_attendees": {
+          "description": "Optional. More people, with other rates, added to attendees (do not count them there too). One group per line or separated by semicolons, the number of people first: \"2 x $120/hour\", \"3 engineers at $80/hour\" or \"CEO: 1 x $250,000/year\". Rates work as in rate, for one person. At most 200 groups, 20000 bytes, 100 characters per group and 100000 people in all.",
+          "type": "string"
+        },
+        "overhead": {
+          "default": "0",
+          "description": "Percent added on top of all pay for benefits, employer taxes, office and equipment, such as 30 or \"30%\"; a factor needs an x, such as \"1.4x\" for 40%. From 0 to 300. Default 0: only the pay that was entered. A bare number up to 3, such as 0.3 or 1.4, is an error, because it could be a percentage or a factor. Leave it at 0 if the rates already include these costs, as for contractors.",
+          "type": "string"
+        },
+        "prep_time": {
+          "description": "Optional. Preparation and follow-up per person, for everyone, such as \"10 min\". It is paid time added to duration. Written like duration, from 0 to 100 h. Default 0.",
+          "type": "string"
+        },
+        "rate": {
+          "description": "What ONE of these people costs, with its period: \"$60/hour\", \"$800/day\", \"€1200/week\", \"€5000/month\", \"$120,000/year\" or \"$120k/year\". Without a period it is per hour, and 1000 or more without a period is an error, because it could be a salary. For different salaries use an average or other_attendees. The currency sign or ISO code is optional; all amounts must be in one currency, nothing is converted. A day counts as 8 hours; week, month and year are turned into hours with hours_per_year. In all numbers a decimal comma as in \"7,5\" is read as 7.5 with a note; \"1,500\" is 1500; \"1.500\" is an error where it could be 1500 or 1.5, but 1500 per week, month or year. No sums, ranges or exponents. Amounts from 0 to 10000000000, at most 100 characters; a result over 1000000000000 is an error.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "attendees",
+        "rate",
+        "duration"
+      ],
+      "type": "object"
+    }
+  }
+}

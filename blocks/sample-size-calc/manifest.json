@@ -1,0 +1,82 @@
+{
+  "name": "gizza-ai/sample-size-calc",
+  "version": "0.1.0",
+  "interface": "handler@v1",
+  "summary": "Calculate the sample size or margin of error for a survey or an A/B test",
+  "role": "skill",
+  "tool": {
+    "description": "Calculate how many people a survey or an A/B test needs, or the reverse: the margin of error or the smallest detectable difference for a given number of people. Four studies: a percentage or an average in one survey, and two percentages or two averages compared. Example: {\"margin_of_error\": \"5%\", \"population\": 5000} for a poll; {\"study\": \"compare_percentages\", \"expected_percentage\": \"10%\", \"difference\": \"2 points\"} for an A/B test. Returns summary, solved_for, sample_size (completed responses; per group for a comparison), total_sample_size (both groups), people_to_invite (with response_rate; per group for a comparison), margin_of_error (percentage points, or the unit of the standard deviation), and for a comparison new_percentage, difference (the given one, or the smallest detectable rise; percentage points or the unit of the standard deviation) and detectable_drop (negative; missing if no drop is detectable), and notes: read them, they say how unclear input was read and when the result is not reliable. Formulas: normal approximation for surveys (Cochran) with finite population correction; z-test with pooled variance, without continuity correction, for two percentages; t-test with equal variances for two averages. Sample sizes are rounded up. Assumes simple random samples and two equal groups: no clusters, weights, unequal groups, more than two groups, or repeated looks at the data. For the interval around a result you already have, use confidence-interval-calculator.",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "confidence": {
+          "description": "Confidence level in percent, from 50 to 99.9999. Default 95. 0.95 is also read as 95%. This is not the significance level: for alpha 0.05 enter 95.",
+          "type": "string"
+        },
+        "difference": {
+          "description": "Only for a comparison: the smallest difference worth detecting (minimum detectable effect), to get the sample size. For compare_percentages write \"2 points\" (10% to 12%) or \"20% relative\" (10% to 12%); \"20%\" without a word is an error unless difference_type is set, or only one of the two is possible (then a note says which). Without a sign it is a rise; \"-2 points\" is a drop. For compare_averages a number in the unit of the standard deviation. Leave out if you give sample_size.",
+          "type": "string"
+        },
+        "difference_type": {
+          "default": "auto",
+          "description": "How to read a difference that has no word with it, for compare_percentages. points: 2 is 2 percentage points, 10% to 12%. relative: 20 is 20% of the current percentage, 10% to 12%. auto (default): it must be clear from difference itself. With points or relative, a bare number below 1 is an error; write \"0.5%\".",
+          "enum": [
+            "auto",
+            "points",
+            "relative"
+          ],
+          "type": "string"
+        },
+        "expected_percentage": {
+          "description": "For survey_percentage: the share you expect, optional; without it 50% is used, which gives the largest sample. For compare_percentages: the current percentage (baseline conversion rate), required. From 0.0001% to 99.9999%, such as \"10%\" or 10. A bare number is a percentage; a bare number below 1 is an error, because 0.1 could be 10% or 0.1%, so write \"10%\". Not for averages.",
+          "type": "string"
+        },
+        "margin_of_error": {
+          "description": "Only for a survey: how far the result may be off to each side, to get the sample size. For survey_percentage in percentage points, from 0.01% to 50%, such as \"5%\" or 5 for plus or minus 5 points; a bare number below 1 is an error, because 0.05 could be 5% or 0.05%. For survey_average in the unit of the standard deviation, such as 2.5; there a percentage is an error. Leave out if you give sample_size. If both are left out, survey_percentage uses 5%, with a note.",
+          "type": "string"
+        },
+        "population": {
+          "description": "Optional, only for a survey: how many people there are in the whole group you want to know about, such as 5000. A small population needs a smaller sample (finite population correction). A whole number from 1 to 10^12. \"1,500\" is read as 1500, \"20k\" as 20000 and \"5M\" or \"5m\" as 5 million; the text \"1.500\" is an error, because it could be 1500 or 1.5.",
+          "type": "string"
+        },
+        "power": {
+          "description": "Only for a comparison: the chance of finding the difference if it is real, in percent, from 50 to 99.9999. Default 80. 0.8 is also read as 80%. It must be higher than the significance level.",
+          "type": "string"
+        },
+        "response_rate": {
+          "description": "Optional: the share of invited people who will complete it, from 0.1% to 100%, such as \"25%\", to get people_to_invite. For a comparison, the share that is left after dropouts, per group. A bare number is a percentage; a bare number of 1 or less is an error. Not used if you give sample_size.",
+          "type": "string"
+        },
+        "sample_size": {
+          "description": "The number of completed responses you have or can get, to calculate the margin of error (survey) or the smallest detectable difference (comparison) instead. For a comparison this is per group, not the total, and at least 2. A whole number up to 10^12, such as 1000. Leave out if you give margin_of_error or difference.",
+          "type": "string"
+        },
+        "sides": {
+          "default": "two-sided",
+          "description": "Only for a comparison. two-sided (default) looks for a difference in either direction. one-sided looks for a change in one direction only and needs fewer people. A survey always has a margin on both sides.",
+          "enum": [
+            "two-sided",
+            "one-sided"
+          ],
+          "type": "string"
+        },
+        "standard_deviation": {
+          "description": "Required for survey_average and compare_averages: how much single values differ, such as 15, from earlier data; not the variance. A comparison assumes the same value in both groups. For an effect size (Cohen's d), enter 1 here and the effect size as difference. From 0.000000001 to 10^12, without a unit. \"1,500\" is read as 1500 and \"1.500\" as 1.5, with a note.",
+          "type": "string"
+        },
+        "study": {
+          "default": "survey_percentage",
+          "description": "What is measured. survey_percentage (default): one group, the share that gives an answer, such as a poll. survey_average: one group, an average, such as mean spending. compare_percentages: two equal groups, such as an A/B test of conversion rates. compare_averages: two equal groups and their averages. For a survey give margin_of_error or sample_size; for a comparison give difference or sample_size. The one you leave out is calculated. Leave out fields you do not need; \"none\" also counts as empty. In every field: one number of at most 100 characters, no ranges or exponents; a decimal comma works.",
+          "enum": [
+            "survey_percentage",
+            "survey_average",
+            "compare_percentages",
+            "compare_averages"
+          ],
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  }
+}

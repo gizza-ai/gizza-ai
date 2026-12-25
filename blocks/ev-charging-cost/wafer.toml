@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "ev-charging-cost"
+version = "0.1.0"
+abi = 1
+summary = "Estimate what charging an electric car costs, the range it adds and how long it takes"

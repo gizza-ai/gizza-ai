@@ -1,0 +1,82 @@
+slug          = "robots-generate"
+title         = "Robots.txt Generator: Disallow, Allow, Sitemaps"
+description   = "Build a valid robots.txt from paths to block and allow, rules per crawler, blocked bots and sitemaps. Notes tell you what the rules really do."
+tags          = ["robots.txt", "robots.txt generator", "seo", "crawler", "googlebot", "sitemap", "disallow", "url"]
+h1            = "Robots.txt Generator"
+hero_subtitle = "Enter the paths crawlers should leave alone and get a finished robots.txt, with notes on rules that do something else than you may expect. Nothing leaves your browser."
+wasm          = "gizza_ai_robots_generate_web"
+export        = "run"
+live          = false
+output_label  = "Your robots.txt"
+format        = "text"
+
+[[input]]
+name        = "disallow"
+label       = "Block these paths, one per line"
+placeholder = "/admin/\n/*.pdf$"
+source      = "field"
+multiline   = true
+
+[[input]]
+name        = "allow"
+label       = "Except these paths, one per line"
+placeholder = "/admin/help/"
+source      = "field"
+multiline   = true
+
+[[input]]
+name        = "sitemaps"
+label       = "Sitemaps, full addresses, one per line"
+placeholder = "https://example.com/sitemap.xml"
+source      = "field"
+multiline   = true
+
+[[input]]
+name        = "user_agent"
+label       = "Crawlers these rules are for (* means all)"
+placeholder = "*"
+default     = "*"
+source      = "field"
+
+[[input]]
+name        = "crawl_delay"
+label       = "Seconds between requests (Google ignores this)"
+placeholder = "10"
+source      = "field"
+
+[[input]]
+name        = "block_crawlers"
+label       = "Crawlers to block completely"
+placeholder = "GPTBot, CCBot"
+source      = "field"
+
+[[input]]
+name        = "groups"
+label       = "More groups with other rules, written as in a robots.txt"
+placeholder = "User-agent: Googlebot\nDisallow: /drafts/"
+source      = "field"
+multiline   = true
+
+[[example]]
+label  = "Block a folder, add a sitemap"
+params = { disallow = "/admin/", allow = "", sitemaps = "https://example.com/sitemap.xml", user_agent = "*", crawl_delay = "", block_crawlers = "", groups = "" }
+
+[[example]]
+label  = "WordPress"
+params = { disallow = "/wp-admin/", allow = "/wp-admin/admin-ajax.php", sitemaps = "https://example.com/wp-sitemap.xml", user_agent = "*", crawl_delay = "", block_crawlers = "", groups = "" }
+
+[[example]]
+label  = "Online shop"
+params = { disallow = "/cart/\n/checkout/\n/account/\n/*?sort=\n/*&sort=", allow = "", sitemaps = "https://example.com/sitemap.xml", user_agent = "*", crawl_delay = "", block_crawlers = "", groups = "" }
+
+[[example]]
+label  = "Keep AI training bots out"
+params = { disallow = "", allow = "", sitemaps = "", user_agent = "*", crawl_delay = "", block_crawlers = "GPTBot, ClaudeBot, CCBot, Google-Extended, Applebot-Extended, Bytespider, meta-externalagent", groups = "" }
+
+[[example]]
+label  = "Only Googlebot and bingbot"
+params = { disallow = "/", allow = "", sitemaps = "", user_agent = "*", crawl_delay = "", block_crawlers = "", groups = "User-agent: Googlebot\nUser-agent: bingbot\nAllow: /" }
+
+[[example]]
+label  = "Block everything (test site)"
+params = { disallow = "/", allow = "", sitemaps = "", user_agent = "*", crawl_delay = "", block_crawlers = "", groups = "" }

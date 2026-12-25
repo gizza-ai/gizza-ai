@@ -1,0 +1,110 @@
+slug          = "sample-size-calc"
+title         = "Sample Size Calculator for Surveys and A/B Tests"
+description   = "Find out how many people your survey or A/B test needs, or the margin of error for the number you have. With population size, response rate and power."
+tags          = ["sample size calculator", "margin of error", "survey", "ab test calculator", "statistical power", "minimum detectable effect", "confidence level", "statistics"]
+h1            = "Sample Size Calculator"
+hero_subtitle = "See how many people your survey or A/B test needs. Or enter the number you have, and get the margin of error or the smallest difference you can detect."
+wasm          = "gizza_ai_sample_size_calc_web"
+export        = "run"
+live          = false
+output_label  = "Result"
+format        = "text"
+
+# The page prints a link that fills every field with its placeholder, so a field that the
+# first study does not use has "none", which counts as empty. custom.js shows better ones.
+[[input]]
+name   = "study"
+label  = "What are you planning?"
+source = "field"
+[input.labels]
+survey_percentage   = "Survey: a percentage"
+survey_average      = "Survey: an average"
+compare_percentages = "A/B test: two percentages"
+compare_averages    = "A/B test: two averages"
+
+[[input]]
+name        = "expected_percentage"
+label       = "Expected or current percentage"
+placeholder = "50%"
+source      = "field"
+
+[[input]]
+name        = "standard_deviation"
+label       = "Standard deviation"
+placeholder = "none"
+source      = "field"
+
+[[input]]
+name        = "margin_of_error"
+label       = "Margin of error"
+placeholder = "5%"
+source      = "field"
+
+[[input]]
+name        = "difference"
+label       = "Smallest difference to detect"
+placeholder = "none"
+source      = "field"
+
+[[input]]
+name        = "difference_type"
+label       = "The difference is written as"
+source      = "field"
+[input.labels]
+auto     = "Recognize automatically"
+points   = "Percentage points (2: from 10% to 12%)"
+relative = "Relative (20: from 10% to 12%)"
+
+[[input]]
+name        = "sample_size"
+label       = "Or: number of people you have"
+placeholder = "none"
+source      = "field"
+
+[[input]]
+name        = "population"
+label       = "Population size (optional)"
+placeholder = "20,000"
+source      = "field"
+
+[[input]]
+name        = "response_rate"
+label       = "Response rate (optional)"
+placeholder = "25%"
+source      = "field"
+
+[[input]]
+name        = "confidence"
+label       = "Confidence level (empty is 95%)"
+placeholder = "95%"
+source      = "field"
+
+[[input]]
+name        = "power"
+label       = "Power (empty is 80%)"
+placeholder = "none"
+source      = "field"
+
+[[input]]
+name   = "sides"
+label  = "Sides"
+source = "field"
+[input.labels]
+two-sided = "Two-sided: a rise or a drop"
+one-sided = "One-sided: one direction only"
+
+[[example]]
+label  = "Survey: ±5%, 20,000 people"
+params = { study = "survey_percentage", expected_percentage = "", standard_deviation = "", margin_of_error = "5%", difference = "", difference_type = "auto", sample_size = "", population = "20000", response_rate = "25%", confidence = "95%", power = "", sides = "two-sided" }
+
+[[example]]
+label  = "Margin of error of 1,000 answers"
+params = { study = "survey_percentage", expected_percentage = "", standard_deviation = "", margin_of_error = "", difference = "", difference_type = "auto", sample_size = "1000", population = "", response_rate = "", confidence = "95%", power = "", sides = "two-sided" }
+
+[[example]]
+label  = "A/B test: 10% to 12%"
+params = { study = "compare_percentages", expected_percentage = "10%", standard_deviation = "", margin_of_error = "", difference = "2 points", difference_type = "auto", sample_size = "", population = "", response_rate = "", confidence = "95%", power = "80%", sides = "two-sided" }
+
+[[example]]
+label  = "Two averages: effect size 0.5"
+params = { study = "compare_averages", expected_percentage = "", standard_deviation = "1", margin_of_error = "", difference = "0.5", difference_type = "auto", sample_size = "", population = "", response_rate = "", confidence = "95%", power = "80%", sides = "two-sided" }

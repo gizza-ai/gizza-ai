@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "robots-generate"
+version = "0.1.0"
+abi = 1
+summary = "Build a robots.txt from disallow and allow paths, crawler groups and sitemaps"
