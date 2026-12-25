@@ -1,0 +1,45 @@
+{
+  "name": "gizza-ai/robots-generate",
+  "version": "0.1.0",
+  "interface": "handler@v1",
+  "summary": "Build a robots.txt from disallow and allow paths, crawler groups and sitemaps",
+  "role": "skill",
+  "tool": {
+    "description": "Build a valid robots.txt (RFC 9309) from paths to disallow and allow, crawler names, more groups per crawler, crawlers to block entirely and sitemap addresses. Returns robots_txt, the complete file to save as robots.txt at the root of the site, and notes: read them, they say how unclear input was read and what the rules do not cover. Without any input it returns a file that allows everything. It makes a new file and does not fetch or test an existing one; the file can have at most 500 KiB. robots.txt is a request to crawlers, not protection, and a blocked page can still appear in search results: use noindex or a login for that.",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "allow": {
+          "description": "Exceptions from disallow, one path per line, such as \"/admin/help/\". Written and limited like disallow. The longest matching path decides, for equal length allow. Without disallow it changes nothing: to open only some paths, put / in disallow and the paths here. The same path in both is an error.",
+          "type": "string"
+        },
+        "block_crawlers": {
+          "description": "Optional. Names of crawlers to keep off the whole site, separated by commas or lines, such as \"GPTBot, CCBot\". Written and limited like user_agent, but not *. There is no built-in list of bots: name each one. Do not also give them rules in groups.",
+          "type": "string"
+        },
+        "crawl_delay": {
+          "description": "Optional. Seconds between two requests for the crawlers in user_agent, a whole number from 1 to 3600, such as 10. Empty or 0 for none. Not part of the standard: Google ignores it.",
+          "type": "string"
+        },
+        "disallow": {
+          "description": "Paths that the crawlers in user_agent must not visit, one per line, such as \"/admin/\". / blocks the whole site, /$ only the home page. A path covers every address that starts with it: /admin also blocks /admin.html, /admin/ only the folder. * stands for any characters and $ at the end for the end of the address: \"/*.pdf$\", \"/*?sort=\". No regular expressions. Upper and lower case differ. A name without a slash is read from the root (admin is /admin, with a note). Full addresses of one site are cut to their path. Spaces and non-ASCII letters are percent-encoded. Comments after # are left out. Empty blocks nothing. At most 1000 paths, 50000 bytes, 2000 characters per path.",
+          "type": "string"
+        },
+        "groups": {
+          "description": "Optional. More groups with other rules, written as in a robots.txt: \"User-agent: Googlebot\" and on the next lines \"Disallow: /drafts/\", \"Allow: /drafts/public/\" or \"Crawl-delay: 10\". A whole robots.txt can be pasted, also with Sitemap lines; comments are left out. Other fields, such as Noindex, Host or Clean-param, are an error. A crawler with its own group ignores the rules for *, so repeat those it should follow. Each crawler can be in one group only, counting user_agent and block_crawlers. If this has a group for *, leave disallow, allow and crawl_delay empty. At most 1000 lines, 50000 bytes.",
+          "type": "string"
+        },
+        "sitemaps": {
+          "description": "Full addresses of sitemaps, one per line, such as \"https://example.com/sitemap.xml\". /sitemap.xml or example.com/sitemap.xml is an error, because the standard form needs https:// or http:// and the domain. Write domains with non-ASCII letters in their xn-- form. They count for all crawlers. At most 1000 addresses, 50000 bytes, 2000 characters per address.",
+          "type": "string"
+        },
+        "user_agent": {
+          "default": "*",
+          "description": "Crawlers that disallow, allow and crawl_delay are for: * (default) for all, or names separated by commas or lines, such as \"Googlebot, bingbot\". Use the name from the crawler's documentation (Googlebot, not Google), without version. No * inside a name. Upper and lower case do not matter. At most 1000 names, 100 characters each, 50000 bytes.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  }
+}
