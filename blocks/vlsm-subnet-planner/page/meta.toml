@@ -1,0 +1,48 @@
+slug          = "vlsm-subnet-planner"
+title         = "VLSM Calculator: Split a Network into Subnets by Host Count"
+description   = "Split an IPv4 network into subnets sized for the hosts each one needs. See every range, mask and broadcast address, the free space and what does not fit."
+tags          = ["vlsm calculator", "vlsm", "subnet planner", "variable length subnet mask", "subnetting", "subnet calculator", "cidr", "ipv4", "network"]
+h1            = "VLSM Subnet Planner"
+hero_subtitle = "Enter a network and how many hosts each subnet needs. Get a plan without overlaps, largest subnet first. Nothing you enter leaves your browser."
+wasm          = "gizza_ai_vlsm_subnet_planner_web"
+export        = "run"
+live          = false
+output_label  = "Subnet plan"
+format        = "text"
+wide          = true
+
+[[input]]
+name        = "network"
+label       = "Network to split (IPv4)"
+placeholder = "192.168.1.0/24"
+source      = "field"
+
+[[input]]
+name        = "hosts"
+label       = "Subnets and their hosts, one per line"
+placeholder = "Sales: 100\nWi-Fi: 50\nOffice: 25\nLink: 2"
+source      = "field"
+multiline   = true
+
+[[input]]
+name        = "spare_percent"
+label       = "Spare addresses for growth (%)"
+placeholder = "0"
+source      = "field"
+
+[[input]]
+name   = "use_31"
+label  = "Use a /31 for 1 or 2 hosts (router links)"
+source = "field"
+
+[[example]]
+label  = "Small office"
+params = { network = "192.168.1.0/24", hosts = "Sales: 100\nWi-Fi: 50\nOffice: 25\nLink: 2", spare_percent = "0", use_31 = "false" }
+
+[[example]]
+label  = "Company with three router links"
+params = { network = "10.0.0.0/16", hosts = "Head office: 500\nFactory: 200\nBranch: 50\nWAN: 3x 2\nLoopback: /32", spare_percent = "20", use_31 = "true" }
+
+[[example]]
+label  = "Too small"
+params = { network = "192.168.1.0/24", hosts = "Sales: 100\nWi-Fi: 100\nGuests: 50\nOffice: 25", spare_percent = "0", use_31 = "false" }
