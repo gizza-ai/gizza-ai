@@ -36,7 +36,7 @@ The time zone starts as the one of your device. Choose another if the time is fr
 - **Day and month:** `03/04/2027` is an error that shows both dates. Write the year first.
 - **Time zone abbreviations:** EST, CST or IST have several meanings, so they are not accepted.
 - **Days of the week:** `next Friday` is an error that shows the two possible dates.
-- **Start and end:** `9:00-11:00` is an error, because one code holds one moment. If `-11:00` is the UTC offset, write `9:00 UTC-11:00`.
+- **Start and end:** `9:00-11:00` is an error, because one code holds one moment. If `-11:00` is the UTC offset, write `9:00 UTC-11:00` after the date.
 - **Today and tomorrow:** these are the days in the time zone of the time. `tomorrow 14:00 Asia/Tokyo` is tomorrow in Tokyo.
 - **No time of day:** 00:00 at the start of the day is used, with a note.
 - **8:00:** a time without AM or PM is on the 24-hour clock, so this is the morning.

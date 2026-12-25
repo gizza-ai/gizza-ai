@@ -230,6 +230,21 @@ fn ambiguous_gain_and_loss() {
 }
 
 #[test]
+fn half_cents_round_up() {
+    let stake = |win_probability, odds, bankroll, kelly_fraction| {
+        calculate(&Input { win_probability, odds, bankroll, kelly_fraction, ..Input::default() }).unwrap().stake_amount
+    };
+    // Exactly 96.875 and 510.985.
+    assert_eq!(stake("19/20", "-1590", "€2500", "quarter"), Some(96.88));
+    assert_eq!(stake("90.03%", "-698", "2500", "full"), Some(510.99));
+}
+
+#[test]
+fn comma_in_an_unusual_place() {
+    assert!(with_money("1,5000", "full").unwrap_err().contains("unusual place"));
+}
+
+#[test]
 fn ambiguous_bankroll() {
     for (text, amount, unit) in [
         ("1000", 1000.0, None),

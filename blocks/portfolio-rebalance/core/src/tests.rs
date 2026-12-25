@@ -300,7 +300,18 @@ fn ambiguous_thousands_point() {
     // Shares often have three decimals.
     let r = both("Fund, 1.500 @ 200\nBonds, 300", "50/50");
     assert_eq!(r.trades[0].current_value, 300.0);
-    assert!(r.notes[0].contains("\"1.500\" was read as 1.500"), "{:?}", r.notes);
+    assert!(r.notes[0].contains("\"1.500\" was read as 1.5."), "{:?}", r.notes);
+}
+
+#[test]
+fn rounding_to_cents_is_in_the_notes() {
+    let r = both("Stocks, 70000.555\nBonds, 30000", "60/40");
+    assert_eq!(r.trades[0].current_value, 70000.56);
+    assert!(r.notes[0].contains("\"70000.555\" was rounded to 70000.56."), "{:?}", r.notes);
+    let r = both("Stocks, 0.004\nBonds, 30000.1234", "50/50");
+    assert!(r.notes[0].contains("\"0.004\" was rounded to 0.00, and others too."), "{:?}", r.notes);
+    // Two decimals, and shares at a price with more of them, need no note.
+    assert!(!both("Stocks, 70000.55\nFund, 3 @ 10.1234", "50/50").notes.iter().any(|n| n.contains("rounded")));
 }
 
 /// The reading of a decimal comma is in the notes, and so is a line that is left out.

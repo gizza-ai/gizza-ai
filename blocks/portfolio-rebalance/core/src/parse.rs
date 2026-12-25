@@ -471,6 +471,18 @@ pub fn portfolio(holdings: &str, targets: &str, cash_flow: &str, notes: &mut Vec
             notes.push(format!("Amounts in {name} have no decimals, so \"{}\" was rounded to {}{others}{yuan}.", a.digits, minor(*v, 0)));
         }
     }
+    if no_cents.is_none() {
+        let mut parts = found.iter().zip(&read).filter_map(|((v, _), r)| match r {
+            Read::Value(a) if v % (ONE / 100) != 0 => Some((*v, a)),
+            _ => None,
+        });
+        if let Some((v, a)) = parts.next() {
+            let others = if parts.next().is_some() { ", and others too" } else { "" };
+            let k = if a.thousand { "k" } else { "" };
+            let cents = minor(v, 2);
+            notes.push(format!("Values are rounded to 2 decimals, so \"{}{k}\" was rounded to {}.{:02}{others}.", a.digits, cents / 100, cents % 100));
+        }
+    }
     if flow_value % (ONE / 100) != 0 {
         return Err(flow_fail("has more than 2 decimals. Round it to cents".into()));
     }
