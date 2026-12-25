@@ -346,7 +346,7 @@ pub fn compute(i: &Inputs) -> Result<TdeeResult, String> {
     let lowest = if sex_male { 1500.0 } else { 1200.0 };
     let low: Vec<&str> = [("mild_loss", 250.0), ("loss", 500.0), ("extreme_loss", 1000.0)]
         .into_iter()
-        .filter(|(_, offset)| tdee_kcal - offset < lowest)
+        .filter(|(_, offset)| exact(tdee_kcal - offset).round() < lowest)
         .map(|(name, _)| name)
         .collect();
     if !low.is_empty() {
@@ -605,6 +605,10 @@ mod tests {
         assert_eq!(r.goals.extreme_loss, 850.0);
         assert_eq!(r.notes, ["Too low without medical supervision (under 1200 kcal a day): extreme_loss."]);
         assert!(compute(&inp()).unwrap().notes.is_empty());
+        // 1499.5 is shown as 1500, so it is not "under 1500".
+        let r = compute(&Inputs { weight: Some(68.0), height: Some(181.0), activity: Some("sedentary".into()), ..inp() }).unwrap();
+        assert_eq!(r.goals.loss, 1500.0);
+        assert!(r.notes[0].ends_with(": extreme_loss."), "{:?}", r.notes);
     }
 
     #[test]
