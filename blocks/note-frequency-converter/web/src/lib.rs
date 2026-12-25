@@ -12,7 +12,9 @@ pub fn run(input: &str, a4: &str, middle_c: &str, spelling: &str) -> Result<Stri
     let options = Options {
         a4: match a4.trim() {
             "" => 440.0,
-            text => text.parse().unwrap_or(f64::NAN), // refused by core with the range
+            text => text.parse().map_err(|_| {
+                JsValue::from_str("The A4 tuning must be a plain number with a point for decimals and no unit, such as 440 or 442.5.")
+            })?,
         },
         middle_c: match middle_c {
             "" | "C4" => 4,

@@ -282,3 +282,10 @@ fn texts() {
         assert_eq!(percent(v), text);
     }
 }
+
+/// "Closest to 10%" is meant in percentage points: -50 is nearer than 100.
+#[test]
+fn the_closest_rate_is_shown() {
+    let r = get("2021-01-01, -100;2022-01-01, 250;2023-01-01, -100");
+    assert_eq!((r.rates_percent.len(), r.xirr_percent), (2, Some(-50.0)));
+}

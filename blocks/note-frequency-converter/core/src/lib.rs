@@ -150,8 +150,9 @@ pub fn convert(input: &str, options: &Options) -> Result<Output, String> {
     }
     if !halfway.is_empty() {
         notes.push(format!(
-            "{} lies halfway between two notes; either name is equally near.",
-            parse::list(&halfway)
+            "{} {} halfway between two notes; either name is equally near.",
+            parse::list(&halfway),
+            if halfway.len() == 1 { "lies" } else { "lie" }
         ));
     }
     let a4_hz = round(options.a4, 6);

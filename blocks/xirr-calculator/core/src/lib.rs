@@ -161,7 +161,7 @@ pub fn calculate(cash_flows: &str, date_format: &str) -> Result<Xirr, String> {
     let rate = |log: f64| rounded(log.exp_m1() * 100.0);
     let mut rates: Vec<f64> = logs.iter().map(|log| rate(*log)).collect();
     rates.dedup();
-    let from_usual = |log: &f64| (log - USUAL.ln_1p()).abs();
+    let from_usual = |log: &f64| (log.exp_m1() - USUAL).abs();
     let main = logs.iter().copied().min_by(|a, b| from_usual(a).total_cmp(&from_usual(b)));
     let xirr = main.map(rate);
     let period = main.map(|log| rate(log * days as f64 / DAYS_PER_YEAR)).filter(|p| *p <= HIGHEST * 100.0);
