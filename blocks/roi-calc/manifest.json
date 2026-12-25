@@ -1,0 +1,59 @@
+{
+  "name": "gizza-ai/roi-calc",
+  "version": "0.1.0",
+  "interface": "handler@v1",
+  "summary": "Calculate return on investment (ROI) and annualized ROI",
+  "role": "skill",
+  "tool": {
+    "description": "Calculate return on investment (ROI) from the cost and the amount returned (the total received back, or only the profit or loss), and the annualized ROI from the holding period or two dates. ROI = profit / cost. Annualized ROI = (total returned / cost)^(1 / years) - 1, compounded. Returns summary, roi_percent, annualized_roi_percent, simple_annual_roi_percent (ROI / years, not compounded), profit, cost, total_returned, multiple, currency, holding_years, holding_days (with dates) and notes: read them, they say how unclear input was read. annualized_roi_percent is null without a holding period, after losing more than the cost, and above 1,000,000% per year. Under one year the yearly figures are only a projection. For one payment in and one total back: with money added or taken out at different times use an IRR tool. Taxes, inflation and risk are not included. Not financial advice.",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "cost": {
+          "description": "Total amount invested, such as 10000 or \"$10,000\", with buying fees and later payments added. Above 0 and below 10^12, at most 8 decimals. In all amounts: a currency sign or ISO code is optional, must be the same everywhere and is not converted; k, m (million) and bn work; \"1,234.5\" and \"1.234,5\" work; \"1,500\" is read as 1500 and \"12,5\" as 12.5, with a note where unclear; the text \"1.500\" is an error, because it could be 1500 or 1.5 (a JSON number 1.125 is fine). One total: no sums, ranges, percentages or exponents. At most 100 characters per field.",
+          "type": "string"
+        },
+        "end_date": {
+          "description": "The day it was sold, or today's date if still held, as YYYY-MM-DD. After start_date, at most 200 years. The days between the dates are divided by 365, as in Excel's XIRR, so leap days make three calendar years slightly more than 3; use period for exact years. If period is given too, it must agree with the dates within 3 days and is used, with a note.",
+          "type": "string"
+        },
+        "period": {
+          "description": "Optional. How long the investment was held, such as \"3 years\", \"18 months\", \"90 days\" or \"1 year 6 months\"; quarters and weeks work too. Needed for annualized ROI, unless both dates are given. The unit must be here or in period_unit; without one it is an error. From 1 day to 200 years. A month is 1/12 of a year, a year has 365 days. 1.6 years is 19.2 months, not 1 year 6 months.",
+          "type": "string"
+        },
+        "period_unit": {
+          "description": "Unit of period if it is a bare number. A different unit written in period is used instead, with a note. Ignored without period.",
+          "enum": [
+            "years",
+            "months",
+            "weeks",
+            "days"
+          ],
+          "type": "string"
+        },
+        "returned": {
+          "description": "By default everything received back, INCLUDING the amount invested, such as 12500 for a gain of 2500 on 10000. For an investment still held, its value now. Add dividends, interest or rent received and subtract selling fees. 0 is a total loss. To enter only the gain or loss, set returned_is to profit. An amount of money that follows the rules of cost.",
+          "type": "string"
+        },
+        "returned_is": {
+          "default": "total",
+          "description": "What returned is: total (everything received back, including the amount invested; 0 or more) or profit (only the gain, such as 2500; negative for a loss, such as -2500; \"(2,500)\" is read as a loss, with a note). Default total. A note says so if the other one looks likely.",
+          "enum": [
+            "total",
+            "profit"
+          ],
+          "type": "string"
+        },
+        "start_date": {
+          "description": "Optional, instead of period: the day of the investment as YYYY-MM-DD, such as 2021-03-31. Needs end_date. Other date orders are an error.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "cost",
+        "returned"
+      ],
+      "type": "object"
+    }
+  }
+}

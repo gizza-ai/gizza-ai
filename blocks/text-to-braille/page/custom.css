@@ -1,0 +1,7 @@
+/* Braille is read cell by cell: large, with room between the lines, folded like normal text. */
+#tool-output:not(.error) { font-size: 24px; font-weight: 400; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+#tool-output.braille-ascii:not(.error) { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 15px; }
+.braille-details { margin-top: 12px; font-size: 14px; line-height: 1.5; }
+.braille-details p { margin: 0 0 4px; font-weight: 600; }
+.braille-details ul { margin: 0 0 12px; padding-left: 20px; }
+.braille-details li { overflow-wrap: anywhere; }

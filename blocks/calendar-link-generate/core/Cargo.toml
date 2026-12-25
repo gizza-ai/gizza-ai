@@ -1,0 +1,12 @@
+[package]
+name = "gizza-ai-calendar-link-generate-core"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+# The IANA time zone database, baked in, and the crate that reads it. Same pair as
+# blocks/timezone-convert: raise jiff-tzdb when IANA publishes new rules.
+jiff-tzdb = "1.0.0"
+jiff = { version = "1.1", default-features = false, features = ["alloc"] }

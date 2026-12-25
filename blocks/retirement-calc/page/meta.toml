@@ -1,0 +1,121 @@
+slug          = "retirement-calc"
+title         = "Retirement Calculator: Savings, Income and Withdrawal Rate"
+description   = "Project your retirement savings in future and today's money, the monthly income a withdrawal rate gives, how long it lasts and what your goal takes."
+tags          = ["retirement calculator", "retirement savings", "withdrawal rate", "4% rule", "nest egg", "pension planning", "inflation adjusted", "financial independence", "math"]
+h1            = "Retirement Calculator"
+hero_subtitle = "See what your savings could be worth when you retire, and what income they give. Your numbers stay in your browser."
+wasm          = "gizza_ai_retirement_calc_web"
+export        = "run"
+live          = false
+output_label  = "Result"
+format        = "text"
+
+[[input]]
+name        = "current_age"
+label       = "Your age now"
+placeholder = "35"
+source      = "field"
+
+[[input]]
+name        = "retirement_age"
+label       = "Age when you retire"
+placeholder = "65"
+source      = "field"
+
+[[input]]
+name        = "current_savings"
+label       = "Retirement savings so far (0 if none)"
+placeholder = "50000"
+source      = "field"
+
+[[input]]
+name        = "contribution"
+label       = "Contribution, with employer match"
+placeholder = "500"
+source      = "field"
+
+[[input]]
+name        = "contribution_frequency"
+label       = "Contribution is paid"
+source      = "field"
+default     = "monthly"
+[input.labels]
+monthly  = "Every month"
+annually = "Every year"
+
+[[input]]
+name        = "contribution_growth"
+label       = "Raise the contribution every year by (%)"
+placeholder = "0"
+default     = "0"
+source      = "field"
+
+[[input]]
+name        = "annual_return"
+label       = "Return per year, before inflation (%)"
+placeholder = "6"
+default     = "6"
+source      = "field"
+
+[[input]]
+name        = "inflation"
+label       = "Inflation per year (%)"
+placeholder = "3"
+default     = "3"
+source      = "field"
+
+[[input]]
+name        = "withdrawal_rate"
+label       = "Withdrawal rate in the first year (%)"
+placeholder = "4"
+default     = "4"
+source      = "field"
+
+[[input]]
+name        = "desired_income"
+label       = "Income you want per year, in today's money (optional)"
+placeholder = "40000"
+source      = "field"
+
+[[input]]
+name        = "retirement_return"
+label       = "Return per year in retirement (%), if different"
+placeholder = "5"
+source      = "field"
+
+[[input]]
+name        = "plan_to_age"
+label       = "Age the money should last to"
+placeholder = "95"
+source      = "field"
+
+[[input]]
+name        = "compounding"
+label       = "The yearly return is"
+source      = "field"
+default     = "annually"
+[input.labels]
+annually = "The growth over a full year"
+monthly  = "Divided by 12 and compounded monthly"
+
+[[input]]
+name        = "schedule"
+label       = "Savings by age"
+source      = "field"
+default     = "five_years"
+[input.labels]
+five_years = "Every 5 years"
+yearly     = "Every year"
+none       = "Hide"
+
+[[example]]
+label  = "Start at 35"
+params = { current_age = "35", retirement_age = "65", current_savings = "$50000", contribution = "$500", contribution_frequency = "monthly", contribution_growth = "0", annual_return = "6", inflation = "3", withdrawal_rate = "4", desired_income = "", retirement_return = "", plan_to_age = "95", compounding = "annually", schedule = "five_years" }
+
+[[example]]
+label  = "Goal of $40,000 a year"
+params = { current_age = "35", retirement_age = "67", current_savings = "$50000", contribution = "$1000", contribution_frequency = "monthly", contribution_growth = "2", annual_return = "6", inflation = "3", withdrawal_rate = "4", desired_income = "$40000", retirement_return = "5", plan_to_age = "95", compounding = "annually", schedule = "five_years" }
+
+[[example]]
+label  = "Already retired"
+params = { current_age = "65", retirement_age = "65", current_savings = "$600000", contribution = "", contribution_frequency = "monthly", contribution_growth = "0", annual_return = "5", inflation = "3", withdrawal_rate = "5", desired_income = "", retirement_return = "", plan_to_age = "95", compounding = "annually", schedule = "five_years" }

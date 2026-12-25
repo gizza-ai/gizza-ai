@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "calendar-link-generate"
+version = "0.1.0"
+abi = 1
+summary = "Make Add to Calendar links for Google, Outlook, Office 365 and Yahoo"

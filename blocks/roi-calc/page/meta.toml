@@ -1,0 +1,73 @@
+slug          = "roi-calc"
+title         = "ROI Calculator: Return on Investment and Annualized ROI"
+description   = "Calculate return on investment from what you paid and what you got back, and the annualized ROI from the holding period or two dates. Handles losses too."
+tags          = ["roi calculator", "return on investment", "annualized roi", "annualized return", "investment calculator", "profit percentage", "investment gain", "math"]
+h1            = "ROI Calculator"
+hero_subtitle = "See how much an investment earned, in total and per year. Enter what you paid, what you got back and how long you held it. Your numbers stay in your browser."
+wasm          = "gizza_ai_roi_calc_web"
+export        = "run"
+live          = false
+output_label  = "Result"
+format        = "text"
+
+[[input]]
+name        = "cost"
+label       = "Amount invested"
+placeholder = "$10,000"
+source      = "field"
+
+[[input]]
+name        = "returned"
+label       = "Amount returned"
+placeholder = "$12,500"
+source      = "field"
+
+[[input]]
+name        = "returned_is"
+label       = "The amount returned is"
+source      = "field"
+[input.labels]
+total  = "Everything I got back"
+profit = "Only the profit or loss"
+
+[[input]]
+name        = "period"
+label       = "Held for (optional)"
+placeholder = "3"
+source      = "field"
+
+[[input]]
+name        = "period_unit"
+label       = "Held for is in"
+source      = "field"
+[input.labels]
+years  = "Years"
+months = "Months"
+weeks  = "Weeks"
+days   = "Days"
+
+[[input]]
+name        = "start_date"
+label       = "Or the day you invested"
+placeholder = "2021-03-31"
+source      = "field"
+kind        = "date"
+
+[[input]]
+name        = "end_date"
+label       = "And the day you sold, or today"
+placeholder = "2024-03-31"
+source      = "field"
+kind        = "date"
+
+[[example]]
+label  = "$10,000 to $12,500 in 3 years"
+params = { cost = "$10,000", returned = "$12,500", returned_is = "total", period = "3", period_unit = "years", start_date = "", end_date = "" }
+
+[[example]]
+label  = "€2,400 profit in 18 months"
+params = { cost = "€20000", returned = "€2400", returned_is = "profit", period = "18", period_unit = "months", start_date = "", end_date = "" }
+
+[[example]]
+label  = "A loss between two dates"
+params = { cost = "£8000", returned = "£6500", returned_is = "total", period = "", period_unit = "years", start_date = "2022-05-16", end_date = "2024-02-29" }

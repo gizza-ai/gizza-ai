@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "discord-timestamp"
+version = "0.1.0"
+abi = 1
+summary = "Make Discord timestamp codes such as <t:1618953630:F> from a date and time"

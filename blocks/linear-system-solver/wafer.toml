@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "linear-system-solver"
+version = "0.1.0"
+abi = 1
+summary = "Solve a system of linear equations exactly, from equations or from A and b"

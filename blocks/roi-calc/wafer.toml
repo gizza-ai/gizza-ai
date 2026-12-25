@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "roi-calc"
+version = "0.1.0"
+abi = 1
+summary = "Calculate return on investment (ROI) and annualized ROI"

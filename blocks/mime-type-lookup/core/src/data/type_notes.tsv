@@ -1,0 +1,4 @@
+application/octet-stream	This type means "binary data of an unknown kind". It does not tell which extension a file should have.
+text/plain	Any plain text file can have this type, whatever its extension.
+application/x-www-form-urlencoded	This is the body of a submitted web form, not a file.
+multipart/form-data	This is the body of a web form with file uploads, not a file.

@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "fuel-cost"
+version = "0.1.0"
+abi = 1
+summary = "Estimate the fuel or electricity a trip takes and what it costs"

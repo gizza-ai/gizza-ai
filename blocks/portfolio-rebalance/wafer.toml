@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "portfolio-rebalance"
+version = "0.1.0"
+abi = 1
+summary = "Calculate the buys and sells that bring a portfolio to its target allocation"

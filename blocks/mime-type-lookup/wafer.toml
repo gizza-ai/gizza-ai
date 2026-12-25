@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "mime-type-lookup"
+version = "0.1.0"
+abi = 1
+summary = "Look up the MIME content type of a file extension, or the extensions of a content type"

@@ -1,0 +1,59 @@
+slug          = "kelly-criterion"
+title         = "Kelly Criterion Calculator: Optimal Bet and Position Size"
+description   = "Find the optimal bet or position size with the Kelly criterion. Enter your win probability and the odds, or a trade's gain and loss, for full, half and quarter Kelly."
+tags          = ["kelly criterion", "kelly calculator", "bet size calculator", "position sizing", "fractional kelly", "betting odds", "bankroll management", "math"]
+h1            = "Kelly Criterion Calculator"
+hero_subtitle = "See what part of your money to put on a bet or into a trade. Enter your chance of winning and the odds, or the gain and loss. Your numbers stay in your browser."
+wasm          = "gizza_ai_kelly_criterion_web"
+export        = "run"
+live          = false
+output_label  = "Result"
+format        = "text"
+
+[[input]]
+name        = "win_probability"
+label       = "Your chance of winning"
+placeholder = "55%"
+source      = "field"
+
+[[input]]
+name        = "odds"
+label       = "Odds, or gain/loss of a trade"
+placeholder = "-110"
+source      = "field"
+
+[[input]]
+name        = "odds_format"
+label       = "They are written as"
+source      = "field"
+[input.labels]
+auto       = "Recognize automatically"
+decimal    = "Decimal (2.10)"
+american   = "American (+110)"
+fractional = "Fractional or win/loss ratio (11/10)"
+price      = "Contract price (0.40, 40¢)"
+gain_loss  = "Gain/loss of a trade (20%/10%)"
+
+[[input]]
+name        = "bankroll"
+label       = "Bankroll (optional)"
+placeholder = "$1,000"
+source      = "field"
+
+[[input]]
+name        = "kelly_fraction"
+label       = "Part of full Kelly (optional, empty is all)"
+placeholder = "1/2"
+source      = "field"
+
+[[example]]
+label  = "55% at -110, half Kelly"
+params = { win_probability = "55%", odds = "-110", odds_format = "auto", bankroll = "$1,000", kelly_fraction = "1/2" }
+
+[[example]]
+label  = "Contract at 40¢ you put at 45%"
+params = { win_probability = "45%", odds = "40¢", odds_format = "auto", bankroll = "$500", kelly_fraction = "1/4" }
+
+[[example]]
+label  = "Trade: +20% or -20%"
+params = { win_probability = "60%", odds = "20%/20%", odds_format = "auto", bankroll = "€10000", kelly_fraction = "1/2" }

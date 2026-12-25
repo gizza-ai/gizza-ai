@@ -1,0 +1,45 @@
+{
+  "name": "gizza-ai/text-to-braille",
+  "version": "0.1.0",
+  "interface": "handler@v1",
+  "summary": "Translate text into Grade 1 (uncontracted) Unified English Braille",
+  "role": "skill",
+  "tool": {
+    "description": "Translate text into uncontracted (Grade 1) Unified English Braille (UEB), as Unicode braille, BRF for embossers, or dot numbers. Follows the Rules of UEB, third edition 2024: capital signs for letters, words and passages, number signs, opening and closing quotation marks, accents, currency and common math signs. Returns braille (use it unchanged), signs (what the extra cells such as ⠠ and ⠼ mean) and notes. Read the notes and tell the user about any that matter: they say how unclear input was read and which symbols have only a placeholder. Not supported: Grade 2 (contracted) braille, braille back to text, the braille codes of other languages, music, and Nemeth math. Accented words in an English text are fine, but a whole text in French or German needs the code of that language. Have signs and labels for the public checked by a braille reader before they are made.",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "capitals": {
+          "default": true,
+          "description": "true (default) writes the signs for capital letters: ⠠ before a letter, ⠠⠠ before a word, ⠠⠠⠠ and ⠠⠄ around three or more words. false leaves them all out, so that Hello and hello are the same.",
+          "type": "boolean"
+        },
+        "cells_per_line": {
+          "default": 0,
+          "description": "Fold lines between words so that none is longer than this number of cells: 20 to 100. Embossers often use 40. 0 (default) keeps the lines of the text. A word longer than a line is divided, with ⠐ at the end of the line and a note.",
+          "maximum": 100,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "format": {
+          "default": "unicode",
+          "description": "unicode (default): braille characters such as ⠓⠊, to read or paste. brf: the same cells as Braille ASCII (,HELLO), the text of a .brf file for embossers; it has no page breaks. dots: dot numbers, cells joined by hyphens, words separated by spaces (6-125-24).",
+          "enum": [
+            "unicode",
+            "brf",
+            "dots"
+          ],
+          "type": "string"
+        },
+        "text": {
+          "description": "Text to translate, at most 20000 characters. Letters A to Z with accents, Greek letters, digits, punctuation, currency and common math signs. Other scripts (Cyrillic, Chinese, Arabic) and text that is already braille are an error. Line breaks are kept; several spaces become one. Print is followed as typed: - is a hyphen (for a minus sign use −), x is a letter (for times use ×), 1/2 has a slash (½ is a fraction), and 4 500 000 with normal spaces is three numbers (with commas or no-break spaces it is one). An emoji or other symbol without a braille sign gets a placeholder and a note; at most 7 different ones, and at most 3 different accents without a sign.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "type": "object"
+    }
+  }
+}

@@ -1,0 +1,53 @@
+slug          = "fraction-calculator"
+title         = "Fraction Calculator with Mixed Numbers and Steps"
+description   = "Add, subtract, multiply, divide, simplify and compare fractions and mixed numbers. Exact results in lowest terms, with steps and the decimal value."
+tags          = ["fraction calculator", "mixed numbers", "simplify fractions", "lowest terms", "add fractions", "divide fractions", "compare fractions", "improper fraction", "arithmetic", "math"]
+h1            = "Fraction Calculator"
+hero_subtitle = "Type a calculation with fractions, mixed numbers or decimals to get the exact result in lowest terms, with every step. It runs in your browser."
+wasm          = "gizza_ai_fraction_calculator_web"
+export        = "run"
+live          = false
+output_label  = "Result"
+format        = "text"
+wide          = true
+
+[[input]]
+name        = "expression"
+label       = "Calculation, such as 1 1/2 + 2/3 (mixed numbers with a space)"
+placeholder = "1 1/2 + 2/3"
+source      = "field"
+
+[[input]]
+name        = "digits"
+label       = "Significant digits of the decimal value (1 to 200)"
+placeholder = "12"
+source      = "field"
+
+[[input]]
+name   = "steps"
+label  = "Show the steps"
+source = "field"
+
+[[example]]
+label  = "Add mixed numbers"
+params = { expression = "2 3/5 + 1 1/2", digits = "12", steps = "true" }
+
+[[example]]
+label  = "Divide fractions"
+params = { expression = "2/3 ÷ 4/9", digits = "12", steps = "true" }
+
+[[example]]
+label  = "Simplify"
+params = { expression = "42/126", digits = "12", steps = "true" }
+
+[[example]]
+label  = "Parentheses and a power"
+params = { expression = "1 1/2 - 2/3 * (3/4 - 1/8)^2", digits = "12", steps = "true" }
+
+[[example]]
+label  = "Which is bigger?"
+params = { expression = "3/4 vs 5/7", digits = "12", steps = "true" }
+
+[[example]]
+label  = "Repeating decimal to fraction"
+params = { expression = "0.1(6)", digits = "12", steps = "true" }

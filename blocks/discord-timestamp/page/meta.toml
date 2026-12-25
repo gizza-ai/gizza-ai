@@ -1,0 +1,62 @@
+slug          = "discord-timestamp"
+title         = "Discord Timestamp Generator: Codes for Every Style"
+description   = "Turn a date, time and time zone into Discord timestamp codes in all 9 styles, including the countdown. Copy one, or paste a code to see its date. Free, no sign-up."
+tags          = ["discord timestamp generator", "discord timestamp", "discord time code", "discord countdown", "unix timestamp", "timezone", "date", "time", "relative time"]
+h1            = "Discord Timestamp Generator"
+hero_subtitle = "Enter a date and time and copy a code that shows it to every Discord reader in their own time zone. The conversion runs in your browser."
+wasm          = "gizza_ai_discord_timestamp_web"
+export        = "run"
+live          = false
+output_label  = "Discord codes"
+format        = "text"
+wide          = true
+
+[[input]]
+name        = "datetime"
+label       = "Date and time, or an existing code"
+placeholder = "2027-03-10 14:00"
+source      = "field"
+
+[[input]]
+name        = "timezone"
+label       = "Time zone of this date and time"
+placeholder = "America/New_York"
+source      = "field"
+options     = "timezones"
+default     = "local-timezone"
+
+[[input]]
+name   = "style"
+label  = "Style"
+source = "field"
+
+[input.labels]
+F = "F: Tuesday, April 20, 2021 at 16:20"
+f = "f: April 20, 2021 at 16:20"
+D = "D: April 20, 2021"
+d = "d: 20/04/2021"
+T = "T: 16:20:30"
+t = "t: 16:20"
+S = "S: 20/04/2021, 16:20:30"
+s = "s: 20/04/2021, 16:20"
+R = "R: in 2 hours (countdown)"
+
+[[example]]
+label  = "Now"
+params = { datetime = "now", style = "F" }
+
+[[example]]
+label  = "Countdown of 1 hour"
+params = { datetime = "in 1 hour", style = "R" }
+
+[[example]]
+label  = "Tomorrow at 8 PM"
+params = { datetime = "tomorrow at 8 PM", style = "F" }
+
+[[example]]
+label  = "10 March 2027, 2 PM in New York"
+params = { datetime = "2027-03-10 2:00 PM", timezone = "America/New_York", style = "F" }
+
+[[example]]
+label  = "Read an existing code"
+params = { datetime = "<t:1618953630:R>", style = "R" }

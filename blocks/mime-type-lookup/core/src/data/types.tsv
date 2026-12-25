@@ -1,0 +1,3092 @@
+application/1d-interleaved-parityfec	r			
+application/3gpdash-qoe-report+xml	r			
+application/3gpp-ims+xml	r			
+application/3gpp-mbs-object-manifest+json	r			
+application/3gpp-mbs-user-service-descriptions+json	r			
+application/3gpp-media-delivery-metrics-report+json	r			
+application/3gpphal+json	r			
+application/3gpphalforms+json	r			
+application/7z	u		application/x-7z-compressed	
+application/a2l	r	a2l		
+application/aas+zip	r			
+application/ace+cbor	r			
+application/ace+json	r			
+application/ace-groupcomm+cbor	r			
+application/ace-trl+cbor	r			
+application/acrobat	u		application/pdf	
+application/activemessage	r			
+application/activity+json	r			
+application/aif+cbor	r			
+application/aif+json	r			
+application/alto-cdni+json	r			
+application/alto-cdnifilter+json	r			
+application/alto-costmap+json	r			
+application/alto-costmapfilter+json	r			
+application/alto-directory+json	r			
+application/alto-endpointcost+json	r			
+application/alto-endpointcostparams+json	r			
+application/alto-endpointprop+json	r			
+application/alto-endpointpropparams+json	r			
+application/alto-error+json	r			
+application/alto-networkmap+json	r			
+application/alto-networkmapfilter+json	r			
+application/alto-propmap+json	r			
+application/alto-propmapparams+json	r			
+application/alto-tips+json	r			
+application/alto-tipsparams+json	r			
+application/alto-updatestreamcontrol+json	r			
+application/alto-updatestreamparams+json	r			
+application/aml	r	aml		
+application/andrew-inset	r	ez		
+application/annodex	u	anx		
+application/appinstaller	u	appinstaller		
+application/applefile	r			
+application/applixware	u	aw		
+application/appx	u	appx		
+application/appxbundle	u	appxbundle		
+application/asyncapi+json	r			
+application/asyncapi+yaml	r			
+application/at+jwt	r			
+application/atf	r	atf		
+application/atfx	r	atfx		
+application/atom+xml	r	atom		Atom feed
+application/atomcat+xml	r	atomcat		
+application/atomdeleted+xml	r	atomdeleted		
+application/atomicmail	r			
+application/atomserv+xml	u	atomsrv		
+application/atomsvc+xml	r	atomsvc		
+application/atsc-dwd+xml	r	dwd		
+application/atsc-dynamic-event-message	r			
+application/atsc-held+xml	r	held		
+application/atsc-rdt+json	r			
+application/atsc-rsat+xml	r	rsat		
+application/atxml	r	atxml		
+application/auth-policy+xml	r	apxml		
+application/automationml-aml+xml	r	aml		
+application/automationml-amlx+zip	r	amlx		
+application/bacnet-xdd+zip	r	xdd		
+application/batch-smtp	r			
+application/bbolin	u	lin		
+application/bdoc	u	bdoc		
+application/beep+xml	r			
+application/bufr	r			
+application/bzip2	u		application/x-bzip2	
+application/c2pa	r	c2pa		
+application/calendar+json	r			
+application/calendar+xml	r	xcs		
+application/call-completion	r			
+application/cals-1840	r			
+application/captive+json	r			
+application/cbor	r	cbor		
+application/cbor-seq	r			
+application/cccex	r	c3ex		
+application/ccmp+xml	r	ccmp		
+application/ccxml+xml	r	ccxml		
+application/cda+xml	r			
+application/cdfx+xml	r	cdfx		
+application/cdmi-capability	r	cdmia		
+application/cdmi-container	r	cdmic		
+application/cdmi-domain	r	cdmid		
+application/cdmi-object	r	cdmio		
+application/cdmi-queue	r	cdmiq		
+application/cdni	r			
+application/ce+cbor	r			
+application/cea	r	cea		
+application/cea-2018+xml	r			
+application/cellml+xml	r	cellml cml		
+application/cfw	r			
+application/cid	r			
+application/cid-edhoc+cbor-seq	r			
+application/city+json	r			
+application/city+json-seq	r			
+application/client-authentication+jwt	r			
+application/cloudevents+json	r			
+application/cloudevents-batch+json	r			
+application/clr	r	1clr		
+application/clue+xml	r			
+application/clue_info+xml	r	clue		
+application/cmcd	r			
+application/cms	r	cmsc		
+application/cmw+cbor	r			
+application/cmw+cose	r			
+application/cmw+json	r			
+application/cmw+jws	r			
+application/cnrp+xml	r			
+application/coap-eap	r			
+application/coap-group+json	r			
+application/coap-payload	r			
+application/commonground	r			
+application/concise-problem-details+cbor	r			
+application/conference-info+xml	r			
+application/cose	r			
+application/cose-c509+cbor	r			
+application/cose-c509-cert+cbor	r			
+application/cose-c509-crtemplate+cbor	r			
+application/cose-c509-pem+cbor	r			
+application/cose-c509-pkcs10+cbor	r			
+application/cose-c509-privkey+cbor	r			
+application/cose-certhash+cbor	r			
+application/cose-key	r			
+application/cose-key-set	r			
+application/cose-x509	r			
+application/cpl+xml	r	cpl		
+application/csrattrs	r	csrattrs		
+application/csta+xml	r			
+application/cstadata+xml	r			
+application/csv	u		text/csv	
+application/csvm+json	r			
+application/cu-seeme	u	cu		
+application/cwl	r	cwl		
+application/cwl+json	r			
+application/cwl+yaml	r			
+application/cwt	r			
+application/cybercash	r			
+application/dart	u			
+application/dash+xml	r	mpd		DASH manifest
+application/dash-patch+xml	r	mpp		DASH manifest patch
+application/dashdelta	r	mpdd		
+application/davmount+xml	r	davmount		
+application/dc+sd-jwt	r			
+application/dca-rft	r			
+application/dcd	r	dcd		
+application/dec-dx	r			
+application/dialog-info+xml	r			
+application/dicom	r	dcm		
+application/dicom+json	r			
+application/dicom+xml	r			
+application/did	r			
+application/dii	r	dii		
+application/dit	r	dit		
+application/dns	r			
+application/dns+json	r			
+application/dns-message	r			
+application/doc	u		application/msword	
+application/docbook+xml	u	dbk		
+application/docx	u		application/vnd.openxmlformats-officedocument.wordprocessingml.document	
+application/dots+cbor	r			
+application/dpop+jwt	r			
+application/dskpp+xml	r	xmls		
+application/dsptype	u	tsp		
+application/dssc+der	r	dssc		
+application/dssc+xml	r	xdssc		
+application/dvcs	r	dvc		
+application/eat+cwt	r			
+application/eat+jwt	r			
+application/eat-bun+cbor	r			
+application/eat-bun+json	r			
+application/eat-ucs+cbor	r			
+application/eat-ucs+json	r			
+application/ecmascript	d	ecma	text/javascript	
+application/edhoc+cbor-seq	r			
+application/edi-consent	r			
+application/edi-x12	r			
+application/edifact	r			
+application/efi	r	efi		
+application/elm+json	r			
+application/elm+xml	r			
+application/emergencycalldata.cap+xml	r			
+application/emergencycalldata.comment+xml	r			
+application/emergencycalldata.control+xml	r			
+application/emergencycalldata.deviceinfo+xml	r			
+application/emergencycalldata.ecall.msd	r			
+application/emergencycalldata.legacyesn+json	r			
+application/emergencycalldata.providerinfo+xml	r			
+application/emergencycalldata.serviceinfo+xml	r			
+application/emergencycalldata.subscriberinfo+xml	r			
+application/emergencycalldata.veds+xml	r			
+application/emma+xml	r	emma		
+application/emotionml+xml	r	emotionml		
+application/encaprtp	r			
+application/entity-statement+jwt	r			
+application/epp+xml	r			
+application/epub	u		application/epub+zip	
+application/epub+zip	r	epub		EPUB e-book
+application/eshop	r			
+application/example	r			
+application/excel	u		application/vnd.ms-excel	
+application/exi	r	exi		
+application/expect-ct-report+json	r			
+application/explicit-registration-response+jwt	r			
+application/express	r	exp		
+application/fastinfoset	r	finf		
+application/fastsoap	r			
+application/fdf	r	fdf		
+application/fdt+xml	r	fdt		
+application/fhir+json	r			
+application/fhir+xml	r			
+application/fido.trusted-apps+json	u			
+application/fits	r	fits		FITS astronomy data
+application/flexfec	r			
+application/font-sfnt	d		font/sfnt	
+application/font-tdpfr	r	pfr		
+application/font-woff	d		font/woff	
+application/font-woff2	u		font/woff2	
+application/framework-attributes+xml	r			
+application/futuresplash	u	spl		
+application/geo+json	r	geojson		GeoJSON
+application/geo+json-seq	r	geojsonl		
+application/geofeed+csv	r			
+application/geojson	u		application/geo+json	
+application/geopackage+sqlite3	r	gpkg		
+application/geopose+json	r			
+application/geoxacml+json	r			
+application/geoxacml+xml	r			
+application/gltf-buffer	r	glbin glbuf		
+application/gml+xml	r	gml		
+application/gnap-binding-jws	r			
+application/gnap-binding-jwsd	r			
+application/gnap-binding-rotation-jws	r			
+application/gnap-binding-rotation-jwsd	r			
+application/gpx+xml	u	gpx		GPX track
+application/graphql	u	gql graphql		GraphQL document
+application/grib	r			
+application/gxf	u	gxf		
+application/gzip	r	gz tgz		gzip-compressed data
+application/gzip-compressed	u		application/gzip	
+application/h224	r			
+application/held+xml	r			
+application/hjson	u	hjson		
+application/hl7v2+xml	r			
+application/hta	u	hta		
+application/http	r			
+application/hyperstudio	r	stk		
+application/ibe-key-request+xml	r			
+application/ibe-pkg-reply+xml	r			
+application/ibe-pp-data	r			
+application/ics	u		text/calendar	
+application/iges	r			
+application/im-iscomposing+xml	r			
+application/index	r			
+application/index.cmd	r			
+application/index.obj	r			
+application/index.response	r			
+application/index.vnd	r			
+application/inkml+xml	r	ink inkml		
+application/iotp	r			
+application/ipfix	r	ipfix		
+application/ipp	r			
+application/isup	r			
+application/its+xml	r	its		
+application/java-archive	r	jar war ear		Java archive
+application/java-serialized-object	u	ser		
+application/java-vm	u	class		compiled Java class
+application/javascript	d	js	text/javascript	
+application/jf2feed+json	r			
+application/jose	r			
+application/jose+json	r			
+application/jrd+json	r	jrd		
+application/js	u		text/javascript	
+application/jscalendar+json	r			
+application/jscontact+json	r			
+application/json	r	json map har		JSON
+application/json-patch+json	r	json-patch		
+application/json-patch-query+json	r			
+application/json-seq	r			
+application/json5	u	json5		JSON5
+application/jsonl	u	jsonl		JSON Lines
+application/jsonml+json	u	jsonml		
+application/jsonpath	r			
+application/jumbf	r			
+application/jwk+json	r			
+application/jwk-set+json	r			
+application/jwk-set+jwt	r			
+application/jwt	r			
+application/kb+jwt	r			
+application/kbl+xml	r			
+application/kpml-request+xml	r			
+application/kpml-response+xml	r			
+application/ld+json	r	jsonld		JSON-LD linked data
+application/lgr+xml	r	lgr		
+application/link-format	r	wlnk		
+application/linkset	r			
+application/linkset+json	r			
+application/load-control+xml	r			
+application/logout+jwt	r			
+application/lost+xml	r	lostxml		
+application/lostsync+xml	r	lostsyncxml		
+application/lpf+zip	r	lpf		
+application/lxf	r	lxf		
+application/m3g	u	m3g		
+application/mac-binhex40	r	hqx		
+application/mac-compactpro	u	cpt		
+application/macwriteii	r			
+application/mads+xml	r	mads		
+application/manifest+json	r	webmanifest		web app manifest
+application/marc	r	mrc		
+application/marcxml+xml	r	mrcx		
+application/mathematica	r	ma nb mb		
+application/mathml+xml	r	mathml mml		
+application/mathml-content+xml	r			
+application/mathml-presentation+xml	r			
+application/mbms-associated-procedure-description+xml	r			
+application/mbms-deregister+xml	r			
+application/mbms-envelope+xml	r			
+application/mbms-msk+xml	r			
+application/mbms-msk-response+xml	r			
+application/mbms-protection-description+xml	r			
+application/mbms-reception-report+xml	r			
+application/mbms-register+xml	r			
+application/mbms-register-response+xml	r			
+application/mbms-schedule+xml	r			
+application/mbms-user-service-description+xml	r			
+application/mbox	r	mbox		mailbox
+application/measured-component+cbor	r			
+application/measured-component+json	r			
+application/media-policy-dataset+xml	r	mpf		
+application/media_control+xml	r			
+application/mediaservercontrol+xml	r	mscml		
+application/merge-patch+json	r			
+application/metalink+xml	u	metalink		
+application/metalink4+xml	r	meta4		
+application/mets+xml	r	mets		
+application/mf4	r	mf4		
+application/mikey	r			
+application/mipc	r			
+application/missing-blocks+cbor-seq	r			
+application/mmt-aei+xml	r	maei		
+application/mmt-usd+xml	r	musd		
+application/mods+xml	r	mods		
+application/moss-keys	r			
+application/moss-signature	r			
+application/mosskey-data	r			
+application/mosskey-request	r			
+application/mp21	r	m21 mp21		
+application/mp4	r	mp4 mpg4 mp4s m4p		MP4 without audio or video tracks
+application/mpeg4-generic	r			
+application/mpeg4-iod	r			
+application/mpeg4-iod-xmt	r			
+application/mrb-consumer+xml	r			
+application/mrb-publish+xml	r			
+application/msaccess	u	mdb		
+application/msc-ivr+xml	r			
+application/msc-mixer+xml	r			
+application/msexcel	u		application/vnd.ms-excel	
+application/msix	u	msix		
+application/msixbundle	u	msixbundle		
+application/mspowerpoint	u		application/vnd.ms-powerpoint	
+application/msword	r	doc dot		Word 97-2003 document
+application/mud+json	r			
+application/multipart-core	r			
+application/mxf	r	mxf		
+application/n-quads	r	nq		
+application/n-triples	r	nt		
+application/nasdata	r			
+application/news-checkgroups	r			
+application/news-groupinfo	r			
+application/news-transmission	r			
+application/nlsml+xml	r			
+application/node	r	cjs		
+application/nss	r			
+application/oauth-authz-req+jwt	r			
+application/oblivious-dns-message	r			
+application/ocsp-request	r	orq		
+application/ocsp-response	r	ors		
+application/octet-stream	r	bin dms lrf mar so dist distz pkg bpk dump elc deploy exe dll deb dmg iso img msi msp msm buffer aab dat db dylib fig gguf ipa msu npy onnx pkl pt pth safetensors sketch		unspecified binary data
+application/oda	r	oda		
+application/odm+xml	r			
+application/odx	r	odx		
+application/oebps-package+xml	r	opf		
+application/ogg	r	ogx		
+application/ohttp-keys	r			
+application/omdoc+xml	u	omdoc		
+application/onenote	u	one onetoc onetoc2 onetmp onepkg onea		OneNote section
+application/opc-nodeset+xml	r			
+application/oscore	r			
+application/oxps	r	oxps		
+application/p21	r	210 ifc p21 stpnc		
+application/p21+zip	r			
+application/p2p-overlay+xml	r	relo		
+application/parityfec	r			
+application/passport	r			
+application/patch-ops-error+xml	r	xer		
+application/pdf	r	pdf		PDF document
+application/pdx	r	pdx		
+application/pem-certificate-chain	r	pem		PEM certificate chain
+application/pgp-encrypted	r	gpg pgp		OpenPGP encrypted message
+application/pgp-keys	r	asc gpg key		OpenPGP key
+application/pgp-signature	r	sig asc gpg		OpenPGP signature
+application/pics-rules	u	prf		
+application/pidf+xml	r			
+application/pidf-diff+xml	r			
+application/pkcs10	r	p10		certificate signing request
+application/pkcs12	r	p12 pfx		PKCS #12 key store
+application/pkcs7-mime	r	p7m p7c p7z		
+application/pkcs7-signature	r	p7s		
+application/pkcs8	r	p8		PKCS #8 private key
+application/pkcs8-encrypted	r	p8e		
+application/pkix-attr-cert	r	ac		
+application/pkix-cert	r	cer		X.509 certificate
+application/pkix-crl	r	crl		
+application/pkix-pkipath	r	pkipath		
+application/pkixcmp	r	pki		
+application/pls+xml	r	pls		
+application/poc-settings+xml	r			
+application/postscript	r	ps ai eps eps2 eps3 epsf epsi		PostScript
+application/powerpoint	u		application/vnd.ms-powerpoint	
+application/ppsp-tracker+json	r			
+application/pptx	u		application/vnd.openxmlformats-officedocument.presentationml.presentation	
+application/private-token-issuer-directory	r			
+application/private-token-request	r			
+application/private-token-response	r			
+application/problem+json	r			
+application/problem+xml	r			
+application/protobuf	r			
+application/protobuf+json	r			
+application/provenance+xml	r	provx		
+application/provided-claims+jwt	r			
+application/prs.alvestrand.titrax-sheet	r			
+application/prs.archive-markdown-format	r			
+application/prs.bwtc32key	r			
+application/prs.cww	r	cww cw		
+application/prs.cyn	r			
+application/prs.hpub+zip	r	hpub		
+application/prs.implied-document+xml	r			
+application/prs.implied-executable	r			
+application/prs.implied-object+json	r			
+application/prs.implied-object+json-seq	r			
+application/prs.implied-object+yaml	r			
+application/prs.implied-structure	r			
+application/prs.ktb+zip	r			
+application/prs.mayfile	r	mayf		
+application/prs.nprend	r	rct rnd		
+application/prs.plucker	r			
+application/prs.rdf-xml-crypt	r	rdf-crypt		
+application/prs.sclt	r			
+application/prs.vcfbzip2	r	vcfbz2 vcfbzip2		
+application/prs.xsf+xml	r	xsf		
+application/prs.zbook	r			
+application/pskc+xml	r	pskcxml		
+application/pvd+json	r			
+application/qsig	r			
+application/raml+yaml	u	raml		
+application/raptorfec	r			
+application/rar	u		application/vnd.rar	
+application/rdap+json	r			
+application/rdf+xml	r	rdf owl		
+application/reginfo+xml	r	rif		
+application/relax-ng-compact-syntax	r	rnc		
+application/remote-printing	d			
+application/reputon+json	r			
+application/resolve-response+jwt	r			
+application/resource-lists+xml	r	rl		
+application/resource-lists-diff+xml	r	rld		
+application/rfc+xml	r	rfcxml		
+application/riscos	r			
+application/rlmi+xml	r			
+application/rls-services+xml	r	rs		SIP resource list services document
+application/roughtime-malfeasance+json	r			
+application/roughtime-server+json	r			
+application/route-apd+xml	r	rapd		
+application/route-s-tsid+xml	r	sls		
+application/route-usd+xml	r	rusd		
+application/rpki-aspa	r			
+application/rpki-ccr	r			
+application/rpki-ccr+gzip	r			
+application/rpki-checklist	r			
+application/rpki-ghostbusters	d	gbr		
+application/rpki-manifest	r	mft		
+application/rpki-publication	r			
+application/rpki-roa	r	roa		
+application/rpki-signed-tal	r	tak		
+application/rpki-updown	r			
+application/rs-metadata+xml	r			
+application/rsd+xml	u	rsd		
+application/rss+xml	u	rss		RSS feed
+application/rtf	r	rtf		Rich Text Format
+application/rtploopback	r			
+application/rtx	r			
+application/samlassertion+xml	r			
+application/samlmetadata+xml	r			
+application/sarif+json	r	sarif		
+application/sarif-external-properties+json	r	sarif-external-properties		
+application/sbe	r			
+application/sbml+xml	r	sbml		
+application/scaip+xml	r			
+application/scim+json	r	scim		
+application/scitt-receipt+cose	r			
+application/scitt-statement+cose	r			
+application/scvp-cv-request	r	scq		
+application/scvp-cv-response	r	scs		
+application/scvp-vp-request	r	spq		
+application/scvp-vp-response	r	spp		
+application/sd-jwt	r			
+application/sd-jwt+json	r			
+application/sdf+json	r			
+application/sdp	r	sdp		
+application/secevent+jwt	r			
+application/senml+cbor	r	senmlc		
+application/senml+json	r	senml		
+application/senml+xml	r	senmlx		
+application/senml-etch+cbor	r	senml-etchc		
+application/senml-etch+json	r	senml-etchj		
+application/senml-exi	r	senmle		
+application/sensml+cbor	r	sensmlc		
+application/sensml+json	r	sensml		
+application/sensml+xml	r	sensmlx		
+application/sensml-exi	r	sensmle		
+application/sep+xml	r			
+application/sep-exi	r			
+application/session-info	r			
+application/set-payment	r			
+application/set-payment-initiation	r	setpay		
+application/set-registration	r			
+application/set-registration-initiation	r	setreg		
+application/sgml	r			
+application/sgml-open-catalog	r	soc		
+application/shf+xml	r	shf		
+application/sieve	r	siv sieve		
+application/simple-filter+xml	r	cl		
+application/simple-message-summary	r			
+application/simplesymbolcontainer	r			
+application/sipc	r			
+application/slate	r			
+application/smil	d		application/smil+xml	
+application/smil+xml	r	smi smil sml		
+application/smpte336m	r			
+application/soap+fastinfoset	r			
+application/soap+xml	r			
+application/sparql-query	r	rq		
+application/sparql-results+xml	r	srx		
+application/spdx+json	r			
+application/spdx3+json	r			
+application/spirits-event+xml	r			
+application/sql	r	sql		SQL script
+application/srgs	r	gram		
+application/srgs+xml	r	grxml		
+application/sru+xml	r	sru		
+application/ssdl+xml	u	ssdl		
+application/sslkeylogfile	r			
+application/ssml+xml	r	ssml		
+application/st2110-41	r			
+application/statuslist+cwt	r			
+application/statuslist+jwt	r			
+application/stix+json	r	stix		
+application/stratum	r			
+application/suit-envelope+cose	r			
+application/suit-report+cose	r			
+application/swid+cbor	r	coswid		
+application/swid+xml	r	swidtag		
+application/syslog-msg	r			
+application/tamp-apex-update	r	tau		
+application/tamp-apex-update-confirm	r	auc		
+application/tamp-community-update	r	tcu		
+application/tamp-community-update-confirm	r	cuc		
+application/tamp-error	r	ter		
+application/tamp-sequence-adjust	r	tsa		
+application/tamp-sequence-adjust-confirm	r	sac		
+application/tamp-status-query	r			
+application/tamp-status-response	r			
+application/tamp-update	r	tur		
+application/tamp-update-confirm	r	tuc		
+application/tar	u		application/x-tar	
+application/taxii+json	r			
+application/td+json	r	jsontd		
+application/teep+cbor	r			
+application/tei+xml	r	tei teicorpus odd		
+application/tetra_isi	r			
+application/texinfo	r			
+application/thraud+xml	r	tfi		
+application/timestamp-query	r	tsq		
+application/timestamp-reply	r	tsr		
+application/timestamped-data	r	tsd		
+application/tlsrpt+gzip	r			
+application/tlsrpt+json	r			
+application/tm+json	r	jsontm		
+application/tnauthlist	r			
+application/toc+cbor	r			
+application/token-introspection+jwt	r			
+application/toml	r	toml		TOML
+application/trickle-ice-sdpfrag	r			
+application/trig	r	trig		
+application/trust-chain+json	r			
+application/trust-mark+jwt	r			
+application/trust-mark-delegation+jwt	r			
+application/trust-mark-status-response+jwt	r			
+application/ttml+xml	r	ttml		
+application/tve-trigger	r			
+application/typescript	u		text/typescript	
+application/tzif	r			
+application/tzif-leap	r			
+application/ubjson	u	ubj		
+application/uccs+cbor	r	uccs		
+application/ujcs+json	r	ujcs		
+application/ulpfec	r			
+application/urc-grpsheet+xml	r	gsheet		
+application/urc-ressheet+xml	r	rsheet		
+application/urc-targetdesc+xml	r	td		
+application/urc-uisocketdesc+xml	r	uis		
+application/v3c	r			
+application/vc	r	vc		
+application/vc+cose	r			
+application/vc+jwt	r			
+application/vc+sd-jwt	r			
+application/vcard+json	r			
+application/vcard+xml	r			
+application/vec+xml	r			
+application/vec-package+gzip	r			
+application/vec-package+zip	r			
+application/vemmi	r			
+application/vividence.scriptfile	u			
+application/vnd.1000minds.decision-model+xml	r	1km		
+application/vnd.1ob	r	ob		
+application/vnd.3gpp-prose+xml	r			
+application/vnd.3gpp-prose-pc3a+xml	r			
+application/vnd.3gpp-prose-pc3ach+xml	r			
+application/vnd.3gpp-prose-pc3ch+xml	r			
+application/vnd.3gpp-prose-pc8+xml	r			
+application/vnd.3gpp-v2x-local-service-information	r			
+application/vnd.3gpp.5gnas	r			
+application/vnd.3gpp.5gsa2x	r			
+application/vnd.3gpp.5gsa2x-local-service-information	r			
+application/vnd.3gpp.5gsv2x	r			
+application/vnd.3gpp.5gsv2x-local-service-information	r			
+application/vnd.3gpp.access-transfer-events+xml	r			
+application/vnd.3gpp.bsf+xml	r			
+application/vnd.3gpp.crs+xml	r			
+application/vnd.3gpp.current-location-discovery+xml	r			
+application/vnd.3gpp.gmop+xml	r			
+application/vnd.3gpp.gtpc	r			
+application/vnd.3gpp.interworking-data	r			
+application/vnd.3gpp.lpp	r			
+application/vnd.3gpp.mc-signalling-ear	r			
+application/vnd.3gpp.mcdata-affiliation-command+xml	r			
+application/vnd.3gpp.mcdata-info+xml	r			
+application/vnd.3gpp.mcdata-msgstore-ctrl-request+xml	r			
+application/vnd.3gpp.mcdata-payload	r			
+application/vnd.3gpp.mcdata-regroup+xml	r			
+application/vnd.3gpp.mcdata-service-config+xml	r			
+application/vnd.3gpp.mcdata-signalling	r			
+application/vnd.3gpp.mcdata-ue-config+xml	r			
+application/vnd.3gpp.mcdata-user-profile+xml	r			
+application/vnd.3gpp.mcptt-affiliation-command+xml	r			
+application/vnd.3gpp.mcptt-floor-request+xml	r			
+application/vnd.3gpp.mcptt-info+xml	r			
+application/vnd.3gpp.mcptt-location-info+xml	r			
+application/vnd.3gpp.mcptt-mbms-usage-info+xml	r			
+application/vnd.3gpp.mcptt-regroup+xml	r			
+application/vnd.3gpp.mcptt-service-config+xml	r			
+application/vnd.3gpp.mcptt-signed+xml	r			
+application/vnd.3gpp.mcptt-ue-config+xml	r			
+application/vnd.3gpp.mcptt-ue-init-config+xml	r			
+application/vnd.3gpp.mcptt-user-profile+xml	r			
+application/vnd.3gpp.mcs-location-user-config+xml	r			
+application/vnd.3gpp.mcvideo-affiliation-command+xml	r			
+application/vnd.3gpp.mcvideo-affiliation-info+xml	d		application/vnd.3gpp.mcvideo-info+xml	
+application/vnd.3gpp.mcvideo-info+xml	r			
+application/vnd.3gpp.mcvideo-location-info+xml	r			
+application/vnd.3gpp.mcvideo-mbms-usage-info+xml	r			
+application/vnd.3gpp.mcvideo-regroup+xml	r			
+application/vnd.3gpp.mcvideo-service-config+xml	r			
+application/vnd.3gpp.mcvideo-transmission-request+xml	r			
+application/vnd.3gpp.mcvideo-ue-config+xml	r			
+application/vnd.3gpp.mcvideo-user-profile+xml	r			
+application/vnd.3gpp.mid-call+xml	r			
+application/vnd.3gpp.ngap	r			
+application/vnd.3gpp.pfcp	r			
+application/vnd.3gpp.pic-bw-large	r	plb		
+application/vnd.3gpp.pic-bw-small	r	psb		
+application/vnd.3gpp.pic-bw-var	r	pvb		
+application/vnd.3gpp.pinapp-info+xml	r			
+application/vnd.3gpp.s1ap	r			
+application/vnd.3gpp.seal-app-comm-requirements-info+xml	r			
+application/vnd.3gpp.seal-data-delivery-info+cbor	r			
+application/vnd.3gpp.seal-data-delivery-info+xml	r			
+application/vnd.3gpp.seal-group-doc+xml	r			
+application/vnd.3gpp.seal-info+xml	r			
+application/vnd.3gpp.seal-location-info+cbor	r			
+application/vnd.3gpp.seal-location-info+xml	r			
+application/vnd.3gpp.seal-mbms-usage-info+xml	r			
+application/vnd.3gpp.seal-mbs-usage-info+xml	r			
+application/vnd.3gpp.seal-network-qos-management-info+xml	r			
+application/vnd.3gpp.seal-network-resource-info+cbor	r			
+application/vnd.3gpp.seal-store-forward-events-info+xml	r			
+application/vnd.3gpp.seal-ue-config-info+xml	r			
+application/vnd.3gpp.seal-unicast-info+xml	r			
+application/vnd.3gpp.seal-user-profile-info+xml	r			
+application/vnd.3gpp.sms	r			
+application/vnd.3gpp.sms+xml	r			
+application/vnd.3gpp.srvcc-ext+xml	r			
+application/vnd.3gpp.srvcc-info+xml	r			
+application/vnd.3gpp.state-and-event-info+xml	r			
+application/vnd.3gpp.ussd+xml	r			
+application/vnd.3gpp.v2x	r			
+application/vnd.3gpp.vae-info+xml	r			
+application/vnd.3gpp2.bcmcsinfo+xml	r			
+application/vnd.3gpp2.sms	r	sms		
+application/vnd.3gpp2.tcap	r	tcap		
+application/vnd.3lightssoftware.imagescal	r	imgcal		
+application/vnd.3m.post-it-notes	r	pwn		
+application/vnd.abdalsecuritygroup.lockbox	r			
+application/vnd.accpac.simply.aso	r	aso		
+application/vnd.accpac.simply.imp	r	imp		
+application/vnd.acm.addressxfer+json	r			
+application/vnd.acm.chatbot+json	r			
+application/vnd.acucobol	r	acu		
+application/vnd.acucorp	r	atc acutc		
+application/vnd.adobe.air-application-installer-package+zip	u	air		
+application/vnd.adobe.flash.movie	r	swf		Flash animation
+application/vnd.adobe.formscentral.fcdt	r	fcdt		
+application/vnd.adobe.fxp	r	fxp fxpl		
+application/vnd.adobe.partial-upload	r			
+application/vnd.adobe.xdp+xml	r	xdp		
+application/vnd.adobe.xfdf	u	xfdf		
+application/vnd.aep+zip	r			
+application/vnd.aethel.package	r			
+application/vnd.aether.imp	r			
+application/vnd.afpc.afplinedata	r			
+application/vnd.afpc.afplinedata-pagedef	r			
+application/vnd.afpc.cmoca-cmresource	r			
+application/vnd.afpc.foca-charset	r			
+application/vnd.afpc.foca-codedfont	r			
+application/vnd.afpc.foca-codepage	r			
+application/vnd.afpc.modca	r	afp list3820 listafp pseg3820		
+application/vnd.afpc.modca-cmtable	r			
+application/vnd.afpc.modca-formdef	r			
+application/vnd.afpc.modca-mediummap	r			
+application/vnd.afpc.modca-objectcontainer	r			
+application/vnd.afpc.modca-overlay	r	ovl		
+application/vnd.afpc.modca-pagesegment	r	psg		
+application/vnd.age	r	age		
+application/vnd.agentmug.agent+json	r			
+application/vnd.agtp.identity+json	r			
+application/vnd.agtp.identity+yaml	r			
+application/vnd.ah-barcode	r			
+application/vnd.ahead.space	r	ahead		
+application/vnd.aia	r			
+application/vnd.airzip.filesecure.azf	r	azf		
+application/vnd.airzip.filesecure.azs	r	azs		
+application/vnd.amadeus+json	r			
+application/vnd.amazon.ebook	u	azw		Kindle e-book (AZW)
+application/vnd.amazon.mobi8-ebook	r	azw3		Kindle e-book (AZW3)
+application/vnd.americandynamics.acc	r	acc		
+application/vnd.amiga.ami	r	ami		
+application/vnd.amundsen.maze+xml	r			
+application/vnd.android.ota	r	ota		
+application/vnd.android.package-archive	u	apk		Android app
+application/vnd.anki	r	apkg		
+application/vnd.anser-web-certificate-issue-initiation	r	cii		
+application/vnd.anser-web-funds-transfer-initiation	u	fti		
+application/vnd.ant.fit	u	fit		Garmin FIT activity
+application/vnd.antix.game-component	r	atx		
+application/vnd.apache.arrow.file	r	arrow		Arrow table
+application/vnd.apache.arrow.stream	r	arrows		
+application/vnd.apache.parquet	r	parquet		Parquet table
+application/vnd.apache.thrift.binary	r			
+application/vnd.apache.thrift.compact	r			
+application/vnd.apache.thrift.json	r			
+application/vnd.apexlang	r	apex apexlang		
+application/vnd.api+json	r			
+application/vnd.aplextor.warrp+json	r			
+application/vnd.apothekende.reservation+json	r			
+application/vnd.appimage	u	appimage		AppImage program
+application/vnd.apple.installer+xml	r	mpkg dist distz pkg		Apple installer package
+application/vnd.apple.keynote	r	key keynote		Apple Keynote presentation
+application/vnd.apple.mpegurl	r	m3u8		HLS playlist
+application/vnd.apple.numbers	r	numbers		Apple Numbers spreadsheet
+application/vnd.apple.pages	r	pages		Apple Pages document
+application/vnd.apple.pkpass	u	pkpass		
+application/vnd.apple.steering-list	r			
+application/vnd.arastra.swi	d		application/vnd.aristanetworks.swi	
+application/vnd.aristanetworks.swi	r	swi		
+application/vnd.artisan+json	r	artisan		
+application/vnd.artsquare	r			
+application/vnd.as207960.vas.config+jer	r			
+application/vnd.as207960.vas.config+uper	r			
+application/vnd.as207960.vas.tap+jer	r			
+application/vnd.as207960.vas.tap+uper	r			
+application/vnd.astraea-software.iota	r	iota		
+application/vnd.audiograph	r	aep		
+application/vnd.aumtrix.aum	r			
+application/vnd.autodesk.fbx	u	fbx		
+application/vnd.autopackage	r	package		
+application/vnd.avalon+json	r			
+application/vnd.avistar+xml	r			
+application/vnd.balsamiq.bmml+xml	r	bmml		
+application/vnd.balsamiq.bmpr	r	bmpr		
+application/vnd.banana-accounting	r	ac2		
+application/vnd.bbf.usp.error	r			
+application/vnd.bbf.usp.msg	r			
+application/vnd.bbf.usp.msg+json	r			
+application/vnd.bcg.trustdeclaration	r			
+application/vnd.bekitzur-stech+json	r			
+application/vnd.belightsoft.lhzd+zip	r	lhzd		
+application/vnd.belightsoft.lhzl+zip	r	lhzl		
+application/vnd.bint.med-content	r			
+application/vnd.biopax.rdf+xml	r			
+application/vnd.blink-idb-value-wrapper	r			
+application/vnd.blockfact.facts	r			
+application/vnd.blueice.multipass	r	mpm		
+application/vnd.bluetooth.ep.oob	r	ep		
+application/vnd.bluetooth.le.oob	r	le		
+application/vnd.bmi	r	bmi		
+application/vnd.bpf	r			
+application/vnd.bpf3	r			
+application/vnd.businessobjects	r	rep		
+application/vnd.byu.uapi+json	r			
+application/vnd.bzip3	r	bz3		
+application/vnd.c3voc.schedule+json	r			
+application/vnd.c3voc.schedule+xml	r			
+application/vnd.cab-jscript	r			
+application/vnd.canon-cpdl	r			
+application/vnd.canon-lips	r			
+application/vnd.capasystems-pg+json	r			
+application/vnd.cel	r			
+application/vnd.cendio.thinlinc.clientconf	r	tlclient		
+application/vnd.century-systems.tcp_stream	r			
+application/vnd.chemdraw+xml	r	cdxml		
+application/vnd.chess-pgn	r	pgn		
+application/vnd.chipnuts.karaoke-mmd	r	mmd		
+application/vnd.ciedi	r			
+application/vnd.cinderella	r	cdy		
+application/vnd.cirpack.isdn-ext	r			
+application/vnd.citationstyles.style+xml	r	csl		
+application/vnd.claymore	r	cla		
+application/vnd.cloanto.rp9	r	rp9		
+application/vnd.clonk.c4group	r	c4g c4d c4f c4p c4u		
+application/vnd.cluetrust.cartomobile-config	r	c11amc		
+application/vnd.cluetrust.cartomobile-config-pkg	r	c11amz		
+application/vnd.cmmf-configuration-information+json	r			
+application/vnd.cmmf-efd+xml	r			
+application/vnd.cmmf-encoder-configuration+json	r			
+application/vnd.cncf.helm.chart.content.v1.tar+gzip	r			
+application/vnd.cncf.helm.chart.provenance.v1.prov	r			
+application/vnd.cncf.helm.config.v1+json	r			
+application/vnd.codynamicslab.latch	r			
+application/vnd.codynamicslab.latchdoc	r			
+application/vnd.coffeescript	r	coffee		
+application/vnd.colabox.fppd+json	r			
+application/vnd.collabio.xodocuments.document	r	xodt		
+application/vnd.collabio.xodocuments.document-template	r	xott		
+application/vnd.collabio.xodocuments.presentation	r	xodp		
+application/vnd.collabio.xodocuments.presentation-template	r	xotp		
+application/vnd.collabio.xodocuments.spreadsheet	r	xods		
+application/vnd.collabio.xodocuments.spreadsheet-template	r	xots		
+application/vnd.collection+json	r			
+application/vnd.collection.doc+json	r			
+application/vnd.collection.next+json	r			
+application/vnd.comicbook+zip	r	cbz		comic book archive (ZIP)
+application/vnd.comicbook-rar	r	cbr		comic book archive (RAR)
+application/vnd.commerce-battelle	r	ic0 ic1 ic2 ic3 ic4 ic5 ic6 ic7 ic8 icd icf		
+application/vnd.commonspace	r	csp cst		
+application/vnd.contact.cmsg	r	cdbcmsg		
+application/vnd.coreos.ignition+json	r	ign ignition		
+application/vnd.cosmocaller	r	cmc		
+application/vnd.crick.clicker	r	clkx		
+application/vnd.crick.clicker.keyboard	r	clkk		
+application/vnd.crick.clicker.palette	r	clkp		
+application/vnd.crick.clicker.template	r	clkt		
+application/vnd.crick.clicker.wordbank	r	clkw		
+application/vnd.criticaltools.wbs+xml	r	wbs		
+application/vnd.cryptii.pipe+json	r			
+application/vnd.crypto-shade-file	r	ssvc		
+application/vnd.cryptomator.encrypted	r	c9r c9s		
+application/vnd.cryptomator.vault	r	cryptomator		
+application/vnd.ctc-posml	r	pml		
+application/vnd.ctct.ws+xml	r			
+application/vnd.cups-pdf	r			
+application/vnd.cups-postscript	r			
+application/vnd.cups-ppd	r	ppd		
+application/vnd.cups-raster	r			
+application/vnd.cups-raw	r			
+application/vnd.curl	r			
+application/vnd.curl.car	u	car		
+application/vnd.curl.pcurl	u	pcurl		
+application/vnd.cxtf	r			
+application/vnd.cxzip	r			
+application/vnd.cyan.dean.root+xml	r			
+application/vnd.cybank	r			
+application/vnd.cyclonedx+json	r			
+application/vnd.cyclonedx+xml	r			
+application/vnd.d2l.coursepackage1p0+zip	r			
+application/vnd.d3m-dataset	r			
+application/vnd.d3m-problem	r			
+application/vnd.dai	r			
+application/vnd.dart	r	dart		Dart source
+application/vnd.data-vision.rdz	r	rdz		
+application/vnd.datalog	r	dl		
+application/vnd.datapackage+json	r			
+application/vnd.dataresource+json	r			
+application/vnd.dbf	r	dbf		
+application/vnd.dcmp+xml	r	dcmp		
+application/vnd.debian.binary-package	r	deb ddeb udeb		Debian package
+application/vnd.dece.data	r	uvf uvvf uvd uvvd		
+application/vnd.dece.ttml+xml	r	uvt uvvt		
+application/vnd.dece.unspecified	r	uvx uvvx		
+application/vnd.dece.zip	r	uvz uvvz		
+application/vnd.deckyard.deck	r			
+application/vnd.denovo.fcselayout-link	r	fe_launch		
+application/vnd.desmume.movie	r	dsm		
+application/vnd.deut+json	r			
+application/vnd.dgl	r			
+application/vnd.digitalstack.document+zip	r			
+application/vnd.dir-bi.plate-dl-nosuffix	r			
+application/vnd.dm.delegation+xml	r			
+application/vnd.dna	r	dna		
+application/vnd.document+json	r	docjson		
+application/vnd.dolby.mlp	u	mlp		
+application/vnd.dolby.mobile.1	r			
+application/vnd.dolby.mobile.2	r			
+application/vnd.doremir.scorecloud-binary-document	r	scld		
+application/vnd.dpgraph	r	dpg dpgraph mwc		
+application/vnd.drawoble.drawing+zip	r			
+application/vnd.dreamfactory	r	dfac		
+application/vnd.drive+json	r			
+application/vnd.ds-keypoint	u	kpxx		
+application/vnd.dtg.local	r			
+application/vnd.dtg.local.flash	r	fla		
+application/vnd.dtg.local.html	r			
+application/vnd.dvb.ait	r	ait		
+application/vnd.dvb.dash-playlist+xml	r			
+application/vnd.dvb.dvbisl+xml	r			
+application/vnd.dvb.dvbj	r			
+application/vnd.dvb.esgcontainer	r			
+application/vnd.dvb.ipdcdftnotifaccess	r			
+application/vnd.dvb.ipdcesgaccess	r			
+application/vnd.dvb.ipdcesgaccess2	r			
+application/vnd.dvb.ipdcesgpdd	r			
+application/vnd.dvb.ipdcroaming	r			
+application/vnd.dvb.iptv.alfec-base	r			
+application/vnd.dvb.iptv.alfec-enhancement	r			
+application/vnd.dvb.notif-aggregate-root+xml	r			
+application/vnd.dvb.notif-container+xml	r			
+application/vnd.dvb.notif-generic+xml	r			
+application/vnd.dvb.notif-ia-msglist+xml	r			
+application/vnd.dvb.notif-ia-registration-request+xml	r			
+application/vnd.dvb.notif-ia-registration-response+xml	r			
+application/vnd.dvb.notif-init+xml	r			
+application/vnd.dvb.pfr	r			
+application/vnd.dvb.service	r	svc		
+application/vnd.dxr	r			
+application/vnd.dynageo	r	geo		
+application/vnd.dzr	r	dzr		
+application/vnd.easykaraoke.cdgdownload	r			
+application/vnd.ecdis-update	r			
+application/vnd.ecip.rlp	r			
+application/vnd.eclipse.ditto+json	r			
+application/vnd.ecowin.chart	r	mag		
+application/vnd.ecowin.filerequest	r			
+application/vnd.ecowin.fileupdate	r			
+application/vnd.ecowin.series	r			
+application/vnd.ecowin.seriesrequest	r			
+application/vnd.ecowin.seriesupdate	r			
+application/vnd.edulith.edux+json	d			
+application/vnd.efi.img	r	img		raw disk image
+application/vnd.efi.iso	r	iso		CD or DVD image
+application/vnd.eln+zip	r	eln		
+application/vnd.emclient.accessrequest+xml	r			
+application/vnd.emilia.authorization-evidence-challenge+json	r			
+application/vnd.emirian.blueprint	r			
+application/vnd.enliven	r	nml		
+application/vnd.enphase.envoy	r			
+application/vnd.eprints.data+xml	r			
+application/vnd.epson.esf	r	esf		
+application/vnd.epson.msf	r	msf		
+application/vnd.epson.quickanime	r	qam		
+application/vnd.epson.salt	r	slt		
+application/vnd.epson.ssf	r	ssf		
+application/vnd.ericsson.quickcall	r	qca qcall		
+application/vnd.erofs	r	0fs erofs		
+application/vnd.espass-espass+zip	r	espass		
+application/vnd.eszigno3+xml	r	es3 et3		
+application/vnd.etsi.aoc+xml	r			
+application/vnd.etsi.asic-e+zip	r	asice sce		
+application/vnd.etsi.asic-s+zip	r	asics		
+application/vnd.etsi.cug+xml	r			
+application/vnd.etsi.iptvcommand+xml	r			
+application/vnd.etsi.iptvdiscovery+xml	r			
+application/vnd.etsi.iptvprofile+xml	r			
+application/vnd.etsi.iptvsad-bc+xml	r			
+application/vnd.etsi.iptvsad-cod+xml	r			
+application/vnd.etsi.iptvsad-npvr+xml	r			
+application/vnd.etsi.iptvservice+xml	r			
+application/vnd.etsi.iptvsync+xml	r			
+application/vnd.etsi.iptvueprofile+xml	r			
+application/vnd.etsi.mcid+xml	r			
+application/vnd.etsi.mheg5	r			
+application/vnd.etsi.overload-control-policy-dataset+xml	r			
+application/vnd.etsi.pstn+xml	r			
+application/vnd.etsi.sci+xml	r			
+application/vnd.etsi.simservs+xml	r			
+application/vnd.etsi.timestamp-token	r	tst		
+application/vnd.etsi.tsl+xml	r			
+application/vnd.etsi.tsl.der	r			
+application/vnd.eu.kasparian.car+json	r	carjson		
+application/vnd.eudora.data	r			
+application/vnd.evdelion.utlagg+json	r			
+application/vnd.evolv.ecig.profile	r	ecigprofile		
+application/vnd.evolv.ecig.settings	r	ecig		
+application/vnd.evolv.ecig.theme	r	ecigtheme		
+application/vnd.excelano.slipcase+zip	r			
+application/vnd.exstream-empower+zip	r	mpw		
+application/vnd.exstream-package	r	pub		
+application/vnd.ezpix-album	r	ez2		
+application/vnd.ezpix-package	r	ez3		
+application/vnd.f-secure.mobile	r			
+application/vnd.fabylon.book	r			
+application/vnd.faf+yaml	r			
+application/vnd.fafa+yaml	r			
+application/vnd.fafm+yaml	r			
+application/vnd.familysearch.gedcom+zip	r	gdz		
+application/vnd.fastcopy-disk-image	r	dim		
+application/vnd.fdf	u	fdf		
+application/vnd.fdsn.mseed	r	mseed mseed3		
+application/vnd.fdsn.seed	r	seed dataless		
+application/vnd.fdsn.stationxml+xml	r			
+application/vnd.ffsns	r			
+application/vnd.fgb	r			
+application/vnd.ficlab.flb+zip	r	flb		
+application/vnd.fiduswriter+zip	r			
+application/vnd.fiduswriter.book+zip	r			
+application/vnd.fiduswriter.template+zip	r			
+application/vnd.filmit.zfc	r	zfc		
+application/vnd.fints	r			
+application/vnd.firemonkeys.cloudcell	r			
+application/vnd.flatpak	u	flatpak		
+application/vnd.flographit	r	gph		
+application/vnd.fluxtime.clip	r	ftc		
+application/vnd.font-fontforge-sfd	r	sfd		
+application/vnd.foritech.container	r			
+application/vnd.framemaker	r	fm frame maker book		
+application/vnd.freelog.comic	r			
+application/vnd.frogans.fnc	d	fnc		
+application/vnd.frogans.ltf	d	ltf		
+application/vnd.fsc.weblaunch	r	fsc		
+application/vnd.fujifilm.fb.docuworks	r			
+application/vnd.fujifilm.fb.docuworks.binder	r			
+application/vnd.fujifilm.fb.docuworks.container	r			
+application/vnd.fujifilm.fb.jfi+xml	r			
+application/vnd.fujitsu.oasys	r	oas		
+application/vnd.fujitsu.oasys2	r	oa2		
+application/vnd.fujitsu.oasys3	r	oa3		
+application/vnd.fujitsu.oasysgp	r	fg5		
+application/vnd.fujitsu.oasysprs	r	bh2		
+application/vnd.fujixerox.art-ex	r			
+application/vnd.fujixerox.art4	r			
+application/vnd.fujixerox.ddd	r	ddd		
+application/vnd.fujixerox.docuworks	r	xdw		
+application/vnd.fujixerox.docuworks.binder	r	xbd		
+application/vnd.fujixerox.docuworks.container	r	xct		
+application/vnd.fujixerox.hbpl	r			
+application/vnd.fut-misnet	r			
+application/vnd.futoin+cbor	r			
+application/vnd.futoin+json	r			
+application/vnd.fuzzysheet	r	fzs		
+application/vnd.g3pix.g3fc	r			
+application/vnd.ga4gh.passport+jwt	r			
+application/vnd.genomatix.tuxedo	r	txd		
+application/vnd.genozip	r	genozip		
+application/vnd.gentics.grd+json	r	grd		
+application/vnd.gentoo.catmetadata+xml	r			
+application/vnd.gentoo.ebuild	r	ebuild		
+application/vnd.gentoo.eclass	r	eclass		
+application/vnd.gentoo.gpkg	r			
+application/vnd.gentoo.manifest	r			
+application/vnd.gentoo.pkgmetadata+xml	r			
+application/vnd.gentoo.xpak	r	xpak		
+application/vnd.geo+json	d		application/geo+json	
+application/vnd.geocube+xml	d			
+application/vnd.geogebra.file	r	ggb		
+application/vnd.geogebra.pinboard	r	ggp		
+application/vnd.geogebra.slides	r	ggs		
+application/vnd.geogebra.tool	r	ggt		
+application/vnd.geometry-explorer	r	gex gre		
+application/vnd.geonext	r	gxt		
+application/vnd.geoplan	r	g2w		
+application/vnd.geospace	r	g3w		
+application/vnd.geovirtuallis.geov+zip	r			
+application/vnd.gerber	r			
+application/vnd.globalplatform.card-content-mgt	r			
+application/vnd.globalplatform.card-content-mgt-response	r			
+application/vnd.gmx	d	gmx		
+application/vnd.gnu.taler.exchange+json	r			
+application/vnd.gnu.taler.merchant+json	r			
+application/vnd.godot.project.binary	r			
+application/vnd.godot.project.text	r			
+application/vnd.godot.resource.binary	r			
+application/vnd.godot.resource.text	r			
+application/vnd.google-apps.audio	u			
+application/vnd.google-apps.document	u	gdoc		
+application/vnd.google-apps.drawing	u	gdraw		
+application/vnd.google-apps.drive-sdk	u			
+application/vnd.google-apps.file	u			
+application/vnd.google-apps.folder	u			
+application/vnd.google-apps.form	u	gform		
+application/vnd.google-apps.fusiontable	u			
+application/vnd.google-apps.jam	u	gjam		
+application/vnd.google-apps.mail-layout	u			
+application/vnd.google-apps.map	u	gmap		
+application/vnd.google-apps.photo	u			
+application/vnd.google-apps.presentation	u	gslides		
+application/vnd.google-apps.script	u	gscript		
+application/vnd.google-apps.shortcut	u			
+application/vnd.google-apps.site	u	gsite		
+application/vnd.google-apps.spreadsheet	u	gsheet		
+application/vnd.google-apps.unknown	u			
+application/vnd.google-apps.video	u			
+application/vnd.google-earth.kml+xml	r	kml		KML map
+application/vnd.google-earth.kmz	r	kmz		zipped KML map
+application/vnd.gov.sk.e-form+xml	d			
+application/vnd.gov.sk.e-form+zip	r			
+application/vnd.gov.sk.xmldatacontainer+xml	r	xdcf		
+application/vnd.gp3	r			
+application/vnd.gpxsee.map+xml	r			
+application/vnd.grafeq	r	gqf gqs		
+application/vnd.gridmp	r			
+application/vnd.groove-account	r	gac		
+application/vnd.groove-help	r	ghf		
+application/vnd.groove-identity-message	r	gim		
+application/vnd.groove-injector	r	grv		
+application/vnd.groove-tool-message	r	gtm		
+application/vnd.groove-tool-template	r	tpl		
+application/vnd.groove-vcard	r	vcg		
+application/vnd.hal+json	r			
+application/vnd.hal+xml	r	hal		
+application/vnd.handheld-entertainment+xml	r	zmm		
+application/vnd.hbci	r	hbci bpd hbc kom pkd upa		
+application/vnd.hc+json	r			
+application/vnd.hcl-bireports	r			
+application/vnd.hdfgroup.hdf4	r			
+application/vnd.hdfgroup.hdf5	r			
+application/vnd.hdt	r	hdt		
+application/vnd.heroku+json	r			
+application/vnd.hhe.lesson-player	r	les		
+application/vnd.hp-hpgl	r	hpgl		
+application/vnd.hp-hpid	r	hpid hpi		
+application/vnd.hp-hps	r	hps		
+application/vnd.hp-jlyt	r	jlt		
+application/vnd.hp-pcl	r	pcl		
+application/vnd.hp-pclxl	r	pclxl		
+application/vnd.hsl	r	hsl		
+application/vnd.httphone	r			
+application/vnd.hydrostatix.sof-data	r	sfd-hdstx		
+application/vnd.hyper+json	r			
+application/vnd.hyper-item+json	r			
+application/vnd.hyperdrive+json	r			
+application/vnd.hzn-3d-crossword	r			
+application/vnd.ibm.afplinedata	d		application/vnd.afpc.afplinedata	
+application/vnd.ibm.electronic-media	r	emm		
+application/vnd.ibm.minipay	r	mpy		
+application/vnd.ibm.modcap	d	afp listafp list3820	application/vnd.afpc.modca	
+application/vnd.ibm.rights-management	r	irm		
+application/vnd.ibm.secure-container	r	sc		
+application/vnd.ibus+json	r			
+application/vnd.iccprofile	r	icc icm		
+application/vnd.idop+zip	r			
+application/vnd.ieee.1905	r			
+application/vnd.igloader	r	igl		
+application/vnd.imagemeter.folder+zip	r	imf		
+application/vnd.imagemeter.image+zip	r	imi		
+application/vnd.immervision-ivp	r	ivp		
+application/vnd.immervision-ivu	r	ivu		
+application/vnd.ims.imsccv1p1	r	imscc		
+application/vnd.ims.imsccv1p2	r			
+application/vnd.ims.imsccv1p3	r			
+application/vnd.ims.lis.v2.result+json	r			
+application/vnd.ims.lti.v2.toolconsumerprofile+json	r			
+application/vnd.ims.lti.v2.toolproxy+json	r			
+application/vnd.ims.lti.v2.toolproxy.id+json	r			
+application/vnd.ims.lti.v2.toolsettings+json	r			
+application/vnd.ims.lti.v2.toolsettings.simple+json	r			
+application/vnd.informedcontrol.rms+xml	r			
+application/vnd.informix-visionary	d		application/vnd.visionary	
+application/vnd.infotech.project	r			
+application/vnd.infotech.project+xml	r			
+application/vnd.innopath.wamp.notification	r			
+application/vnd.insors.igm	r	igm		
+application/vnd.intercon.formnet	r	xpw xpx		
+application/vnd.intergeo	r	i2g		
+application/vnd.intertrust.digibox	r			
+application/vnd.intertrust.nncp	r			
+application/vnd.intu.qbo	r	qbo		
+application/vnd.intu.qfx	r	qfx		
+application/vnd.ipfs.ipns-record	r	ipns-record		
+application/vnd.ipld.car	r	car		
+application/vnd.ipld.dag-cbor	r			
+application/vnd.ipld.dag-json	r			
+application/vnd.ipld.raw	r			
+application/vnd.iptc.g2.catalogitem+xml	r			
+application/vnd.iptc.g2.conceptitem+xml	r			
+application/vnd.iptc.g2.knowledgeitem+xml	r			
+application/vnd.iptc.g2.newsitem+xml	r			
+application/vnd.iptc.g2.newsmessage+xml	r			
+application/vnd.iptc.g2.packageitem+xml	r			
+application/vnd.iptc.g2.planningitem+xml	r			
+application/vnd.ipunplugged.rcprofile	r	rcprofile		
+application/vnd.irepository.package+xml	r	irp		
+application/vnd.is-xpr	r	xpr		
+application/vnd.isac.fcs	r	fcs		
+application/vnd.iso11783-10+zip	r			
+application/vnd.jam	r	jam		
+application/vnd.japannet-directory-service	r			
+application/vnd.japannet-jpnstore-wakeup	r			
+application/vnd.japannet-payment-wakeup	r			
+application/vnd.japannet-registration	r			
+application/vnd.japannet-registration-wakeup	r			
+application/vnd.japannet-setstore-wakeup	r			
+application/vnd.japannet-verification	r			
+application/vnd.japannet-verification-wakeup	r			
+application/vnd.jcp.javame.midlet-rms	r	rms		
+application/vnd.jisp	r	jisp		
+application/vnd.joost.joda-archive	r	joda		
+application/vnd.jsk.isdn-ngn	r			
+application/vnd.jupiter.jdx+json	r			
+application/vnd.jupyter	r			
+application/vnd.kahootz	r	ktz ktr		
+application/vnd.kde.karbon	r	karbon		
+application/vnd.kde.kchart	r	chrt		
+application/vnd.kde.kformula	r	kfo		
+application/vnd.kde.kivio	r	flw		
+application/vnd.kde.kontour	r	kon		
+application/vnd.kde.kpresenter	r	kpr kpt		
+application/vnd.kde.kspread	r	ksp		
+application/vnd.kde.kword	r	kwd kwt		
+application/vnd.kdl	r	kdl		
+application/vnd.kenameaapp	r	htke		
+application/vnd.keyman.kmp+zip	r	kmp		
+application/vnd.keyman.kmx	r	kmx		
+application/vnd.kidspiration	r	kia		
+application/vnd.kinar	r	kne knp sdf		
+application/vnd.klypix+zip	r			
+application/vnd.koan	r	skp skd skt skm		
+application/vnd.kodak-descriptor	r	sse		
+application/vnd.krypteon.krpt	r			
+application/vnd.las	r	las		
+application/vnd.las.las+json	r	lasjson		
+application/vnd.las.las+xml	r	lasxml		
+application/vnd.laszip	r	laz		
+application/vnd.ldev.productlicensing	r			
+application/vnd.leap+json	r			
+application/vnd.liberty-request+xml	r			
+application/vnd.llamagraphics.life-balance.desktop	r	lbd		
+application/vnd.llamagraphics.life-balance.exchange+xml	r	lbe		
+application/vnd.logipipe.circuit+zip	r	lca lcs		
+application/vnd.loom	r	loom		
+application/vnd.lotus-1-2-3	r	123 wk1 wk3 wk4		
+application/vnd.lotus-approach	r	apr vew		
+application/vnd.lotus-freelance	r	pre prz		
+application/vnd.lotus-notes	r	nsf ndl ns2 ns3 ns4 nsg nsh ntf		
+application/vnd.lotus-organizer	r	org or2 or3		Lotus Organizer file
+application/vnd.lotus-screencam	r	scm		
+application/vnd.lotus-wordpro	r	lwp sam		
+application/vnd.lukuid.package+zip	r			
+application/vnd.macports.portpkg	r	portpkg		
+application/vnd.majikah.bundle	r			
+application/vnd.majikah.mjksig	r			
+application/vnd.majikah.mjksmap	r			
+application/vnd.maml	r			
+application/vnd.mapbox-vector-tile	r	mvt		
+application/vnd.marlin.drm.actiontoken+xml	r			
+application/vnd.marlin.drm.conftoken+xml	r			
+application/vnd.marlin.drm.license+xml	r			
+application/vnd.marlin.drm.mdcf	r	mdc		
+application/vnd.mason+json	r			
+application/vnd.maxar.archive.3tz+zip	r	3tz		
+application/vnd.maxmind.maxmind-db	r	mmdb		
+application/vnd.mcap	r			
+application/vnd.mcd	r	mcd		
+application/vnd.mdl	r	mdl		
+application/vnd.mdl-mbsdf	r	mbsdf		
+application/vnd.medcalcdata	r	mc1		
+application/vnd.mediastation.cdkey	r	cdkey		
+application/vnd.medicalholodeck.recordxr	r	rxt		
+application/vnd.meridian-slingshot	r			
+application/vnd.mermaid	r	mermaid		
+application/vnd.mfer	r	mwf		
+application/vnd.mfmp	r	mfm		
+application/vnd.micro+json	r			
+application/vnd.micrografx.flo	r	flo		
+application/vnd.micrografx.igx	r	igx		
+application/vnd.microsoft.portable-executable	r	exe dll sys		Windows program or library
+application/vnd.microsoft.windows.thumbnail-cache	r			
+application/vnd.miele+json	r			
+application/vnd.mif	r	mif		
+application/vnd.minisoft-hp3000-save	r			
+application/vnd.mitsubishi.misty-guard.trustweb	r			
+application/vnd.mobius.daf	r	daf		
+application/vnd.mobius.dis	r	dis		
+application/vnd.mobius.mbk	r	mbk		
+application/vnd.mobius.mqy	r	mqy		
+application/vnd.mobius.msl	r	msl		
+application/vnd.mobius.plc	r	plc		
+application/vnd.mobius.txf	r	txf		
+application/vnd.modl	r	modl		
+application/vnd.mohnetic	r			
+application/vnd.mophun.application	r	mpn		
+application/vnd.mophun.certificate	r	mpc		
+application/vnd.motorola.flexsuite	r			
+application/vnd.motorola.flexsuite.adsi	r			
+application/vnd.motorola.flexsuite.fis	r			
+application/vnd.motorola.flexsuite.gotap	r			
+application/vnd.motorola.flexsuite.kmr	r			
+application/vnd.motorola.flexsuite.ttc	r			
+application/vnd.motorola.flexsuite.wem	r			
+application/vnd.motorola.iprm	r			
+application/vnd.mozilla.xul+xml	r	xul		
+application/vnd.ms-3mfdocument	r	3mf		
+application/vnd.ms-artgalry	r	cil		
+application/vnd.ms-asf	r	asf		Advanced Systems Format
+application/vnd.ms-cab-compressed	r	cab		
+application/vnd.ms-color.iccprofile	u			
+application/vnd.ms-excel	r	xls xlm xla xlc xlt xlw		Excel 97-2003 workbook
+application/vnd.ms-excel.addin.macroenabled.12	r	xlam		
+application/vnd.ms-excel.sheet.binary.macroenabled.12	r	xlsb		Excel binary workbook
+application/vnd.ms-excel.sheet.macroenabled.12	r	xlsm		Excel workbook with macros
+application/vnd.ms-excel.template.macroenabled.12	r	xltm		
+application/vnd.ms-fontobject	r	eot		Embedded OpenType font
+application/vnd.ms-htmlhelp	r	chm		compiled HTML help
+application/vnd.ms-ims	r	ims		
+application/vnd.ms-lrm	r	lrm		
+application/vnd.ms-office.activex+xml	r			
+application/vnd.ms-officetheme	r	thmx		
+application/vnd.ms-opentype	u			
+application/vnd.ms-outlook	u	msg		Outlook message
+application/vnd.ms-package.obfuscated-opentype	u			
+application/vnd.ms-pki.seccat	u	cat		
+application/vnd.ms-pki.stl	u	stl		Microsoft certificate trust list
+application/vnd.ms-playready.initiator+xml	r			
+application/vnd.ms-powerpoint	r	ppt pps pot		PowerPoint 97-2003 presentation
+application/vnd.ms-powerpoint.addin.macroenabled.12	r	ppam		
+application/vnd.ms-powerpoint.presentation.macroenabled.12	r	pptm		
+application/vnd.ms-powerpoint.slide.macroenabled.12	r	sldm		
+application/vnd.ms-powerpoint.slideshow.macroenabled.12	r	ppsm		
+application/vnd.ms-powerpoint.template.macroenabled.12	r	potm		
+application/vnd.ms-printdevicecapabilities+xml	r			
+application/vnd.ms-printing.printticket+xml	u			
+application/vnd.ms-printschematicket+xml	r			
+application/vnd.ms-project	r	mpp mpt		Microsoft Project plan
+application/vnd.ms-tnef	r	tnef tnf		
+application/vnd.ms-visio.viewer	u	vdx		
+application/vnd.ms-windows.devicepairing	r			
+application/vnd.ms-windows.nwprinting.oob	r			
+application/vnd.ms-windows.printerpairing	r			
+application/vnd.ms-windows.wsd.oob	r			
+application/vnd.ms-wmdrm.lic-chlg-req	r			
+application/vnd.ms-wmdrm.lic-resp	r			
+application/vnd.ms-wmdrm.meter-chlg-req	r			
+application/vnd.ms-wmdrm.meter-resp	r			
+application/vnd.ms-word	u		application/msword	
+application/vnd.ms-word.document.macroenabled.12	r	docm		Word document with macros
+application/vnd.ms-word.template.macroenabled.12	r	dotm		
+application/vnd.ms-works	r	wps wks wcm wdb		
+application/vnd.ms-wpl	r	wpl		
+application/vnd.ms-xpsdocument	r	xps		
+application/vnd.msa-disk-image	r	msa		
+application/vnd.mseq	r	mseq		
+application/vnd.msgpack	r			
+application/vnd.msign	r			
+application/vnd.multiad.creator	r	crtr		
+application/vnd.multiad.creator.cif	r	cif		
+application/vnd.music-niff	r			
+application/vnd.musician	r	mus		
+application/vnd.muvee.style	r	msty		
+application/vnd.mynfc	r	taglet		
+application/vnd.nacamar.ybrid+json	r			
+application/vnd.nanorix.auditproof+json	r			
+application/vnd.nato.bindingdataobject+cbor	r	bdob		
+application/vnd.nato.bindingdataobject+json	r	bdoj		
+application/vnd.nato.bindingdataobject+xml	r	bdo		
+application/vnd.nato.openxmlformats-package.iepd+zip	r	iepd		
+application/vnd.ncd.control	r			
+application/vnd.ncd.reference	r			
+application/vnd.nearst.inv+json	r			
+application/vnd.nebumind.line	r	line nebul		
+application/vnd.nervana	r	bkm entity kcm request		
+application/vnd.netfpx	r			
+application/vnd.neurolanguage.nlu	r	nlu		
+application/vnd.ngdtuanh.abook+zip	r			
+application/vnd.ngdtuanh.abookproj+zip	r			
+application/vnd.nila.protobuf-bundle+zip	r			
+application/vnd.nimn	r	nimn		
+application/vnd.nintendo.nitro.rom	r	nds		
+application/vnd.nintendo.snes.rom	r	sfc smc		
+application/vnd.nitf	r	ntf nitf		
+application/vnd.nnu.profile+json	r			
+application/vnd.noblenet-directory	r	nnd		
+application/vnd.noblenet-sealer	r	nns		
+application/vnd.noblenet-web	r	nnw		
+application/vnd.nokia.catalogs	r			
+application/vnd.nokia.conml+wbxml	r			
+application/vnd.nokia.conml+xml	r			
+application/vnd.nokia.iptv.config+xml	r			
+application/vnd.nokia.isds-radio-presets	r			
+application/vnd.nokia.landmark+wbxml	r			
+application/vnd.nokia.landmark+xml	r			
+application/vnd.nokia.landmarkcollection+xml	r			
+application/vnd.nokia.n-gage.ac+xml	r	ac		
+application/vnd.nokia.n-gage.data	r	ngdat		
+application/vnd.nokia.n-gage.symbian.install	d	n-gage		
+application/vnd.nokia.ncd	r			
+application/vnd.nokia.pcd+wbxml	r			
+application/vnd.nokia.pcd+xml	r			
+application/vnd.nokia.radio-preset	r	rpst		
+application/vnd.nokia.radio-presets	r	rpss		
+application/vnd.nomos+json	r			
+application/vnd.novadigm.edm	r	edm		
+application/vnd.novadigm.edx	r	edx		
+application/vnd.novadigm.ext	r	ext		
+application/vnd.ntt-local.content-share	r			
+application/vnd.ntt-local.file-transfer	r			
+application/vnd.ntt-local.ogw_remote-access	r			
+application/vnd.ntt-local.sip-ta_remote	r			
+application/vnd.ntt-local.sip-ta_tcp_stream	r			
+application/vnd.nubaltec.nudoku-game	r			
+application/vnd.oai.workflows	r			
+application/vnd.oai.workflows+json	r			
+application/vnd.oai.workflows+yaml	r			
+application/vnd.oasis.opendocument.base	r	odb		OpenDocument database
+application/vnd.oasis.opendocument.chart	r	odc		
+application/vnd.oasis.opendocument.chart-template	r	otc		
+application/vnd.oasis.opendocument.database	d	odb	application/vnd.oasis.opendocument.base	
+application/vnd.oasis.opendocument.formula	r	odf		
+application/vnd.oasis.opendocument.formula-template	r	odft		
+application/vnd.oasis.opendocument.graphics	r	odg		OpenDocument drawing
+application/vnd.oasis.opendocument.graphics-template	r	otg		
+application/vnd.oasis.opendocument.image	r	odi		
+application/vnd.oasis.opendocument.image-template	r	oti		
+application/vnd.oasis.opendocument.presentation	r	odp		OpenDocument presentation
+application/vnd.oasis.opendocument.presentation-template	r	otp		
+application/vnd.oasis.opendocument.spreadsheet	r	ods		OpenDocument spreadsheet
+application/vnd.oasis.opendocument.spreadsheet-template	r	ots		
+application/vnd.oasis.opendocument.text	r	odt		OpenDocument text
+application/vnd.oasis.opendocument.text-master	r	odm		
+application/vnd.oasis.opendocument.text-master-template	r	otm		
+application/vnd.oasis.opendocument.text-template	r	ott		
+application/vnd.oasis.opendocument.text-web	r	oth		
+application/vnd.obn	r			
+application/vnd.ocf+cbor	r			
+application/vnd.oci.image.manifest.v1+json	r			
+application/vnd.oftn.l10n+json	r			
+application/vnd.oipf.contentaccessdownload+xml	r			
+application/vnd.oipf.contentaccessstreaming+xml	r			
+application/vnd.oipf.cspg-hexbinary	r			
+application/vnd.oipf.dae.svg+xml	r			
+application/vnd.oipf.dae.xhtml+xml	r			
+application/vnd.oipf.mippvcontrolmessage+xml	r			
+application/vnd.oipf.pae.gem	r			
+application/vnd.oipf.spdiscovery+xml	r			
+application/vnd.oipf.spdlist+xml	r			
+application/vnd.oipf.ueprofile+xml	r			
+application/vnd.oipf.userprofile+xml	r			
+application/vnd.olpc-sugar	r	xo		
+application/vnd.oma-scws-config	r			
+application/vnd.oma-scws-http-request	r			
+application/vnd.oma-scws-http-response	r			
+application/vnd.oma.bcast.associated-procedure-parameter+xml	r			
+application/vnd.oma.bcast.drm-trigger+xml	r			
+application/vnd.oma.bcast.imd+xml	r			
+application/vnd.oma.bcast.ltkm	r			
+application/vnd.oma.bcast.notification+xml	r			
+application/vnd.oma.bcast.provisioningtrigger	r			
+application/vnd.oma.bcast.sgboot	r			
+application/vnd.oma.bcast.sgdd+xml	r			
+application/vnd.oma.bcast.sgdu	r			
+application/vnd.oma.bcast.simple-symbol-container	r			
+application/vnd.oma.bcast.smartcard-trigger+xml	r			
+application/vnd.oma.bcast.sprov+xml	r			
+application/vnd.oma.bcast.stkm	r			
+application/vnd.oma.cab-address-book+xml	r			
+application/vnd.oma.cab-feature-handler+xml	r			
+application/vnd.oma.cab-pcc+xml	r			
+application/vnd.oma.cab-subs-invite+xml	r			
+application/vnd.oma.cab-user-prefs+xml	r			
+application/vnd.oma.dcd	r			
+application/vnd.oma.dcdc	r			
+application/vnd.oma.dd2+xml	r	dd2		
+application/vnd.oma.drm.risd+xml	r			
+application/vnd.oma.group-usage-list+xml	r			
+application/vnd.oma.lwm2m+cbor	r			
+application/vnd.oma.lwm2m+json	r			
+application/vnd.oma.lwm2m+tlv	r			
+application/vnd.oma.pal+xml	r			
+application/vnd.oma.poc.detailed-progress-report+xml	r			
+application/vnd.oma.poc.final-report+xml	r			
+application/vnd.oma.poc.groups+xml	r			
+application/vnd.oma.poc.invocation-descriptor+xml	r			
+application/vnd.oma.poc.optimized-progress-report+xml	r			
+application/vnd.oma.push	r			
+application/vnd.oma.scidm.messages+xml	r			
+application/vnd.oma.xcap-directory+xml	r			
+application/vnd.omads-email+xml	r			
+application/vnd.omads-file+xml	r			
+application/vnd.omads-folder+xml	r			
+application/vnd.omaloc-supl-init	r			
+application/vnd.oms.cellular-cose-content+cbor	r			
+application/vnd.onepager	r	tam		
+application/vnd.onepagertamp	r	tamp		
+application/vnd.onepagertamx	r	tamx		
+application/vnd.onepagertat	r	tat		
+application/vnd.onepagertatp	r	tatp		
+application/vnd.onepagertatx	r	tatx		
+application/vnd.onvif.metadata	r			
+application/vnd.ootmm.patch+zip	r			
+application/vnd.openblox.game+xml	r	obgx		
+application/vnd.openblox.game-binary	r	obg		
+application/vnd.openeye.oeb	r	oeb		
+application/vnd.openofficeorg.extension	u	oxt		
+application/vnd.openprinttag	r			
+application/vnd.openstreetmap.data+xml	r	osm		
+application/vnd.opentimestamps.ots	r			
+application/vnd.openvpi.dspx+json	r	dspx		
+application/vnd.openxmlformats-officedocument.custom-properties+xml	r			
+application/vnd.openxmlformats-officedocument.customxmlproperties+xml	r			
+application/vnd.openxmlformats-officedocument.drawing+xml	r			
+application/vnd.openxmlformats-officedocument.drawingml.chart+xml	r			
+application/vnd.openxmlformats-officedocument.drawingml.chartshapes+xml	r			
+application/vnd.openxmlformats-officedocument.drawingml.diagramcolors+xml	r			
+application/vnd.openxmlformats-officedocument.drawingml.diagramdata+xml	r			
+application/vnd.openxmlformats-officedocument.drawingml.diagramlayout+xml	r			
+application/vnd.openxmlformats-officedocument.drawingml.diagramstyle+xml	r			
+application/vnd.openxmlformats-officedocument.extended-properties+xml	r			
+application/vnd.openxmlformats-officedocument.presentationml.commentauthors+xml	r			
+application/vnd.openxmlformats-officedocument.presentationml.comments+xml	r			
+application/vnd.openxmlformats-officedocument.presentationml.handoutmaster+xml	r			
+application/vnd.openxmlformats-officedocument.presentationml.notesmaster+xml	r			
+application/vnd.openxmlformats-officedocument.presentationml.notesslide+xml	r			
+application/vnd.openxmlformats-officedocument.presentationml.presentation	r	pptx		PowerPoint presentation
+application/vnd.openxmlformats-officedocument.presentationml.presentation.main+xml	r			
+application/vnd.openxmlformats-officedocument.presentationml.presprops+xml	r			
+application/vnd.openxmlformats-officedocument.presentationml.slide	r	sldx		
+application/vnd.openxmlformats-officedocument.presentationml.slide+xml	r			
+application/vnd.openxmlformats-officedocument.presentationml.slidelayout+xml	r			
+application/vnd.openxmlformats-officedocument.presentationml.slidemaster+xml	r			
+application/vnd.openxmlformats-officedocument.presentationml.slideshow	r	ppsx		PowerPoint slide show
+application/vnd.openxmlformats-officedocument.presentationml.slideshow.main+xml	r			
+application/vnd.openxmlformats-officedocument.presentationml.slideupdateinfo+xml	r			
+application/vnd.openxmlformats-officedocument.presentationml.tablestyles+xml	r			
+application/vnd.openxmlformats-officedocument.presentationml.tags+xml	r			
+application/vnd.openxmlformats-officedocument.presentationml.template	r	potx		PowerPoint template
+application/vnd.openxmlformats-officedocument.presentationml.template.main+xml	r			
+application/vnd.openxmlformats-officedocument.presentationml.viewprops+xml	r			
+application/vnd.openxmlformats-officedocument.spreadsheetml.calcchain+xml	r			
+application/vnd.openxmlformats-officedocument.spreadsheetml.chartsheet+xml	r			
+application/vnd.openxmlformats-officedocument.spreadsheetml.comments+xml	r			
+application/vnd.openxmlformats-officedocument.spreadsheetml.connections+xml	r			
+application/vnd.openxmlformats-officedocument.spreadsheetml.dialogsheet+xml	r			
+application/vnd.openxmlformats-officedocument.spreadsheetml.externallink+xml	r			
+application/vnd.openxmlformats-officedocument.spreadsheetml.pivotcachedefinition+xml	r			
+application/vnd.openxmlformats-officedocument.spreadsheetml.pivotcacherecords+xml	r			
+application/vnd.openxmlformats-officedocument.spreadsheetml.pivottable+xml	r			
+application/vnd.openxmlformats-officedocument.spreadsheetml.querytable+xml	r			
+application/vnd.openxmlformats-officedocument.spreadsheetml.revisionheaders+xml	r			
+application/vnd.openxmlformats-officedocument.spreadsheetml.revisionlog+xml	r			
+application/vnd.openxmlformats-officedocument.spreadsheetml.sharedstrings+xml	r			
+application/vnd.openxmlformats-officedocument.spreadsheetml.sheet	r	xlsx		Excel workbook
+application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml	r			
+application/vnd.openxmlformats-officedocument.spreadsheetml.sheetmetadata+xml	r			
+application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml	r			
+application/vnd.openxmlformats-officedocument.spreadsheetml.table+xml	r			
+application/vnd.openxmlformats-officedocument.spreadsheetml.tablesinglecells+xml	r			
+application/vnd.openxmlformats-officedocument.spreadsheetml.template	r	xltx		Excel template
+application/vnd.openxmlformats-officedocument.spreadsheetml.template.main+xml	r			
+application/vnd.openxmlformats-officedocument.spreadsheetml.usernames+xml	r			
+application/vnd.openxmlformats-officedocument.spreadsheetml.volatiledependencies+xml	r			
+application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml	r			
+application/vnd.openxmlformats-officedocument.theme+xml	r			
+application/vnd.openxmlformats-officedocument.themeoverride+xml	r			
+application/vnd.openxmlformats-officedocument.vmldrawing	r			
+application/vnd.openxmlformats-officedocument.wordprocessingml.comments+xml	r			
+application/vnd.openxmlformats-officedocument.wordprocessingml.document	r	docx		Word document
+application/vnd.openxmlformats-officedocument.wordprocessingml.document.glossary+xml	r			
+application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml	r			
+application/vnd.openxmlformats-officedocument.wordprocessingml.endnotes+xml	r			
+application/vnd.openxmlformats-officedocument.wordprocessingml.fonttable+xml	r			
+application/vnd.openxmlformats-officedocument.wordprocessingml.footer+xml	r			
+application/vnd.openxmlformats-officedocument.wordprocessingml.footnotes+xml	r			
+application/vnd.openxmlformats-officedocument.wordprocessingml.numbering+xml	r			
+application/vnd.openxmlformats-officedocument.wordprocessingml.settings+xml	r			
+application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml	r			
+application/vnd.openxmlformats-officedocument.wordprocessingml.template	r	dotx		Word template
+application/vnd.openxmlformats-officedocument.wordprocessingml.template.main+xml	r			
+application/vnd.openxmlformats-officedocument.wordprocessingml.websettings+xml	r			
+application/vnd.openxmlformats-package.core-properties+xml	r			
+application/vnd.openxmlformats-package.digital-signature-xmlsignature+xml	r			
+application/vnd.openxmlformats-package.relationships+xml	r			
+application/vnd.oracle.resource+json	r			
+application/vnd.orange.indata	r			
+application/vnd.osa.netdeploy	r	ndc		
+application/vnd.osgeo.mapguide.package	r	mgp		
+application/vnd.osgi.bundle	r			
+application/vnd.osgi.dp	r	dp		
+application/vnd.osgi.subsystem	r	esa		
+application/vnd.otps.ct-kip+xml	r			
+application/vnd.oxli.countgraph	r	oxlicg		
+application/vnd.pagerduty+json	r			
+application/vnd.palm	r	pdb pqa oprc		Palm database
+application/vnd.panoply	r	plp		
+application/vnd.paos.xml	r			
+application/vnd.pasti-stx-disk-image	r			
+application/vnd.patentdive	r	dive		
+application/vnd.patientecommsdoc	r			
+application/vnd.pawaafile	r	paw		
+application/vnd.pcos	r			
+application/vnd.pebblestream.psosf+zip	r			
+application/vnd.penguin-pn.theuip	r			
+application/vnd.pg.format	r	str		
+application/vnd.pg.osasli	r	ei6		
+application/vnd.phbk+xml	r			
+application/vnd.piaccess.application-licence	r	pil		
+application/vnd.picsel	r	efif		
+application/vnd.pmi.widget	r	wg		
+application/vnd.pmtiles	r			
+application/vnd.poc.group-advertisement+xml	r			
+application/vnd.pocketlearn	r	plf		
+application/vnd.portableweb+zip	r			
+application/vnd.powerbuilder6	r	pbd		
+application/vnd.powerbuilder6-s	r			
+application/vnd.powerbuilder7	r			
+application/vnd.powerbuilder7-s	r			
+application/vnd.powerbuilder75	r			
+application/vnd.powerbuilder75-s	r			
+application/vnd.pp.systemverify+xml	r			
+application/vnd.preminet	r	preminet		
+application/vnd.previewsystems.box	r	box vbox		
+application/vnd.prismatic	r			
+application/vnd.prml+yaml	r			
+application/vnd.procrate.brushset	u	brushset		
+application/vnd.procreate.brush	u	brush		
+application/vnd.procreate.dream	u	drm		
+application/vnd.project-graph	r			
+application/vnd.proteus.magazine	r	mgz		
+application/vnd.psfs	r	psfs		
+application/vnd.pt.mundusmundi	r			
+application/vnd.publishare-delta-tree	r	qps		
+application/vnd.pvi.ptid1	r	ptid		
+application/vnd.pwg-multiplexed	r			
+application/vnd.pwg-xhtml-print+xml	r	xhtm		
+application/vnd.pyon+json	r			
+application/vnd.qualcomm.brew-app-res	r	bar		
+application/vnd.quantumsequrity.qnsqy	r			
+application/vnd.quarantainenet	r			
+application/vnd.quark.quarkxpress	r	qxd qxt qwd qwt qxl qxb		
+application/vnd.quobject-quoxdocument	r	quiz quox		
+application/vnd.r74n.sandboxels+json	r			
+application/vnd.radisys.moml+xml	r			
+application/vnd.radisys.msml+xml	r			
+application/vnd.radisys.msml-audit+xml	r			
+application/vnd.radisys.msml-audit-conf+xml	r			
+application/vnd.radisys.msml-audit-conn+xml	r			
+application/vnd.radisys.msml-audit-dialog+xml	r			
+application/vnd.radisys.msml-audit-stream+xml	r			
+application/vnd.radisys.msml-conf+xml	r			
+application/vnd.radisys.msml-dialog+xml	r			
+application/vnd.radisys.msml-dialog-base+xml	r			
+application/vnd.radisys.msml-dialog-fax-detect+xml	r			
+application/vnd.radisys.msml-dialog-fax-sendrecv+xml	r			
+application/vnd.radisys.msml-dialog-group+xml	r			
+application/vnd.radisys.msml-dialog-speech+xml	r			
+application/vnd.radisys.msml-dialog-transform+xml	r			
+application/vnd.rainstor.data	r	tree		
+application/vnd.rapid	r			
+application/vnd.rar	r	rar		RAR archive
+application/vnd.realvnc.bed	r	bed		
+application/vnd.recordare.musicxml	r	mxl		
+application/vnd.recordare.musicxml+xml	r	musicxml		
+application/vnd.rego	r			
+application/vnd.relpipe	r	rp		
+application/vnd.renlearn.rlprint	r			
+application/vnd.resilient.logic	r	reload rlm		
+application/vnd.restful+json	r			
+application/vnd.rig.cryptonote	r	cryptonote		
+application/vnd.rim.cod	u	cod		
+application/vnd.rn-realmedia	u	rm		
+application/vnd.rn-realmedia-vbr	u	rmvb		
+application/vnd.route66.link66+xml	r	link66		
+application/vnd.rs-274x	r			
+application/vnd.ruckus.download	r			
+application/vnd.s3sms	r			
+application/vnd.sailingtracker.track	r	st		
+application/vnd.salvanote.sal	r			
+application/vnd.sar	r	sar		
+application/vnd.sbm.cid	r			
+application/vnd.sbm.mid2	r			
+application/vnd.scribus	r	scd sla slaz		
+application/vnd.sealed.3df	r	s3df		
+application/vnd.sealed.csf	r	scsf		
+application/vnd.sealed.doc	r	s1w sdo sdoc		
+application/vnd.sealed.eml	r	sem seml		
+application/vnd.sealed.mht	r	smh smht		
+application/vnd.sealed.net	r			
+application/vnd.sealed.ppt	r	s1p sppt		
+application/vnd.sealed.tiff	r	stif		
+application/vnd.sealed.xls	r	s1e sxl sxls		
+application/vnd.sealedmedia.softseal.html	r	s1h stml		
+application/vnd.sealedmedia.softseal.pdf	r	s1a spd spdf		
+application/vnd.seemail	r	see		
+application/vnd.seis+json	r			
+application/vnd.sema	r	sema		
+application/vnd.semd	r	semd		
+application/vnd.semf	r	semf		
+application/vnd.shade-save-file	r	ssv		
+application/vnd.shana.informed.formdata	r	ifm		
+application/vnd.shana.informed.formtemplate	r	itp		
+application/vnd.shana.informed.interchange	r	iif		
+application/vnd.shana.informed.package	r	ipk		
+application/vnd.shootproof+json	r			
+application/vnd.shopkick+json	r			
+application/vnd.shp	r	shp		shapefile
+application/vnd.shx	r	shx		
+application/vnd.sigrok.session	r	sr		
+application/vnd.simtech-mindmapper	r	twd twds		
+application/vnd.siren+json	r			
+application/vnd.sirtx.vmv0	r			
+application/vnd.sketchometry	r	sketcho		
+application/vnd.smaf	r	mmf		
+application/vnd.smart.notebook	r	notebook		
+application/vnd.smart.teacher	r	teacher		
+application/vnd.smintio.portals.archive	r	sipa		
+application/vnd.snap	u	snap		
+application/vnd.snesdev-page-table	r	ptrom		
+application/vnd.softpres-ipf-disk-image	r			
+application/vnd.software602.filler.form+xml	r	fo		
+application/vnd.software602.filler.form-xml-zip	r	zfo		
+application/vnd.solent.sdkm+xml	r	sdkm sdkd		
+application/vnd.spotfire.dxp	r	dxp		
+application/vnd.spotfire.sfs	r	sfs		
+application/vnd.sqlite3	r	sqlite sqlite3		SQLite database
+application/vnd.sri	r			
+application/vnd.sss-cod	r			
+application/vnd.sss-dtf	r			
+application/vnd.sss-ntf	r			
+application/vnd.stardivision.calc	u	sdc		
+application/vnd.stardivision.chart	u	sds		
+application/vnd.stardivision.draw	u	sda		
+application/vnd.stardivision.impress	u	sdd		
+application/vnd.stardivision.math	u	smf		
+application/vnd.stardivision.writer	u	sdw vor		
+application/vnd.stardivision.writer-global	u	sgl		
+application/vnd.stepmania.package	r	smzip		
+application/vnd.stepmania.stepchart	r	sm		
+application/vnd.street-stream	r			
+application/vnd.sun.wadl+xml	r	wadl		
+application/vnd.sun.xml.calc	u	sxc		
+application/vnd.sun.xml.calc.template	u	stc		
+application/vnd.sun.xml.draw	u	sxd		
+application/vnd.sun.xml.draw.template	u	std		
+application/vnd.sun.xml.impress	u	sxi		
+application/vnd.sun.xml.impress.template	u	sti		
+application/vnd.sun.xml.math	u	sxm		
+application/vnd.sun.xml.writer	u	sxw		
+application/vnd.sun.xml.writer.global	u	sxg		
+application/vnd.sun.xml.writer.template	u	stw		
+application/vnd.supercard-pro-disk-image	r			
+application/vnd.superfile.super	r			
+application/vnd.sus-calendar	r	sus susp		
+application/vnd.svd	r	svd		
+application/vnd.svr.receipt+json	r			
+application/vnd.swiftview-ics	r			
+application/vnd.sybyl.mol2	r	ml2 mol2 sy2		
+application/vnd.sycle+xml	r	scl		
+application/vnd.syft+json	r			
+application/vnd.symbian.install	u	sis sisx		
+application/vnd.syncml+xml	r	xsm		
+application/vnd.syncml.dm+wbxml	r	bdm		
+application/vnd.syncml.dm+xml	r	xdm		
+application/vnd.syncml.dm.notification	r			
+application/vnd.syncml.dmddf+wbxml	r			
+application/vnd.syncml.dmddf+xml	r	ddf		
+application/vnd.syncml.dmtnds+wbxml	r			
+application/vnd.syncml.dmtnds+xml	r			
+application/vnd.syncml.ds.notification	r			
+application/vnd.tablafocus.notation	r			
+application/vnd.tableschema+json	r			
+application/vnd.tao.intent-module-archive	r	tao		
+application/vnd.tcpdump.pcap	r	pcap cap dmp		network capture
+application/vnd.theqvd	u	qvd		
+application/vnd.think-cell.ppttc+json	r	ppttc		
+application/vnd.tmd.mediaflex.api+xml	r			
+application/vnd.tml	r	vfr viaframe		
+application/vnd.tmobile-livetv	r	tmo		
+application/vnd.tri.onesource	r			
+application/vnd.trid.tpt	r	tpt		
+application/vnd.triscape.mxs	r	mxs		
+application/vnd.trueapp	r	tra		
+application/vnd.truedoc	r			
+application/vnd.ubisoft.webplayer	r			
+application/vnd.ufdl	r	ufd ufdl frm		
+application/vnd.uic.dosipas.v1	r			
+application/vnd.uic.dosipas.v2	r			
+application/vnd.uic.osdm+json	r			
+application/vnd.uic.tlb-fcb	r			
+application/vnd.uiq.theme	r	utz		
+application/vnd.umajin	r	umj		
+application/vnd.unity	r	unityweb		
+application/vnd.uoml+xml	r	uoml uo		
+application/vnd.uplanet.alert	r			
+application/vnd.uplanet.alert-wbxml	r			
+application/vnd.uplanet.bearer-choice	r			
+application/vnd.uplanet.bearer-choice-wbxml	r			
+application/vnd.uplanet.cacheop	r			
+application/vnd.uplanet.cacheop-wbxml	r			
+application/vnd.uplanet.channel	r			
+application/vnd.uplanet.channel-wbxml	r			
+application/vnd.uplanet.list	r			
+application/vnd.uplanet.list-wbxml	r			
+application/vnd.uplanet.listcmd	r			
+application/vnd.uplanet.listcmd-wbxml	r			
+application/vnd.uplanet.signal	r			
+application/vnd.uri-map	r	urim urimap		
+application/vnd.valve.source.material	r	vmt		
+application/vnd.vcx	r	vcx		
+application/vnd.vd-study	r	model-inter mxi study-inter		
+application/vnd.vectorworks	r	vwx		
+application/vnd.vel+json	r			
+application/vnd.veraison.nvidia-gpu-evidence+json	r			
+application/vnd.veraison.tsm-report+cbor	r			
+application/vnd.veraison.tsm-report+json	r			
+application/vnd.verifier-attestation+jwt	r			
+application/vnd.verimatrix.vcas	r			
+application/vnd.veritone.aion+json	r	aion vtnstd		
+application/vnd.vertifile.pvf	r			
+application/vnd.veryant.thin	r	istc isws		
+application/vnd.ves.encrypted	r	ves		
+application/vnd.vidsoft.vidconference	r	vsc		
+application/vnd.vimina.vma	r			
+application/vnd.visio	r	vsd vst vss vsw vsdx vtx		Visio drawing
+application/vnd.visionary	r	vis		
+application/vnd.vividence.scriptfile	r			
+application/vnd.vocalshaper.vsp4	r	vsp4		
+application/vnd.vsf	r	vsf		
+application/vnd.vuq	r			
+application/vnd.wantverse	r			
+application/vnd.wap.sic	r	sic		
+application/vnd.wap.slc	r	slc		
+application/vnd.wap.wbxml	r	wbxml		
+application/vnd.wap.wmlc	r	wmlc		
+application/vnd.wap.wmlscriptc	r	wmlsc		
+application/vnd.wasmflow.wafl	r	wafl		
+application/vnd.webturbo	r	wtb		
+application/vnd.wfa.dpp	r			
+application/vnd.wfa.p2p	r	p2p		
+application/vnd.wfa.wsc	r	wsc		
+application/vnd.windows.devicepairing	r			
+application/vnd.wiredwebservices.wws	r			
+application/vnd.wmap	r			
+application/vnd.wmc	r	wmc		
+application/vnd.wmf.bootstrap	r			
+application/vnd.wolfram.mathematica	r	nb		
+application/vnd.wolfram.mathematica.package	r	m		
+application/vnd.wolfram.player	r	nbp		
+application/vnd.wordlift	r			
+application/vnd.wordperfect	r	wpd		
+application/vnd.wqd	r	wqd		
+application/vnd.wrq-hp3000-labelled	r			
+application/vnd.wt.stf	r	stf		
+application/vnd.wv.csp+wbxml	r	wv		
+application/vnd.wv.csp+xml	r			
+application/vnd.wv.ssp+xml	r			
+application/vnd.xacml+json	r			
+application/vnd.xara	r	xar		
+application/vnd.xarin.cpj	r	cpj		
+application/vnd.xcdn	r			
+application/vnd.xecrets-encrypted	r	axx		
+application/vnd.xfdl	r	xfdl xfd		
+application/vnd.xfdl.webform	r			
+application/vnd.xmi+xml	r			
+application/vnd.xmpie.cpkg	r	cpkg		
+application/vnd.xmpie.dpkg	r	dpkg		
+application/vnd.xmpie.plan	r			
+application/vnd.xmpie.ppkg	r	ppkg		
+application/vnd.xmpie.xlim	r	xlim		
+application/vnd.yamaha.hv-dic	r	hvd		
+application/vnd.yamaha.hv-script	r	hvs		
+application/vnd.yamaha.hv-voice	r	hvp		
+application/vnd.yamaha.openscoreformat	r	osf		
+application/vnd.yamaha.openscoreformat.osfpvg+xml	r	osfpvg		
+application/vnd.yamaha.remote-setup	r			
+application/vnd.yamaha.smaf-audio	r	saf		
+application/vnd.yamaha.smaf-phrase	r	spf		
+application/vnd.yamaha.through-ngn	r			
+application/vnd.yamaha.tunnel-udpencap	r			
+application/vnd.yaoweme	r	yme		
+application/vnd.yellowriver-custom-menu	r	cmp		
+application/vnd.youtube.yt	d		video/vnd.youtube.yt	
+application/vnd.zoho-document.writer	r			
+application/vnd.zoho-presentation.show	r			
+application/vnd.zoho.spreadsheetml.sheet	r			
+application/vnd.zul	r	zir zirz		
+application/vnd.zzazz.deck+xml	r	zaz		
+application/voicexml+xml	r	vxml		
+application/voucher-cms+json	r	vcj		
+application/voucher-jws+json	r	vjj		
+application/vp	r	vp		
+application/vp+cose	r			
+application/vp+jwt	r			
+application/vp+sd-jwt	r			
+application/vq-rtcpxr	r			
+application/wasm	r	wasm		WebAssembly module
+application/watcherinfo+xml	r	wif		
+application/webpush-options+json	r			
+application/whoispp-query	r			
+application/whoispp-response	r			
+application/widget	r	wgt		
+application/winhlp	u	hlp		
+application/wita	r			
+application/wordperfect5.1	r			
+application/wsdl+xml	r	wsdl		
+application/wspolicy+xml	r	wspolicy		
+application/x-123	u	wk		
+application/x-7z-compressed	u	7z		7-Zip archive
+application/x-7zip	u		application/x-7z-compressed	
+application/x-abiword	u	abw		
+application/x-ace-compressed	u	ace		
+application/x-amf	u			
+application/x-apple-diskimage	u	dmg		macOS disk image
+application/x-archive	u	a		
+application/x-arj	u	arj		
+application/x-authorware-bin	u	aab x32 u32 vox		Authorware file
+application/x-authorware-map	u	aam		
+application/x-authorware-seg	u	aas		
+application/x-awk	u	awk		
+application/x-bat	u	bat cmd		Windows batch file
+application/x-bcpio	u	bcpio		
+application/x-bdoc	u	bdoc		
+application/x-bittorrent	u	torrent		torrent
+application/x-blender	u	blend		Blender scene
+application/x-blorb	u	blb blorb		
+application/x-brotli	u	br		Brotli-compressed data
+application/x-bzip	u	bz		
+application/x-bzip2	u	bz2 boz tbz tbz2		bzip2-compressed data
+application/x-bzip2-compressed-tar	u	tbz2		
+application/x-cb7	u	cb7		
+application/x-cbr	u	cbr cba cbt cbz cb7		
+application/x-cbt	u	cbt		
+application/x-cdf	u	cda cdf		
+application/x-cdlink	u	vcd		
+application/x-cfs-compressed	u	cfs		
+application/x-chat	u	chat		
+application/x-chess-pgn	u	pgn	application/vnd.chess-pgn	
+application/x-chrome-extension	u	crx		
+application/x-cocoa	u	cco		
+application/x-compress	u	z		Unix compress data
+application/x-compressed	u	rar	application/vnd.rar	
+application/x-compressed-tar	u	tgz		
+application/x-comsol	u	mph		
+application/x-conference	u	nsc		
+application/x-cpio	u	cpio		
+application/x-csh	u	csh		
+application/x-cue	u	cue		
+application/x-deb	u		application/vnd.debian.binary-package	
+application/x-debian-package	u	deb udeb	application/vnd.debian.binary-package	Debian package
+application/x-desktop	u	desktop		
+application/x-dgc-compressed	u	dgc		
+application/x-director	u	dir dcr dxr cst cct cxt w3d fgd swa		
+application/x-doom	u	wad		
+application/x-dtbncx+xml	u	ncx		
+application/x-dtbook+xml	u	dtb		
+application/x-dtbresource+xml	u	res		
+application/x-dvi	u	dvi		
+application/x-ecmascript	u		text/javascript	
+application/x-envoy	u	evy		
+application/x-epub+zip	u		application/epub+zip	
+application/x-eva	u	eva		
+application/x-excel	u		application/vnd.ms-excel	
+application/x-fictionbook+xml	u	fb2		FictionBook e-book
+application/x-font	u	gsf pfa pfb		
+application/x-font-bdf	u	bdf		
+application/x-font-dos	u			
+application/x-font-framemaker	u			
+application/x-font-ghostscript	u	gsf		
+application/x-font-libgrx	u			
+application/x-font-linux-psf	u	psf		
+application/x-font-opentype	u		font/otf	
+application/x-font-otf	u		font/otf	
+application/x-font-pcf	u	pcf		
+application/x-font-snf	u	snf		
+application/x-font-speedo	u			
+application/x-font-sunos-news	u			
+application/x-font-truetype	u		font/ttf	
+application/x-font-ttf	u		font/ttf	
+application/x-font-type1	u	pfa pfb pfm afm		Type 1 font
+application/x-font-vfont	u			
+application/x-font-woff	u		font/woff	
+application/x-font-woff2	u		font/woff2	
+application/x-freearc	u	arc		
+application/x-freemind	u	mm		
+application/x-futuresplash	u	spl		
+application/x-ganttproject	u	gan		
+application/x-gca-compressed	u	gca		
+application/x-gettext-translation	u	mo		
+application/x-glulx	u	ulx		
+application/x-gnumeric	u	gnumeric		
+application/x-go-sgf	u	sgf		
+application/x-gramps-xml	u	gramps		
+application/x-graphing-calculator	u	gcf		
+application/x-gtar	u	gtar	application/x-tar	
+application/x-gtar-compressed	u	taz tgz		
+application/x-gunzip	u		application/gzip	
+application/x-gzip	u		application/gzip	
+application/x-hdf	u	hdf h5 hdf5		HDF data
+application/x-hdf5	u	h5 hdf5		HDF5 data
+application/x-httpd-php	u	php		PHP script
+application/x-httpd-php-source	u		application/x-httpd-php	
+application/x-hwp	u	hwp		
+application/x-ica	u	ica		
+application/x-info	u	info		
+application/x-install-instructions	u	install		
+application/x-internet-signup	u	ins isp		
+application/x-iphone	u	iii		
+application/x-ipynb+json	u	ipynb		Jupyter notebook
+application/x-iso9660-image	u	iso		CD or DVD image
+application/x-iwork-keynote-sffkey	u	key		
+application/x-iwork-numbers-sffnumbers	u	numbers		
+application/x-iwork-pages-sffpages	u	pages		
+application/x-jar	u		application/java-archive	
+application/x-java-archive	u		application/java-archive	
+application/x-java-archive-diff	u	jardiff		
+application/x-java-jnlp-file	u	jnlp		
+application/x-java-keystore	u	jks		Java key store
+application/x-javascript	u		text/javascript	
+application/x-jmol	u	jmz		
+application/x-json	u		application/json	
+application/x-keepass2	u	kdbx		
+application/x-killustrator	u	kil		
+application/x-latex	u	latex		
+application/x-ld+json	u		application/ld+json	
+application/x-lha	u	lha		
+application/x-lua-bytecode	u	luac		
+application/x-lyx	u	lyx		
+application/x-lz4	u	lz4		LZ4-compressed data
+application/x-lzh	u	lzh		
+application/x-lzh-compressed	u	lzh lha		
+application/x-lzip	u	lz		lzip-compressed data
+application/x-lzma	u	lzma		LZMA-compressed data
+application/x-lzx	u	lzx		
+application/x-maker	u	book fb fbdoc fm frame frm maker		
+application/x-makeself	u	run		
+application/x-mie	u	mie		
+application/x-mobipocket-ebook	u	mobi prc		Mobipocket e-book
+application/x-mpegurl	u	m3u8	application/vnd.apple.mpegurl	
+application/x-ms-application	u	application		
+application/x-ms-pdb	u	pdb		Microsoft debug symbols
+application/x-ms-shortcut	u	lnk		Windows shortcut
+application/x-ms-wmd	u	wmd		
+application/x-ms-wmz	u	wmz		
+application/x-ms-xbap	u	xbap		
+application/x-msaccess	u	mdb		Microsoft Access database
+application/x-msbinder	u	obd		
+application/x-mscardfile	u	crd		
+application/x-msclip	u	clp		
+application/x-msdos-program	u	exe com		DOS or Windows program
+application/x-msdownload	u	exe dll com bat msi		Windows program
+application/x-msexcel	u		application/vnd.ms-excel	
+application/x-msi	u	msi		Windows installer
+application/x-msmediaview	u	mvb m13 m14		
+application/x-msmetafile	u	wmf wmz emf emz		
+application/x-msmoney	u	mny		
+application/x-mspowerpoint	u		application/vnd.ms-powerpoint	
+application/x-mspublisher	u	pub		Microsoft Publisher document
+application/x-msschedule	u	scd		
+application/x-msterminal	u	trm		
+application/x-mswinurl	u	url		
+application/x-msword	u		application/msword	
+application/x-mswrite	u	wri		
+application/x-ndjson	u	ndjson jsonl		newline-delimited JSON
+application/x-netcdf	u	nc cdf		
+application/x-ns-proxy-autoconfig	u	pac		
+application/x-nwc	u	nwc		
+application/x-nzb	u	nzb		
+application/x-object	u	o		
+application/x-oz-application	u	oza		
+application/x-pdf	u		application/pdf	
+application/x-pem-file	u	pem key		PEM file
+application/x-perl	u	pl pm		Perl source
+application/x-photoshop	u		image/vnd.adobe.photoshop	
+application/x-pilot	u	prc pdb		
+application/x-pkcs12	u	p12 pfx	application/pkcs12	PKCS #12 key store
+application/x-pkcs7-certificates	u	p7b spc		
+application/x-pkcs7-certreqresp	u	p7r		
+application/x-pkcs7-mime	u		application/pkcs7-mime	
+application/x-pkcs7-signature	u		application/pkcs7-signature	
+application/x-pki-message	r			
+application/x-plist	u	plist		
+application/x-powershell	u	ps1		PowerShell script
+application/x-python-bytecode	u	pyc		compiled Python
+application/x-python-code	u	pyc pyo		compiled Python
+application/x-qemu-disk	u	qcow2		QEMU disk image
+application/x-qgis	u	qgs		
+application/x-quicktimeplayer	u	qtl		
+application/x-rar	u		application/vnd.rar	
+application/x-rar-compressed	u	rar	application/vnd.rar	
+application/x-rdp	u	rdp		
+application/x-redhat-package-manager	u	rpm		RPM package
+application/x-research-info-systems	u	ris		
+application/x-rpm	u	rpm		RPM package
+application/x-rss+xml	u	rss		
+application/x-rtf	u		application/rtf	
+application/x-ruby	u	rb		Ruby source
+application/x-scilab	u	sce sci		
+application/x-scilab-xcos	u	xcos		
+application/x-sea	u	sea		
+application/x-sh	u	sh bash zsh		shell script
+application/x-shar	u	shar		
+application/x-sharedlib	u	so		shared library
+application/x-shellscript	u	sh bash zsh		shell script
+application/x-shockwave-flash	u	swf	application/vnd.adobe.flash.movie	Flash animation
+application/x-silverlight	u	scr		
+application/x-silverlight-app	u	xap		
+application/x-spss-sav	u	sav		SPSS data
+application/x-sql	u	sql	application/sql	
+application/x-sqlite3	u		application/vnd.sqlite3	
+application/x-stuffit	u	sit sitx		
+application/x-stuffitx	u	sitx		
+application/x-subrip	u	srt		SubRip subtitles
+application/x-sv4cpio	u	sv4cpio		
+application/x-sv4crc	u	sv4crc		
+application/x-t3vm-image	u	t3		
+application/x-tads	u	gam		
+application/x-tar	u	tar gem		tar archive
+application/x-tcl	u	tcl tk		
+application/x-tex	u	tex		TeX document
+application/x-tex-gf	u	gf		
+application/x-tex-pk	u	pk		
+application/x-tex-tfm	u	tfm		
+application/x-texinfo	u	texinfo texi		
+application/x-tgif	u	obj		Tgif drawing
+application/x-toml	u		application/toml	
+application/x-trash	u	bak old sik		
+application/x-troff-man	u	man		
+application/x-troff-me	u	me		
+application/x-troff-ms	u	ms		
+application/x-typescript	u		text/typescript	
+application/x-ustar	u	ustar		
+application/x-virtualbox-hdd	u	hdd		
+application/x-virtualbox-ova	u	ova		
+application/x-virtualbox-ovf	u	ovf		
+application/x-virtualbox-vbox	u	vbox		
+application/x-virtualbox-vbox-extpack	u	vbox-extpack		
+application/x-virtualbox-vdi	u	vdi		
+application/x-virtualbox-vhd	u	vhd		virtual hard disk
+application/x-virtualbox-vmdk	u	vmdk		
+application/x-wais-source	u	src		
+application/x-web-app-manifest+json	u	webapp		
+application/x-wingz	u	wz		
+application/x-woff	u		font/woff	
+application/x-www-form-urlencoded	r			web form data
+application/x-x509-ca-cert	r	crt der pem		X.509 certificate
+application/x-x509-ca-ra-cert	r			
+application/x-x509-next-ca-cert	r			
+application/x-xfig	u	fig		Xfig drawing
+application/x-xliff+xml	u	xlf		
+application/x-xml	u		application/xml	
+application/x-xpinstall	u	xpi		
+application/x-xz	u	xz txz		xz-compressed data
+application/x-xz-compressed-tar	u	txz		
+application/x-yaml	u	yaml yml	application/yaml	
+application/x-zip	u		application/zip	
+application/x-zip-compressed	u	zip	application/zip	
+application/x-zmachine	u	z1 z2 z3 z4 z5 z6 z7 z8		
+application/x-zstd	u		application/zstd	
+application/x-zstd-compressed-tar	u	tzst		
+application/x400-bp	r			
+application/xacml+xml	r			
+application/xaml+xml	u	xaml		
+application/xcap-att+xml	r	xav		
+application/xcap-caps+xml	r	xca		
+application/xcap-diff+xml	r	xdf		
+application/xcap-el+xml	r	xel		
+application/xcap-error+xml	r	xer		
+application/xcap-ns+xml	r	xns		
+application/xcon-conference-info+xml	r			
+application/xcon-conference-info-diff+xml	r			
+application/xenc+xml	r	xenc		
+application/xfdf	r	xfdf		
+application/xhtml+xml	r	xhtml xht xhtm		XHTML page
+application/xhtml-voice+xml	u			
+application/xliff+xml	r	xlf		
+application/xls	u		application/vnd.ms-excel	
+application/xlsx	u		application/vnd.openxmlformats-officedocument.spreadsheetml.sheet	
+application/xml	r	xml xsl xsd rng		XML
+application/xml-dtd	r	dtd mod		
+application/xml-external-parsed-entity	r	ent		
+application/xml-patch+xml	r			
+application/xmpp+xml	r			
+application/xop+xml	r	xop		
+application/xproc+xml	u	xpl		
+application/xslt+xml	r	xsl xslt		XSLT style sheet
+application/xspf+xml	u	xspf		
+application/xv+xml	r	mxml xhvml xvml xvm		
+application/yaml	r	yaml yml		YAML
+application/yang	r	yang		
+application/yang-data+cbor	r			
+application/yang-data+json	r			
+application/yang-data+xml	r			
+application/yang-patch+json	r			
+application/yang-patch+xml	r			
+application/yang-sid+json	r	sid		
+application/yin+xml	r	yin		
+application/zip	r	zip		ZIP archive
+application/zip+dotlottie	u	lottie		
+application/zlib	r			
+application/zstd	r	zst tzst		Zstandard-compressed data
+audio/1d-interleaved-parityfec	r			
+audio/32kadpcm	r	726		
+audio/3gpp	r	3gpp		3GPP audio
+audio/3gpp2	r			
+audio/aac	r	aac adts		AAC audio
+audio/ac3	r	ac3		
+audio/adpcm	u	adp		
+audio/aiff	u		audio/x-aiff	
+audio/amr	r	amr		AMR speech audio
+audio/amr-wb	r	awb		
+audio/amr-wb+	r			
+audio/annodex	u	axa		
+audio/aptx	r			
+audio/asc	r	acn		
+audio/atrac-advanced-lossless	r	aal		
+audio/atrac-x	r	atx		
+audio/atrac3	r	aa3 at3 omg		
+audio/basic	r	au snd		
+audio/bv16	r			
+audio/bv32	r			
+audio/clearmode	r			
+audio/cn	r			
+audio/csound	u	csd sco		
+audio/dat12	r			
+audio/dls	r	dls		
+audio/dsr-es201108	r			
+audio/dsr-es202050	r			
+audio/dsr-es202211	r			
+audio/dsr-es202212	r			
+audio/dv	r			
+audio/dvi4	r			
+audio/eac3	r			
+audio/encaprtp	r			
+audio/evrc	r	evc		
+audio/evrc-qcp	r	qcp		
+audio/evrc0	r			
+audio/evrc1	r			
+audio/evrcb	r	evb		
+audio/evrcb0	r			
+audio/evrcb1	r			
+audio/evrcnw	r	enw		
+audio/evrcnw0	r			
+audio/evrcnw1	r			
+audio/evrcwb	r	evw		
+audio/evrcwb0	r			
+audio/evrcwb1	r			
+audio/evs	r			
+audio/example	r			
+audio/flac	r	flac		FLAC audio
+audio/flexfec	r			
+audio/fwdred	r			
+audio/g711-0	r			
+audio/g719	r			
+audio/g722	r			
+audio/g7221	r			
+audio/g723	r			
+audio/g726-16	r			
+audio/g726-24	r			
+audio/g726-32	r			
+audio/g726-40	r			
+audio/g728	r			
+audio/g729	r			
+audio/g7291	r			
+audio/g729d	r			
+audio/g729e	r			
+audio/gsm	r			
+audio/gsm-efr	r			
+audio/gsm-hr-08	r			
+audio/ilbc	r	lbc		
+audio/ip-mr_v2.5	r			
+audio/isac	u			
+audio/l16	r	l16		
+audio/l20	r			
+audio/l24	r			
+audio/l8	r			
+audio/lpc	r			
+audio/m4a	u		audio/mp4	
+audio/matroska	r	mka		Matroska audio
+audio/melp	r			
+audio/melp1200	r			
+audio/melp2400	r			
+audio/melp600	r			
+audio/mhas	r	mhas		
+audio/mid	u		audio/midi	
+audio/midi	u	mid midi kar rmi		MIDI music
+audio/midi-clip	r	midi2		
+audio/mobile-xmf	r	mxmf		
+audio/mp3	u	mp3	audio/mpeg	MP3 audio
+audio/mp4	r	m4a mp4a m4b f4a m4r		MPEG-4 audio
+audio/mp4a-latm	r			
+audio/mpa	r			
+audio/mpa-robust	r			
+audio/mpeg	r	mp3 mpga mp2 mp2a m2a m3a mp1 mpega		MP3 or other MPEG audio
+audio/mpeg3	u		audio/mpeg	
+audio/mpeg4-generic	r			
+audio/mpegurl	u	m3u		M3U playlist
+audio/mpg	u		audio/mpeg	
+audio/musepack	u			
+audio/ogg	r	ogg oga spx opus		Ogg audio (Vorbis or Opus)
+audio/opus	r			
+audio/parityfec	r			
+audio/pcma	r			
+audio/pcma-wb	r			
+audio/pcmu	r			
+audio/pcmu-wb	r			
+audio/prs.aaud	r			
+audio/prs.elupon-eua	r			
+audio/prs.sid	r	psid		
+audio/qcelp	r			
+audio/raptorfec	r			
+audio/red	r			
+audio/rtp-enc-aescm128	r			
+audio/rtp-midi	r			
+audio/rtploopback	r			
+audio/rtx	r			
+audio/s3m	u	s3m		
+audio/scip	r			
+audio/silk	u	sil		
+audio/smv	r	smv		
+audio/smv-qcp	r			
+audio/smv0	r			
+audio/sofa	r	sofa		
+audio/soundfont	r			
+audio/sp-midi	r			
+audio/speex	r			
+audio/t140c	r			
+audio/t38	r			
+audio/telephone-event	r			
+audio/tetra_acelp	r			
+audio/tetra_acelp_bb	r			
+audio/tone	r			
+audio/tsvcis	r			
+audio/uemclip	r			
+audio/ulpfec	r			
+audio/usac	r	loas xhe		
+audio/vdvi	r			
+audio/vmr-wb	r			
+audio/vnd.3gpp.iufp	r			
+audio/vnd.4sb	r			
+audio/vnd.audible.aax	u	aax		
+audio/vnd.audiokoz	r	koz		
+audio/vnd.blockfact.facta	r			
+audio/vnd.celp	r			
+audio/vnd.cisco.nse	r			
+audio/vnd.cmles.radio-events	r			
+audio/vnd.cns.anp1	r			
+audio/vnd.cns.inf1	r			
+audio/vnd.dece.audio	r	uva uvva		
+audio/vnd.digital-winds	r	eol		
+audio/vnd.dlna.adts	r			
+audio/vnd.dolby.heaac.1	r			
+audio/vnd.dolby.heaac.2	r			
+audio/vnd.dolby.mlp	r	mlp		
+audio/vnd.dolby.mps	r			
+audio/vnd.dolby.pl2	r			
+audio/vnd.dolby.pl2x	r			
+audio/vnd.dolby.pl2z	r			
+audio/vnd.dolby.pulse.1	r			
+audio/vnd.dra	r	dra		
+audio/vnd.dts	r	dts		
+audio/vnd.dts.hd	r	dtshd		
+audio/vnd.dts.uhd	r			
+audio/vnd.dvb.file	r			
+audio/vnd.everad.plj	r	plj		
+audio/vnd.hns.audio	r			
+audio/vnd.lucent.voice	r	lvp		
+audio/vnd.ms-playready.media.pya	r	pya		
+audio/vnd.nokia.mobile-xmf	r			
+audio/vnd.nortel.vbk	r	vbk		
+audio/vnd.nuera.ecelp4800	r	ecelp4800		
+audio/vnd.nuera.ecelp7470	r	ecelp7470		
+audio/vnd.nuera.ecelp9600	r	ecelp9600		
+audio/vnd.octel.sbc	r			
+audio/vnd.opennbs.nbs	r			
+audio/vnd.presonus.multitrack	r	multitrack		
+audio/vnd.qcelp	d		audio/qcelp	
+audio/vnd.rhetorex.32kadpcm	r			
+audio/vnd.rip	r	rip		
+audio/vnd.rn-realaudio	u			
+audio/vnd.sealedmedia.softseal.mpeg	r	s1m smp smp3		
+audio/vnd.vmx.cvsd	r			
+audio/vnd.wave	u	wav	audio/wav	WAV audio
+audio/vorbis	r			
+audio/vorbis-config	r			
+audio/vorbis-ogg	u		audio/ogg	
+audio/wav	u	wav		WAV audio
+audio/wave	u	wav	audio/wav	WAV audio
+audio/webm	u	weba		WebM audio
+audio/x-aac	u	aac	audio/aac	AAC audio
+audio/x-aiff	u	aif aiff aifc		AIFF audio
+audio/x-ape	u	ape		Monkey's Audio
+audio/x-caf	u	caf		Core Audio file
+audio/x-dsf	u	dsf		
+audio/x-flac	u	flac	audio/flac	FLAC audio
+audio/x-gsm	u	gsm		
+audio/x-m4a	u	m4a	audio/mp4	MPEG-4 audio
+audio/x-matroska	u	mka	audio/matroska	Matroska audio
+audio/x-midi	u		audio/midi	
+audio/x-mp3	u		audio/mpeg	
+audio/x-mpeg	u		audio/mpeg	
+audio/x-mpeg-3	u		audio/mpeg	
+audio/x-mpegurl	u	m3u		M3U playlist
+audio/x-mpg	u		audio/mpeg	
+audio/x-ms-wax	u	wax		
+audio/x-ms-wma	u	wma		Windows Media audio
+audio/x-ogg	u		audio/ogg	
+audio/x-pn-realaudio	u	ra ram		
+audio/x-pn-realaudio-plugin	u	rmp		
+audio/x-pn-wav	u		audio/wav	
+audio/x-realaudio	u	ra		
+audio/x-scpls	u	pls		PLS playlist
+audio/x-sd2	u	sd2		
+audio/x-tta	u			
+audio/x-wav	u	wav	audio/wav	WAV audio
+audio/x-wavpack	u	wv		WavPack audio
+audio/xm	u	xm		
+chemical/x-alchemy	u	alc		
+chemical/x-cache	u	cac cache		
+chemical/x-cache-csf	u	csf		
+chemical/x-cactvs-binary	u	cascii cbin ctab		
+chemical/x-cdx	u	cdx		
+chemical/x-chem3d	u	c3d		
+chemical/x-chemdraw	u	chm		
+chemical/x-cif	u	cif		
+chemical/x-cmdf	u	cmdf		
+chemical/x-cml	u	cml		
+chemical/x-compass	u	cpa		
+chemical/x-crossfire	u	bsd		
+chemical/x-csml	u	csml csm		
+chemical/x-ctx	u	ctx		
+chemical/x-cxf	u	cef cxf		
+chemical/x-embl-dl-nucleotide	u	emb embl		
+chemical/x-galactic-spc	u	spc		
+chemical/x-gamess-input	u	gam gamin inp		
+chemical/x-gaussian-checkpoint	u	fch fchk		
+chemical/x-gaussian-cube	u	cub		
+chemical/x-gaussian-input	u	gau gjc gjf		
+chemical/x-gaussian-log	u	gal		
+chemical/x-gcg8-sequence	u	gcg		
+chemical/x-genbank	u	gen		
+chemical/x-hin	u	hin		
+chemical/x-isostar	u	ist istr		
+chemical/x-jcamp-dx	u	dx jdx		
+chemical/x-kinemage	u	kin		
+chemical/x-macmolecule	u	mcm		
+chemical/x-macromodel-input	u	mmod		
+chemical/x-mdl-molfile	u	mol		
+chemical/x-mdl-rdfile	u	rd		
+chemical/x-mdl-rxnfile	u	rxn		
+chemical/x-mdl-sdfile	u	sd sdf		
+chemical/x-mdl-tgf	u	tgf		
+chemical/x-mmcif	u	mcif		
+chemical/x-molconn-z	u	b		
+chemical/x-mopac-graph	u	gpt		
+chemical/x-mopac-input	u	mop mopcrt mpc zmt		
+chemical/x-mopac-out	u	moo		
+chemical/x-mopac-vib	u	mvb		
+chemical/x-ncbi-asn1	u	asn		
+chemical/x-ncbi-asn1-ascii	u	prt		
+chemical/x-ncbi-asn1-binary	u	aso val		
+chemical/x-ncbi-asn1-spec	u	asn		
+chemical/x-pdb	u	pdb		Protein Data Bank structure
+chemical/x-rosdal	u	ros		
+chemical/x-swissprot	u	sw		
+chemical/x-vamas-iso14976	u	vms		
+chemical/x-vmd	u	vmd		
+chemical/x-xtel	u	xtel		
+chemical/x-xyz	u	xyz		
+font/collection	r	ttc		font collection
+font/opentype	u		font/otf	
+font/otf	r	otf		OpenType font
+font/sfnt	r			
+font/truetype	u		font/ttf	
+font/ttf	r	ttf		TrueType font
+font/woff	r	woff		WOFF web font
+font/woff2	r	woff2		WOFF2 web font
+font/x-woff	u		font/woff	
+haptics/hjif	r			
+haptics/hmpg	r			
+haptics/ivs	r			
+image/aces	r	exr		
+image/apng	r	apng		animated PNG image
+image/avci	r	avci		
+image/avcs	r	avcs		
+image/avif	r	avif avifs		AVIF image
+image/bmp	r	bmp dib		BMP image
+image/cgm	r	cgm		
+image/dicom-rle	r	drle		
+image/dpx	r	dpx		
+image/emf	r	emf		Enhanced Metafile
+image/example	r			
+image/fits	r	fits fit fts		FITS astronomy image
+image/g3fax	r	g3		
+image/gif	r	gif		GIF image
+image/heic	r	heic		HEIC image
+image/heic-sequence	r	heics		
+image/heif	r	heif hif		HEIF image
+image/heif-sequence	r	heifs		
+image/hej2k	r	hej2		
+image/hsj2	d	hsj2		
+image/ico	u		image/vnd.microsoft.icon	
+image/ief	r	ief		
+image/j2c	r	j2c j2k jpc		JPEG 2000 codestream
+image/jaii	r	jaii		
+image/jais	r	jais		
+image/jls	r	jls		
+image/jp2	r	jp2 jpg2		JPEG 2000 image
+image/jpeg	r	jpg jpeg jpe jfif pjp pjpeg		JPEG image
+image/jpg	u		image/jpeg	
+image/jph	r	jph		
+image/jphc	r	jhc jphc		
+image/jpm	r	jpm jpgm		
+image/jpx	r	jpx jpf		
+image/jxl	r	jxl		JPEG XL image
+image/jxr	r	jxr		
+image/jxra	r	jxra		
+image/jxrs	r	jxrs		
+image/jxs	r	jxs		
+image/jxsc	r	jxsc		
+image/jxsi	r	jxsi		
+image/jxss	r	jxss		
+image/ktx	r	ktx		
+image/ktx2	r	ktx2		
+image/naplps	r			
+image/pjpeg	u		image/jpeg	
+image/png	r	png		PNG image
+image/prs.aimg	r			
+image/prs.btif	r	btif btf		
+image/prs.pti	r	pti		
+image/psd	u		image/vnd.adobe.photoshop	
+image/pwg-raster	r			
+image/qoi	u	qoi		QOI image
+image/sgi	u	sgi		
+image/svg	u		image/svg+xml	
+image/svg+xml	r	svg svgz		SVG image
+image/svg-xml	u		image/svg+xml	
+image/t38	r	t38		
+image/tif	u		image/tiff	
+image/tiff	r	tiff tif		TIFF image
+image/tiff-fx	r	tfx		
+image/vnd.adobe.photoshop	r	psd		Photoshop image
+image/vnd.airzip.accelerator.azv	r	azv		
+image/vnd.blockfact.facti	r			
+image/vnd.clip	r	clip		
+image/vnd.cns.inf2	r			
+image/vnd.dece.graphic	r	uvi uvvi uvg uvvg		
+image/vnd.djvu	r	djvu djv		DjVu document
+image/vnd.dvb.subtitle	r	sub		DVB image subtitles
+image/vnd.dwg	r	dwg		AutoCAD drawing
+image/vnd.dxf	r	dxf		AutoCAD exchange drawing
+image/vnd.fabrictd.fraw	r			
+image/vnd.fastbidsheet	r	fbs		
+image/vnd.fpx	r	fpx		
+image/vnd.fst	r	fst		
+image/vnd.fujixerox.edmics-mmr	r	mmr		
+image/vnd.fujixerox.edmics-rlc	r	rlc		
+image/vnd.globalgraphics.pgb	r	pgb		
+image/vnd.imgformats.ssimf	r			
+image/vnd.microsoft.icon	r	ico cur		Windows icon
+image/vnd.mix	r			
+image/vnd.mozilla.apng	r			
+image/vnd.ms-dds	u	dds		
+image/vnd.ms-modi	r	mdi		
+image/vnd.ms-photo	u	wdp		
+image/vnd.net-fpx	r	npx		
+image/vnd.pco.b16	r	b16		
+image/vnd.radiance	r	hdr rgbe xyze		
+image/vnd.sealed.png	r	s1n spn spng		
+image/vnd.sealedmedia.softseal.gif	r	s1g sgi sgif		
+image/vnd.sealedmedia.softseal.jpg	r	s1j sjp sjpg		
+image/vnd.sld	r			
+image/vnd.svf	r			
+image/vnd.tencent.tap	r	tap		
+image/vnd.valve.source.texture	r	vtf		
+image/vnd.wap.wbmp	r	wbmp		
+image/vnd.xiff	r	xif		
+image/vnd.zbrush.pcx	r	pcx		
+image/webp	r	webp		WebP image
+image/wmf	r	wmf		Windows Metafile
+image/x-3ds	u	3ds		
+image/x-adobe-dng	u	dng		DNG raw photo
+image/x-bmp	u		image/bmp	
+image/x-canon-cr2	u	cr2		Canon raw photo
+image/x-canon-cr3	u	cr3		Canon raw photo
+image/x-canon-crw	u	crw		Canon raw photo
+image/x-cmu-raster	u	ras		
+image/x-cmx	u	cmx		
+image/x-coreldraw	u	cdr		
+image/x-coreldrawpattern	u	pat		
+image/x-coreldrawtemplate	u	cdt		
+image/x-corelphotopaint	u	cpt		
+image/x-djvu	u		image/vnd.djvu	
+image/x-emf	u		image/emf	
+image/x-eps	u	eps		
+image/x-epson-erf	u	erf		
+image/x-freehand	u	fh fhc fh4 fh5 fh7		
+image/x-fuji-raf	u	raf		Fujifilm raw photo
+image/x-icns	u	icns		macOS icon
+image/x-ico	u		image/vnd.microsoft.icon	
+image/x-icon	u	ico	image/vnd.microsoft.icon	Windows icon
+image/x-jng	u	jng		
+image/x-jp2-codestream	u	j2c j2k jpc		
+image/x-jpeg	u		image/jpeg	
+image/x-mrsid-image	u	sid		
+image/x-ms-bmp	u	bmp	image/bmp	BMP image
+image/x-nikon-nef	u	nef		Nikon raw photo
+image/x-olympus-orf	u	orf		Olympus raw photo
+image/x-panasonic-rw2	u	rw2		Panasonic raw photo
+image/x-pcx	u	pcx	image/vnd.zbrush.pcx	
+image/x-pentax-pef	u	pef		Pentax raw photo
+image/x-photoshop	u		image/vnd.adobe.photoshop	
+image/x-pict	u	pic pct		
+image/x-png	u		image/png	
+image/x-portable-anymap	u	pnm		
+image/x-portable-bitmap	u	pbm		
+image/x-portable-graymap	u	pgm		
+image/x-portable-pixmap	u	ppm		
+image/x-psd	u		image/vnd.adobe.photoshop	
+image/x-rgb	u	rgb		
+image/x-sony-arw	u	arw		Sony raw photo
+image/x-tga	u	tga		Targa image
+image/x-tiff	u		image/tiff	
+image/x-webp	u		image/webp	
+image/x-wmf	u		image/wmf	
+image/x-xbitmap	u	xbm		
+image/x-xcf	u	xcf		GIMP image
+image/x-xpixmap	u	xpm		
+image/x-xwindowdump	u	xwd		
+message/bhttp	r			
+message/cpim	r			
+message/delivery-status	r			
+message/disposition-notification	r	disposition-notification		
+message/example	r			
+message/external-body	r			
+message/feedback-report	r			
+message/global	r	u8msg		
+message/global-delivery-status	r	u8dsn		
+message/global-disposition-notification	r	u8mdn		
+message/global-headers	r	u8hdr		
+message/http	r			
+message/imdn+xml	r			
+message/mls	r			
+message/news	d			
+message/ohttp-chunked-req	r			
+message/ohttp-chunked-res	r			
+message/ohttp-req	r			
+message/ohttp-res	r			
+message/partial	r			
+message/rfc822	r	eml mime mht mhtml art mail		email message
+message/s-http	d			
+message/sip	r			
+message/sipfrag	r			
+message/tracking-status	r			
+message/vnd.si.simp	d			
+message/vnd.wfa.wsc	r	wsc		
+model/3mf	r	3mf		3MF 3D model
+model/e57	r			
+model/example	r			
+model/gltf+json	r	gltf		glTF 3D model
+model/gltf-binary	r	glb		binary glTF 3D model
+model/iges	r	igs iges		
+model/jt	r	jt		
+model/mesh	r	msh mesh silo		
+model/mtl	r	mtl		
+model/obj	r	obj		Wavefront OBJ 3D model
+model/prc	r	prc		
+model/step	r	step stp stpnc p21 210		STEP 3D model
+model/step+xml	r	stpx		
+model/step+zip	r	stpz		
+model/step-xml+zip	r	stpxz		
+model/stl	r	stl		STL 3D model
+model/u3d	r	u3d		
+model/vnd.bary	r	bary		
+model/vnd.cld	r	cld		
+model/vnd.collada+xml	r	dae		
+model/vnd.dwf	r	dwf		
+model/vnd.flatland.3dml	r			
+model/vnd.gdl	r	gdl dor gsm ism lmp msm rsm win		
+model/vnd.godot.scene.binary	r			
+model/vnd.godot.scene.text	r			
+model/vnd.gs-gdl	r			
+model/vnd.gs.gdl	u			
+model/vnd.gtw	r	gtw		
+model/vnd.moml+xml	r	moml		
+model/vnd.mts	r	mts		Virtue MTS 3D model
+model/vnd.opengex	r	ogex		
+model/vnd.parasolid.transmit.binary	r	x_b xmt_bin		
+model/vnd.parasolid.transmit.text	r	x_t xmt_txt		
+model/vnd.pygrassreal.py3s	r			
+model/vnd.pygrassreal.py4s	r			
+model/vnd.pytha.pyox	r	pyo pyox		
+model/vnd.rosette.annotated-data-model	r			
+model/vnd.sap.vds	r	vds		
+model/vnd.sdf3d.s3d	r			
+model/vnd.usda	r	usda		
+model/vnd.usdz+zip	r	usdz		USDZ 3D model
+model/vnd.valve.source.compiled-map	r	bsp		
+model/vnd.vtu	r	vtu		
+model/vrml	r	wrl vrml vrm		
+model/x3d+binary	u	x3db x3dbz		
+model/x3d+fastinfoset	r	x3db		
+model/x3d+vrml	u	x3dv x3dvz		
+model/x3d+xml	r	x3d x3dz		
+model/x3d-vrml	r	x3dv x3dvz		
+multipart/alternative	r			
+multipart/appledouble	r			
+multipart/byteranges	r			
+multipart/digest	r			
+multipart/encrypted	r			
+multipart/example	r			
+multipart/form-data	r			web form data with files
+multipart/header-set	r			
+multipart/mixed	r			
+multipart/multilingual	r			
+multipart/parallel	r			
+multipart/related	r			
+multipart/report	r			
+multipart/signed	r			
+multipart/vnd.bint.med-plus	r	bmed		
+multipart/voice-message	r	vpm		
+multipart/x-mixed-replace	r			
+text/1d-interleaved-parityfec	r			
+text/cache-manifest	r	appcache manifest		
+text/calendar	r	ics ifb		iCalendar event
+text/calender	u			
+text/cmd	u			
+text/coffeescript	u	coffee litcoffee		
+text/comma-separated-values	u		text/csv	
+text/cql	r	cql		
+text/cql-expression	r			
+text/cql-identifier	r			
+text/css	r	css		CSS style sheet
+text/csv	r	csv		CSV table
+text/csv-schema	r	csvs		
+text/directory	d		text/vcard	
+text/dns	r	soa zone		
+text/ecmascript	d		text/javascript	
+text/encaprtp	r			
+text/enriched	r			
+text/example	r			
+text/fhirpath	r			
+text/flexfec	r			
+text/fwdred	r			
+text/gff3	r	gff3		
+text/grammar-ref-list	r			
+text/hl7v2	r			
+text/html	r	html htm shtml		HTML page
+text/jade	u	jade		
+text/javascript	r	js mjs cjs es		JavaScript
+text/jcr-cnd	r	cnd		
+text/js	u		text/javascript	
+text/jscript	u		text/javascript	
+text/json	u		application/json	
+text/jsx	u	jsx		JavaScript source with JSX
+text/less	u	less		Less source
+text/livescript	u		text/javascript	
+text/markdown	r	md markdown		Markdown
+text/mathml	u	mml		
+text/mdx	u	mdx		
+text/mizar	r	miz		
+text/n3	r	n3		
+text/org	r	org		Emacs Org document
+text/parameters	r			
+text/parityfec	r			
+text/plain	r	txt text conf def list log in ini brf cfg pot srt		plain text
+text/provenance-notation	r	provn		
+text/prs.fallenstein.rst	r	rst		reStructuredText
+text/prs.lines.tag	r	dsc tag		
+text/prs.mtsv	r			
+text/prs.prop.logic	r			
+text/prs.rowih	r			
+text/prs.texi	r			
+text/qml	r			
+text/raptorfec	r			
+text/red	r			
+text/rfc822-headers	r			
+text/richtext	r	rtx		
+text/rss	u		application/rss+xml	
+text/rss+xml	u		application/rss+xml	
+text/rtf	r	rtf		
+text/rtp-enc-aescm128	r			
+text/rtploopback	r			
+text/rtx	r			
+text/rust	u	rs		Rust source
+text/sgml	r	sgml sgm		
+text/shaclc	r	shaclc shc		
+text/shex	r	shex		
+text/slim	u	slim slm		
+text/spdx	r	spdx		
+text/strings	r			
+text/stylus	u	stylus styl		
+text/t140	r			
+text/tab-separated-values	r	tsv		TSV table
+text/tcl	u	tcl		
+text/texmacs	u	tm		
+text/toml	u		application/toml	
+text/troff	r	t tr roff man me ms		
+text/tsv	u		text/tab-separated-values	
+text/tsx	u	tsx		TypeScript source with JSX
+text/turtle	r	ttl		
+text/typescript	u	ts cts mts		TypeScript source
+text/ulpfec	r			
+text/uri-list	r	uri uris urls		
+text/vbscript	u	vbs		
+text/vcard	r	vcf vcard		vCard contact
+text/vnd.a	r	a		
+text/vnd.abc	r	abc		
+text/vnd.ascii-art	r	ascii		
+text/vnd.bovnar	r			
+text/vnd.curl	r	curl		
+text/vnd.curl.dcurl	u	dcurl		
+text/vnd.curl.mcurl	u	mcurl		
+text/vnd.curl.scurl	u	scurl		
+text/vnd.debian.copyright	r	copyright		
+text/vnd.dmclientscript	r			
+text/vnd.dvb.subtitle	r	sub		DVB text subtitles
+text/vnd.esmertec.theme-descriptor	r	jtd		
+text/vnd.exchangeable	r	vfk		
+text/vnd.familysearch.gedcom	r	ged		
+text/vnd.ficlab.flt	r	flt		
+text/vnd.fly	r	fly		
+text/vnd.fmi.flexstor	r	flx		
+text/vnd.geml	r			
+text/vnd.gist.mx	r			
+text/vnd.gml	r			
+text/vnd.godot.gdscript	r			
+text/vnd.godot.gdshader	r			
+text/vnd.graphviz	r	gv dot		Graphviz graph
+text/vnd.hans	r	hans		
+text/vnd.hekaya	r			
+text/vnd.hgl	r	hgl		
+text/vnd.in3d.3dml	r	3dml 3dm		
+text/vnd.in3d.spot	r	spot spo		
+text/vnd.iptc.newsml	r			
+text/vnd.iptc.nitf	r			
+text/vnd.latex-z	r			
+text/vnd.longform	r			
+text/vnd.motorola.reflex	r			
+text/vnd.ms-mediapackage	r	mpf		
+text/vnd.net2phone.commcenter.command	r	ccc		
+text/vnd.radisys.msml-basic-layout	r			
+text/vnd.senx.warpscript	r	mc2		
+text/vnd.si.uricatalogue	d			
+text/vnd.sosi	r	sos		
+text/vnd.sun.j2me.app-descriptor	r	jad		
+text/vnd.tps	r			
+text/vnd.trolltech.linguist	r	ts		Qt Linguist translation
+text/vnd.typst	r			
+text/vnd.vcf	r			
+text/vnd.vri	r			
+text/vnd.wap.si	r	si		
+text/vnd.wap.sl	r	sl		
+text/vnd.wap.wml	r	wml		
+text/vnd.wap.wmlscript	r	wmls		
+text/vnd.zoo.kcl	r	kcl		
+text/vtt	r	vtt		WebVTT subtitles
+text/wgsl	r	wgsl		
+text/x-asm	u	s asm		
+text/x-bibtex	u	bib		
+text/x-boo	u	boo		
+text/x-c	u	c cc cxx cpp h hh dic		C or C++ source
+text/x-c++hdr	u	hpp h++ hh hxx		C++ header
+text/x-c++src	u	cpp c++ cc cxx		C++ source
+text/x-calendar	u		text/calendar	
+text/x-chdr	u	h		C header
+text/x-clojure	u	clj		
+text/x-comma-separated-values	u		text/csv	
+text/x-component	u	htc		
+text/x-csh	u	csh		
+text/x-csharp	u	cs		C# source
+text/x-csrc	u	c		C source
+text/x-csv	u		text/csv	
+text/x-diff	u	diff patch		diff or patch
+text/x-dsrc	u	d		
+text/x-ecmascript	u		text/javascript	
+text/x-elixir	u	ex exs		
+text/x-erlang	u	erl		
+text/x-fortran	u	f for f77 f90		
+text/x-gettext-translation	u	po		gettext translation
+text/x-gettext-translation-template	u	pot		gettext template
+text/x-go	u	go		Go source
+text/x-gradle	u	gradle		
+text/x-groovy	u	groovy		
+text/x-gwt-rpc	u			
+text/x-handlebars-template	u	hbs		
+text/x-haskell	u	hs		Haskell source
+text/x-java	u	java		Java source
+text/x-java-source	u	java		Java source
+text/x-javascript	u		text/javascript	
+text/x-jquery-tmpl	u			
+text/x-json	u		application/json	
+text/x-julia	u	jl		Julia source
+text/x-kotlin	u	kt kts		Kotlin source
+text/x-lilypond	u	ly		
+text/x-literate-haskell	u	lhs		
+text/x-lua	u	lua		Lua source
+text/x-markdown	u	mkd	text/markdown	
+text/x-moc	u	moc		
+text/x-ms-regedit	u	reg		
+text/x-nfo	u	nfo		
+text/x-nim	u	nim		Nim source
+text/x-ocaml	u	ml mli		
+text/x-opml	u	opml		
+text/x-org	u	org		Emacs Org document
+text/x-pascal	u	p pas		
+text/x-patch	u	patch diff		diff or patch
+text/x-pcs-gcd	u	gcd		
+text/x-perl	u	pl pm		Perl source
+text/x-processing	u	pde		
+text/x-protobuf	u	proto		Protocol Buffers definition
+text/x-python	u	py		Python source
+text/x-r	u	r		R source
+text/x-rst	u	rst		reStructuredText
+text/x-rust	u	rs	text/rust	Rust source
+text/x-sass	u	sass		Sass source
+text/x-scala	u	scala		Scala source
+text/x-scss	u	scss		Sass source (SCSS)
+text/x-setext	u	etx		
+text/x-sfv	u	sfv		
+text/x-sh	u	sh		shell script
+text/x-ssa	u	ass ssa		SubStation Alpha subtitles
+text/x-suse-ymp	u	ymp		
+text/x-swift	u	swift		Swift source
+text/x-systemverilog	u	sv		
+text/x-tcl	u	tcl tk		
+text/x-tex	u	cls ltx sty tex		TeX document
+text/x-typescript	u		text/typescript	
+text/x-uuencode	u	uu		
+text/x-vcalendar	u	vcs		
+text/x-vcard	u	vcf	text/vcard	
+text/x-verilog	u	v		
+text/x-vhdl	u	vhdl		
+text/x-vue	u	vue		Vue component
+text/x-yaml	u		application/yaml	
+text/xml	r	xml		XML
+text/xml-external-parsed-entity	r			
+text/xsl	u	xsl		
+text/yaml	u	yaml yml	application/yaml	
+video/1d-interleaved-parityfec	r			
+video/3gpp	r	3gp 3gpp		3GPP video
+video/3gpp-tt	r			
+video/3gpp2	r	3g2		3GPP2 video
+video/annodex	u	axv		
+video/av1	r			
+video/avi	u		video/x-msvideo	
+video/bmpeg	r			
+video/bt656	r			
+video/celb	r			
+video/dv	r	dif dv		
+video/encaprtp	r			
+video/evc	r			
+video/example	r			
+video/ffv1	r			
+video/flexfec	r			
+video/fli	u	fli		
+video/flv	u		video/x-flv	
+video/gl	u	gl		
+video/h261	r	h261		
+video/h263	r	h263		
+video/h263-1998	r			
+video/h263-2000	r			
+video/h264	r	h264		
+video/h264-rcdo	r			
+video/h264-svc	r			
+video/h265	r			
+video/h266	r			
+video/iso.segment	r	m4s		
+video/jpeg	r	jpgv		
+video/jpeg2000	r			
+video/jpeg2000-scl	r			
+video/jpm	u	jpm jpgm		
+video/jxsv	r			
+video/lottie+json	r	lot		
+video/matroska	r	mkv		Matroska video
+video/matroska-3d	r	mk3d		
+video/mj2	r	mj2 mjp2		
+video/mkv	u		video/matroska	
+video/mov	u		video/quicktime	
+video/mp1s	r			
+video/mp2p	r			
+video/mp2t	r	ts m2t m2ts mts		MPEG transport stream video
+video/mp4	r	mp4 mp4v mpg4 m4v		MP4 video
+video/mp4v-es	r			
+video/mpeg	r	mpeg mpg mpe m1v m2v		MPEG video
+video/mpeg4-generic	r			
+video/mpg	u		video/mpeg	
+video/mpv	r			
+video/msvideo	u		video/x-msvideo	
+video/nv	r			
+video/ogg	r	ogv		Ogg video
+video/parityfec	r			
+video/pointer	r			
+video/prs.avid	r			
+video/quicktime	r	mov qt		QuickTime video
+video/raptorfec	r			
+video/raw	r			
+video/rtp-enc-aescm128	r			
+video/rtploopback	r			
+video/rtx	r			
+video/scip	r			
+video/smpte291	r			
+video/smpte292m	r			
+video/ulpfec	r			
+video/vc1	r			
+video/vc2	r			
+video/vnd.avi	u	avi	video/x-msvideo	AVI video
+video/vnd.blockfact.factv	r			
+video/vnd.cctv	r			
+video/vnd.dece.hd	r	uvh uvvh		
+video/vnd.dece.mobile	r	uvm uvvm		
+video/vnd.dece.mp4	r	uvu uvvu		
+video/vnd.dece.pd	r	uvp uvvp		
+video/vnd.dece.sd	r	uvs uvvs		
+video/vnd.dece.video	r	uvv uvvv		
+video/vnd.directv.mpeg	r			
+video/vnd.directv.mpeg-tts	r			
+video/vnd.dlna.mpeg-tts	r			
+video/vnd.dvb.file	r	dvb		
+video/vnd.fvt	r	fvt		
+video/vnd.hns.video	r			
+video/vnd.iptvforum.1dparityfec-1010	r			
+video/vnd.iptvforum.1dparityfec-2005	r			
+video/vnd.iptvforum.2dparityfec-1010	r			
+video/vnd.iptvforum.2dparityfec-2005	r			
+video/vnd.iptvforum.ttsavc	r			
+video/vnd.iptvforum.ttsmpeg2	r			
+video/vnd.motorola.video	r			
+video/vnd.motorola.videop	r			
+video/vnd.mpegurl	r	mxu m4u		
+video/vnd.ms-playready.media.pyv	r	pyv		
+video/vnd.nokia.interleaved-multimedia	r	nim		
+video/vnd.nokia.mp4vr	r			
+video/vnd.nokia.videovoip	r			
+video/vnd.objectvideo	r			
+video/vnd.planar	r	yuv		
+video/vnd.radgamettools.bink	r	bik bk2		
+video/vnd.radgamettools.smacker	r	smk		
+video/vnd.sealed.mpeg1	r	s11 smpg		
+video/vnd.sealed.mpeg4	r	s14		
+video/vnd.sealed.swf	r	ssw sswf		
+video/vnd.sealedmedia.softseal.mov	r	s1q smo smov		
+video/vnd.uvvu.mp4	r	uvu uvvu		
+video/vnd.vivo	r	viv		
+video/vnd.youtube.yt	r	yt		
+video/vp8	r			
+video/vp9	r			
+video/webm	u	webm		WebM video
+video/x-avi	u		video/x-msvideo	
+video/x-f4v	u	f4v		
+video/x-fli	u	fli		
+video/x-flv	u	flv		Flash video
+video/x-la-asf	u	lsf lsx		
+video/x-m4v	u	m4v		MP4 video (Apple)
+video/x-matroska	u	mkv mk3d mks	video/matroska	Matroska video
+video/x-mjpeg	u	mjpeg mjpg		
+video/x-mng	u	mng		
+video/x-mp4	u		video/mp4	
+video/x-mpeg	u		video/mpeg	
+video/x-ms-asf	u	asf asx	application/vnd.ms-asf	
+video/x-ms-vob	u	vob		
+video/x-ms-wm	u	wm		
+video/x-ms-wmv	u	wmv		Windows Media video
+video/x-ms-wmx	u	wmx		
+video/x-ms-wvx	u	wvx		
+video/x-msvideo	u	avi		AVI video
+video/x-quicktime	u		video/quicktime	
+video/x-sgi-movie	u	movie		
+video/x-smv	u	smv		
+video/x-webm	u		video/webm	
+x-conference/x-cooltalk	u	ice		
+x-shader/x-fragment	u			
+x-shader/x-vertex	u			

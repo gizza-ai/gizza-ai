@@ -1,0 +1,57 @@
+slug          = "linear-system-solver"
+title         = "Linear System Solver with Exact Fractions and Steps"
+description   = "Solve systems of up to 30 linear equations, typed as equations or as Ax = b. Get exact fractions, decimals and steps, or see why there is no solution."
+tags          = ["linear system solver", "system of equations calculator", "linear equations", "simultaneous equations", "solve ax = b", "gaussian elimination", "gauss-jordan elimination", "augmented matrix", "linear algebra", "algebra"]
+h1            = "Linear System Solver"
+hero_subtitle = "Type linear equations, or a matrix A and a vector b, to get the exact solution. The calculation runs in your browser."
+wasm          = "gizza_ai_linear_system_solver_web"
+export        = "run"
+live          = false
+output_label  = "Solution"
+format        = "text"
+wide          = true
+
+[[input]]
+name        = "system"
+label       = "Equations, one per line, or the matrix A"
+placeholder = "2x + 3y = 8\nx - y = 1"
+source      = "field"
+multiline   = true
+
+[[input]]
+name        = "b"
+label       = "Right-hand side b, such as 8; 1 (only for a matrix A)"
+placeholder = "none"
+source      = "field"
+multiline   = true
+
+[[input]]
+name        = "digits"
+label       = "Significant digits for decimals (2 to 15)"
+placeholder = "10"
+source      = "field"
+
+[[input]]
+name   = "steps"
+label  = "Show steps (up to 5 equations and 5 unknowns)"
+source = "field"
+
+[[example]]
+label  = "Two equations"
+params = { system = "2x + 3y = 8\nx - y = 1", b = "", digits = "10", steps = "false" }
+
+[[example]]
+label  = "Three equations with steps"
+params = { system = "2x + y - z = 8\n-3x - y + 2z = -11\n-2x + y + 2z = -3", b = "", digits = "10", steps = "true" }
+
+[[example]]
+label  = "Matrix A and vector b"
+params = { system = "3 -2 5\n4 -7 -1\n5 -6 4", b = "2\n19\n13", digits = "10", steps = "false" }
+
+[[example]]
+label  = "Infinitely many solutions"
+params = { system = "x + 3y - 2z = 5\n3x + 5y + 6z = 7", b = "", digits = "10", steps = "false" }
+
+[[example]]
+label  = "No solution"
+params = { system = "3x - 4y = 1\n3x - 4y = 2", b = "", digits = "10", steps = "false" }

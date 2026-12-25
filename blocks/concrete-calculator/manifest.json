@@ -1,0 +1,70 @@
+{
+  "name": "gizza-ai/concrete-calculator",
+  "version": "0.1.0",
+  "interface": "handler@v1",
+  "summary": "Calculate how much concrete and how many bags a slab, footing or column needs",
+  "role": "skill",
+  "tool": {
+    "description": "Calculate how much concrete a slab, footing or column needs, in cubic yards, cubic feet and cubic meters, and how many bags of concrete mix that is. Takes the shape and its size with units, the number of pieces, an extra percentage for waste (10% unless you set it) and the bag size. Returns summary, size_read_as (how the size was read), cubic_yards, cubic_feet and cubic_meters (all pieces, with the waste), net_cubic_yards, net_cubic_feet and net_cubic_meters (without it), bag_count (whole bags) with bag_size (null if only bag_yield was given) and the yield per bag, other_bag_sizes, ready_mix_order (rounded up to a quarter) with ready_mix_unit, concrete_weight_lb and concrete_weight_kg (without the waste, at 150 lb per cu ft) and notes: read them, they say how unclear input was read. For hollow shapes, steps or several sizes, add up several calls. It does not check strength, rebar or building codes.",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "bag_size": {
+          "default": "auto",
+          "description": "Bag of ready-to-use concrete mix (not of pure cement) to count. auto (default) is 20kg if every measurement is metric, else 80lb. Yields used: 0.6 cu ft for 80lb, 0.45 for 60lb, 0.375 for 50lb, 0.3 for 40lb, 0.675 for 90lb (Quikrete concrete mix); 9 L for 20kg, 11.25 L for 25kg, 13.5 L for 30kg, 18 L for 40kg (makers state 9 to 10 L for 20 kg). The result also gives the count for the other sizes in the same unit.",
+          "enum": [
+            "auto",
+            "80lb",
+            "60lb",
+            "50lb",
+            "40lb",
+            "90lb",
+            "20kg",
+            "25kg",
+            "30kg",
+            "40kg"
+          ],
+          "type": "string"
+        },
+        "bag_yield": {
+          "description": "Optional. How much concrete one bag makes, as printed on it, if it differs from the usual yield: \"0.5 cu ft\", \"9.5 L\" or \"0.01 m3\". With a unit, from 1 L to 100 L (0.04 to 3.5 cu ft); at most 200 characters. It must fit bag_size (1000 to 3000 kg of dry mix per m3 of concrete); with bag_size auto it is used alone.",
+          "type": "string"
+        },
+        "quantity": {
+          "default": 1,
+          "description": "How many pieces of this size, a whole number from 1 to 10000. Default 1.",
+          "maximum": 10000,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "shape": {
+          "description": "What is poured. It decides which measurements size needs: slab (length x width x thickness), footing (length x width x depth), column (rectangular: side x side x height), round_column (diameter x height; also for tubes, piers and post holes), round_slab (diameter x thickness). A wall can be entered as a footing: length x thickness x height.",
+          "enum": [
+            "slab",
+            "footing",
+            "column",
+            "round_column",
+            "round_slab"
+          ],
+          "type": "string"
+        },
+        "size": {
+          "description": "The measurements of one piece in the order that shape gives, with an x between them and a unit on every one: \"10 ft x 12 ft x 4 in\" for a slab, \"12 in x 4 ft\" for a round_column (the diameter first, not the radius). Units: ft or ', in or \", yd, m, cm, mm; also 5 ft 6 in, 5'6\", 10 1/2 in. A number without a unit is an error, because it could be feet, inches or meters. A slab can also be an area and a thickness: \"200 sq ft x 4 in\" (sq ft, sq yd or m2). \"1,500 ft\" is read as 1500 and \"2,5 m\" as 2.5, with a note; \"1,500 mm\", \"1.500 mm\", a range such as 4-6 in and words such as long or thick are errors. Each measurement from 1 mm to 1,000 m, an area up to 1,000,000 m2, all pieces together with waste up to 10,000,000 m3; at most 200 characters.",
+          "type": "string"
+        },
+        "waste_percent": {
+          "default": 10.0,
+          "description": "Extra concrete for spillage and uneven ground, as a percentage from 0 to 50. Default 10, which is included in the volume and the bags; use 0 for the exact volume. 10 means 10%; a value between 0 and 1 or between 1 and 2 is an error, because 0.1 or 1.1 could also mean 10%.",
+          "maximum": 50,
+          "minimum": 0,
+          "type": "number"
+        }
+      },
+      "required": [
+        "shape",
+        "size"
+      ],
+      "type": "object"
+    }
+  }
+}

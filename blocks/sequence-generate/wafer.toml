@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "sequence-generate"
+version = "0.1.0"
+abi = 1
+summary = "Generate number sequences: arithmetic, geometric, Fibonacci, primes, triangular and more"
