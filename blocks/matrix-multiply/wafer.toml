@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "matrix-multiply"
+version = "0.1.0"
+abi = 1
+summary = "Multiply two matrices exactly, or raise a square matrix to a power"
