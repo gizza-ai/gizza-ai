@@ -1,0 +1,30 @@
+slug          = "cvss-calculator"
+title         = "CVSS v3.1 Calculator: Score and Severity from a Vector"
+description   = "Paste a CVSS v3.1 vector or pick the metrics to get the base, temporal and environmental score, the severity rating and every metric explained."
+tags          = ["cvss calculator", "cvss 3.1", "cvss vector", "cvss score", "vulnerability severity", "cve", "security"]
+h1            = "CVSS v3.1 Calculator"
+hero_subtitle = "Paste a vector string or pick the metrics to get the base and temporal score, the severity and what each metric means."
+wasm          = "gizza_ai_cvss_calculator_web"
+export        = "run"
+live          = false
+output_label  = "Scores"
+format        = "text"
+wide          = true
+
+[[input]]
+name        = "vector"
+label       = "Vector string"
+placeholder = "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+source      = "field"
+
+[[example]]
+label  = "Heartbleed (CVE-2014-0160)"
+params = { vector = "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N" }
+
+[[example]]
+label  = "With temporal metrics"
+params = { vector = "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H/E:P/RL:O/RC:C" }
+
+[[example]]
+label  = "With environmental metrics"
+params = { vector = "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H/E:P/RL:O/RC:C/MAV:L" }

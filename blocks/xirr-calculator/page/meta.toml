@@ -1,0 +1,43 @@
+slug          = "xirr-calculator"
+title         = "XIRR Calculator: Yearly Return of Irregular Cash Flows"
+description   = "Calculate XIRR, the money-weighted yearly return of deposits and withdrawals on any dates. Paste them from a spreadsheet; same 365-day method as Excel."
+tags          = ["xirr calculator", "xirr", "money-weighted return", "internal rate of return", "irregular cash flows", "annualized return", "investment calculator", "math"]
+h1            = "XIRR Calculator"
+hero_subtitle = "See what your investment really earned per year when you paid in and took out money on different dates. Your numbers stay in your browser."
+wasm          = "gizza_ai_xirr_calculator_web"
+export        = "run"
+live          = false
+output_label  = "Result"
+format        = "text"
+
+[[input]]
+name        = "cash_flows"
+label       = "Dates and amounts, one per line (minus = paid in)"
+placeholder = "2023-01-15, -10000\n2023-07-01, -5000\n2024-03-29, 2000\n2024-12-31, 15750"
+source      = "field"
+multiline   = true
+
+[[input]]
+name   = "date_format"
+label  = "Dates such as 03/04/2024"
+source = "field"
+[input.labels]
+auto        = "Detect the order"
+day_first   = "Day first (3 April)"
+month_first = "Month first (March 4)"
+
+[[example]]
+label  = "Investment with a withdrawal"
+params = { cash_flows = "2023-01-15, -10000\n2023-07-01, -5000\n2024-03-29, 2000\n2024-12-31, 15750", date_format = "auto" }
+
+[[example]]
+label  = "Monthly savings plan"
+params = { cash_flows = "2024-01-05, -€200\n2024-02-05, -€200\n2024-03-05, -€200\n2024-04-05, -€200\n2024-05-05, -€200\n2024-06-05, -€200\n2024-07-05, -€200\n2024-08-05, -€200\n2024-09-05, -€200\n2024-10-05, -€200\n2024-11-05, -€200\n2024-12-05, -€200\n2025-01-05, €2510", date_format = "auto" }
+
+[[example]]
+label  = "Excel's own example"
+params = { cash_flows = "2008-01-01, -10000\n2008-03-01, 2750\n2008-10-30, 4250\n2009-02-15, 3250\n2009-04-01, 2750", date_format = "auto" }
+
+[[example]]
+label  = "Two rates fit"
+params = { cash_flows = "2021-01-01, -1000\n2022-01-01, 2300\n2023-01-01, -1320", date_format = "auto" }

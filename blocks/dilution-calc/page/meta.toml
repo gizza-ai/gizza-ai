@@ -1,0 +1,59 @@
+slug          = "dilution-calc"
+title         = "Dilution Calculator: C1V1 = C2V2"
+description   = "Calculate how much stock and how much solvent to mix, or a missing concentration or volume. Takes M, mg/mL, %, ppm, 10x and dilutions such as 1:10."
+tags          = ["dilution calculator", "c1v1 = c2v2", "dilution factor", "stock solution", "dilution ratio", "1:10 dilution", "solution preparation", "chemistry", "lab calculator", "bleach dilution"]
+h1            = "Dilution Calculator"
+hero_subtitle = "Enter three values and leave the fourth empty. It is calculated in your browser."
+wasm          = "gizza_ai_dilution_calc_web"
+export        = "run"
+live          = false
+output_label  = "Result"
+format        = "text"
+
+[[input]]
+name        = "stock_concentration"
+label       = "Stock concentration, C1 (M, mM, uM, mg/mL, %, ppm, 10x)"
+placeholder = "5 M"
+source      = "field"
+
+[[input]]
+name        = "stock_volume"
+label       = "Stock volume, V1 (L, mL, uL)"
+placeholder = "solve"
+source      = "field"
+
+[[input]]
+name        = "final_concentration"
+label       = "Final concentration, C2, or dilution such as 1:10"
+placeholder = "0.1 M"
+source      = "field"
+
+[[input]]
+name        = "final_volume"
+label       = "Final volume, V2 (stock + solvent)"
+placeholder = "100 mL"
+source      = "field"
+
+[[example]]
+label  = "100 mL of 0.1 M from 5 M"
+params = { stock_concentration = "5 M", stock_volume = "", final_concentration = "0.1 M", final_volume = "100 mL" }
+
+[[example]]
+label  = "Dilute 50 mL of 5 M to 1 M"
+params = { stock_concentration = "5 M", stock_volume = "50 mL", final_concentration = "1 M", final_volume = "" }
+
+[[example]]
+label  = "Concentration after dilution"
+params = { stock_concentration = "2.04 M", stock_volume = "25 mL", final_concentration = "", final_volume = "500 mL" }
+
+[[example]]
+label  = "1:10 dilution, 500 mL"
+params = { stock_concentration = "", stock_volume = "", final_concentration = "1:10", final_volume = "500 mL" }
+
+[[example]]
+label  = "5.25% bleach to 1000 ppm"
+params = { stock_concentration = "5.25%", stock_volume = "", final_concentration = "1000 ppm", final_volume = "1 L" }
+
+[[example]]
+label  = "50x buffer to 1x"
+params = { stock_concentration = "50x", stock_volume = "", final_concentration = "1x", final_volume = "1 L" }

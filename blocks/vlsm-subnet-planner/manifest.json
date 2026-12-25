@@ -1,0 +1,40 @@
+{
+  "name": "gizza-ai/vlsm-subnet-planner",
+  "version": "0.1.0",
+  "interface": "handler@v1",
+  "summary": "Split an IPv4 network into subnets of different sizes from the host counts you need",
+  "role": "skill",
+  "tool": {
+    "description": "Plan variable-length subnets (VLSM): split one IPv4 network into subnets that are each just large enough for a number of hosts, without overlap. Subnets are placed largest first from the start of the network, equal sizes in the order given, so each starts at a multiple of its own size and all free space is at the end. Usable hosts are 2^n - 2 (RFC 950), except in a /31 (2) and a /32 (1). Returns summary, all_fit, subnets (name, requested_hosts, needed_hosts with spare, subnet in CIDR form, mask, first_host, last_host, broadcast, usable_hosts, addresses), not_placed, used_addresses, free_addresses, free_blocks, smallest_network (the smallest size that would hold everything) and notes, which say how unclear input was read. If all_fit is false the plan is incomplete: not_placed lists what has no room. It does not know about addresses already in use, and it always chooses the positions itself. AWS and Azure keep 5 addresses in every subnet instead of 2: add 3 to each host count there. For the details of a single network use cidr-calculator.",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "hosts": {
+          "description": "The hosts each subnet needs, one subnet per line or separated by commas or semicolons, with or without a name: \"Sales: 100, Guests: 50, 25\". Count every device that needs an address, including the router; the network and broadcast address are added automatically, so 30 hosts fit a /27 and 31 need a /26. \"/26\" asks for a size instead of a host count (\"Loopback: /32\"). \"WAN: 3x 2\" is three subnets of 2 hosts. Write 1500, not 1,500 (an error if it could also be two subnets), and put a space after commas. A name that ends in a number needs a colon: \"VLAN 10: 50\". At most 500 subnets, 20,000 characters, 40 characters per name; at least 1 host each.",
+          "type": "string"
+        },
+        "network": {
+          "description": "The IPv4 network to split, with its size: \"192.168.1.0/24\" or \"192.168.1.0 255.255.255.0\". The size is required. An address inside the network, such as 192.168.1.10/24, is moved to the start of its network, with a note. No IPv6, no ranges, no wildcard masks.",
+          "type": "string"
+        },
+        "spare_percent": {
+          "default": 0,
+          "description": "Percentage added to every host count for growth, rounded up to whole hosts: 20 turns 50 hosts into 60. Whole number from 0 (default) to 1000. Not added to sizes such as /26, nor to 1 or 2 hosts if use_31 is true. With use_31 false, 2 hosts plus spare need a /29; write /30 for a router link.",
+          "maximum": 1000,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "use_31": {
+          "default": false,
+          "description": "true gives subnets of 1 or 2 hosts a /31, for point-to-point links between two routers (RFC 3021; both devices must support it), without spare addresses. false (default) gives them a /30.",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "network",
+        "hosts"
+      ],
+      "type": "object"
+    }
+  }
+}

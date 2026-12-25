@@ -1,0 +1,49 @@
+{
+  "name": "gizza-ai/note-frequency-converter",
+  "version": "0.1.0",
+  "interface": "handler@v1",
+  "summary": "Convert note names and MIDI numbers to Hz, and Hz to the nearest note with cents, at any A4 tuning",
+  "role": "skill",
+  "tool": {
+    "description": "Convert musical notes to frequencies and frequencies to the nearest note. Twelve-tone equal temperament: f = a4 x 2^((n - 69) / 12), where n is the MIDI number. Takes note names in scientific pitch notation (A4, F#3, Bb2), frequencies in Hz or kHz and MIDI numbers, one or up to 500 at a time. Returns summary, a4_hz, middle_c, results and notes. Each result has input (as it was read), frequency_hz, note (the nearest), same_as (the other name of a black key or of names such as E#4, else null), midi (null outside 0 to 127), cents (from the nearest note to the frequency, -50 to 50: positive is sharp, negative is flat) and note_frequency_hz (the nearest note itself). notes say how unclear input was read, such as 60 as 60 Hz and not as MIDI note 60. No other temperaments, chords or audio; for scales and chords use scale-chord-finder.",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "a4": {
+          "default": 440.0,
+          "description": "Tuning reference: frequency in Hz of the A above middle C (MIDI 69), 300 to 600. Default 440 (ISO 16). Others in use: 442 or 443 (many orchestras), 432, 415 (baroque). For middle C = 256 Hz use 430.539. With middle_c C3 or C5 this same A is called A3 or A5.",
+          "maximum": 600,
+          "minimum": 300,
+          "type": "number"
+        },
+        "input": {
+          "description": "One or more notes, frequencies or MIDI numbers, separated by commas, spaces or new lines; the kinds can be mixed: \"A4, Bb3, 442.5 Hz, MIDI 60\". Notes need an octave: letter A-G, optional # ## b bb, octave number (F#3, E#4, Cb4, C-1). The octave changes at C, so Cb4 is B3 and B#3 is C4. B is the English B; German H is refused. Frequencies are 1 to 100000 Hz, in Hz or kHz; a number without a unit is read as Hz, so write \"MIDI 60\" for MIDI number 60 (0 to 127). Cents can follow any entry with a sign: \"A4 +20 cents\" (at most 1200). Use a point for decimals, no thousands separators, and a space after commas between numbers: 1,500 and 1 500 are refused as unclear. No ranges, no chords. At most 500 entries and 10000 characters.",
+          "type": "string"
+        },
+        "middle_c": {
+          "default": "C4",
+          "description": "Octave number of middle C (MIDI 60), for reading and writing note names. C4 (default) is scientific pitch notation. Use C3 if the names come from Yamaha gear or a program that calls MIDI 60 C3, and C5 for programs that start at C0 = MIDI 0.",
+          "enum": [
+            "C4",
+            "C3",
+            "C5"
+          ],
+          "type": "string"
+        },
+        "spelling": {
+          "default": "sharps",
+          "description": "Names for black keys found from a frequency or MIDI number: sharps (default, C#4) or flats (Db4). The other name is in same_as. A note you enter keeps its own name.",
+          "enum": [
+            "sharps",
+            "flats"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "input"
+      ],
+      "type": "object"
+    }
+  }
+}

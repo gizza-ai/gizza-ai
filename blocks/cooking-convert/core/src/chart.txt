@@ -1,0 +1,218 @@
+# Ingredient weights from USDA National Nutrient Database for Standard Reference, Legacy Release
+# (April 2018), files food.csv and food_portion.csv of FoodData Central. Public domain (CC0).
+# name|FDC id|USDA description|amount|USDA measure|grams|flags|other names|names read with a note
+# Flags: L = often measured by the fluid ounce, S = sold in US sticks of 1/2 cup.
+all-purpose flour|168894|Wheat flour, white, all-purpose, enriched, bleached|1|cup|125||white all-purpose flour,AP flour,all-purpose white flour,unbleached all-purpose flour,bleached all-purpose flour,plain all-purpose flour|flour,plain flour,white flour,wheat flour
+self-rising flour|168895|Wheat flour, white, all-purpose, self-rising, enriched|1|cup|125||self-raising flour,self rising flour|
+bread flour|168896|Wheat flour, white, bread, enriched|1|cup|137||strong flour,strong white flour,white bread flour,strong white bread flour,strong bread flour|
+cake flour|169723|Wheat flour, white, cake, enriched|1|cup unsifted, dipped|137|||
+whole wheat flour|168893|Wheat flour, whole-grain|1|cup|120||wholemeal flour,whole-grain wheat flour,wholewheat flour,whole meal flour|
+dark rye flour|168885|Rye flour, dark|1|cup|128|||
+light rye flour|168887|Rye flour, light|1|cup|102||white rye flour|
+medium rye flour|168886|Rye flour, medium|1|cup|102|||
+buckwheat flour|170687|Buckwheat flour, whole-groat|1|cup|120|||
+barley flour|169739|Barley flour or meal|1|cup|148|||
+oat flour|169741|Oat flour, partially debranned|1|cup|104|||
+white rice flour|169714|Rice flour, white, unenriched|1|cup|158|||rice flour
+brown rice flour|168898|Rice flour, brown|1|cup|158|||
+masa harina|169749|Corn flour, yellow, masa, enriched|1|cup|114||masa,masa flour,corn masa flour|
+whole-grain corn flour|170290|Corn flour, whole-grain, yellow|1|cup|117|||
+soy flour (full-fat)|174273|Soy flour, full-fat, raw|1|cup, stirred|84||full-fat soy flour|soy flour
+potato flour|168446|Potato flour|1|cup|160|||
+arrowroot flour|170684|Arrowroot flour|1|cup|128||arrowroot powder,arrowroot starch|arrowroot
+semolina|168933|Semolina, unenriched|1|cup|167||semolina flour|
+cornstarch|169698|Cornstarch|1|cup|128||corn starch|
+cornmeal (degermed)|168929|Cornmeal, degermed, unenriched, yellow|1|cup|157||degermed cornmeal,degerminated cornmeal|
+cornmeal (whole-grain)|169697|Cornmeal, whole-grain, yellow|1|cup|122||whole-grain cornmeal,wholegrain cornmeal|
+wheat bran|169722|Wheat bran, crude|1|cup|58|||
+wheat germ|168892|Wheat germ, crude|1|cup|115|||
+oat bran|168872|Oat bran, raw|1|cup|94|||
+rolled oats|173904|Cereals, oats, regular and quick, not fortified, dry|1|cup|81||quick oats,quick-cooking oats,old-fashioned oats,old-fashioned rolled oats,regular oats,oatmeal (dry),dry oatmeal,uncooked oats,rolled oats (dry)|oats,porridge oats
+cooked oatmeal|173905|Cereals, oats, regular and quick, unenriched, cooked with water (includes boiling and microwaving), without salt|1|cup|234|||
+dry breadcrumbs|174928|Bread, crumbs, dry, grated, plain|1|cup|108||dried breadcrumbs,dry bread crumbs,dried bread crumbs,plain breadcrumbs,plain bread crumbs,fine dry breadcrumbs|
+graham cracker crumbs|174957|Cookies, graham crackers, plain or honey (includes cinnamon)|1|cup, crushed|84||crushed graham crackers|
+granulated sugar|169655|Sugars, granulated|1|cup|200||white sugar,granulated white sugar,white granulated sugar,table sugar|sugar
+packed brown sugar|168833|Sugars, brown|1|cup packed|220||brown sugar packed,firmly packed brown sugar,packed light brown sugar,packed dark brown sugar,firmly packed light brown sugar,firmly packed dark brown sugar,light brown sugar packed,dark brown sugar packed|brown sugar,light brown sugar,dark brown sugar
+unpacked brown sugar|168833|Sugars, brown|1|cup unpacked|145||loose brown sugar|
+powdered sugar|169656|Sugars, powdered|1|cup unsifted|120||unsifted powdered sugar,powdered sugar (unsifted),unsifted icing sugar,unsifted confectioners' sugar|confectioners' sugar,confectioner's sugar,confectioners sugar,confectioner sugar,icing sugar
+sifted powdered sugar|169656|Sugars, powdered|1|cup sifted|100||sifted icing sugar,sifted confectioners' sugar,sifted confectioners sugar|
+turbinado sugar|170674|Sugar, turbinado|1|cup|202|||
+honey|169640|Honey|1|cup|339||liquid honey,clear honey,runny honey|
+maple syrup|169661|Syrups, maple|1|cup|315|L|pure maple syrup|
+light corn syrup|168837|Syrups, corn, light|1|cup|341|L||
+dark corn syrup|168836|Syrups, corn, dark|1|cup|328|L||
+molasses|168820|Molasses|1|cup|337|||
+pancake syrup|169578|Syrups, table blends, pancake|1|cup|314|L||
+barley malt syrup|169660|Syrups, malt|1|cup|332||malt syrup|
+cocoa powder|169593|Cocoa, dry powder, unsweetened|1|cup|86||unsweetened cocoa powder,unsweetened cocoa,natural cocoa powder,baking cocoa|cocoa
+Dutch-process cocoa powder|169594|Cocoa, dry powder, unsweetened, processed with alkali|1|cup|86||dutch cocoa powder,dutch processed cocoa powder,dutch process cocoa,dutch cocoa,alkalized cocoa powder|
+semisweet chocolate chips|167976|Candies, semisweet chocolate|1|cup chips (6 oz package)|168||semi-sweet chocolate chips,semisweet chips|chocolate chips,dark chocolate chips
+mini semisweet chocolate chips|167976|Candies, semisweet chocolate|1|cup mini chips|173||mini chocolate chips,mini semi-sweet chocolate chips|
+milk chocolate chips|167587|Candies, milk chocolate|1|cup chips|168|||
+white chocolate chips|167571|Candies, white chocolate|1|cup chips|170|||
+grated unsweetened chocolate|167568|Baking chocolate, unsweetened, squares|1|cup, grated|132||grated baking chocolate,grated unsweetened baking chocolate|
+mini marshmallows|167995|Candies, marshmallows|1|cup of miniature|50||miniature marshmallows|
+baking powder|172803|Leavening agents, baking powder, double-acting, sodium aluminum sulfate|1|tsp|4.6||double-acting baking powder|
+baking soda|175040|Leavening agents, baking soda|1|tsp|4.6||bicarbonate of soda,bicarb of soda,sodium bicarbonate,bicarb,bicarb soda|
+cream of tartar|175041|Leavening agents, cream of tartar|1|tsp|3|||
+active dry yeast|175043|Leavening agents, yeast, baker's, active dry|1|tbsp|12||dry active yeast,active dried yeast|
+table salt|173468|Salt, table|1|cup|292||fine table salt|salt
+vanilla extract|173471|Vanilla extract|1|cup|208||pure vanilla extract,vanilla essence|vanilla
+butter|173430|Butter, without salt|1|cup|227|S|unsalted butter,salted butter,sweet butter,softened butter|melted butter,cold butter
+margarine|173585|Margarine, regular, 80% fat, composite, stick, without salt|1|cup|227|S|stick margarine|melted margarine
+vegetable shortening|173584|Shortening, vegetable, household, composite|1|cup|205|||shortening
+lard|171401|Lard|1|cup|205|||
+ghee|173412|Butter oil, anhydrous|1|cup|205||butter oil,anhydrous butter oil|clarified butter
+vegetable oil|172370|Oil, vegetable, soybean, refined|1|cup|218|L|soybean oil,soya oil|oil,cooking oil
+canola oil|172336|Oil, canola|1|cup|218|L|rapeseed oil|
+olive oil|171413|Oil, olive, salad or cooking|1|cup|216|L|extra virgin olive oil,extra-virgin olive oil,light olive oil|
+sunflower oil|171017|Oil, sunflower, linoleic (less than 60%)|1|cup|218|L||
+peanut oil|171410|Oil, peanut, salad or cooking|1|cup|216|L|groundnut oil|
+sesame oil|171016|Oil, sesame, salad or cooking|1|cup|218|L||
+avocado oil|173573|Oil, avocado|1|cup|218|L||
+coconut oil|171412|Oil, coconut|1|cup|218|L|melted coconut oil|
+water|174158|Water, bottled, generic|1|cup|237|L|warm water,cold water,hot water,boiling water,lukewarm water,ice water,tap water|
+whole milk|171265|Milk, whole, 3.25% milkfat, with added vitamin D|1|cup|244|L|full-fat milk,full cream milk,full fat milk|milk,warm milk,cold milk
+reduced-fat milk (2%)|171267|Milk, reduced fat, fluid, 2% milkfat, with added vitamin A and vitamin D|1|cup|244|L|2% milk,reduced-fat milk,2 percent milk,semi-skimmed milk|
+low-fat milk (1%)|170872|Milk, lowfat, fluid, 1% milkfat, with added vitamin A and vitamin D|1|cup|244|L|1% milk,low-fat milk,lowfat milk,1 percent milk|
+skim milk|171269|Milk, nonfat, fluid, with added vitamin A and vitamin D (fat free or skim)|1|cup|245|L|nonfat milk,non-fat milk,fat-free milk,skimmed milk|
+buttermilk|170874|Milk, buttermilk, fluid, cultured, lowfat|1|cup|245|L|low-fat buttermilk,cultured buttermilk|butter milk
+evaporated milk|171276|Milk, canned, evaporated, with added vitamin D and without added vitamin A|1|cup|252|L|unsweetened evaporated milk|
+sweetened condensed milk|171275|Milk, canned, condensed, sweetened|1|cup|306|||condensed milk
+nonfat dry milk|172195|Milk, dry, nonfat, regular, with added vitamin A and vitamin D|1|cup|120||nonfat dry milk powder,nonfat milk powder,skim milk powder,skimmed milk powder|
+instant nonfat dry milk|171272|Milk, dry, nonfat, instant, with added vitamin A and vitamin D|1|cup|68||instant nonfat milk powder,instant nonfat dry milk powder|
+whole milk powder|170876|Milk, dry, whole, with added vitamin D|1|cup|128||dry whole milk,dried whole milk,whole dry milk|
+buttermilk powder|171274|Milk, buttermilk, dried|1|cup|120||dry buttermilk,dried buttermilk,powdered buttermilk|
+heavy cream|170859|Cream, fluid, heavy whipping|1|cup, fluid (yields 2 cups whipped)|238|L|heavy whipping cream,liquid heavy cream,unwhipped heavy cream|whipping cream
+whipped heavy cream|170859|Cream, fluid, heavy whipping|1|cup, whipped|120||whipped cream|
+light cream|170857|Cream, fluid, light (coffee cream or table cream)|1|cup|240|L|coffee cream,table cream|
+half-and-half|171255|Cream, fluid, half and half|1|cup|242|L|half & half,half and half cream|
+sour cream|171257|Cream, sour, cultured|1|cup|230||soured cream|
+plain whole-milk yogurt|171284|Yogurt, plain, whole milk|1|cup (8 fl oz)|245||whole milk yogurt,plain whole milk yogurt,plain yogurt,plain yoghurt|yogurt,yoghurt
+low-fat plain yogurt|170886|Yogurt, plain, low fat|1|cup (8 fl oz)|245||plain low-fat yogurt,low-fat yogurt|
+cream cheese|173418|Cheese, cream|1|cup|232||softened cream cheese|
+whole-milk ricotta|170851|Cheese, ricotta, whole milk|1|cup|246||whole milk ricotta cheese,whole-milk ricotta|ricotta,ricotta cheese
+small-curd cottage cheese|172179|Cheese, cottage, creamed, large or small curd|1|cup, small curd (not packed)|225|||cottage cheese
+shredded cheddar|173414|Cheese, cheddar|1|cup, shredded|113||shredded cheddar cheese,grated cheddar,grated cheddar cheese|
+diced cheddar|173414|Cheese, cheddar|1|cup, diced|132||diced cheddar cheese,cubed cheddar|
+shredded mozzarella|170845|Cheese, mozzarella, whole milk|1|cup, shredded|112||shredded mozzarella cheese,grated mozzarella|
+grated parmesan|171247|Cheese, parmesan, grated|1|cup|100||grated parmesan cheese,grated parmigiano|parmesan,parmesan cheese
+crumbled feta|173420|Cheese, feta|1|cup, crumbled|150||crumbled feta cheese|feta,feta cheese
+soy milk (unsweetened)|175215|Soymilk (all flavors), unsweetened, with added calcium, vitamins A and D|1|cup|243|L|unsweetened soy milk,unsweetened soymilk|soy milk,soymilk
+canned coconut milk|170173|Nuts, coconut milk, canned (liquid expressed from grated meat and water)|1|cup|226|L|coconut milk (canned)|coconut milk
+coconut cream (unsweetened)|170580|Nuts, coconut cream, raw (liquid expressed from grated meat)|1|cup|240||unsweetened coconut cream|coconut cream
+cream of coconut (sweetened)|170171|Nuts, coconut cream, canned, sweetened|1|cup|296||cream of coconut,sweetened cream of coconut,sweetened coconut cream|
+sweetened shredded coconut|168586|Nuts, coconut meat, dried (desiccated), sweetened, shredded|1|cup, shredded|93||shredded sweetened coconut,sweetened desiccated coconut|
+sweetened flaked coconut|170577|Nuts, coconut meat, dried (desiccated), sweetened, flaked, packaged|1|cup|85||flaked sweetened coconut,sweetened coconut flakes|
+whole egg (raw)|171287|Egg, whole, raw, fresh|1|cup (4.86 large eggs)|243||whole eggs,beaten egg,beaten eggs,raw egg,liquid egg,liquid whole egg|egg
+egg white (raw)|172183|Egg, white, raw, fresh|1|cup|243||egg whites,raw egg white,liquid egg whites,fresh egg white|
+egg yolk (raw)|172184|Egg, yolk, raw, fresh|1|cup|243||egg yolks,raw egg yolk,liquid egg yolk|
+whole almonds|170567|Nuts, almonds|1|cup, whole|143|||
+sliced almonds|170567|Nuts, almonds|1|cup, sliced|92||flaked almonds|
+slivered almonds|170567|Nuts, almonds|1|cup, slivered|108|||
+ground almonds|170567|Nuts, almonds|1|cup, ground|95|||
+almond paste|170160|Nuts, almond paste|1|cup, firmly packed|227|||
+almond butter|168588|Nuts, almond butter, plain, without salt added|1|cup|250|||
+chopped walnuts|170187|Nuts, walnuts, english|1|cup, chopped|117||chopped english walnuts|
+walnut halves|170187|Nuts, walnuts, english|1|cup shelled (50 halves)|100||halved walnuts|
+ground walnuts|170187|Nuts, walnuts, english|1|cup, ground|80|||
+chopped pecans|170182|Nuts, pecans|1|cup, chopped|109|||
+pecan halves|170182|Nuts, pecans|1|cup, halves|99||halved pecans|
+whole hazelnuts|170581|Nuts, hazelnuts or filberts|1|cup, whole|135||whole filberts|
+chopped hazelnuts|170581|Nuts, hazelnuts or filberts|1|cup, chopped|115|||
+ground hazelnuts|170581|Nuts, hazelnuts or filberts|1|cup, ground|75|||
+roasted cashews|170571|Nuts, cashew nuts, dry roasted, without salt added|1|cup, halves and whole|137||dry roasted cashews,dry-roasted cashews|
+raw peanuts|172430|Peanuts, all types, raw|1|cup|146|||
+dry-roasted peanuts|173806|Peanuts, all types, dry-roasted, without salt|1|cup|146||dry roasted peanuts|
+peanut butter|172470|Peanut butter, smooth style, without salt|1|cup|258||smooth peanut butter,creamy peanut butter,crunchy peanut butter,chunky peanut butter|
+shelled pistachios|170184|Nuts, pistachio nuts, raw|1|cup|123||raw pistachios,pistachio kernels|pistachios
+pine nuts|170591|Nuts, pine nuts, dried|1|cup|135|||
+macadamia nuts|170178|Nuts, macadamia nuts, raw|1|cup, whole or halves|134||raw macadamia nuts,macadamias|
+tahini|170189|Seeds, sesame butter, tahini, from roasted and toasted kernels (most common type)|1|tbsp|15||sesame paste,tahini paste|
+sesame seeds|170150|Seeds, sesame seeds, whole, dried|1|cup|144||whole sesame seeds|
+pumpkin seeds (hulled)|170556|Seeds, pumpkin and squash seed kernels, dried|1|cup|129||hulled pumpkin seeds,pepitas,pumpkin seed kernels|pumpkin seeds
+sunflower seeds (hulled)|170562|Seeds, sunflower seed kernels, dried|1|cup|140||hulled sunflower seeds,sunflower seed kernels,sunflower kernels|sunflower seeds
+whole flaxseed|169414|Seeds, flaxseed|1|cup, whole|168||whole flax seeds,whole flax seed,whole linseed|flaxseed,flax seeds,flax seed,linseed
+ground flaxseed|169414|Seeds, flaxseed|1|tbsp, ground|7||ground flax seed,ground flax seeds,flax meal,flaxseed meal,ground linseed|
+raisins|168165|Raisins, dark, seedless|1|cup (not packed)|145||seedless raisins,dark raisins,unpacked raisins|
+packed raisins|168165|Raisins, dark, seedless|1|cup, packed|165|||
+golden raisins|168164|Raisins, golden, seedless|1|cup (not packed)|145|||sultanas
+dried cranberries|171723|Cranberries, dried, sweetened|0.25|cup|40||sweetened dried cranberries|
+raw cranberries|171722|Cranberries, raw|1|cup, whole|100||fresh cranberries,whole cranberries,whole fresh cranberries|
+chopped dates|171726|Dates, deglet noor|1|cup, chopped|147|||
+blueberries|171711|Blueberries, raw|1|cup|148||fresh blueberries,raw blueberries|
+frozen blueberries|173950|Blueberries, frozen, unsweetened|1|cup, unthawed|155||frozen unsweetened blueberries|
+raspberries|167755|Raspberries, raw|1|cup|123||fresh raspberries,raw raspberries|
+whole strawberries|167762|Strawberries, raw|1|cup, whole|144||fresh whole strawberries|
+sliced strawberries|167762|Strawberries, raw|1|cup, sliced|166||sliced fresh strawberries,fresh sliced strawberries|
+pureed strawberries|167762|Strawberries, raw|1|cup, pureed|232||strawberry puree|
+mashed banana|173944|Bananas, raw|1|cup, mashed|225||mashed bananas,mashed ripe bananas,ripe mashed bananas|
+sliced banana|173944|Bananas, raw|1|cup, sliced|150||sliced bananas|
+sliced apple (with skin)|171688|Apples, raw, with skin|1|cup slices|109||sliced unpeeled apple|
+chopped apple (with skin)|171688|Apples, raw, with skin|1|cup, quartered or chopped|125||chopped unpeeled apple|
+sliced apple (peeled)|171689|Apples, raw, without skin|1|cup slices|110||sliced peeled apple,peeled sliced apple|
+applesauce (unsweetened)|171695|Applesauce, canned, unsweetened, without added ascorbic acid|1|cup|244||unsweetened applesauce,unsweetened apple sauce|applesauce,apple sauce
+canned pumpkin|168450|Pumpkin, canned, without salt|1|cup|245||pumpkin puree,canned pumpkin puree,pumpkin puree (canned)|
+lemon juice|167747|Lemon juice, raw|1|cup|244|L|fresh lemon juice,freshly squeezed lemon juice,raw lemon juice|
+lime juice|168156|Lime juice, raw|1|cup|242|L|fresh lime juice,freshly squeezed lime juice,raw lime juice|
+orange juice|169098|Orange juice, raw|1|cup|248|L|fresh orange juice,freshly squeezed orange juice,raw orange juice|
+pineapple juice|169947|Pineapple juice, canned or bottled, unsweetened, without added ascorbic acid|1|cup|250|L|unsweetened pineapple juice|
+cider vinegar|173469|Vinegar, cider|1|cup|239|L|apple cider vinegar,cider vinegar|
+white vinegar|172237|Vinegar, distilled|1|cup|238|L|distilled vinegar,distilled white vinegar|
+red wine vinegar|172240|Vinegar, red wine|1|cup|239|L||
+balsamic vinegar|172241|Vinegar, balsamic|1|cup|255|L||
+soy sauce|174277|Soy sauce made from soy and wheat (shoyu)|1|cup|255|L|shoyu|
+ketchup|168556|Catsup|1|cup|240||catsup,tomato ketchup|
+yellow mustard|172234|Mustard, prepared, yellow|1|cup|249||prepared yellow mustard,prepared mustard|
+mayonnaise|171009|Salad dressing, mayonnaise, regular|1|cup|220||mayo|
+tomato paste|170459|Tomato products, canned, paste, without salt added|1|cup|262||canned tomato paste|
+tomato sauce|170054|Tomato products, canned, sauce|1|cup|245||canned tomato sauce|
+tomato puree|170460|Tomato products, canned, puree, without salt added|1|cup|250||canned tomato puree|
+chicken stock (homemade)|172884|Soup, stock, chicken, home-prepared|1|cup|240|L|homemade chicken stock|chicken stock
+beef stock (homemade)|172883|Soup, stock, beef, home-prepared|1|cup|240|L|homemade beef stock|beef stock
+brewed coffee|171890|Beverages, coffee, brewed, prepared with tap water|1|cup (8 fl oz)|237|L||coffee
+red wine|173190|Alcoholic beverage, wine, table, red|1|fl oz|29.4|L|dry red wine|
+white wine|174837|Alcoholic beverage, wine, table, white|1|fl oz|29.4|L|dry white wine|
+beer|168746|Alcoholic beverage, beer, regular, all|1|fl oz|29.7|L|regular beer|
+long-grain white rice (raw)|168877|Rice, white, long-grain, regular, raw, enriched|1|cup|185||raw long-grain white rice,uncooked long-grain white rice,long-grain white rice (uncooked),dry long-grain white rice|long-grain white rice
+long-grain white rice (cooked)|168878|Rice, white, long-grain, regular, enriched, cooked|1|cup|158||cooked long-grain white rice,cooked white long-grain rice|
+medium-grain white rice (raw)|168879|Rice, white, medium-grain, raw, enriched|1|cup|195||raw medium-grain white rice,uncooked medium-grain white rice|medium-grain white rice
+short-grain white rice (raw)|168881|Rice, white, short-grain, enriched, uncooked|1|cup|200||raw short-grain white rice,uncooked short-grain white rice|short-grain white rice
+long-grain brown rice (raw)|169703|Rice, brown, long-grain, raw|1|cup|185||raw long-grain brown rice,uncooked long-grain brown rice|long-grain brown rice
+long-grain brown rice (cooked)|169704|Rice, brown, long-grain, cooked|1|cup|202||cooked long-grain brown rice|
+quinoa (dry)|168874|Quinoa, uncooked|1|cup|170||dry quinoa,uncooked quinoa,raw quinoa|
+quinoa (cooked)|168917|Quinoa, cooked|1|cup|185||cooked quinoa|
+couscous (dry)|169699|Couscous, dry|1|cup|173||dry couscous,uncooked couscous|
+couscous (cooked)|169700|Couscous, cooked|1|cup, cooked|157||cooked couscous|
+bulgur (dry)|170688|Bulgur, dry|1|cup|140||dry bulgur,uncooked bulgur|
+pearled barley (raw)|170284|Barley, pearled, raw|1|cup|200||raw pearled barley,uncooked pearled barley,dry pearl barley,dry pearled barley|pearl barley,pearled barley
+elbow macaroni (dry)|169736|Pasta, dry, enriched|1|cup elbows|122||dry elbow macaroni,uncooked elbow macaroni,dry macaroni|
+dry lentils|172420|Lentils, raw|1|cup|192||raw lentils,uncooked lentils,dried lentils|
+cooked lentils|172421|Lentils, mature seeds, cooked, boiled, without salt|1|cup|198|||
+cooked chickpeas|173757|Chickpeas (garbanzo beans, bengal gram), mature seeds, cooked, boiled, without salt|1|cup|164||cooked garbanzo beans|
+cooked black beans|173735|Beans, black, mature seeds, cooked, boiled, without salt|1|cup|172|||
+cooked kidney beans|173740|Beans, kidney, all types, mature seeds, cooked, boiled, without salt|1|cup|177|||
+chopped onion|170000|Onions, raw|1|cup, chopped|160||chopped raw onion,diced onion|
+sliced onion|170000|Onions, raw|1|cup, sliced|115||sliced raw onion|
+grated carrots|170393|Carrots, raw|1|cup grated|110||shredded carrots,grated raw carrots|
+chopped carrots|170393|Carrots, raw|1|cup chopped|128||diced carrots,chopped raw carrots|
+sliced carrots|170393|Carrots, raw|1|cup strips or slices|122||sliced raw carrots|
+chopped celery|169988|Celery, raw|1|cup chopped|101||diced celery|
+chopped bell pepper|170108|Peppers, sweet, red, raw|1|cup, chopped|149||chopped red bell pepper,diced bell pepper,chopped sweet pepper|
+chopped zucchini|169291|Squash, summer, zucchini, includes skin, raw|1|cup, chopped|124||chopped courgette|
+sliced mushrooms|169251|Mushrooms, white, raw|1|cup, pieces or slices|70||sliced white mushrooms|
+garlic (raw)|169230|Garlic, raw|1|cup|136||raw garlic,fresh garlic|garlic,minced garlic,chopped garlic
+frozen peas|170016|Peas, green, frozen, unprepared|1|cup|134||frozen green peas|
+frozen corn kernels|168398|Corn, sweet, yellow, frozen, kernels cut off cob, unprepared|1|cup|136||frozen corn,frozen sweetcorn|
+raw spinach|168462|Spinach, raw|1|cup|30||fresh spinach|
+chopped parsley (fresh)|170416|Parsley, fresh|1|cup chopped|60||chopped fresh parsley,fresh chopped parsley|chopped parsley
+ground cinnamon|171320|Spices, cinnamon, ground|1|tbsp|7.8||cinnamon powder|cinnamon
+ground ginger|170926|Spices, ginger, ground|1|tbsp|5.2||ginger powder|
+ground nutmeg|171326|Spices, nutmeg, ground|1|tbsp|7|||nutmeg
+ground cloves|171321|Spices, cloves, ground|1|tbsp|6.5|||
+ground black pepper|170931|Spices, pepper, black|1|tbsp, ground|6.9|||black pepper
+paprika|171329|Spices, paprika|1|tbsp|6.8|||
+chili powder|171319|Spices, chili powder|1|tbsp|8|||
+garlic powder|171325|Spices, garlic powder|1|tbsp|9.7|||
+onion powder|171327|Spices, onion powder|1|tbsp|6.9|||
+ground turmeric|172231|Spices, turmeric, ground|1|tbsp|9.4||turmeric powder|turmeric

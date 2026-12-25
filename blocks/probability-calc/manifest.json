@@ -1,0 +1,86 @@
+{
+  "name": "gizza-ai/probability-calc",
+  "version": "0.1.0",
+  "interface": "handler@v1",
+  "summary": "Probabilities, p-values and quantiles of the normal, binomial, Poisson, t, chi-square and F distributions",
+  "role": "skill",
+  "tool": {
+    "description": "Calculate probabilities, densities and quantiles (critical values) of six distributions: normal, binomial, Poisson, Student's t, chi-square and F. Give x for a probability such as P(X ≤ x), P(X < x) or a two-tailed p-value, x and x2 for a range, or probability for a quantile. Binomial and Poisson results are exact, not normal approximations. Returns answer (a sentence), value (the number asked for; null for two-tailed-quantile, whose two values are in quantiles.both_tails, and for an infinite density), probabilities (all directions for the same x, so P(X < x) and P(X ≤ x) can be compared; for a quantile only for counts), density for a single x, quantiles (below, above, both_tails; null where not calculable), mean, variance and sd of the distribution (null where undefined) and notes about how unclear input was read. Numbers are rounded to 12 significant digits. It takes distribution parameters, not raw data: it does not calculate sample statistics or run tests on data.",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "df": {
+          "description": "t and chi-square: degrees of freedom; f: the numerator degrees of freedom, the first of the two. From 0.1 to 1000000000, decimals allowed (Welch test). For a one-sample t test df = n - 1.",
+          "type": "string"
+        },
+        "df2": {
+          "description": "Only for f: the denominator degrees of freedom, the second of the two, from 0.1 to 1000000000. Swapping df and df2 gives another result.",
+          "type": "string"
+        },
+        "distribution": {
+          "description": "Which distribution, with the parameters it takes: normal (mean and sd; leave out both for the standard normal), binomial (n and p), poisson (mean), t (df), chi-square (df), f (df and df2). Parameters of another distribution are an error.",
+          "enum": [
+            "normal",
+            "binomial",
+            "poisson",
+            "t",
+            "chi-square",
+            "f"
+          ],
+          "type": "string"
+        },
+        "find": {
+          "default": "auto",
+          "description": "What to calculate. From x: at-most is P(X ≤ x), less-than P(X < x), at-least P(X ≥ x), more-than P(X > x), exactly P(X = x), density the height of the curve (PDF; for counts the same as exactly), two-tailed P(|X - mean| ≥ |x - mean|), only for normal and t. For binomial and poisson, less-than and at-most differ. For the four continuous distributions they are the same, and exactly is always 0. between is P(x ≤ X ≤ x2) with both ends included; the versions without an end are listed too. From probability: quantile is the x with that probability below it, upper-quantile the x with it above (critical value of a right-tailed test), two-tailed-quantile the two values with half of it below and half above (critical values of a two-tailed test; for the middle 95% give 0.05). auto (default) picks at-most if only x is given, between for x and x2, quantile if only probability is given, and says so.",
+          "enum": [
+            "auto",
+            "at-most",
+            "less-than",
+            "at-least",
+            "more-than",
+            "exactly",
+            "between",
+            "two-tailed",
+            "density",
+            "quantile",
+            "upper-quantile",
+            "two-tailed-quantile"
+          ],
+          "type": "string"
+        },
+        "mean": {
+          "description": "normal: the mean μ, needed together with sd. poisson: the average count λ, above 0 and at most 1000000000. Not for binomial, which takes n and p, or for t.",
+          "type": "string"
+        },
+        "n": {
+          "description": "binomial: the number of trials, a whole number from 1 to 1000000000. Not a sample size for t or chi-square; those take df.",
+          "type": "string"
+        },
+        "p": {
+          "description": "binomial: the chance of success in one trial, from 0 to 1, written 0.25, 25% or 1/4. 25 without a percent sign is an error; 1 is read as 100%.",
+          "type": "string"
+        },
+        "probability": {
+          "description": "Only for the quantiles: the area in the tail, above 0 (from 1e-300) and below 1, written 0.05, 5% or 1/20. 5 without a percent sign is an error. For counts the result is the smallest count with P(X ≤ x) at or above it (quantile) or P(X > x) at or below it (upper-quantile), as in R. A quantile above 1e150, or below 1e-150 for chi-square and f, is an error.",
+          "type": "string"
+        },
+        "sd": {
+          "description": "normal: the standard deviation σ, above 0. Not the variance: for a variance of 225 enter 15.",
+          "type": "string"
+        },
+        "x": {
+          "description": "The value, or the lower end for between. Any plain number such as 1.96 or -2 (up to 1e100 in size); a whole number for binomial and poisson (up to 1e15), where 2.5 is an error. For t, chi-square and f this is the test statistic. No thousands separators, fractions, percentages or signs like ≤: \"1,500\" is an error because it could be 1500 or 1.5. At most 100 characters.",
+          "type": "string"
+        },
+        "x2": {
+          "description": "The upper end of the range, only for between. Must not be below x, and for continuous distributions not equal to it. It counts as part of the range.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "distribution"
+      ],
+      "type": "object"
+    }
+  }
+}

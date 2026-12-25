@@ -1,0 +1,42 @@
+{
+  "name": "gizza-ai/tire-size-compare",
+  "version": "0.1.0",
+  "interface": "handler@v1",
+  "summary": "Compare two tire sizes: diameter, circumference, sidewall, revolutions and speedometer error",
+  "role": "skill",
+  "tool": {
+    "description": "Compare two tire sizes: overall diameter, circumference, width, sidewall, revolutions per mile and km, ground clearance and the speedometer error after changing from original_size to new_size. Returns summary, original and new (size, read_as, dimensions in mm and inches), change (new minus original, diameter_percent), speedometer (true_speed at the shown speed, shown_at_that_true_speed, error_percent = (shown - true) / true, reads, distance_per_100_shown for the odometer, table) and notes: read them, they say how unclear input was read. With a larger tire the true speed is higher than the speedometer shows. Calculated from the size alone: tire makers list about 3% more revolutions, for a loaded tire, and real tires differ by some mm. It assumes that the speedometer is exact with the original tires, but most show a little more than the true speed. It does not check whether a tire fits a car or a rim, or is legal; it only warns about a lower load index or speed rating if both sizes include them, and above 3% change in diameter.",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "new_size": {
+          "description": "Size to compare with the original, in any of the same forms, such as \"235/40R18\". One size only: call the tool again for another one.",
+          "type": "string"
+        },
+        "original_size": {
+          "description": "Size the speedometer is set for, normally the factory size: one tire size as on the sidewall. Metric such as \"225/45R17\", \"P225/45ZR17 94W\" or \"LT265/70R17\" (width 50 to 600 mm, profile 15 to 100%, or an overall diameter of 400 to 1600 mm in its place as in 245/680R19); flotation such as \"31x10.50R15\" (diameter 12 to 60 in, width 3 to 30 in; the diameter is nominal, real tires often measure about 0.5 in less); rim 4 to 30 in or 300 to 700 mm. Sizes without a profile, such as 185R14C, 7.50R16LT or 11R22.5, use standard diameters from a table; if the size is not in it, that is an error. Or the overall diameter from a data sheet, 400 to 1600 mm, such as \"803 mm\" or \"31.6 in\" (a rim-like value such as 20 in must be \"diameter 20 in\"); width and sidewall are then unknown. Not supported: letter sizes such as E78-14 and bicycle sizes. A load index and speed rating are only compared, other text after the size is ignored with a note. Sizes are not checked against what is sold. At most 100 characters per field.",
+          "type": "string"
+        },
+        "speed": {
+          "default": "60",
+          "description": "Speed for the main result, 1 to 500 with at most 2 decimals, such as 60 or \"100 km/h\". Default 60. Used both ways: as speedometer reading (gives true_speed) and as true speed (gives shown_at_that_true_speed). A unit written here is used instead of speed_unit. No thousands separators.",
+          "type": "string"
+        },
+        "speed_unit": {
+          "default": "mph",
+          "description": "Unit of speed and of the speed table: mph (default) or km/h.",
+          "enum": [
+            "mph",
+            "km/h"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "original_size",
+        "new_size"
+      ],
+      "type": "object"
+    }
+  }
+}

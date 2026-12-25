@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "cooking-convert"
+version = "0.1.0"
+abi = 1
+summary = "Convert recipe amounts between cups, spoons, ml, grams and ounces with the weight of each ingredient"

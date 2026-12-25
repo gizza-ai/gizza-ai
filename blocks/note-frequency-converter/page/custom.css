@@ -1,0 +1,15 @@
+#tool-output:not(.error) { font-size: 15px; font-weight: 500; line-height: 1.5; }
+/* The columns line up, and scroll on a narrow screen instead of wrapping. */
+.notes-table {
+  display: block;
+  overflow-x: auto;
+  white-space: pre;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 13px;
+  line-height: 1.7;
+  margin-bottom: -22px; /* the line breaks after a block already make a gap */
+}
+.tool-content table { display: block; overflow-x: auto; }
+@media (max-width: 480px) {
+  .notes-table { font-size: 11px; }
+}

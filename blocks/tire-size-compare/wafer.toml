@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "tire-size-compare"
+version = "0.1.0"
+abi = 1
+summary = "Compare two tire sizes: diameter, circumference, sidewall, revolutions and speedometer error"

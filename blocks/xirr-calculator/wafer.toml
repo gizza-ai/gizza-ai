@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "xirr-calculator"
+version = "0.1.0"
+abi = 1
+summary = "Calculate the yearly return (XIRR) of deposits and withdrawals on any dates"

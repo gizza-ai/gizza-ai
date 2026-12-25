@@ -1,0 +1,72 @@
+slug          = "cooking-convert"
+title         = "Cooking Converter: Cups to Grams by Ingredient"
+description   = "Convert cups, tablespoons, ml, grams and ounces for flour, sugar, butter and about 210 other ingredients. US, metric, Australian and UK cups, USDA weights."
+tags          = ["cups to grams", "grams to cups", "cooking converter", "baking conversion", "tablespoons to grams", "flour cups to grams", "butter conversion", "recipe converter", "cooking", "kitchen", "math"]
+h1            = "Cooking Converter: Cups, Grams, Spoons and Ounces"
+hero_subtitle = "Enter an amount with its ingredient, or paste the ingredient list of a recipe. You get weights from volumes and volumes from weights, with the source of every ingredient weight."
+wasm          = "gizza_ai_cooking_convert_web"
+export        = "run"
+live          = false
+output_label  = "Result"
+format        = "text"
+wide          = true
+
+[[input]]
+name        = "input"
+label       = "Amounts with ingredient, one per line"
+placeholder = "2 1/4 cups all-purpose flour"
+source      = "field"
+multiline   = true
+
+[[input]]
+name   = "to"
+label  = "Convert to"
+source = "field"
+[input.labels]
+auto  = "Automatic (grams, or cups and spoons)"
+g     = "Grams (g)"
+kg    = "Kilograms (kg)"
+oz    = "Ounces, weight (oz)"
+lb    = "Pounds (lb)"
+ml    = "Milliliters (ml)"
+l     = "Liters (l)"
+cup   = "Cups"
+tbsp  = "Tablespoons (tbsp)"
+tsp   = "Teaspoons (tsp)"
+fl-oz = "Fluid ounces, volume (fl oz)"
+
+[[input]]
+name   = "measures"
+label  = "Cups and spoons"
+source = "field"
+[input.labels]
+us        = "US (cup 236.6 ml)"
+metric    = "Metric (cup 250 ml)"
+australia = "Australian (cup 250 ml, tablespoon 20 ml)"
+uk        = "UK imperial (cup 284 ml)"
+
+[[input]]
+name        = "grams_per_cup"
+label       = "Your own weight per cup (g, optional)"
+placeholder = "120"
+source      = "field"
+
+[[example]]
+label  = "Flour in grams"
+params = { input = "2 1/4 cups all-purpose flour", to = "auto", measures = "us", grams_per_cup = "" }
+
+[[example]]
+label  = "Cookie recipe"
+params = { input = "2 1/4 cups all-purpose flour\n1 tsp baking soda\n1 tsp table salt\n1 cup butter, softened\n3/4 cup granulated sugar\n3/4 cup packed brown sugar\n1 tsp vanilla extract\n2 cups semisweet chocolate chips", to = "auto", measures = "us", grams_per_cup = "" }
+
+[[example]]
+label  = "Grams to US cups"
+params = { input = "250 g all-purpose flour\n200 g granulated sugar\n100 g butter", to = "cup", measures = "us", grams_per_cup = "" }
+
+[[example]]
+label  = "Metric cup of rice"
+params = { input = "1 cup long-grain white rice (raw)", to = "g", measures = "metric", grams_per_cup = "" }
+
+[[example]]
+label  = "Own weight: kosher salt"
+params = { input = "2 tsp kosher salt", to = "g", measures = "us", grams_per_cup = "135" }

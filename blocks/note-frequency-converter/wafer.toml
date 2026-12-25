@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "note-frequency-converter"
+version = "0.1.0"
+abi = 1
+summary = "Convert note names and MIDI numbers to Hz, and Hz to the nearest note with cents, at any A4 tuning"

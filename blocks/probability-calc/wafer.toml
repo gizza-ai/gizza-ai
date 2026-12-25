@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "probability-calc"
+version = "0.1.0"
+abi = 1
+summary = "Probabilities, p-values and quantiles of the normal, binomial, Poisson, t, chi-square and F distributions"

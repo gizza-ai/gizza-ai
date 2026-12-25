@@ -1,0 +1,14 @@
+.cvss-picker { margin: 0 0 18px; }
+.cvss-group { margin: 0 0 12px; padding: 0; border: 0; }
+.cvss-group legend, .cvss-group summary { padding: 0; margin: 0 0 8px; font-size: 14px; font-weight: 600; }
+.cvss-group summary { cursor: pointer; }
+.cvss-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.cvss-metric { display: flex; flex-direction: column; justify-content: flex-end; gap: 4px; min-width: 0; font-size: 13px; color: #4b5563; }
+.cvss-metric select { width: 100%; min-width: 0; padding: 9px 6px; border: 1px solid #cbd5e1; border-radius: 8px;
+  background: #fff; color: #0f172a; font-size: 16px; }
+.cvss-hint { margin: 0; font-size: 13px; color: #4b5563; }
+#tool-output:not(.error) { font-size: 15px; font-weight: 500; line-height: 1.5; }
+.tool-content table { display: block; overflow-x: auto; }
+.tool-content code { overflow-wrap: anywhere; }
+.tool-content td code { overflow-wrap: normal; }
+@media (min-width: 700px) { .cvss-metric select { font-size: 14px; } }
