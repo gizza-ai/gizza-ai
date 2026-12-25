@@ -348,13 +348,17 @@ pub fn calculate(input: &Input) -> Result<Estimate, String> {
             let empty_to_full = battery * 100.0 / efficiency * price.value + fee_value.unwrap_or(0.0);
             lines.push(format!("Cost: {}", shown.show(total)));
             summary += &format!(", costs {}", shown.show(total));
+            if let (true, Some(f)) = (has_fee, fee_value) {
+                summary += &format!(" with the {} session fee", shown.show(f));
+            }
             details.push(format!("- Price: {} per kWh", shown.exact(price.value)));
             if let (true, Some(f)) = (has_fee, fee_value) {
                 details.push(format!("- Electricity: {}, session fee: {}", shown.show(electricity), shown.show(f)));
             }
             if let Some(km) = km {
                 let (a, b) = (format!("{} per 100 miles", shown.show(total * 100.0 * KM_PER_MI / km)), format!("{} per 100 km", shown.show(total * 100.0 / km)));
-                details.push(format!("- Cost of driving: {}", if by_miles { format!("{a}, {b}") } else { format!("{b}, {a}") }));
+                let fee_too = if has_fee { ", with the fee" } else { "" };
+                details.push(format!("- Cost of driving: {}{fee_too}", if by_miles { format!("{a}, {b}") } else { format!("{b}, {a}") }));
             }
             details.push(format!("- From empty to full (0% to 100%): {}{}", shown.show(empty_to_full), if has_fee { " with the fee" } else { "" }));
             cost = Some(Cost {

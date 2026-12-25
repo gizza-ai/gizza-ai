@@ -85,13 +85,38 @@ const humanize = (slug) => {
   return s[0].toUpperCase() + s.slice(1);
 };
 
+/** Example and Reset buttons are on the page before anything answers them.
+ * Remembers the last one clicked; the returned function stops watching and
+ * clicks it again. Anything the person changes after the click wins over it. */
+export function watchEarlyClicks(doc = document) {
+  let clicked = null;
+  const onClick = (e) => {
+    const b = e.target.closest('.tool-example-chip, #tool-reset');
+    if (b) clicked = b;
+  };
+  const onEdit = (e) => {
+    if (!clicked || !e.target.closest('.tool-widget')) return;
+    // An example sets options, so it goes together with a file chosen later.
+    if (e.target.type !== 'file' || clicked.id === 'tool-reset') clicked = null;
+  };
+  const events = [['click', onClick], ['input', onEdit], ['change', onEdit]];
+  for (const [name, fn] of events) doc.addEventListener(name, fn, true);
+  return () => {
+    for (const [name, fn] of events) doc.removeEventListener(name, fn, true);
+    const b = clicked;
+    clicked = null;
+    if (b && b.isConnected) b.click();
+  };
+}
+
 /**
  * @param cfg        window.GIZZA_TOOL
  * @param incoming   the record from tool-handoff.js, or null
  * @param applyField (element, value) => void
  * @param resolveDefault (spec) => the value of a page's own `default`
+ * @param replayClick from watchEarlyClicks()
  */
-export function createToolNext({ cfg, incoming, applyField, resolveDefault = String }) {
+export function createToolNext({ cfg, incoming, applyField, resolveDefault = String, replayClick = () => {} }) {
   const defaults = {};
   for (const i of fieldsOf(cfg)) {
     const e = byId(i.elementId);
@@ -287,9 +312,10 @@ export function createToolNext({ cfg, incoming, applyField, resolveDefault = Str
       if (reset) reset.addEventListener('click', () => saveToolSettings(cfg.slug, {}));
     },
 
-    /** Put handed-over files in place, or start on a file chosen while the page
-     * was still loading. Call once everything is wired. */
+    /** Put handed-over files in place, or act on a button clicked or a file
+     * chosen while the page was still loading. Call once everything is wired. */
     async deliver(rerun) {
+      replayClick(); // before the file, which Reset would clear
       // A page that builds its own layout may have cleared the widget.
       const widget = document.querySelector('.tool-widget');
       if (widget && !bar.isConnected) widget.append(bar);

@@ -431,9 +431,10 @@ fn compare(study: &'static str, input: &Input) -> Result<Plan, String> {
     lines.push(("Confidence level", format!("{}%, {} (significance level {}%)", plain(confidence), if two_sided { SIDES[0] } else { SIDES[1] }, plain(clean(100.0 - confidence)))));
     lines.push(("Power", format!("{}%{}", plain(power), if input.power.trim().is_empty() { " (the usual value)" } else { "" })));
     if let (Some(invite), Some(r)) = (plan.people_to_invite, response) {
-        lines.push(("To invite", format!("{} per group at a response rate of {}%", people(invite), plain(r))));
+        lines.push(("To invite", format!("{} per group at a response rate of {}%, {} in total", people(invite), plain(r), grouped(2.0 * invite))));
     }
-    plan.summary = format!("{headline}, {}at {}% confidence and {}% power.", if given.is_some() { format!("with {} per group ", people(plan.sample_size)) } else { String::new() }, plain(confidence), plain(power));
+    let invite = plan.people_to_invite.map(|n| format!(" Invite {} per group, {} in total.", grouped(n), grouped(2.0 * n))).unwrap_or_default();
+    plan.summary = format!("{headline}, {}at {}% confidence and {}% power.{invite}", if given.is_some() { format!("with {} per group ", people(plan.sample_size)) } else { String::new() }, plain(confidence), plain(power));
     plan.report = write_report(&headline, &lines, &notes);
     plan.notes = notes;
     Ok(plan)

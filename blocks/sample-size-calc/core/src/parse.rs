@@ -20,7 +20,7 @@ pub const MAX_MEASURE: f64 = 1e12;
 
 const PERCENT: [&str; 3] = ["%", "percent", "pct"];
 const POINTS: [&str; 12] = [
-    "percentage points", "percentage point", "percent points", "%-points", "% points", "p.p.", "points", "point", "ppt", "pts", "pp", "pt",
+    "percentage points", "percentage point", "percent points", "% points", "% point", "p.p.", "points", "point", "ppt", "pts", "pp", "pt",
 ];
 const RELATIVE: [&str; 4] = ["relative lift", "relative", "rel", "lift"];
 
@@ -174,8 +174,9 @@ pub fn count(field: &str, text: &str, min: f64, notes: &mut Vec<String>) -> Resu
     if text.ends_with('%') {
         return Err(fail("is a percentage. This field is a number of people".into()));
     }
+    let text = strip_any(&text, &["people", "persons", "person", "respondents", "participants"]).unwrap_or(&text);
     let units: [(&[&str], f64); 3] = [(&["billion", "bn"], 1e9), (&["million", "mio", "m"], 1e6), (&["thousand", "k"], 1e3)];
-    let unit = units.iter().find_map(|(names, factor)| strip_any(&text, names).map(|t| (t, *factor)));
+    let unit = units.iter().find_map(|(names, factor)| strip_any(text, names).map(|t| (t, *factor)));
     let mut note = None;
     let v = match unit {
         Some((t, factor)) => {
@@ -186,7 +187,7 @@ pub fn count(field: &str, text: &str, min: f64, notes: &mut Vec<String>) -> Resu
             }
             v
         }
-        None => number(&text, Kind::Count, &mut note).map_err(fail)?,
+        None => number(text, Kind::Count, &mut note).map_err(fail)?,
     };
     if v.fract() != 0.0 {
         return Err(fail("is not a whole number".into()));
@@ -339,7 +340,7 @@ pub fn change(text: &str, kind: &str, from: f64, notes: &mut Vec<String>) -> Res
         (.., Some(t)) => (Some(1.0), t),
         _ => (None, text.as_str()),
     };
-    let t = t.trim();
+    let t = &t.trim().replace("%-point", "% point").replace("percentage-point", "percentage point");
     if is_range(t) {
         return Err(fail("is a range or a calculation".into()));
     }
@@ -360,13 +361,19 @@ pub fn change(text: &str, kind: &str, from: f64, notes: &mut Vec<String>) -> Res
         (.., "points") => false,
         (.., "relative") => true,
         _ => {
-            let v = if marked.is_none() && v < 1.0 { hundredfold(v) } else { v };
+            if marked.is_none() && v < 1.0 {
+                // 0.5 can be half a point, or 50% as a fraction.
+                let (minus, large, v, f) = (if s < 0.0 { "-" } else { "" }, plain(hundredfold(v)), plain(v), plain(from));
+                return Err(format!(
+                    "{field}: \"{shown}\" could be {v} percentage points, {large} percentage points or {large}% of the current percentage ({f}%). Write \"{minus}{v} points\", \"{minus}{large} points\" or \"{minus}{large}% relative\"."
+                ));
+            }
             let (a, b) = (from + s * v, from * (1.0 + s * v / 100.0));
             let minus = if s < 0.0 { "-" } else { "" };
             let v = plain(v);
             if a <= 0.0 || a >= 100.0 {
                 // Only one reading is possible.
-                notes.push(format!("{field}: {shown} was read as {v}% of the current percentage ({}% to {}%).", plain(from), plain(b)));
+                notes.push(format!("{field}: {shown} was read as {minus}{v}% of the current percentage ({}% to {}%).", plain(from), plain(b)));
                 true
             } else {
             return Err(format!(

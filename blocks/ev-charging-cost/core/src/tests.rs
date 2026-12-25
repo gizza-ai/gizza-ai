@@ -308,3 +308,12 @@ fn no_noise_in_the_numbers() {
     assert!(!e.report().contains("0000") && !e.report().contains("9999"), "{}", e.report());
     assert_eq!((duration(0.001), duration(0.999), duration(2.0), duration(20000.0)), ("less than 1 min".into(), "1 h".into(), "2 h".into(), "20,000 h".into()));
 }
+
+#[test]
+fn a_fee_is_named_where_it_is_included() {
+    let e = with(&[("price", "$0.17"), ("session_fee", "$5"), ("consumption", "3 mi/kWh")]).unwrap();
+    assert!(e.summary.contains("costs $13.50 with the $5.00 session fee"), "{}", e.summary);
+    assert!(e.report().contains("per 100 km, with the fee"), "{}", e.report());
+    let e = with(&[("price", "$0.17"), ("consumption", "3 mi/kWh")]).unwrap();
+    assert!(!e.summary.contains("fee") && !e.report().contains("fee"));
+}

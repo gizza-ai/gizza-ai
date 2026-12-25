@@ -323,3 +323,20 @@ fn page_report() {
     );
     assert_eq!(r.summary, "A meeting of 45 min with 7 people costs $540.00 including 15 min of preparation per person, 30% overhead, $20.00 of extra costs, or $28,080.00 per year for 52 meetings.");
 }
+
+#[test]
+fn unknown_words_after_the_amount_are_named() {
+    for (rate, word) in [("$120,000 salary", "salary"), ("$3,000 biweekly", "biweekly")] {
+        let e = base("rate", rate).unwrap_err();
+        assert!(e.contains(&format!("\"{word}\" after the amount was not understood")), "{e}");
+        assert!(e.contains("/month or /year"), "{e}");
+    }
+    assert!(!base("extra_costs", "$150 room").unwrap_err().contains("/month"));
+}
+
+#[test]
+fn unusual_pay_is_not_repeated() {
+    let note = |rate: &str| base("rate", rate).unwrap().notes.join(" ");
+    assert!(note("$0.50/hour").contains("$0.50 per hour is unusual pay"), "{}", note("$0.50/hour"));
+    assert!(note("$60000/day").contains("per day is $7,500.00 per hour, which is unusual pay"), "{}", note("$60000/day"));
+}

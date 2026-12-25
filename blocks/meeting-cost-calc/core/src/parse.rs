@@ -440,6 +440,10 @@ fn amount_currency(field: &str, a: &Amount) -> Result<Option<Currency>, String> 
         ("", "") => Ok(None),
         ("$", code) if code.len() == 3 => known(code),
         ("", s) | (s, "") => known(s),
+        (s, word) if currency(s).is_some() => {
+            let period = if field == "extra_costs" { "" } else { " Write a period as /hour, /day, /week, /month or /year." };
+            Err(format!("{field}: \"{}\" after the amount was not understood. Leave it out.{period}", shorten(word)))
+        }
         (s, _) => Err(format!("{field}: \"{}\" was not understood before the amount. Write it as $60 or EUR 60.", shorten(s))),
     }
 }

@@ -340,3 +340,47 @@ fn limits() {
     let e = error(Input { disallow: &many(""), allow: &many("/x"), sitemaps: &many("https://example.com"), groups: &groups, ..Input::default() });
     assert!(e.contains("500 KiB"), "{e}");
 }
+
+fn notes_of(input: Input) -> String {
+    generate(&input).unwrap_or_else(|e| panic!("{e}")).notes.join("\n")
+}
+
+/// RFC 9309, section 2.2.3 and 5.2.
+#[test]
+fn rules_match_like_the_standard() {
+    for (rule, address, want) in [
+        ("/a", "/abc", true), ("/a/", "/a", false), ("/a$", "/a", true), ("/a$", "/ab", false), ("/*.gif$", "/x/y.gif", true),
+        ("/*.gif$", "/x.gif?1", false), ("/this/*/exactly", "/this/a/b/exactly/1", true), ("/a*b*c", "/a1c2b", false), ("/a*a$", "/a", false), ("/*", "/", true),
+    ] {
+        assert_eq!(matches(rule, address), want, "{rule} {address}");
+    }
+}
+
+#[test]
+fn not_blocked_names_only_open_paths() {
+    let of = |disallow: &str, groups: &str| notes_of(Input { disallow, groups, ..Input::default() });
+    // Covered by the crawler's own, wider rule.
+    let n = of("/admin/private/", "User-agent: Googlebot\nDisallow: /admin/");
+    assert!(!n.contains("Not blocked"), "{n}");
+    let n = of("/admin/private/", "User-agent: Googlebot\nDisallow: /admin/\nAllow: /admin/private/");
+    assert!(n.contains("Not blocked for Googlebot: /admin/private/."), "{n}");
+    let n = of("/a/\n/b/", "User-agent: Googlebot\nDisallow: /a/\n\nUser-agent: bingbot\nDisallow: /b/");
+    assert!(n.contains("Not blocked for Googlebot: /b/. Not blocked for bingbot: /a/."), "{n}");
+}
+
+#[test]
+fn a_dollar_before_a_star_is_another_rule() {
+    let r = generate(&Input { disallow: "/a$\n/a$*", ..Input::default() }).unwrap();
+    assert!(r.robots_txt.contains("Disallow: /a$\nDisallow: /a$*\n"), "{}", r.robots_txt);
+    let n = notes_of(Input { disallow: "/blog", allow: "/*.html$", ..Input::default() });
+    assert!(n.contains("unless an allowed path opens them"), "{n}");
+}
+
+#[test]
+fn many_rules_stay_fast() {
+    let disallow: String = (0..15_000).map(|i| format!("/*a*b{i}\n")).collect();
+    let groups: String = (0..150).map(|g| format!("User-agent: bot{}\nDisallow: /*a*c\nDisallow: /x\n\n", "x".repeat(g + 1))).collect();
+    let start = std::time::Instant::now();
+    let _ = generate(&Input { disallow: &disallow, groups: &groups, ..Input::default() });
+    assert!(start.elapsed().as_secs() < 5, "{:?}", start.elapsed());
+}
