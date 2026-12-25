@@ -89,7 +89,7 @@ test('tire-size-compare: two readings are refused or named', async ({ page }) =>
     ['new_size', '195R17', 'such as 195/80R17'],
     ['original_size', '225/45R17 235/40R18', 'Enter one tire size'],
     ['original_size', '225/45', 'the rim diameter is missing'],
-    ['speed', '1,000', 'no thousands separator'],
+    ['speed', '1,000', 'A comma is read as a decimal comma'],
     ['speed', '501', 'from 1 to 500'],
   ]) {
     const input = page.locator(`#in-${field}`);
