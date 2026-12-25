@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "dilution-calc"
+version = "0.1.0"
+abi = 1
+summary = "Calculate a dilution (C1V1 = C2V2): stock volume, solvent to add, final volume or a concentration"

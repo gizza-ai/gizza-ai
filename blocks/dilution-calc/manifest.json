@@ -1,0 +1,38 @@
+{
+  "name": "gizza-ai/dilution-calc",
+  "version": "0.1.0",
+  "interface": "handler@v1",
+  "summary": "Calculate a dilution (C1V1 = C2V2): stock volume, solvent to add, final volume or a concentration",
+  "role": "skill",
+  "tool": {
+    "description": "Dilute a stock solution: solves C1 × V1 = C2 × V2 for the stock volume, the final volume, the stock concentration or the final concentration. Give three values and write \"solve\" for the fourth. Or give a dilution such as \"1:10\" as final_concentration with one volume. Returns solved_for, result (the answer with its unit), stock_volume, solvent_to_add and final_volume separately (also as numbers in L), both concentrations, dilution_factor, parts (such as 1 part of stock + 9 parts of solvent), calculation, preparation and notes, with 6 significant digits. With only two concentrations or only two volumes the result is the dilution factor. Read the notes if there are any: they say how an unclear value such as 1:10 was read. Volumes are assumed to add up, so fill up to the final volume. It does one dilution, not a series. It does not convert between molar and mass concentrations, does not dissolve solids, and is not for doses of medicines.",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "final_concentration": {
+          "description": "Concentration after the dilution (C2) with its unit, such as \"0.1 M\", or \"solve\" to calculate it. Units as for stock_concentration. It cannot be higher than the stock. Or a dilution without a unit: \"1:10\", \"1/10\" and \"1 in 10\" are read as 1 part of stock in 10 parts in total, with a note; for 1 part of stock plus 10 parts of solvent, as on many product labels, write \"1+10\"; \"10-fold\" also works, but \"10x\" is a concentration. \"1:1\" is an error: write \"1+1\" for equal parts.",
+          "type": "string"
+        },
+        "final_volume": {
+          "description": "Total volume after the dilution (V2), stock plus solvent and not the solvent alone, with its unit, such as \"500 mL\", or \"solve\" to calculate it. Units as for stock_volume. It cannot be smaller than the stock volume. \"+90 mL\" is an error, because it could be the added solvent.",
+          "type": "string"
+        },
+        "stock_concentration": {
+          "description": "Concentration of the stock solution (C1) with its unit, such as \"5 M\", \"10 mg/mL\", \"5.25%\" or \"50x\", or \"solve\" to calculate it. Units: M, mM, µM or uM, nM, pM, mol/L, mmol/L; N (normality); g/L, mg/mL, µg/mL or ug/mL, ng/µL; %, % (w/v), % (v/v); ppm, ppb; x (times working strength); U/mL; cells/mL, CFU/mL. It can have another unit than the final concentration if both measure the same: mM and M, or %, g/L and ppm (1% is 10 g/L, 1 ppm is 1 mg/L, with a note). M with mg/mL or % needs the molar mass and is an error; so are % by mass (w/w), molality (m), ppt and IU, and % or ppm above the whole. Upper and lower case matter: \"MM\" is an error. Without a unit on both concentrations they are read as the same unit, with a note; without a unit on one of them it is an error. Send \"\" if it is not known and final_concentration is a dilution such as 1:10. In all fields: the value must be above 0; use a dot for decimals; \"1,500\" is an error because it could be 1500 or 1.5; \"12,5\" is read as 12.5, with a note; 1.5e-3 and 5 x 10^-3 work; no ranges, spaces inside a number or names of substances (\"5 M HCl\" is an error); at most 100 characters; numbers from 1e-15 to 1e15.",
+          "type": "string"
+        },
+        "stock_volume": {
+          "description": "Volume of stock solution to take (V1) with its unit, such as \"10 mL\" or \"50 uL\", or \"solve\" to calculate it. Units: L, mL, µL or uL, nL, dL, cL, m3, dm3, cm3. \"ML\" is an error, and so are gallons, ounces, cups and spoons, which differ between countries. Without a unit the calculated volumes are in the same unit as the entered one, with a note; if both volumes are given, both or none must have a unit.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "stock_concentration",
+        "stock_volume",
+        "final_concentration",
+        "final_volume"
+      ],
+      "type": "object"
+    }
+  }
+}
