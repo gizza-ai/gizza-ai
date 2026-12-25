@@ -13,7 +13,7 @@ test('xirr-calculator: exact result for a pasted table', async ({ page }) => {
   await page.fill('#in-cash_flows', 'Values\tDates\n-10,000\t2008-01-01\n2,750\t2008-03-01\n4,250\t2008-10-30\n3,250\t2009-02-15\n2,750\t2009-04-01');
   await expect(result).toContainText('37.34%', wait);
   expect(await result.textContent()).toBe(
-    'XIRR: 37.34% per year\nOver the whole time: 48.64%\n\n- Paid in: 10,000\n- Received: 13,000\n- Net gain: 3,000\n- Time: 2008-01-01 to 2009-04-01 (456 days)\n- Cash flows: 5',
+    'XIRR: 37.34% per year\nAt that rate over the whole time: 48.64%\n\n- Paid in: 10,000\n- Received: 13,000\n- Net gain: 3,000\n- Time: 2008-01-01 to 2009-04-01 (456 days)\n- Cash flows: 5',
   );
 });
 
@@ -63,7 +63,7 @@ test('xirr-calculator: the printed example link works', async ({ page }) => {
   await page.goto(url);
   const link = (await page.locator('pre').allTextContents()).find((t) => t.includes('/tools/xirr-calculator/?'));
   await page.goto(link!.slice(link!.indexOf('/tools/')).trim());
-  await expect(page.locator(out)).toContainText('XIRR: 10.26% per year\nOver the whole time: 21.12%', wait);
+  await expect(page.locator(out)).toContainText('XIRR: 10.26% per year\nAt that rate over the whole time: 21.12%', wait);
 });
 
 // The savings plan with Python mpmath: 8.52638%.
@@ -71,7 +71,7 @@ test('xirr-calculator: example chips', async ({ page }) => {
   await page.goto(url);
   const result = page.locator(out);
   for (const [label, text] of [
-    ['Investment with a withdrawal', 'XIRR: 10.26% per year\nOver the whole time: 21.12%\n\n- Paid in: 15,000\n- Received: 17,750\n- Net gain: 2,750'],
+    ['Investment with a withdrawal', 'XIRR: 10.26% per year\nAt that rate over the whole time: 21.12%\n\n- Paid in: 15,000\n- Received: 17,750\n- Net gain: 2,750'],
     ['Monthly savings plan', 'XIRR: 8.53% per year'],
     ["Excel's own example", 'XIRR: 37.34% per year'],
     ['Two rates fit', 'Several rates bring these cash flows to zero: 10.00%, 20.00%'],

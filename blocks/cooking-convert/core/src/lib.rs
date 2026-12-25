@@ -143,11 +143,15 @@ fn spoons(ml: f64, system: System) -> Option<String> {
             }
         }
     }
-    let rounded = (ml / quarter).round() * quarter;
-    let mut left = rounded + 1e-6;
+    // The UK cup is not a whole number of teaspoons, so only what is left after the cups is rounded.
     let mut parts = Vec::new();
-    let quarters = (left / (cup / 4.0)).floor();
-    left -= quarters * cup / 4.0;
+    let mut quarters = ((ml + 1e-6) / (cup / 4.0)).floor();
+    let mut left = ((ml - quarters * cup / 4.0) / quarter).round().max(0.0) * quarter + 1e-6;
+    if left >= cup / 4.0 {
+        quarters += 1.0;
+        left = 1e-6;
+    }
+    let rounded = quarters * cup / 4.0 + left - 1e-6;
     if quarters > 0.0 {
         parts.push(cups_text((quarters / 4.0).floor(), ["", "1/4", "1/2", "3/4"][(quarters % 4.0) as usize]));
     }

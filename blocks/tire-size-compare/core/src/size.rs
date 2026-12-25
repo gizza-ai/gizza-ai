@@ -482,7 +482,7 @@ fn without_profile(field: &str, shown: &str, width: Number, rim: Number, letter:
             _ => *listed,
         };
         let name = format!("{}R{rim_name}", plain(w));
-        notes.push(format!("{name} has no profile in its name. Its diameter is not calculated: {} mm is {source}, close to a profile of 80%.", plain(diameter)));
+        notes.push(format!("{name}{suffix} has no profile in its name. Its diameter is not calculated: {} mm is {source}, close to a profile of 80%.", plain(diameter)));
         return Ok((name, format!("{} mm wide, full profile, {rim_text} rim", plain(w)), diameter, w, rim_mm));
     }
     let inches = if short_inch { w / 100.0 } else { w };

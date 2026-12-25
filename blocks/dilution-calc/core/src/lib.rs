@@ -137,7 +137,14 @@ pub fn calculate(input: &Input) -> Result<Dilution, String> {
     let c2_text = c2.map(|c| c.q.text());
     let (solved_for, factor, volumes, calculation) = match (known, &v1, &v2) {
         (Some(_), Some(_), Some(_)) if has_ratio => return Err("The dilution and both volumes are given, so there is nothing to calculate. Empty one of these fields, or write solve in it.".into()),
-        (Some(_), Some(_), Some(_)) => return Err("All values are filled in, so there is nothing to calculate. Empty the field you want to calculate, or write solve in it.".into()),
+        (Some(f), Some(_), Some(_)) => {
+            // Four values that do not belong together are worth a word. Volumes with and without a unit cannot be compared.
+            let fit = match (v1, v2) {
+                (Some(stock), Some(total)) if stock.label.is_empty() == total.label.is_empty() && (total.base() / stock.base() / f - 1.0).abs() > 1e-3 => " They do not fit together: the concentrations differ by another factor than the volumes.",
+                _ => "",
+            };
+            return Err(format!("All values are filled in, so there is nothing to calculate.{fit} Empty the field you want to calculate, or write solve in it."));
+        }
         (Some(f), None, Some(total)) => {
             let v = Volumes { stock: total.base() / f, total: total.base(), has_unit: !total.label.is_empty() };
             let (t, answer) = (total.text(), v.text(v.stock));
@@ -194,7 +201,7 @@ pub fn calculate(input: &Input) -> Result<Dilution, String> {
         }
         if c.kind == Kind::Molar && base > DOUBTFUL_MOLARITY {
             notes.push(format!("{} M is more than the 55.5 M of pure water, so it is unlikely for a solution. Check the units.", number(base)));
-        } else if c.kind == Kind::Mass && base > DOUBTFUL_CONCENTRATION {
+        } else if c.kind == Kind::Mass && base >= DOUBTFUL_CONCENTRATION {
             notes.push(format!("{} g/L is more than any ordinary solution can hold. Check the units.", number(base)));
         } else if matches!(c.kind, Kind::Molar | Kind::Normal) && base >= CONCENTRATED && factor > 1.0 {
             notes.push("If the stock is a concentrated acid or alkali, mixing it with water gives off heat: put most of the water in first, then add the stock slowly.".into());

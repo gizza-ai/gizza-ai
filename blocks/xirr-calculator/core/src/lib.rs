@@ -138,7 +138,7 @@ pub fn calculate(cash_flows: &str, date_format: &str) -> Result<Xirr, String> {
         return Err("All amounts are 0. Enter money you paid in with a minus, such as -1000, and money you received without one.".into());
     }
     if paid == 0 {
-        return Err("All amounts are positive, so there is no rate. Put a minus in front of the money you paid in, such as -1000.".into());
+        return Err("All amounts are positive or 0, so there is no rate. Put a minus in front of the money you paid in, such as -1000.".into());
     }
     if received == 0 {
         return Err("All amounts are negative or 0, so there is no rate. Add what you received as positive amounts. If you still hold the investment, add its value today, such as 2025-01-31, 1100. If it is worth nothing and you received nothing, the return is -100%.".into());
@@ -219,7 +219,7 @@ pub fn calculate(cash_flows: &str, date_format: &str) -> Result<Xirr, String> {
     let summary = format!("{headline}. Paid in {}, received {}: {result}, from {span}.", money(paid, unit), money(received, unit));
     let mut report = headline;
     if let Some(p) = period {
-        report += &format!("\nOver the whole time: {}", percent(p));
+        report += &format!("\nAt that rate over the whole time: {}", percent(p));
     }
     report += &format!(
         "\n\n- Paid in: {}\n- Received: {}\n- {}: {}\n- Time: {span}\n- Cash flows: {}",

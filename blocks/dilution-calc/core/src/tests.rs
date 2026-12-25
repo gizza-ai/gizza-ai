@@ -310,3 +310,9 @@ fn any_text_is_handled() {
     // Extreme but accepted.
     assert_eq!(ok(["1e15 g/L", "", "1e-15 g/L", "1 L"]).dilution_factor, 1e30);
 }
+
+#[test]
+fn four_values_that_do_not_fit_are_named() {
+    assert!(err(["5 M", "10 mL", "1 M", "40 mL"]).contains("do not fit together"));
+    assert!(!err(["5 M", "10 mL", "1 M", "50 mL"]).contains("do not fit together"));
+}

@@ -230,7 +230,7 @@ fn speed(input: &Input, notes: &mut Vec<String>) -> Result<(f64, SpeedUnit), Str
     }
     // 1,000 could be a thousand.
     if number.split(['.', ',']).nth(1).is_some_and(|decimals| decimals.len() > 2) {
-        return Err(format!("speed: \"{shown}\" has more than 2 decimals. Write at most 2, such as 62.5, and no thousands separator."));
+        return Err(format!("speed: \"{shown}\" has more than 2 decimals. A comma is read as a decimal comma. Write one number from 1 to 500 with at most 2 decimals, such as 62.5."));
     }
     if number.contains(',') {
         notes.push(format!("speed: {number} was read as {}, with a decimal comma.", plain(value)));

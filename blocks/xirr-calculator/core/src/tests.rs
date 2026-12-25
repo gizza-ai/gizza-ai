@@ -273,7 +273,7 @@ fn limits() {
 #[test]
 fn texts() {
     let r = get(EXCEL);
-    assert_eq!(r.report(), "XIRR: 37.34% per year\nOver the whole time: 48.64%\n\n- Paid in: 10,000\n- Received: 13,000\n- Net gain: 3,000\n- Time: 2008-01-01 to 2009-04-01 (456 days)\n- Cash flows: 5\n\nNotes\n- Years with two digits were read as in Excel, 00 to 29 as 2000 to 2029 and 30 to 99 as 1930 to 1999. So 1-Jan-08 is 2008-01-01.");
+    assert_eq!(r.report(), "XIRR: 37.34% per year\nAt that rate over the whole time: 48.64%\n\n- Paid in: 10,000\n- Received: 13,000\n- Net gain: 3,000\n- Time: 2008-01-01 to 2009-04-01 (456 days)\n- Cash flows: 5\n\nNotes\n- Years with two digits were read as in Excel, 00 to 29 as 2000 to 2029 and 30 to 99 as 1930 to 1999. So 1-Jan-08 is 2008-01-01.");
     let r = noted("2024-01-31 -$100\n2024-05-10 $90.50", "less than a year");
     assert_eq!(r.period_return_percent, Some(-9.5));
     assert!(r.summary.ends_with("Paid in $100, received $90.50: a net loss of $9.50, from 2024-01-31 to 2024-05-10 (100 days)."), "{}", r.summary);

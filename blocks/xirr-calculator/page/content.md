@@ -12,7 +12,7 @@ You invest $10,000, add $5,000 half a year later, take out $2,000 in the next ye
 | Result | |
 |---|---|
 | XIRR | 10.26% per year |
-| Over the whole time | 21.12% |
+| At that rate over the whole time | 21.12% |
 | Net gain | $2,750 |
 
 ## How to enter your cash flows

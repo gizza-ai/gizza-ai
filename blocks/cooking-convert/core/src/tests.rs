@@ -216,8 +216,8 @@ fn spoons_never_miss_by_more_than_said() {
                         }
                 })
                 .sum();
-            // Half of a quarter teaspoon, twice where the UK cup is no whole number of them.
-            near(sum, ml, (system.teaspoon_ml() / 4.0 + 1e-6).max(ml * 0.006), &format!("{ml} ml = {text}"));
+            // Half of a quarter teaspoon.
+            near(sum, ml, (system.teaspoon_ml() / 8.0 + 1e-5).max(ml * 0.006), &format!("{ml} ml = {text}"));
         }
     }
 }

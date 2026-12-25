@@ -237,7 +237,7 @@ fn read_distribution(i: &Input, notes: &mut Vec<String>) -> Result<(Dist, String
         "poisson" => {
             let mean = mean.need("the average count λ")?;
             if !(1e-100..=MAX_SIZE).contains(&mean) {
-                return Err(format!("mean, the average count λ, must be above 0 and at most {MAX_SIZE}, but is {}.", num(mean)));
+                return Err(format!("mean, the average count λ, must be above 0, at least 1e-100, and at most {MAX_SIZE}, but is {}.", num(mean)));
             }
             (Dist::Poisson { mean }, format!("Poisson distribution, mean λ = {}", num(mean)))
         }
