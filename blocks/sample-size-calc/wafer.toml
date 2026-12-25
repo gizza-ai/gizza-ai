@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "sample-size-calc"
+version = "0.1.0"
+abi = 1
+summary = "Calculate the sample size or margin of error for a survey or an A/B test"
