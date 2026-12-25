@@ -43,6 +43,9 @@ pub(crate) fn network(input: &str, notes: &mut Vec<String>) -> Result<(u64, u8),
     if text.is_empty() {
         return Err("network is empty. Write the network to split, such as 192.168.1.0/24.".into());
     }
+    if text.contains(':') && text.contains(|c: char| c.is_alphabetic() && !c.is_ascii_hexdigit()) {
+        return Err(format!("network: {shown} is not a network. Write the network to split here, such as 192.168.1.0/24, and the list of hosts under hosts."));
+    }
     if text.contains(':') {
         return Err(format!("network: {shown} looks like IPv6. Only IPv4 is supported, such as 192.168.1.0/24."));
     }
@@ -85,6 +88,9 @@ fn prefix_length(text: &str) -> Result<u8, String> {
     let value = parts.ok_or("needs a prefix length from 0 to 32 or a mask such as 255.255.255.0 after the address.")?.iter().fold(0, |sum, p| sum * 256 + p);
     if value == 0 {
         return Err("has 0.0.0.0 as its mask, which is a /0 as a subnet mask and a /32 as a wildcard mask. Write /0 or /32.".into());
+    }
+    if value == (1 << 32) - 1 {
+        return Err("has 255.255.255.255 as its mask, which is a /32 as a subnet mask and a /0 as a wildcard mask. Write /32 or /0.".into());
     }
     if let Some(p) = (0..=32).find(|&p| (1 << 32) - size(p) == value) {
         return Ok(p);
@@ -232,7 +238,11 @@ fn split_commas(line: &str, room: u64, notes: &mut Vec<String>) -> Result<Vec<St
             let whole = joined(groups[0], groups[1]).is_some() && groups.iter().skip(1).all(|g| g.len() == 3);
             let number = groups.concat();
             let alone = rest.trim_start().is_empty() || rest.trim_start().starts_with(',');
-            if named && whole && alone && number.len() <= 10 && number.parse().is_ok_and(|n: u64| n <= room) {
+            if named && whole && alone {
+                // Never split silently: "Sales: 2,049" as 2 and 49 would seem to fit where 2049 does not.
+                if number.len() > 10 || !number.parse().is_ok_and(|n: u64| n <= room) {
+                    return Err(format!("hosts: {} could be {number} hosts, which do not fit into the network, or {} subnets. Write {number}, or put a space after each comma.", show(run), groups.len()));
+                }
                 notes.push(format!("{run} was read as {number} hosts."));
                 parts.last_mut().into_iter().for_each(|p| p.push_str(&number));
                 continue;

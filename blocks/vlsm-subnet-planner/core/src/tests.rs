@@ -286,3 +286,15 @@ Free space:
 - 192.168.1.232/29 (8 addresses)
 - 192.168.1.240/28 (16 addresses)");
 }
+
+/// "Sales: 2,049" is never split into 2 and 49, which would seem to fit.
+#[test]
+fn a_named_number_with_a_comma_is_never_split() {
+    let mut notes = Vec::new();
+    for (network, hosts) in [("10.0.0.0/21", "Sales: 2,049"), ("10.0.0.0/22", "Sales: 2,500"), ("10.0.0.0/24", "Sales: 1,200")] {
+        let e = err(network, hosts);
+        assert!(e.contains("which do not fit into the network, or 2 subnets"), "{e}");
+    }
+    assert!(parse::network("192.168.1.0 255.255.255.255", &mut notes).unwrap_err().contains("wildcard"));
+    assert!(parse::network("Sales: 100, Guests: 50", &mut notes).unwrap_err().contains("is not a network"));
+}

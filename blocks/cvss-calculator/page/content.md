@@ -62,7 +62,7 @@ With a changed scope, Privileges Required has other weights: Low is 0.68 instead
 <details>
 <summary>Can I use a CVSS v3.0 vector?</summary>
 
-Yes, if it has no environmental metrics. The base and temporal scores are the same in v3.0 and v3.1 for every vector. The environmental formula is different, so a v3.0 vector with those metrics is refused. Change the label to `CVSS:3.1/` if you want the v3.1 score.
+Yes, if it has no environmental metrics. The base and temporal scores are the same in v3.0 and v3.1 for every vector, although some v3.0 calculators show a temporal score 0.1 higher, because of how they round. The environmental formula is different, so a v3.0 vector with those metrics is refused. Change the label to `CVSS:3.1/` if you want the v3.1 score.
 
 </details>
 

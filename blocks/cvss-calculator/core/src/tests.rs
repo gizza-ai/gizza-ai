@@ -225,7 +225,7 @@ fn malformed_input() {
     refused(&format!("{CRITICAL}/E:POC"), "P (Proof-of-Concept)");
     refused("CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/AH", "\"AH\" is not a metric");
     refused("CVSS:3.1/AX:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H", "\"AX\" is not a CVSS v3.1 metric");
-    refused("CVE-2021-44228", "is not a metric");
+    refused("CVE-2021-44228", "not looked up here");
     refused("-1", "is not a metric");
 }
 
@@ -269,4 +269,9 @@ fn picker_choices() {
     assert_eq!(text.lines().count(), 22);
     assert!(text.starts_with("AV\tAttack Vector\tN|Network\tA|Adjacent\tL|Local\tP|Physical\n"));
     assert!(text.contains("\nMPR\tModified Privileges Required\tX|Not Defined\tN|None\tL|Low\tH|High\n"));
+}
+
+#[test]
+fn a_cve_number_is_named() {
+    assert!(parse::parse("CVE-2021-44228").err().unwrap().contains("not looked up here"));
 }

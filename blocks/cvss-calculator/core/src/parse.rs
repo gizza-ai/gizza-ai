@@ -108,6 +108,9 @@ pub fn parse(input: &str) -> Result<Vector, String> {
             return Err("there is an empty place in the vector: two slashes in a row, or a slash at the start or end. Remove the extra slash, or add the metric that is missing there.".into());
         }
         let Some((key, value)) = segment.split_once(':') else {
+            if segment.to_ascii_uppercase().starts_with("CVE-") {
+                return Err(format!("{} is the number of a vulnerability, and those are not looked up here. Paste its CVSS v3.1 vector from the advisory, such as {EXAMPLE}", quote(segment)));
+            }
             return Err(format!("{} is not a metric. Write each one as name:value, such as AV:N, with a slash between them.", quote(segment)));
         };
         let Some(at) = METRICS.iter().position(|m| m.key == key) else {
@@ -136,7 +139,7 @@ pub fn parse(input: &str) -> Result<Vector, String> {
         if environmental {
             return Err("this is a v3.0 vector with environmental metrics, and v3.0 calculates the environmental score with another formula. Change the label to CVSS:3.1/ for the v3.1 scores, or remove the environmental metrics (CR, IR, AR and those starting with M).".into());
         }
-        notes.push("This is a v3.0 vector. The base and temporal scores are the same in v3.0 and v3.1.".into());
+        notes.push("This is a v3.0 vector. The base and temporal scores are the same in v3.0 and v3.1, but some v3.0 calculators show a temporal score 0.1 higher, because of how they round.".into());
     } else if !labelled {
         notes.push(format!(
             "The label CVSS:3.1/ was missing, so the vector was read as v3.1.{}",
