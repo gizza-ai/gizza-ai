@@ -1,0 +1,48 @@
+slug          = "tire-size-compare"
+title         = "Tire Size Comparison: Diameter and Speedometer Error"
+description   = "Compare two tire sizes side by side: diameter, circumference, sidewall, revolutions per mile and how far off your speedometer will be."
+tags          = ["tire size comparison", "tire size calculator", "speedometer error", "tyre size", "tire diameter", "revolutions per mile", "plus sizing", "car", "math"]
+h1            = "Tire Size Comparison Calculator"
+hero_subtitle = "Enter your current and new tire size to see the difference in diameter, circumference and width, and how fast you really drive."
+wasm          = "gizza_ai_tire_size_compare_web"
+export        = "run"
+live          = false
+output_label  = "Comparison"
+format        = "text"
+wide          = true
+
+[[input]]
+name        = "original_size"
+label       = "Original size"
+placeholder = "225/45R17"
+source      = "field"
+
+[[input]]
+name        = "new_size"
+label       = "New size"
+placeholder = "235/40R18"
+source      = "field"
+
+[[input]]
+name        = "speed"
+label       = "Speed"
+placeholder = "60"
+default     = "60"
+source      = "field"
+
+[[input]]
+name        = "speed_unit"
+label       = "Speed unit"
+source      = "field"
+
+[[example]]
+label  = "One inch larger wheels"
+params = { original_size = "225/45R17", new_size = "235/40R18", speed = "60", speed_unit = "mph" }
+
+[[example]]
+label  = "Truck: metric to 33 inch"
+params = { original_size = "LT265/70R17", new_size = "33x12.50R17LT", speed = "70", speed_unit = "mph" }
+
+[[example]]
+label  = "Smaller winter tires, km/h"
+params = { original_size = "225/40R18 92Y", new_size = "205/55R16 91H", speed = "100", speed_unit = "km/h" }

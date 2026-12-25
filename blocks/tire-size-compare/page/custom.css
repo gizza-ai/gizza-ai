@@ -1,0 +1,11 @@
+#tool-output:not(.error) { font-size: 15px; font-weight: 500; line-height: 1.5; }
+/* The columns line up, and scroll on a narrow screen instead of wrapping. */
+.tire-table {
+  display: block;
+  overflow-x: auto;
+  white-space: pre;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 13px;
+}
+.tool-content table { display: block; overflow-x: auto; }
+@media (max-width: 600px) { .tire-table { font-size: 11px; } }
