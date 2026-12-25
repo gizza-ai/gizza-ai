@@ -11,7 +11,7 @@
 
 ## Weight of one cup by ingredient
 
-Level US cups and tablespoons, from USDA SR Legacy.
+Level US cups, from USDA SR Legacy. A tablespoon is calculated as 1/16 of the cup.
 
 | Ingredient | 1 US cup (g) | 1 US tablespoon (g) |
 |---|---:|---:|

@@ -47,9 +47,9 @@ const NO_EFFECT: [&str; 19] = [
 /// Parts after a comma that say what the ingredient is for or what is done with it later, by their first word.
 const ASIDES: [&str; 9] = ["cut", "plus", "or", "for", "to", "as", "if", "optional", "divided"];
 /// After a comma these can mean: measure first, then do this.
-const PREPARED: [&str; 12] = [
+const PREPARED: [&str; 17] = [
     "chopped", "sliced", "diced", "grated", "shredded", "sifted", "mashed", "ground", "cubed", "halved", "slivered",
-    "crumbled",
+    "crumbled", "crushed", "cooked", "whipped", "pureed", "minced",
 ];
 /// Too common to suggest an ingredient by.
 const COMMON: [&str; 27] = [
@@ -188,10 +188,17 @@ impl Chart {
                 quote(&text)
             ));
         }
+        // Cream doubles in volume when it is whipped, so a note is not enough.
+        if by_volume && ingredient.name.starts_with("whipped ") && kept.iter().skip(1).any(|p| key(p).contains("whipped")) {
+            return Err(format!(
+                "{} can be measured before or after whipping. Enter \"heavy cream\" (238 g per US cup) if it is measured first, or \"whipped heavy cream\" (120 g).",
+                quote(&text)
+            ));
+        }
         let prepared = kept.iter().skip(1).any(|p| key(p).split(' ').any(|w| PREPARED.contains(&w)));
         if prepared && by_volume {
             notes.push(format!(
-                "{} was read as {}, measured in that state. Many recipes mean the opposite by the comma: measure first, then cut. In that case enter the ingredient as it is when measured.",
+                "{} was read as {}, measured in that state. Many recipes mean the opposite by the comma: measure first, then prepare. In that case enter the ingredient as it is when measured.",
                 quote(&text),
                 ingredient.name
             ));

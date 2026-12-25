@@ -150,7 +150,8 @@ fn degrees(p: &Param, what: &str) -> Result<f64, String> {
     if (MIN_DF..=MAX_SIZE).contains(&v) {
         Ok(v)
     } else {
-        Err(format!("{} must be from {MIN_DF} to {MAX_SIZE}, but is {}. For infinite degrees of freedom, a t distribution is the standard normal distribution.", p.name, num(v)))
+        let hint = if v > MAX_SIZE { " For infinite degrees of freedom, a t distribution is the standard normal distribution." } else { "" };
+        Err(format!("{} must be from {MIN_DF} to {MAX_SIZE}, but is {}.{hint}", p.name, num(v)))
     }
 }
 
@@ -186,7 +187,13 @@ fn read_distribution(i: &Input, notes: &mut Vec<String>) -> Result<(Dist, String
     let used = parameters(&id);
     if used.is_empty() {
         let problem = if id.is_empty() { "distribution is missing" } else { "Unknown distribution" };
-        return Err(format!("{problem}. Choose one of: {}.", DISTRIBUTIONS.join(", ")));
+        let meant = match id.as_str() {
+            "gaussian" | "gauss" | "z" => " Did you mean normal?",
+            "chi2" | "chisq" | "chi-squared" | "chi square" | "chisquare" => " Did you mean chi-square?",
+            "student" | "student-t" | "students-t" | "student's t" => " Did you mean t?",
+            _ => "",
+        };
+        return Err(format!("{problem}.{meant} Choose one of: {}.", DISTRIBUTIONS.join(", ")));
     }
     let given = [("mean", i.mean), ("sd", i.sd), ("n", i.n), ("p", i.p), ("df", i.df), ("df2", i.df2)];
     if let Some((name, _)) = given.iter().find(|(name, text)| !text.trim().is_empty() && !used.contains(name)) {

@@ -32,7 +32,7 @@ cooked oatmeal|173905|Cereals, oats, regular and quick, unenriched, cooked with 
 dry breadcrumbs|174928|Bread, crumbs, dry, grated, plain|1|cup|108||dried breadcrumbs,dry bread crumbs,dried bread crumbs,plain breadcrumbs,plain bread crumbs,fine dry breadcrumbs|
 graham cracker crumbs|174957|Cookies, graham crackers, plain or honey (includes cinnamon)|1|cup, crushed|84||crushed graham crackers|
 granulated sugar|169655|Sugars, granulated|1|cup|200||white sugar,granulated white sugar,white granulated sugar,table sugar|sugar
-packed brown sugar|168833|Sugars, brown|1|cup packed|220||brown sugar packed,firmly packed brown sugar,packed light brown sugar,packed dark brown sugar,light brown sugar packed,dark brown sugar packed|brown sugar,light brown sugar,dark brown sugar
+packed brown sugar|168833|Sugars, brown|1|cup packed|220||brown sugar packed,firmly packed brown sugar,packed light brown sugar,packed dark brown sugar,firmly packed light brown sugar,firmly packed dark brown sugar,light brown sugar packed,dark brown sugar packed|brown sugar,light brown sugar,dark brown sugar
 unpacked brown sugar|168833|Sugars, brown|1|cup unpacked|145||loose brown sugar|
 powdered sugar|169656|Sugars, powdered|1|cup unsifted|120||unsifted powdered sugar,powdered sugar (unsifted),unsifted icing sugar,unsifted confectioners' sugar|confectioners' sugar,confectioner's sugar,confectioners sugar,confectioner sugar,icing sugar
 sifted powdered sugar|169656|Sugars, powdered|1|cup sifted|100||sifted icing sugar,sifted confectioners' sugar,sifted confectioners sugar|

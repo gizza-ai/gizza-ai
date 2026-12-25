@@ -25,7 +25,7 @@ const VOLUME: Units = &[
     ("L", 0), ("mL", -3), ("µL", -6), ("nL", -9), ("dL", -1), ("cL", -2),
     ("l", 0), ("ml", -3), ("µl", -6), ("nl", -9), ("dl", -1), ("cl", -2),
     ("m3", 3), ("dm3", 0), ("cm3", -3), ("cc", -3), ("mm3", -6),
-    ("liter", 0), ("liters", 0), ("litre", 0), ("litres", 0),
+    ("liter", 0), ("liters", 0), ("litre", 0), ("litres", 0), ("Liter", 0), ("Liters", 0), ("Litre", 0), ("Litres", 0),
     ("milliliter", -3), ("milliliters", -3), ("millilitre", -3), ("millilitres", -3),
     ("microliter", -6), ("microliters", -6), ("microlitre", -6), ("microlitres", -6),
 ];
@@ -95,7 +95,7 @@ pub struct Concentration {
 }
 
 impl Concentration {
-    fn is_parts(&self) -> bool {
+    pub fn is_parts(&self) -> bool {
         self.q.label.starts_with("pp")
     }
 }

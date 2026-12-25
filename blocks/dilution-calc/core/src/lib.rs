@@ -199,6 +199,9 @@ pub fn calculate(input: &Input) -> Result<Dilution, String> {
         if percent && round(typed) > 100.0 {
             return Err(format!("The stock would need {}%, which is more than 100%, so this dilution is not possible. Check the numbers and units.", number(typed)));
         }
+        if c.is_parts() && round(base) > 1000.0 {
+            return Err(format!("The stock would need {}, which is more than the whole solution, so this dilution is not possible. Check the numbers and units.", show::concentration(c, scale)));
+        }
         if c.kind == Kind::Molar && base > DOUBTFUL_MOLARITY {
             notes.push(format!("{} M is more than the 55.5 M of pure water, so it is unlikely for a solution. Check the units.", number(base)));
         } else if c.kind == Kind::Mass && base >= DOUBTFUL_CONCENTRATION {
@@ -227,7 +230,7 @@ pub fn calculate(input: &Input) -> Result<Dilution, String> {
         notes.push("Enter a stock volume or a final volume to get the amounts to mix.".into());
     }
     if let Some(v) = volumes.as_ref().filter(|v| v.has_unit && v.stock < SMALL_VOLUME * (1.0 - 1e-9) && solved_for == "stock_volume") {
-        let step = [10.0, 100.0, 1000.0].into_iter().find(|k| round(v.stock * k) >= SMALL_VOLUME && *k <= factor);
+        let step = [10.0, 100.0, 1000.0].into_iter().find(|k| round(v.stock * k) >= SMALL_VOLUME && *k < factor * (1.0 - 1e-9));
         notes.push(match step {
             Some(k) => format!(
                 "{} is hard to pipette accurately. You can dilute in two steps: first 1 part of stock + {} parts of solvent, then take {} of that and fill up to {}.",

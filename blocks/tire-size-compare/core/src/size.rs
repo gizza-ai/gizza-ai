@@ -138,7 +138,7 @@ impl Scanner {
     }
 
     fn take(&mut self, word: &str) -> bool {
-        let end = self.at + word.len();
+        let end = self.at + word.chars().count();
         let found = self.chars.get(self.at..end).is_some_and(|c| c.iter().copied().eq(word.chars()));
         if found {
             self.at = end;
@@ -261,6 +261,8 @@ pub fn parse(field: &str, input: &str, notes: &mut Vec<String>) -> Result<Option
     }
     let mut prefix = "";
     if !named_diameter {
+        // HL is "high load"; the size is the same without it.
+        s.take("HL");
         let found = ["LT", "ST", "P", "T"].iter().find(|word| s.take(word));
         prefix = found.copied().unwrap_or("");
         s.spaces();

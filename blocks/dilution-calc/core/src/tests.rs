@@ -316,3 +316,12 @@ fn four_values_that_do_not_fit_are_named() {
     assert!(err(["5 M", "10 mL", "1 M", "40 mL"]).contains("do not fit together"));
     assert!(!err(["5 M", "10 mL", "1 M", "50 mL"]).contains("do not fit together"));
 }
+
+#[test]
+fn a_stock_above_the_whole_solution_is_refused() {
+    assert!(err(["", "10 mL", "500000 ppm", "100 mL"]).contains("more than the whole solution"));
+    ok(["", "10 mL", "100 ppm", "100 mL"]);
+    ok(["5 M", "1 mL", "solve", "1 Liter"]);
+    // The second step would be no dilution.
+    assert!(!ok(["5 uM", "", "500 nM", "1 uL"]).report.contains("fill up to 1 µL"));
+}

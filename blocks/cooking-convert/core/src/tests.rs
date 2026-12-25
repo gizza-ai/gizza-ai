@@ -440,3 +440,16 @@ fn page_tables() {
     }
     assert_eq!(count, 6);
 }
+
+/// "heavy cream, whipped" is mostly measured before whipping and weighs twice as much then.
+#[test]
+fn a_state_after_the_comma_is_never_silent() {
+    for text in ["1 cup heavy cream, whipped", "1 cup cream, whipped"] {
+        assert!(error(text).contains("before or after whipping"), "{text}");
+    }
+    assert_eq!(grams("1 cup whipped heavy cream").round(), 120.0);
+    for text in ["1 cup strawberries, pureed", "1 cup long-grain white rice, cooked", "1 cup quinoa, cooked", "1 cup lentils, cooked", "1 cup couscous, cooked", "1 cup graham crackers, crushed"] {
+        assert!(notes(text).contains("measured in that state"), "{text}: {}", notes(text));
+    }
+    grams("1 cup firmly packed light brown sugar");
+}

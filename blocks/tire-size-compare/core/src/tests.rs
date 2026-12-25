@@ -332,3 +332,10 @@ fn report() {
     let text = pair("803 mm", "265/70R17").report();
     assert!(text.lines().any(|l| l == "Width, mm                    ?      265        ?        ?"), "{text}");
 }
+
+#[test]
+fn high_load_prefix_and_diameter_sign() {
+    let one = |text: &str| size::parse("original_size", text, &mut Vec::new()).unwrap().unwrap().diameter_mm;
+    assert_eq!(one("HL245/40R19"), one("245/40R19"));
+    assert_eq!(one("Ø 803 mm"), 803.0);
+}
