@@ -1,0 +1,23 @@
+{
+  "name": "gizza-ai/cvss-calculator",
+  "version": "0.1.0",
+  "interface": "handler@v1",
+  "summary": "Calculate CVSS v3.1 base, temporal and environmental scores and severity from a vector string",
+  "role": "skill",
+  "tool": {
+    "description": "Calculate the CVSS v3.1 base score and temporal score (0.0 to 10.0) with their severity ratings from a vector string, and the environmental score if the vector has environmental metrics. Returns summary, vector (in the standard order, without Not Defined metrics), base, temporal and, only if set, environmental (each with score and severity: None 0.0, Low 0.1 to 3.9, Medium 4.0 to 6.9, High 7.0 to 8.9, Critical 9.0 to 10.0), impact_subscore and exploitability_subscore of the base score (1 decimal, a negative impact is shown as 0), temporal_metrics_set (false: the temporal score is the base score), metrics (each value in words and its weight) and notes: read them, they say how unclear input was read. Follows the formulas of the FIRST specification, with its integer Roundup. Does not calculate v2 or v4.0 scores, does not look up a CVE, and scores one vector per call. The score measures severity, not the risk for a certain organisation.",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "vector": {
+          "description": "One CVSS v3.1 vector string, such as \"CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H/E:P/RL:O/RC:C\", without a score or other text around it. All 8 base metrics are required: AV:N|A|L|P (Attack Vector: Network, Adjacent, Local, Physical), AC:L|H (Attack Complexity), PR:N|L|H (Privileges Required), UI:N|R (User Interaction: None, Required), S:U|C (Scope: Unchanged, Changed), C, I and A:H|L|N (Confidentiality, Integrity, Availability). Optional temporal metrics: E:X|U|P|F|H (Exploit Code Maturity), RL:X|O|T|W|U (Remediation Level), RC:X|U|R|C (Report Confidence). Optional environmental metrics: CR, IR, AR:X|L|M|H and MAV, MAC, MPR, MUI, MS, MC, MI, MA with the base values or X. X means Not Defined, the same as leaving the metric out. Any order; each metric only once, also with the same value. Without the label CVSS:3.1/ it is read as v3.1, small letters are read as capitals, both with a note. A CVSS:3.0 vector is accepted, because its base and temporal scores are the same, but not with environmental metrics. v2 and v4.0 vectors are refused. At most 300 characters.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "vector"
+      ],
+      "type": "object"
+    }
+  }
+}

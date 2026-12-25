@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "cvss-calculator"
+version = "0.1.0"
+abi = 1
+summary = "Calculate CVSS v3.1 base, temporal and environmental scores and severity from a vector string"
