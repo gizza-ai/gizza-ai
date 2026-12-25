@@ -1,0 +1,123 @@
+slug          = "probability-calc"
+title         = "Probability Distribution Calculator: Normal, Binomial, t, F"
+description   = "Calculate probabilities, p-values and critical values of the normal, binomial, Poisson, t, chi-square and F distributions, with a graph, in your browser."
+tags          = ["statistics", "probability", "distribution", "binomial", "poisson", "normal distribution", "t distribution", "chi-square", "f distribution", "p-value", "critical value", "quantile"]
+h1            = "Probability Distribution Calculator"
+hero_subtitle = "Choose a distribution, then enter a value to get its probability, or a probability to get the value. The calculation runs in your browser."
+wasm          = "gizza_ai_probability_calc_web"
+export        = "run"
+live          = false
+output_label  = "Result"
+format        = "text"
+wide          = true
+
+[[input]]
+name        = "distribution"
+label       = "Distribution"
+placeholder = "normal"
+source = "field"
+
+[input.labels]
+normal       = "Normal"
+binomial     = "Binomial"
+poisson      = "Poisson"
+t            = "Student's t"
+"chi-square" = "Chi-square"
+f            = "F"
+
+[[input]]
+name   = "find"
+label  = "Calculate"
+source = "field"
+
+[input.labels]
+auto                  = "Detect from the fields filled in"
+"at-most"             = "P(X ≤ x): at most"
+"less-than"           = "P(X < x): less than"
+"at-least"            = "P(X ≥ x): at least"
+"more-than"           = "P(X > x): more than"
+exactly               = "P(X = x): exactly"
+between               = "P(x ≤ X ≤ x2): between, both ends included"
+"two-tailed"          = "Two-tailed p-value (normal and t)"
+density               = "Density: height of the curve (PDF)"
+quantile              = "Quantile: x with a probability below it"
+"upper-quantile"      = "Critical value: x with a probability above it"
+"two-tailed-quantile" = "Two critical values: probability split over both tails"
+
+[[input]]
+name        = "x"
+label       = "Value x (for a range: the lower end)"
+placeholder = "e.g. 1.96"
+source      = "field"
+
+[[input]]
+name        = "x2"
+label       = "Upper end of the range (x2)"
+placeholder = "only for a range"
+source      = "field"
+
+[[input]]
+name        = "probability"
+label       = "Probability in the tail (to find x)"
+placeholder = "e.g. 0.05, 5% or 1/20"
+source      = "field"
+
+[[input]]
+name        = "mean"
+label       = "Mean (for Poisson: the average count)"
+placeholder = "e.g. 100"
+source      = "field"
+
+[[input]]
+name        = "sd"
+label       = "Standard deviation (sd)"
+placeholder = "e.g. 15, not the variance"
+source      = "field"
+
+[[input]]
+name        = "n"
+label       = "Number of trials (n)"
+placeholder = "e.g. 10"
+source      = "field"
+
+[[input]]
+name        = "p"
+label       = "Chance of success in one trial (p)"
+placeholder = "e.g. 0.25, 25% or 1/4"
+source      = "field"
+
+[[input]]
+name        = "df"
+label       = "Degrees of freedom (df; for F: the numerator)"
+placeholder = "e.g. 10"
+source      = "field"
+
+[[input]]
+name        = "df2"
+label       = "Denominator degrees of freedom (df2)"
+placeholder = "e.g. 16"
+source      = "field"
+
+[[example]]
+label  = "At most 3 heads in 10 tosses"
+params = { distribution = "binomial", find = "at-most", x = "3", x2 = "", probability = "", mean = "", sd = "", n = "10", p = "0.5", df = "", df2 = "" }
+
+[[example]]
+label  = "Poisson: at least 6 calls, average 4"
+params = { distribution = "poisson", find = "at-least", x = "6", x2 = "", probability = "", mean = "4", sd = "", n = "", p = "", df = "", df2 = "" }
+
+[[example]]
+label  = "Normal: between 85 and 115"
+params = { distribution = "normal", find = "between", x = "85", x2 = "115", probability = "", mean = "100", sd = "15", n = "", p = "", df = "", df2 = "" }
+
+[[example]]
+label  = "Two-tailed p-value of t = 2.5"
+params = { distribution = "t", find = "two-tailed", x = "2.5", x2 = "", probability = "", mean = "", sd = "", n = "", p = "", df = "24", df2 = "" }
+
+[[example]]
+label  = "Critical chi-square, 5%, df 3"
+params = { distribution = "chi-square", find = "upper-quantile", x = "", x2 = "", probability = "0.05", mean = "", sd = "", n = "", p = "", df = "3", df2 = "" }
+
+[[example]]
+label  = "p-value of an F test"
+params = { distribution = "f", find = "at-least", x = "3.5", x2 = "", probability = "", mean = "", sd = "", n = "", p = "", df = "3", df2 = "16" }
