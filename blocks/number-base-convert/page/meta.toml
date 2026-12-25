@@ -1,0 +1,157 @@
+slug          = "number-base-convert"
+title         = "Number Base Converter: Binary, Octal, Decimal, Hex, 2 to 36"
+description   = "Convert numbers between binary, octal, decimal, hex and any base from 2 to 36. Any size, exact fractions, two's complement and the written steps."
+tags          = ["number base converter", "binary to decimal", "decimal to binary", "hex to decimal", "decimal to hex", "binary to hex", "octal converter", "radix converter", "base 36", "two's complement", "binary", "math"]
+h1            = "Number Base Converter"
+hero_subtitle = "Convert a number between binary, octal, decimal, hexadecimal and any base from 2 to 36. Whole numbers of any size and fractions, exactly, in your browser."
+wasm          = "gizza_ai_number_base_convert_web"
+export        = "run"
+live          = false
+output_label  = "Result"
+format        = "text"
+wide          = true
+
+[[input]]
+name        = "number"
+label       = "Number"
+placeholder = "255"
+source      = "field"
+multiline   = true
+
+[[input]]
+name   = "from_base"
+label  = "Base of the number"
+source = "field"
+
+[input.labels]
+auto = "Auto: decimal, or 0x, 0b, 0o"
+"2" = "2 (binary)"
+"3" = "3 (ternary)"
+"4" = "4"
+"5" = "5"
+"6" = "6"
+"7" = "7"
+"8" = "8 (octal)"
+"9" = "9"
+"10" = "10 (decimal)"
+"11" = "11"
+"12" = "12 (duodecimal)"
+"13" = "13"
+"14" = "14"
+"15" = "15"
+"16" = "16 (hexadecimal)"
+"17" = "17"
+"18" = "18"
+"19" = "19"
+"20" = "20"
+"21" = "21"
+"22" = "22"
+"23" = "23"
+"24" = "24"
+"25" = "25"
+"26" = "26"
+"27" = "27"
+"28" = "28"
+"29" = "29"
+"30" = "30"
+"31" = "31"
+"32" = "32"
+"33" = "33"
+"34" = "34"
+"35" = "35"
+"36" = "36"
+
+[[input]]
+name   = "to_base"
+label  = "Convert to base"
+source = "field"
+
+[input.labels]
+common = "Binary, octal, decimal, hex"
+"2" = "2 (binary)"
+"3" = "3 (ternary)"
+"4" = "4"
+"5" = "5"
+"6" = "6"
+"7" = "7"
+"8" = "8 (octal)"
+"9" = "9"
+"10" = "10 (decimal)"
+"11" = "11"
+"12" = "12 (duodecimal)"
+"13" = "13"
+"14" = "14"
+"15" = "15"
+"16" = "16 (hexadecimal)"
+"17" = "17"
+"18" = "18"
+"19" = "19"
+"20" = "20"
+"21" = "21"
+"22" = "22"
+"23" = "23"
+"24" = "24"
+"25" = "25"
+"26" = "26"
+"27" = "27"
+"28" = "28"
+"29" = "29"
+"30" = "30"
+"31" = "31"
+"32" = "32"
+"33" = "33"
+"34" = "34"
+"35" = "35"
+"36" = "36"
+
+[[input]]
+name        = "fraction_digits"
+label       = "Most digits after the point (0 to 1000)"
+placeholder = "32"
+source      = "field"
+
+[[input]]
+name   = "twos_complement"
+label  = "Two's complement (needs the number of bits)"
+source = "field"
+
+[input.labels]
+off    = "Off: use a minus sign"
+encode = "Number to bit pattern"
+decode = "Bit pattern to number"
+
+[[input]]
+name        = "bits"
+label       = "Bits for two's complement (2 to 1024)"
+placeholder = "8"
+source      = "field"
+
+[[input]]
+name   = "group_digits"
+label  = "Put spaces between groups of digits"
+source = "field"
+
+[[input]]
+name   = "steps"
+label  = "Show the steps"
+source = "field"
+
+[[example]]
+label  = "255 in the common bases"
+params = { number = "255", from_base = "auto", to_base = "common", fraction_digits = "32", twos_complement = "off", bits = "", group_digits = "false", steps = "false" }
+
+[[example]]
+label  = "Binary to decimal with steps"
+params = { number = "101101", from_base = "2", to_base = "10", fraction_digits = "32", twos_complement = "off", bits = "", group_digits = "false", steps = "true" }
+
+[[example]]
+label  = "0.1 in binary"
+params = { number = "0.1", from_base = "10", to_base = "2", fraction_digits = "32", twos_complement = "off", bits = "", group_digits = "false", steps = "false" }
+
+[[example]]
+label  = "-5 in 8 bits"
+params = { number = "-5", from_base = "auto", to_base = "common", fraction_digits = "32", twos_complement = "encode", bits = "8", group_digits = "false", steps = "false" }
+
+[[example]]
+label  = "Base 36 to decimal"
+params = { number = "ZZ", from_base = "36", to_base = "10", fraction_digits = "32", twos_complement = "off", bits = "", group_digits = "false", steps = "false" }

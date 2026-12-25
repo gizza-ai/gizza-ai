@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "number-base-convert"
+version = "0.1.0"
+abi = 1
+summary = "Convert numbers of any size between binary, octal, decimal, hex and any base from 2 to 36"
