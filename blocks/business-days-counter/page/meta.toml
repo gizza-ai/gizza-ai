@@ -1,0 +1,75 @@
+slug          = "business-days-counter"
+title         = "Business Days Calculator: Working Days Between Two Dates"
+description   = "Count the business days between two dates, like NETWORKDAYS in Excel. Choose the weekend, list your own holidays, and count or leave out the end date."
+tags          = ["business days calculator", "working days between dates", "workdays calculator", "networkdays", "business days between two dates", "weekdays between dates", "date calculator", "date"]
+h1            = "Business Days Calculator"
+hero_subtitle = "Count the working days between two dates, without weekends and the holidays you list. Both dates are counted unless you choose otherwise. It runs in your browser."
+wasm          = "gizza_ai_business_days_counter_web"
+export        = "run"
+live          = false
+output_label  = "Business days"
+format        = "text"
+wide          = true
+
+[[input]]
+name        = "start_date"
+label       = "Start date"
+placeholder = "2026-01-05"
+source      = "field"
+kind        = "date"
+
+[[input]]
+name        = "end_date"
+label       = "End date"
+placeholder = "2026-01-30"
+source      = "field"
+kind        = "date"
+
+[[input]]
+name   = "include_dates"
+label  = "Which of these two dates to count"
+source = "field"
+
+[input.labels]
+both       = "Both, like NETWORKDAYS in Excel"
+start_only = "The start date, not the end date"
+end_only   = "The end date, not the start date"
+neither    = "Neither, only the days in between"
+
+[[input]]
+name   = "weekend_days"
+label  = "Weekend"
+source = "field"
+
+[input.labels]
+"sat-sun"  = "Saturday and Sunday"
+"fri-sat"  = "Friday and Saturday"
+"thu-fri"  = "Thursday and Friday"
+"sun-only" = "Sunday only"
+"fri-only" = "Friday only"
+"none"     = "No weekend, only listed holidays"
+
+[[input]]
+name        = "custom_weekend"
+label       = "Other days off each week (optional; replaces the weekend above)"
+placeholder = "Wed, Sun"
+source      = "field"
+
+[[input]]
+name        = "holidays"
+label       = "Holidays to leave out (optional; commas or new lines between dates)"
+placeholder = "2026-12-25, 2027-01-01"
+source      = "field"
+multiline   = true
+
+[[example]]
+label  = "Year end with holidays"
+params = { start_date = "2026-12-18", end_date = "2027-01-15", include_dates = "both", weekend_days = "sat-sun", custom_weekend = "", holidays = "2026-12-25, 2026-12-26, 2027-01-01" }
+
+[[example]]
+label  = "All weekdays of 2026"
+params = { start_date = "2026-01-01", end_date = "2026-12-31", include_dates = "both", weekend_days = "sat-sun", custom_weekend = "", holidays = "" }
+
+[[example]]
+label  = "Four-day week, Fridays off"
+params = { start_date = "2026-01-01", end_date = "2026-03-31", include_dates = "both", weekend_days = "sat-sun", custom_weekend = "Fri, Sat, Sun", holidays = "2026-01-01" }

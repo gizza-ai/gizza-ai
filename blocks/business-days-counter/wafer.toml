@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "business-days-counter"
+version = "0.1.0"
+abi = 1
+summary = "Count the working days between two dates, without weekends and the holidays you list"
