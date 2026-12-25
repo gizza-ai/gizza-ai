@@ -1,0 +1,18 @@
+/* The twilights and the table line up. */
+#tool-output {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.95rem;
+  font-weight: 400;
+}
+.sun-locate { margin: 0 0 12px; }
+.sun-locate button {
+  font: inherit;
+  padding: 6px 12px;
+  border: 1px solid currentColor;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+.sun-locate button:disabled { opacity: 0.6; cursor: default; }
+.sun-locate span { margin-left: 10px; font-size: 0.85rem; }
