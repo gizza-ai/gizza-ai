@@ -281,7 +281,9 @@ pub fn calculate(input: &Input) -> Result<Estimate, String> {
     for group in &groups {
         let h = hourly(&group.rate, hours_per_year);
         if strong && (h > 2000.0 || h > 0.0 && h < 2.0) {
-            notes.push(format!("{} per {} is {} per hour, which is unusual pay for one person. Check the amount and its period.", shown.exact(group.rate.amount), group.rate.period.name(), shown.show(h)));
+            let entered = format!("{} per {}", shown.exact(group.rate.amount), group.rate.period.name());
+            let hourly = if group.rate.period == Period::Hour { String::new() } else { format!("{} per hour, which is ", shown.show(h)) };
+            notes.push(format!("{entered} is {hourly}unusual pay for one person. Check the amount and its period."));
         }
     }
 

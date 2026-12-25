@@ -102,7 +102,40 @@ pub(crate) struct Seen {
 
 /// The pattern without a trailing "*", which changes nothing (RFC 9309 matches prefixes).
 fn same_as(path: &str) -> &str {
-    path.strip_suffix("*$").unwrap_or(path).trim_end_matches('*')
+    let short = path.strip_suffix("*$").unwrap_or(path).trim_end_matches('*');
+    // In "/a$*" the $ is an ordinary character; without the * it would be the end.
+    if short.len() < path.len() && short.ends_with('$') { path } else { short }
+}
+
+/// Whether a rule matches an address (RFC 9309: from the start, * for anything, $ for the end).
+fn matches(rule: &str, address: &str) -> bool {
+    let (rule, to_end) = rule.strip_suffix('$').map_or((rule, false), |r| (r, true));
+    let mut parts = rule.split('*');
+    let Some(mut rest) = address.strip_prefix(parts.next().unwrap_or("")) else { return false };
+    let mut last = None;
+    for part in parts {
+        if let Some(before) = last.replace(part) {
+            match rest.find(before) {
+                Some(i) => rest = &rest[i + before.len()..],
+                None => return false,
+            }
+        }
+    }
+    match last {
+        None => !to_end || rest.is_empty(),
+        Some(part) if to_end => rest.ends_with(part),
+        Some(part) => rest.contains(part),
+    }
+}
+
+/// Above this many comparisons only equal rules are found, to keep huge files fast.
+const MAX_COMPARED: usize = 2_000_000;
+
+/// Whether the group's own rules block everything that `path` blocks: the longest rule
+/// that matches it decides, and Allow wins a tie.
+fn is_covered(group: &Group, path: &str) -> bool {
+    let longest = |allow| group.paths(allow).filter(|r| matches(r, path)).map(str::len).max();
+    longest(false).is_some_and(|blocked| longest(true).is_none_or(|open| blocked > open))
 }
 
 /// At most five examples.
@@ -355,19 +388,31 @@ fn notes(groups: &[Group], seen: &Seen) -> Vec<String> {
     }
     if let Some(star) = for_all {
         let general: Vec<&str> = star.paths(false).collect();
-        let mut missing: HashSet<&str> = HashSet::new();
-        let mut free: Vec<&String> = Vec::new();
+        // Crawlers with the same open paths share a sentence.
+        let mut open: Vec<(Vec<&String>, Vec<&str>)> = Vec::new();
+        let mut compared = 0_usize;
         for group in groups.iter().filter(|g| !g.is_for_all() && !g.has_whole_site(false) && !g.has_whole_site(true) && !g.open) {
             let own: HashSet<&str> = group.paths(false).map(same_as).collect();
-            let lacks: Vec<&str> = general.iter().copied().filter(|p| !own.contains(same_as(p))).collect();
-            if !lacks.is_empty() {
-                free.extend(&group.agents);
-                missing.extend(lacks);
+            compared = compared.saturating_add(general.len().saturating_mul(group.rules.len()));
+            let compare = compared <= MAX_COMPARED;
+            let lacks: Vec<&str> = general.iter().copied().filter(|p| !own.contains(same_as(p)) && !(compare && is_covered(group, p))).collect();
+            if lacks.is_empty() {
+                continue;
+            }
+            match open.last_mut().filter(|(_, paths)| *paths == lacks) {
+                Some((agents, _)) => agents.extend(&group.agents),
+                None => open.push((group.agents.iter().collect(), lacks)),
             }
         }
-        if !free.is_empty() {
-            let missing: Vec<&str> = general.into_iter().filter(|p| missing.contains(p)).collect();
-            notes.push(format!("A crawler with its own group ignores the rules for *. Not blocked for {}: {}. Repeat these rules in its group if they should count there too.", list(&free), list(&missing.iter().map(|p| shown(p)).collect::<Vec<_>>())));
+        if !open.is_empty() {
+            let mut text = "A crawler with its own group ignores the rules for *.".to_string();
+            for (agents, paths) in open.iter().take(5) {
+                text += &format!(" Not blocked for {}: {}.", list(agents), list(&paths.iter().map(|p| shown(p)).collect::<Vec<_>>()));
+            }
+            if open.len() > 5 {
+                text += " The same goes for other crawlers with a group.";
+            }
+            notes.push(text + " Repeat these rules in its group if they should count there too.");
         }
     }
     let mut prefixes: Vec<&str> = Vec::new();
@@ -380,7 +425,8 @@ fn notes(groups: &[Group], seen: &Seen) -> Vec<String> {
     }
     if let Some(p) = prefixes.first() {
         let p = shown(p);
-        notes.push(format!("A rule covers every address that starts with it: {p} also blocks {p}.html and {p}-2. To block only the folder, end it with a slash.{}", if prefixes.len() > 1 { format!(" This applies to {}.", list(&prefixes.iter().map(|p| shown(p)).collect::<Vec<_>>())) } else { String::new() }));
+        let unless = if groups.iter().any(|g| g.paths(true).next().is_some()) { ", unless an allowed path opens them" } else { "" };
+        notes.push(format!("A rule covers every address that starts with it: {p} also blocks {p}.html and {p}-2{unless}. To block only the folder, end it with a slash.{}", if prefixes.len() > 1 { format!(" This applies to {}.", list(&prefixes.iter().map(|p| shown(p)).collect::<Vec<_>>())) } else { String::new() }));
     }
     if let Some(slowest) = groups.iter().filter_map(|g| g.delay).max() {
         let limit = if slowest >= 60 { format!(" {slowest} seconds allow at most {} pages a day.", 86_400 / slowest) } else { String::new() };

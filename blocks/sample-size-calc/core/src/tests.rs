@@ -181,10 +181,18 @@ fn a_difference_may_be_points_or_relative() {
     let e = error(Input { expected_percentage: "10%", difference: "20%", ..TWO_SHARES });
     assert!(e.contains("20 percentage points (10% to 30%) or 20% of the current percentage (10% to 12%)"), "{e}");
     assert!(e.contains("Write \"20 points\" or \"20% relative\""), "{e}");
-    assert!(error(Input { expected_percentage: "10%", difference: "-0.02", ..TWO_SHARES }).contains("Write \"-2 points\" or \"-2% relative\""));
+    assert!(error(Input { expected_percentage: "10%", difference: "-0.02", ..TWO_SHARES }).contains("Write \"-0.02 points\", \"-2 points\" or \"-2% relative\""));
+    // Half a point is the likely meaning, also where 50 points are impossible.
+    for expected_percentage in ["10%", "60%"] {
+        assert!(error(Input { expected_percentage, difference: "0.5", ..TWO_SHARES }).contains("\"0.5 points\""));
+    }
+    let p = plan(Input { expected_percentage: "10%", difference: "-50", ..TWO_SHARES });
+    assert_eq!(p.new_percentage, Some(5.0));
+    assert!(p.notes[0].contains("read as -50% of the current percentage"), "{:?}", p.notes);
     for (difference, difference_type, to) in [
         ("2", "points", 12.0), ("2%", "points", 12.0), ("20", "relative", 12.0), ("20%", "relative", 12.0), ("-20%", "relative", 8.0),
         ("0.5%", "points", 10.5), ("2 percentage points", "auto", 12.0), ("20% lift", "", 12.0), ("−2 pp", "", 8.0),
+        ("2 %-points", "", 12.0), ("2 percentage-points", "", 12.0), ("-2%-points", "", 8.0),
     ] {
         let p = plan(Input { expected_percentage: "10%", difference, difference_type, ..TWO_SHARES });
         assert_eq!(p.new_percentage, Some(to), "{difference}");
@@ -285,6 +293,11 @@ fn people_to_invite() {
     assert_eq!(p.people_to_invite, Some(800.0));
     assert!(p.notes[0].contains("Invite everyone, and get at least 80% of them"), "{:?}", p.notes);
     assert_eq!(plan(Input { difference: "0.5", response_rate: "80", ..TWO_AVERAGES }).people_to_invite, Some(80.0));
+    // Per group, so the summary also gives the total.
+    let p = plan(Input { expected_percentage: "10%", difference: "2 points", response_rate: "50", ..TWO_SHARES });
+    assert_eq!(p.people_to_invite, Some(7682.0));
+    assert!(p.summary.ends_with("Invite 7,682 per group, 15,364 in total."), "{}", p.summary);
+    assert_eq!(plan(Input { sample_size: "1000 people", ..SHARE }).sample_size, 1000.0);
 }
 
 #[test]
