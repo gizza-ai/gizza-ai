@@ -1,0 +1,33 @@
+{
+  "name": "gizza-ai/xirr-calculator",
+  "version": "0.1.0",
+  "interface": "handler@v1",
+  "summary": "Calculate the yearly return (XIRR) of deposits and withdrawals on any dates",
+  "role": "skill",
+  "tool": {
+    "description": "Calculate XIRR, the money-weighted yearly return (internal rate of return) of cash flows on irregular dates, such as deposits into and withdrawals from an investment, a savings plan or a loan. Same definition as Excel's XIRR: the rate at which the sum of amount / (1 + rate)^(days / 365) is 0, with 365 days also in leap years. Finds every rate between -99.9999999% and 1,000,000,000% by bracketing, without a guess. Returns summary, xirr_percent (per year), rates_percent (all rates that fit), period_return_percent (over the whole time, not per year), paid_in, received, net, currency, first_date, last_date, days, cash_flows, sign_changes and notes: read them, they say how unclear input was read. If the amounts change between minus and plus more than once, several rates can fit; then xirr_percent is the one closest to 10%, a note lists all, and none is a reliable return. xirr_percent is null if no rate fits or it is outside that range. Under a year the yearly rate is only a projection. For evenly spaced periods, NPV or MIRR use npv-irr-calculator. Taxes and inflation are not included. Not financial advice.",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "cash_flows": {
+          "description": "One cash flow per line, the date and the amount, such as \"2023-01-15, -10000\\n2023-07-01, -5000\\n2024-12-31, 17250\" (semicolons instead of line breaks also work). MINUS for money paid in (deposits, purchases), no sign for money received (withdrawals, sales, dividends). If the investment is still held, add its value today as a last positive line. At least one amount of each kind and two different dates. Any order; amounts on the same day are added up. Dates: best YYYY-MM-DD; \"31 Jan 2024\", \"Jan 31, 2024\" and 31/01/2024 also work (see date_format); times and UTC offsets are ignored; years 1800 to 2400. Amounts: below 10^12, rounded to 8 decimals; a currency sign or common ISO code is optional and must be the same everywhere. \"1,500\" is read as 1500, with a note where unclear; \"1.500\" is an error unless another amount shows the decimal mark; a decimal comma (\"12,50\") needs a semicolon, tab or space after the date; \"(500)\" is read as -500, with a note. No other columns, percentages, exponents or short forms such as 5k. A header line without digits is skipped. At most 2000 cash flows and 100000 characters.",
+          "type": "string"
+        },
+        "date_format": {
+          "default": "auto",
+          "description": "Order of numeric dates such as 03/04/2024: day_first is 3 April, month_first is March 4. With auto (default) another date in the list, such as 25/04/2024, decides, with a note; if none does, it is an error. Ignored for YYYY-MM-DD and for dates with the name of the month.",
+          "enum": [
+            "auto",
+            "day_first",
+            "month_first"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "cash_flows"
+      ],
+      "type": "object"
+    }
+  }
+}
