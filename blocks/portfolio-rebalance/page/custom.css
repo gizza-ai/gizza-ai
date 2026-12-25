@@ -1,0 +1,4 @@
+/* A table in plain text: columns line up and scroll sideways; the other lines wrap. */
+#tool-output:not(.error) { font-size: 15px; font-weight: 500; line-height: 1.5; }
+#tool-output .pr-table { display: block; overflow-x: auto; white-space: pre; font: 13px/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+@media (max-width: 600px) { .tool-content table { display: block; overflow-x: auto; } }
