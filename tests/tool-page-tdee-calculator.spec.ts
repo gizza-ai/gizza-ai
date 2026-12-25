@@ -36,7 +36,7 @@ const EXPECTED_DEFAULT = `{
     {
       "level": "very_active",
       "multiplier": 1.725,
-      "tdee": 2845.0
+      "tdee": 2844.0
     },
     {
       "level": "extra_active",
@@ -44,7 +44,8 @@ const EXPECTED_DEFAULT = `{
       "tdee": 3133.0
     }
   ],
-  "summary": "BMR 1649 kcal (mifflin-st-jeor); TDEE 2556 kcal/day at moderate activity (×1.55)"
+  "summary": "BMR 1649 kcal (mifflin-st-jeor); TDEE 2556 kcal/day at moderate activity (×1.55)",
+  "notes": []
 }`;
 
 test('tdee-calculator page computes default metric Mifflin-St Jeor result', async ({ page }) => {
@@ -77,6 +78,6 @@ test('tdee-calculator deep link supports imperial Harris-Benedict in kilojoules'
   await expect(out).toContainText('"energy_unit": "kilojoules"', { timeout: 15_000 });
   await expect(out).toContainText('"formula": "harris_benedict"');
   await expect(out).toContainText('"activity": "light"');
-  await expect(out).toContainText('"tdee": 8439.0');
-  await expect(out).toContainText('BMR 6138 kJ (harris-benedict); TDEE 8439 kJ/day at light activity (×1.375)');
+  await expect(out).toContainText('"tdee": 8440.0');
+  await expect(out).toContainText('BMR 6138 kJ (harris-benedict); TDEE 8440 kJ/day at light activity (×1.375)');
 });

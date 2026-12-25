@@ -79,8 +79,8 @@ fn descriptor() -> ToolDescriptor {
                 .default(70.0)
                 .min(0.0)
                 .describe(
-                    "Body weight, in kg when units=metric or lb when units=imperial. \
-                     Default 70.",
+                    "Body weight, in kg when units=metric or lb when units=imperial \
+                     (2 to 700 kg). Default 70 kg.",
                 ),
         )
         .param(
@@ -89,7 +89,7 @@ fn descriptor() -> ToolDescriptor {
                 .min(0.0)
                 .describe(
                     "Height, in cm when units=metric or total inches when units=imperial \
-                     (e.g. 5'10\" = 70). Default 175.",
+                     (e.g. 5'10\" = 70), from 45 to 280 cm. Default 175 cm.",
                 ),
         )
         .param(
@@ -153,7 +153,7 @@ struct Tool;
     interface = "handler@v1",
     summary = "Estimate BMR and total daily energy expenditure from age, sex, weight, height and activity.",
     skill(
-        description = "Estimate Basal Metabolic Rate (BMR) and Total Daily Energy Expenditure (TDEE). Pass age, sex (male/female), weight and height (units=metric for kg/cm or imperial for lb/inches), activity (sedentary/light/moderate/very_active/extra_active), and optionally formula (mifflin_st_jeor default, harris_benedict, or katch_mcardle with body_fat) and energy_unit (calories or kilojoules). Every parameter is optional with a sensible default. Returns bmr, tdee, the activity multiplier, bmi + bmi_category, calorie goals for cutting/maintaining/bulking (goals), tdee at all five activity levels (tdee_by_activity), and a plain-language summary. Estimates for planning, not medical advice.",
+        description = "Estimate Basal Metabolic Rate (BMR) and Total Daily Energy Expenditure (TDEE). Pass age, sex (male/female), weight and height (units=metric for kg/cm or imperial for lb/inches), activity (sedentary/light/moderate/very_active/extra_active), and optionally formula (mifflin_st_jeor default, harris_benedict, or katch_mcardle with body_fat) and energy_unit (calories or kilojoules). Every parameter is optional with a sensible default. Returns bmr, tdee, the activity multiplier, bmi + bmi_category (null under 20 years), calorie goals for cutting/maintaining/bulking (goals), tdee at all five activity levels (tdee_by_activity), a plain-language summary, and notes, such as a target that is too low. Estimates for planning, not medical advice.",
         parameters = schema_json()
     ),
 )]
@@ -182,8 +182,8 @@ mod tests {
                 "properties": {
                     "age": { "type": "number", "minimum": 1, "maximum": 120, "default": 30.0, "description": "Age in whole years, e.g. 30. Default 30 (range 1–120)." },
                     "sex": { "type": "string", "enum": ["male","female"], "default": "male", "description": "Biological sex used by the Mifflin-St Jeor and Harris-Benedict formulas: male or female. Default male. Ignored by katch_mcardle." },
-                    "weight": { "type": "number", "minimum": 0, "default": 70.0, "description": "Body weight, in kg when units=metric or lb when units=imperial. Default 70." },
-                    "height": { "type": "number", "minimum": 0, "default": 175.0, "description": "Height, in cm when units=metric or total inches when units=imperial (e.g. 5'10\" = 70). Default 175." },
+                    "weight": { "type": "number", "minimum": 0, "default": 70.0, "description": "Body weight, in kg when units=metric or lb when units=imperial (2 to 700 kg). Default 70 kg." },
+                    "height": { "type": "number", "minimum": 0, "default": 175.0, "description": "Height, in cm when units=metric or total inches when units=imperial (e.g. 5'10\" = 70), from 45 to 280 cm. Default 175 cm." },
                     "units": { "type": "string", "enum": ["metric","imperial"], "default": "metric", "description": "Unit system for weight and height: metric (kg/cm) or imperial (lb/inches). Default metric." },
                     "activity": { "type": "string", "enum": ["sedentary","light","moderate","very_active","extra_active"], "default": "moderate", "description": "Activity level for the TDEE multiplier: sedentary (×1.2, little/no exercise), light (×1.375, 1–3 days/wk), moderate (×1.55, 3–5 days/wk), very_active (×1.725, 6–7 days/wk), extra_active (×1.9, hard daily training or physical job). Default moderate." },
                     "formula": { "type": "string", "enum": ["mifflin_st_jeor","harris_benedict","katch_mcardle"], "default": "mifflin_st_jeor", "description": "BMR equation: mifflin_st_jeor (default, most accurate for modern populations), harris_benedict (revised 1984), or katch_mcardle (uses lean body mass from body_fat, ignores age/sex/height)." },
