@@ -1,0 +1,60 @@
+slug          = "chmod-calculator"
+title         = "Chmod Calculator: Octal, rwx and u+x Changes Explained"
+description   = "Convert Linux file permissions between octal (754) and rwxr-xr--, with setuid, setgid and sticky. See what each bit does and what chmod u+x,go-w changes."
+tags          = ["chmod calculator", "file permissions", "linux permissions", "octal permissions", "rwx", "setuid", "setgid", "sticky bit", "umask", "unix", "security", "developer"]
+h1            = "Chmod Calculator"
+hero_subtitle = "Turn 754 into rwxr-xr-- and back, see what every bit allows, and find out what a change such as u+x,go-w does. It runs in your browser."
+wasm          = "gizza_ai_chmod_calculator_web"
+export        = "run"
+live          = false
+output_label  = "Result"
+format        = "text"
+wide          = true
+
+[[input]]
+name        = "mode"
+label       = "Permissions (octal, letters or a line of ls -l)"
+placeholder = "754"
+source      = "field"
+
+[[input]]
+name        = "change"
+label       = "Change to apply (optional)"
+placeholder = "u+x,go-w"
+source      = "field"
+
+[[input]]
+name   = "file_type"
+label  = "File or directory"
+source = "field"
+
+[input.labels]
+auto      = "Auto: from ls, otherwise a file"
+file      = "File"
+directory = "Directory"
+
+[[input]]
+name        = "umask"
+label       = "Umask (optional, octal)"
+placeholder = "022"
+source      = "field"
+
+[[example]]
+label  = "754"
+params = { mode = "754", change = "", file_type = "auto", umask = "" }
+
+[[example]]
+label  = "rwsr-xr-x (setuid)"
+params = { mode = "rwsr-xr-x", change = "", file_type = "auto", umask = "" }
+
+[[example]]
+label  = "Shared directory 1777"
+params = { mode = "1777", change = "", file_type = "directory", umask = "" }
+
+[[example]]
+label  = "664, then u+x,go-w"
+params = { mode = "664", change = "u+x,go-w", file_type = "auto", umask = "" }
+
+[[example]]
+label  = "Directory from 700, then a+rX"
+params = { mode = "700", change = "a+rX", file_type = "directory", umask = "" }
