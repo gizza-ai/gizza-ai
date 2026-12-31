@@ -31,7 +31,7 @@ With large enough numbers, some formula fits any data. So a small deviation alon
 
 - **Tolerance:** a formula is rejected if one of its percentages differs from yours by more than 0.4 percentage points. Only if your numbers have few digits, rounding may explain up to 1.5. If your percentages do not add up to 100, they are compared as entered and scaled to 100, and the closer one counts. You can set 0.1 to 5.
 - **Within the tolerance**, simple formulas are preferred. A larger one still wins if it agrees with clearly more of your digits, or with the molar mass. A larger tolerance prefers simpler formulas.
-- **Real molecules:** in a molecule of nonmetals, the atoms that form an odd number of bonds, such as H, N and Cl, are even in number. So C4H9 can only stand for C8H18 or more, and it is not preferred over C9H20 for being simple. Ions and radicals are still possible. A hydrocarbon with more hydrogen than CnH2n+2 is impossible, so it only appears if nothing else fits.
+- **Real molecules:** in a molecule of nonmetals, the atoms that form an odd number of bonds, such as H, N and Cl, are even in number. So C4H9 can only stand for C8H18 or more, and it is not preferred over C9H20 for being simple. Ions and radicals are still possible. If your substance is an ion, enter its molar mass with at least one decimal: with measured percentages and a whole number such as 283, the neutral molecule with one hydrogen atom less or more may be chosen. A hydrocarbon with more hydrogen than CnH2n+2 is impossible, so it only appears if nothing else fits.
 - **Not certain:** this note appears if other formulas are about as likely, and names up to five of them. It also appears for percentages without decimals, such as 60%. The molar mass settles most of these cases, and more digits help too.
 - **No result:** if nothing fits, or too many formulas do, you get the raw ratios and the closest formulas instead of a guess. An element with less than one atom per 250 of another is reported as a possible impurity.
 
@@ -107,6 +107,6 @@ Convert the mass first: multiply the mass of deuterium by 1.008 ÷ 2.014 = 0.500
 <details>
 <summary>Which atomic weights are used?</summary>
 
-The abridged IUPAC standard atomic weights, such as 12.011 for carbon and 1.008 for hydrogen. Books that use 12.0 and 1.0 get slightly different ratios but the same formulas. For technetium, promethium and the elements from polonium to actinium there is no standard value, so the mass number of one isotope is used, with a note.
+The abridged IUPAC standard atomic weights, such as 12.011 for carbon and 1.008 for hydrogen. Many books use 12, 1 and 35.5 instead. That makes a large molecule look one or two hydrogen atoms smaller, so the calculator also checks whether your numbers fit those weights. For technetium, promethium and the elements from polonium to actinium there is no standard value, so the mass number of one isotope is used, with a note.
 
 </details>

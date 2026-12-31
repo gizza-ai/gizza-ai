@@ -261,7 +261,8 @@ fn rooms(size: &str, notes: &mut Vec<String>) -> Result<Areas, String> {
         if let Some(small) = parts.iter().find(|p| p.value < 0.5) {
             return Err(format!("size: {} is too small for a room in \"{shown}\". Each measurement must be at least 50 cm (20 in). Check the unit (' is feet, \" is inches).", small.shown));
         }
-        if height.value > 4.6 {
+        let is_tallest = parts[..2].iter().all(|p| p.value < height.value);
+        if height.value > 4.6 || is_tallest {
             notes.push(format!("The last measurement is the height, so this room is {} high. Check the order if that is not right.", height.shown));
         } else if height.value < 1.8 {
             notes.push(format!("The room is only {} high. Check the unit and the order: length x width x height.", height.shown));
