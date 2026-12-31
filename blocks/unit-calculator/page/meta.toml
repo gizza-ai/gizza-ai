@@ -1,0 +1,60 @@
+slug          = "unit-calculator"
+title         = "Unit Calculator: Math with Mixed Units"
+description   = "Calculate with units: 5 km + 3 mi in m, 60 mph × 2.5 h, 1 kWh / 230 V in Ah. Checks dimensions, converts the result, and shows how each unit was read."
+tags          = ["unit calculator", "calculator with units", "dimensional analysis", "unit conversion", "physics", "physics calculator", "engineering calculator", "si units", "imperial units", "feet and inches calculator", "math"]
+h1            = "Unit Calculator"
+hero_subtitle = "Add, multiply and divide values with different units, and convert the result. Dimensions are checked, in your browser."
+wasm          = "gizza_ai_unit_calculator_web"
+export        = "run"
+live          = false
+output_label  = "Result"
+format        = "text"
+wide          = true
+
+[[input]]
+name        = "expression"
+label       = "Expression with units, such as 60 mph * 2.5 h or 5 km + 3 mi in m"
+placeholder = "5 km + 3 mi"
+source      = "field"
+
+[[input]]
+name        = "to"
+label       = "Target unit, if it is not in the expression (optional)"
+placeholder = "m"
+source      = "field"
+
+[[input]]
+name        = "measures"
+label       = "Size of gal, qt, pt, fl oz, mpg"
+placeholder = "us"
+source      = "field"
+
+[input.labels]
+us       = "US (1 gal = 3.785 L)"
+imperial = "Imperial, UK (1 gal = 4.546 L)"
+
+[[input]]
+name        = "digits"
+label       = "Significant digits, 1 to 30 (optional, empty is automatic)"
+placeholder = "12"
+source      = "field"
+
+[[example]]
+label  = "5 km + 3 mi in m"
+params = { expression = "5 km + 3 mi in m", to = "", measures = "us", digits = "" }
+
+[[example]]
+label  = "60 mph * 2.5 h"
+params = { expression = "60 mph * 2.5 h", to = "", measures = "us", digits = "" }
+
+[[example]]
+label  = "1 kWh / 230 V in Ah"
+params = { expression = "1 kWh / 230 V in Ah", to = "", measures = "us", digits = "" }
+
+[[example]]
+label  = "1.75 m in ft + in"
+params = { expression = "1.75 m in ft + in", to = "", measures = "us", digits = "4" }
+
+[[example]]
+label  = "30 mpg in L/100 km"
+params = { expression = "30 mpg in L/100 km", to = "", measures = "us", digits = "4" }
