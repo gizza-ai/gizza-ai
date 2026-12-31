@@ -35,3 +35,27 @@ test('cidr-calculator page: JSON output and IPv6', async ({ page }) => {
   await expect(out).toContainText('Address family:     IPv6', { timeout: 15000 });
   await expect(out).toContainText('Total addresses:    18446744073709551616');
 });
+
+test('cidr-calculator page: a block is private only if all of it is', async ({ page }) => {
+  await page.goto('/tools/cidr-calculator/');
+  const out = page.locator('#tool-output');
+
+  // Expected values: Python ipaddress subnet_of() with the ranges the page lists.
+  for (const [cidr, scope] of [
+    ['0.0.0.0/0', 'Public'],
+    ['192.168.0.0/16', 'Private'],
+    ['192.168.0.0/15', 'Public'],
+  ]) {
+    await page.fill('#in-input', cidr);
+    await expect(out).toContainText(`CIDR:               ${cidr}`, { timeout: 15000 });
+    await expect(out).toContainText(`Scope:              ${scope}`);
+  }
+});
+
+test('cidr-calculator page: a netmask is answered with the prefix form', async ({ page }) => {
+  await page.goto('/tools/cidr-calculator/');
+  await page.fill('#in-input', '192.168.1.0/255.255.255.0');
+  await expect(page.getByText('192.168.1.0/24', { exact: false }).filter({ hasText: 'netmask 255.255.255.0' }).last()).toBeVisible({
+    timeout: 15000,
+  });
+});
