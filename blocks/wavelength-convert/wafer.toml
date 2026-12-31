@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "wavelength-convert"
+version = "0.1.0"
+abi = 1
+summary = "Convert wavelength, frequency, photon energy and wavenumber of light, and wavelength and frequency of sound"
