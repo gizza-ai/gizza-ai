@@ -1,0 +1,83 @@
+{
+  "name": "gizza-ai/rotation-matrix-generator",
+  "version": "0.1.0",
+  "interface": "handler@v1",
+  "summary": "Make a 2D or 3D rotation matrix from an angle, an axis and an angle, or Euler angles",
+  "role": "skill",
+  "tool": {
+    "description": "Make a rotation matrix. Enter angle alone for a 2D (2 × 2) matrix; angle and axis for a 3D rotation about x, y, z or any vector (Rodrigues' formula); or three angles and a sequence for Euler angles (12 sequences, intrinsic or extrinsic). Right-handed axes, column vectors (p' = R·p), counterclockwise for positive angles, and active (the point turns) unless convention is passive. Returns read_as (check it), same_as (the same Euler rotation in the other frame), convention, formula, matrix (rows of numbers), matrix_exact (rows of texts such as \"√3/2\"; null unless all angles are multiples of 15° and the values are short), inverse (the transpose), quaternion (labelled x, y, z, w, where w is the real part; SciPy also uses the order x, y, z, w, but many other programs put w first; w is not negative, and the quaternion with all signs changed is the same rotation), axis_angle (unit axis, and the angle from 0 to 180 degrees; axis is null if nothing turns), and notes: read them, they say how unclear input was read. With point also point (as read) and rotated_point. For 2D, quaternion and axis_angle are for the same turn about z. With passive, all results belong to the passive matrix. To multiply matrices use matrix-multiply.",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "angle": {
+          "description": "One angle, such as \"90\", \"-45.5\" or \"pi/2\", or three Euler angles in the order of the sequence, such as \"10, 20, 30\" (0 for an angle that is not used). Positive is counterclockwise; write a clockwise angle as a negative number. Without a unit an angle is in degrees, unless unit is radians; angles with pi are in radians; \"90 deg\" or \"1.5 rad\" sets the unit of one angle, and a unit after only the last of three angles counts for all three. \"1.5708\" is read as degrees, with a note. Numbers can be decimals with a point, fractions such as 1/3, multiples of pi such as 2pi/3, or roots such as sqrt(2)/2; no sums. \"1,500\" is an error because it could be 1500 or 1.5; \"1,5\" and \"1.500\" are read as 1.5, with a note; separate values with decimal commas by semicolons. No minutes and seconds, turns or gradians. At most 1000000 degrees or 1000 radians. In angle, axis and point, a number has at most 60 characters and 30 digits, and the text at most 500 characters.",
+          "type": "string"
+        },
+        "axis": {
+          "description": "For one angle in 3D: the axis through the origin, as x, y, z, -x, -y, -z or a vector such as \"(1, 1, 0)\". A vector that has not the length 1 is scaled to it, with a note. (0, 0, 0) is an error. Leave it empty for a 2D rotation, and for Euler angles.",
+          "type": "string"
+        },
+        "convention": {
+          "default": "active",
+          "description": "\"active\" (default) turns the point and keeps the axes. \"passive\" turns the axes and keeps the point, which gives the transpose; use it for direction cosine matrices that convert coordinates into a rotated frame.",
+          "enum": [
+            "active",
+            "passive"
+          ],
+          "type": "string"
+        },
+        "decimals": {
+          "default": 10,
+          "description": "Decimals of the results, 2 to 12 (default 10). Trailing zeros are not shown. A rotated point larger than 10000 can have fewer decimals, because it is rounded to 15 significant digits, and one smaller than 1 can have more.",
+          "maximum": 12,
+          "minimum": 2,
+          "type": "integer"
+        },
+        "frame": {
+          "default": "intrinsic",
+          "description": "For three angles: \"intrinsic\" (default) turns about the axes of the object, which move with every turn; for ZYX, R = Rz(a)·Ry(b)·Rx(c). \"extrinsic\" turns about the fixed axes, first angle first; for ZYX, R = Rx(c)·Ry(b)·Rz(a). Intrinsic ZYX with a, b, c equals extrinsic XYZ with c, b, a. In SciPy, upper case is intrinsic and lower case is extrinsic.",
+          "enum": [
+            "intrinsic",
+            "extrinsic"
+          ],
+          "type": "string"
+        },
+        "point": {
+          "description": "Optional: a point to rotate about the origin, such as \"(1, 0)\" in 2D or \"(1, 0, 0)\" in 3D. To rotate about another center, subtract the center first and add it again afterwards. \"1,500\" is the point (1, 500) and \"1 1/2\" is (1, 1/2), each with a note. Coordinates are at most 1000000000000 in size.",
+          "type": "string"
+        },
+        "sequence": {
+          "description": "Required for three angles: the axes in the order of the angles. ZYX with the angles yaw, pitch, roll is common in aerospace and robotics. Use upper case and set frame; lower case without frame is an error, because it means extrinsic in SciPy but not elsewhere. Ignored for one angle.",
+          "enum": [
+            "ZYX",
+            "XYZ",
+            "XZY",
+            "YXZ",
+            "YZX",
+            "ZXY",
+            "ZXZ",
+            "ZYZ",
+            "XYX",
+            "XZX",
+            "YXY",
+            "YZY"
+          ],
+          "type": "string"
+        },
+        "unit": {
+          "default": "degrees",
+          "description": "Unit of angles that have no unit of their own: \"degrees\" (default) or \"radians\". Angles with pi are always in radians.",
+          "enum": [
+            "degrees",
+            "radians"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "angle"
+      ],
+      "type": "object"
+    }
+  }
+}
