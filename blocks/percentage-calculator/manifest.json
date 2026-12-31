@@ -5,7 +5,7 @@
   "summary": "Percent of, what percent, percent change, apply change, and share of total.",
   "role": "skill",
   "tool": {
-    "description": "Answer everyday percentage questions from plain numbers. Choose a mode: percent_of (what is P% of a base — percent, base), what_percent (a part is what percent of a whole — part, whole), change (percent change from one value to another — from, to), apply_change (increase or decrease a base by a percent — base, percent), or percent_of_total (a value's share of a total — value, total). Pass mode plus only the numbers that mode needs. Returns the canonical mode, the inputs echoed back, the computed measures with unit suffixes, and a human-readable summary.",
+    "description": "Answer everyday percentage questions from plain numbers. Choose a mode: percent_of (what is P% of a base — percent, base), what_percent (a part is what percent of a whole — part, whole), change (percent change from one value to another — from, to), apply_change (increase or decrease a base by a percent — base, percent), or percent_of_total (a value's share of a total — value, total). Pass mode plus only the numbers that mode needs, each by name (e.g. mode=percent_of percent=15 base=200). Returns the canonical mode, the inputs echoed back, the computed measures with unit suffixes, and a human-readable summary.",
     "parameters": {
       "additionalProperties": false,
       "properties": {
@@ -33,7 +33,7 @@
           "type": "number"
         },
         "percent": {
-          "description": "Percentage value, e.g. 15 for 15%. Used by percent_of and apply_change.",
+          "description": "Percentage value, e.g. 15 for 15%; in apply_change a negative value decreases the base. Used by percent_of and apply_change.",
           "type": "number"
         },
         "to": {

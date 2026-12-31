@@ -4,7 +4,7 @@
 //! number arrives as a string; blank strings are treated as "unset" (the chosen
 //! mode only reads the numbers it needs). A non-blank, non-numeric field is a
 //! parse error.
-use gizza_ai_percentage_calculator_core::Inputs;
+use gizza_ai_percentage_calculator_core::{not_a_number, Inputs};
 use wasm_bindgen::prelude::*;
 
 /// Parse an optional numeric field: blank/whitespace → `None`; otherwise parse,
@@ -16,7 +16,7 @@ fn parse_opt(label: &str, s: &str) -> Result<Option<f64>, String> {
     }
     t.parse::<f64>()
         .map(Some)
-        .map_err(|_| format!("{label} must be a number (got '{t}')"))
+        .map_err(|_| not_a_number(label, t))
 }
 
 /// Compute a percentage result for `mode` from the supplied numeric fields,
