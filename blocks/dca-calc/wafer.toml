@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "dca-calc"
+version = "0.1.0"
+abi = 1
+summary = "Project dollar-cost averaging, compare it with a lump sum, or get the average cost per share"

@@ -1,0 +1,225 @@
+# Compounds that are not in known_compounds.tsv, or hydrocarbons, among them all alkanes up to C40H82.
+# Written by a separate Python script from IUPAC abridged atomic weights: kind, empirical formula,
+# molar mass, percentages with a random error of up to 0.3 points. The numbers were not chosen.
+hydrocarbon	CH4	16.04	C 74.76%, H 24.92%
+hydrocarbon	CH3	30.07	C 79.98%, H 19.86%
+hydrocarbon	C3H8	44.10	C 81.73%, H 18.21%
+hydrocarbon	C2H5	58.12	C 82.39%, H 17.35%
+hydrocarbon	C5H12	72.15	C 82.96%, H 16.73%
+hydrocarbon	C3H7	86.18	C 83.37%, H 16.13%
+hydrocarbon	C7H16	100.20	C 83.86%, H 16.29%
+hydrocarbon	C4H9	114.23	C 83.89%, H 15.72%
+hydrocarbon	C9H20	128.26	C 84.36%, H 15.99%
+hydrocarbon	C5H11	142.29	C 84.46%, H 15.52%
+hydrocarbon	C11H24	156.31	C 84.81%, H 15.20%
+hydrocarbon	C6H13	170.34	C 84.83%, H 15.26%
+hydrocarbon	C13H28	184.37	C 84.48%, H 15.08%
+hydrocarbon	C7H15	198.39	C 84.64%, H 15.43%
+hydrocarbon	C15H32	212.42	C 84.62%, H 15.23%
+hydrocarbon	C8H17	226.45	C 84.95%, H 15.06%
+hydrocarbon	C17H36	240.47	C 84.94%, H 14.83%
+hydrocarbon	C9H19	254.50	C 84.69%, H 14.87%
+hydrocarbon	C19H40	268.53	C 85.09%, H 14.97%
+hydrocarbon	C10H21	282.56	C 84.91%, H 15.03%
+hydrocarbon	C21H44	296.58	C 85.02%, H 14.83%
+hydrocarbon	C11H23	310.61	C 85.25%, H 15.05%
+hydrocarbon	C23H48	324.64	C 84.94%, H 14.95%
+hydrocarbon	C12H25	338.66	C 85.13%, H 15.11%
+hydrocarbon	C25H52	352.69	C 85.28%, H 14.73%
+hydrocarbon	C13H27	366.72	C 85.45%, H 14.61%
+hydrocarbon	C27H56	380.74	C 85.13%, H 14.98%
+hydrocarbon	C14H29	394.77	C 84.98%, H 14.80%
+hydrocarbon	C29H60	408.80	C 84.93%, H 14.90%
+hydrocarbon	C15H31	422.83	C 85.38%, H 14.82%
+hydrocarbon	C31H64	436.85	C 85.46%, H 14.66%
+hydrocarbon	C16H33	450.88	C 85.36%, H 14.81%
+hydrocarbon	C33H68	464.91	C 85.30%, H 14.72%
+hydrocarbon	C17H35	478.93	C 85.47%, H 15.00%
+hydrocarbon	C35H72	492.96	C 85.26%, H 14.82%
+hydrocarbon	C18H37	506.99	C 85.02%, H 14.83%
+hydrocarbon	C37H76	521.01	C 85.38%, H 15.00%
+hydrocarbon	C19H39	535.04	C 85.50%, H 14.57%
+hydrocarbon	C39H80	549.07	C 85.24%, H 14.79%
+hydrocarbon	C20H41	563.10	C 85.03%, H 14.66%
+hydrocarbon	C25H51	703.37	C 85.18%, H 14.39%
+hydrocarbon	C30H61	843.64	C 85.16%, H 14.74%
+hydrocarbon	CH2	28.05	C 85.41%, H 14.22%
+hydrocarbon	CH	26.04	C 92.19%, H 7.97%
+hydrocarbon	C3H4	40.06	C 89.68%, H 10.03%
+hydrocarbon	C5H8	68.12	C 88.19%, H 12.07%
+hydrocarbon	C3H5	82.15	C 87.92%, H 12.49%
+hydrocarbon	C7H12	96.17	C 87.29%, H 12.53%
+hydrocarbon	C4H7	110.20	C 87.11%, H 13.04%
+hydrocarbon	C5H8	136.24	C 88.44%, H 11.63%
+hydrocarbon	C5H9	138.25	C 86.68%, H 12.96%
+hydrocarbon	CH2	98.19	C 85.47%, H 14.36%
+hydrocarbon	C3H4	120.19	C 89.99%, H 9.92%
+hydrocarbon	C5H7	134.22	C 89.19%, H 10.47%
+hydrocarbon	C11H10	142.20	C 92.83%, H 7.13%
+hydrocarbon	C6H5	154.21	C 93.74%, H 6.65%
+hydrocarbon	C13H10	166.22	C 93.95%, H 6.13%
+hydrocarbon	C13H12	168.24	C 92.92%, H 6.92%
+hydrocarbon	C7H5	178.23	C 94.58%, H 5.82%
+hydrocarbon	C7H6	180.25	C 93.51%, H 6.89%
+hydrocarbon	CH	182.27	C 92.19%, H 7.68%
+hydrocarbon	C8H5	202.26	C 94.78%, H 5.06%
+hydrocarbon	C3H2	228.29	C 94.44%, H 5.04%
+hydrocarbon	C5H3	252.32	C 95.03%, H 4.59%
+hydrocarbon	C2H	300.36	C 95.88%, H 3.76%
+hydrocarbon	C3H5	410.73	C 87.43%, H 12.06%
+hydrocarbon	C5H7	536.89	C 89.25%, H 10.43%
+hydrocarbon	C2H3	162.28	C 88.53%, H 11.41%
+hydrocarbon	C9H8	116.16	C 93.13%, H 6.73%
+hydrocarbon	C9H10	118.18	C 91.32%, H 8.44%
+hydrocarbon	C5H6	132.21	C 90.77%, H 8.92%
+hydrocarbon	C5H8	204.36	C 88.37%, H 12.13%
+hydrocarbon	C5H6	66.10	C 90.83%, H 9.14%
+hydrocarbon	C2H3	54.09	C 88.57%, H 10.94%
+organic	CH4O	32.04	C 37.39%, H 12.44%, O 50.13%
+organic	C4H8O	72.11	C 66.43%, H 10.90%, O 22.46%
+organic	C4H10O	74.12	C 64.83%, H 13.39%, O 21.61%
+organic	C5H12O	88.15	C 67.84%, H 13.74%, O 18.44%
+organic	C6H14O	102.18	C 70.75%, H 13.93%, O 15.51%
+organic	C8H18O	130.23	C 73.70%, H 13.73%, O 12.45%
+organic	C10H22O	158.28	C 75.90%, H 14.18%, O 10.01%
+organic	C12H26O	186.34	C 77.18%, H 14.25%, O 8.88%
+organic	C16H34O	242.45	C 79.48%, H 14.32%, O 6.79%
+organic	C18H38O	270.50	C 80.07%, H 14.00%, O 5.93%
+organic	C7H8O	108.14	C 77.66%, H 7.17%, O 14.51%
+organic	C6H6O	94.11	C 76.44%, H 6.28%, O 17.12%
+organic	C7H6O	106.12	C 79.50%, H 5.67%, O 15.34%
+organic	C8H8O	120.15	C 80.27%, H 6.98%, O 13.23%
+organic	C8H10O	122.17	C 78.49%, H 8.09%, O 12.91%
+organic	C10H8O	144.17	C 83.13%, H 5.67%, O 11.34%
+organic	C10H20O	156.27	C 77.07%, H 12.89%, O 10.33%
+organic	C10H16O	152.24	C 79.08%, H 10.34%, O 10.61%
+organic	C10H18O	154.25	C 78.11%, H 11.93%, O 10.52%
+organic	C10H14O	150.22	C 79.94%, H 9.20%, O 10.82%
+organic	C15H26O	222.37	C 80.92%, H 11.97%, O 7.48%
+organic	C28H44O	396.66	C 84.72%, H 11.12%, O 4.30%
+organic	C29H50O2	430.72	C 81.00%, H 11.50%, O 7.21%
+organic	C5H8O2	100.12	C 59.78%, H 8.30%, O 32.14%
+organic	C3H6O	116.16	C 61.83%, H 10.61%, O 27.83%
+organic	C4H4O	136.15	C 70.67%, H 5.83%, O 23.53%
+organic	C9H10O3	166.18	C 64.83%, H 5.77%, O 29.17%
+organic	C2H3O3	150.09	C 32.10%, H 4.05%, O 64.22%
+organic	C6H8O7	192.12	C 37.47%, H 4.42%, O 58.49%
+organic	CHO	116.07	C 41.22%, H 3.32%, O 55.01%
+organic	C4H6O5	134.09	C 35.67%, H 4.56%, O 59.51%
+organic	C2H3O2	118.09	C 40.64%, H 4.90%, O 54.44%
+organic	C5H8O4	132.12	C 45.37%, H 6.08%, O 48.49%
+organic	C3H5O2	146.14	C 49.55%, H 6.85%, O 44.04%
+organic	C6H12O	200.32	C 71.95%, H 12.10%, O 15.99%
+organic	C9H16O	280.45	C 76.80%, H 11.47%, O 11.22%
+organic	C9H15O	278.44	C 77.35%, H 11.04%, O 11.30%
+organic	C10H16O	304.47	C 78.88%, H 10.73%, O 10.54%
+organic	C57H110O6	891.50	C 76.69%, H 12.45%, O 10.80%
+organic	C55H98O6	855.38	C 77.40%, H 11.31%, O 11.26%
+organic	C3H8O3	92.09	C 38.98%, H 8.62%, O 52.28%
+organic	C21H30O5	362.47	C 69.59%, H 8.38%, O 22.23%
+organic	C22H29FO5	392.47	C 67.58%, H 7.41%, F 4.91%, O 20.39%
+organic	C15H10O7	302.24	C 59.62%, H 3.45%, O 37.03%
+organic	C15H14O6	290.27	C 62.09%, H 4.85%, O 33.34%
+organic	C21H20O6	368.38	C 68.59%, H 5.70%, O 26.32%
+organic	C14H12O3	228.25	C 73.53%, H 5.34%, O 21.29%
+organic	C2H7N	45.09	C 53.49%, H 15.43%, N 30.84%
+organic	C3H9N	59.11	C 60.92%, H 15.09%, N 23.54%
+organic	C6H15N	101.19	C 70.96%, H 15.04%, N 14.01%
+organic	C4H5N	67.09	C 71.85%, H 7.30%, N 21.01%
+organic	C8H7N	117.15	C 82.12%, H 5.81%, N 12.19%
+organic	C9H7N	129.16	C 83.97%, H 5.29%, N 11.12%
+organic	C5H11NO2	117.15	C 51.20%, H 9.46%, N 12.25%, O 27.51%
+organic	C6H13NO2	131.18	C 54.74%, H 9.95%, N 10.69%, O 24.30%
+organic	C9H11NO3	181.19	C 59.48%, H 6.01%, N 7.86%, O 26.20%
+organic	C4H7NO4	133.10	C 36.13%, H 5.27%, N 10.23%, O 47.98%
+organic	C3H7NO	146.19	C 49.37%, H 9.66%, N 18.90%, O 22.18%
+organic	C6H9N3O2	155.16	C 46.62%, H 6.13%, N 26.85%, O 20.48%
+organic	C3H7NO3	105.09	C 34.01%, H 6.88%, N 13.19%, O 45.45%
+organic	C4H9NO3	119.12	C 40.29%, H 7.86%, N 11.95%, O 40.15%
+organic	C3H7NO2S	121.15	C 29.53%, H 6.08%, N 11.60%, O 26.53%, S 26.22%
+organic	C7H8N4O2	180.17	C 46.40%, H 4.59%, N 31.05%, O 17.50%
+organic	CHN	135.13	C 44.71%, H 3.81%, N 52.01%
+organic	C5H5N5O	151.13	C 39.49%, H 3.55%, N 46.08%, O 10.80%
+organic	C4H5N3O	111.10	C 43.21%, H 4.44%, N 37.85%, O 14.66%
+organic	C5H6N2O2	126.11	C 47.48%, H 4.57%, N 22.23%, O 25.22%
+organic	C2H2NO	112.09	C 42.63%, H 3.39%, N 24.72%, O 28.37%
+organic	C10H13N5O4	267.25	C 44.83%, H 4.79%, N 26.36%, O 23.82%
+organic	C5H8N4O12	316.13	C 19.00%, H 2.36%, N 17.63%, O 60.44%
+organic	C6H3N3O7	229.10	C 31.31%, H 1.03%, N 18.48%, O 48.91%
+organic	CH2N2O2	222.12	C 16.04%, H 2.71%, N 38.10%, O 42.98%
+organic	CH4N2O	60.06	C 20.19%, H 6.67%, N 46.64%, O 26.84%
+organic	CH2N2	126.12	C 28.51%, H 4.80%, N 66.75%
+organic	C5H6N	160.22	C 75.26%, H 7.46%, N 17.68%
+organic	C10H12N2O	176.22	C 68.28%, H 6.95%, N 15.84%, O 8.99%
+organic	C8H11NO2	153.18	C 62.46%, H 7.02%, N 8.89%, O 21.03%
+organic	C13H16ClNO	237.73	C 65.53%, H 6.58%, Cl 14.66%, N 6.10%, O 6.95%
+organic	C16H13ClN2O	284.74	C 67.59%, H 4.47%, Cl 12.30%, N 9.71%, O 5.59%
+organic	C17H18F3NO	309.33	C 65.80%, H 5.83%, F 18.28%, N 4.81%, O 5.46%
+organic	C17H17Cl2N	306.23	C 66.71%, H 5.44%, Cl 23.43%, N 4.46%
+organic	C19H21N	263.38	C 86.56%, H 7.74%, N 5.25%
+organic	C10H12NO	324.42	C 74.03%, H 7.46%, N 8.46%, O 9.87%
+organic	C18H21NO3	299.37	C 71.92%, H 6.93%, N 4.43%, O 15.97%
+organic	C18H21NO4	315.37	C 68.28%, H 6.43%, N 4.32%, O 20.13%
+organic	C21H23NO5	369.42	C 68.33%, H 6.29%, N 3.94%, O 21.75%
+organic	C19H19N7O6	441.40	C 51.83%, H 4.57%, N 22.15%, O 21.64%
+organic	C17H20N4O6	376.37	C 54.54%, H 5.15%, N 15.02%, O 25.59%
+organic	C12H17N4OS	265.36	C 54.04%, H 6.66%, N 21.35%, O 6.11%, S 12.22%
+organic	C8H11NO3	169.18	C 56.98%, H 6.34%, N 8.29%, O 28.37%
+organic	C10H16N2O3S	244.31	C 49.36%, H 6.78%, N 11.66%, O 19.70%, S 13.36%
+organic	C16H19N3O5S	365.40	C 52.70%, H 5.36%, N 11.34%, O 21.61%, S 8.55%
+organic	C14H18N4O3	290.32	C 57.84%, H 6.01%, N 19.50%, O 16.57%
+organic	C10H11N3O3S	253.28	C 47.50%, H 4.45%, N 16.70%, O 18.94%, S 12.36%
+organic	C13H10O3	214.22	C 73.07%, H 4.85%, O 22.41%
+organic	C14H11Cl2NO2	296.15	C 56.80%, H 3.84%, Cl 23.68%, N 4.87%, O 10.66%
+organic	C16H14O3	254.28	C 75.32%, H 5.41%, O 19.01%
+organic	C14H14O3	230.26	C 72.85%, H 6.27%, O 21.13%
+organic	C12H9NO	183.21	C 78.67%, H 4.88%, N 7.63%, O 8.84%
+organic	C9H9NO	147.18	C 73.61%, H 6.23%, N 9.60%, O 10.62%
+organic	C22H30N6O4S	474.58	C 55.47%, H 6.22%, N 17.85%, O 13.37%, S 6.80%
+organic	C17H19N3O3S	345.42	C 58.82%, H 5.28%, N 12.03%, O 14.00%, S 9.40%
+organic	C16H16ClNO2S	321.82	C 59.82%, H 4.89%, Cl 11.03%, N 4.33%, O 9.92%, S 9.73%
+organic	C4H11N5	129.17	C 37.43%, H 8.40%, N 54.51%
+organic	C13H22N4O3S	314.40	C 49.92%, H 6.76%, N 17.80%, O 15.46%, S 10.48%
+organic	C17H27NO2	277.41	C 73.57%, H 9.67%, N 4.88%, O 11.80%
+organic	C15H25NO3	267.37	C 67.21%, H 9.47%, N 5.02%, O 17.97%
+organic	C14H22N2O3	266.34	C 63.41%, H 8.11%, N 10.71%, O 18.03%
+organic	C14H22N2O	234.34	C 71.99%, H 9.59%, N 11.79%, O 7.07%
+organic	C16H21NO2	259.35	C 74.09%, H 7.88%, N 5.10%, O 12.33%
+organic	CH2Cl2	84.93	C 14.11%, H 2.25%, Cl 83.27%
+organic	CHCl4	154.82	C 7.66%, Cl 91.48%, H 0.86%
+organic	C2HCl3	131.38	C 17.99%, H 0.92%, Cl 81.15%
+organic	C3H2Cl	147.00	C 48.80%, H 3.00%, Cl 48.36%
+organic	C2H5Br	108.97	C 22.29%, H 4.50%, Br 73.25%
+organic	C6H5Br	157.01	C 45.83%, H 3.51%, Br 50.94%
+organic	C6H5I	204.01	C 35.24%, H 2.43%, I 62.07%
+organic	CH3I	141.94	C 8.19%, H 1.89%, I 89.61%
+organic	C2HBrClF3	197.38	C 12.04%, H 0.77%, Br 40.33%, Cl 17.82%, F 28.88%
+organic	C4H10S	90.18	C 53.09%, H 11.10%, S 35.82%
+organic	C4H4S	84.14	C 57.33%, H 4.98%, S 38.18%
+organic	C4H8Cl2S	159.07	C 30.45%, H 5.33%, Cl 44.60%, S 20.29%
+organic	C18H15P	262.29	C 82.16%, H 5.90%, P 11.78%
+organic	C6H18OSi2	162.38	C 44.53%, H 11.26%, O 9.72%, Si 34.32%
+organic	C4H12Si	88.22	C 54.71%, H 13.49%, Si 31.82%
+organic	C8H20O4Si	208.33	C 46.03%, H 9.56%, O 30.86%, Si 13.77%
+organic	C6H15O4P	182.16	C 39.42%, H 8.39%, O 35.01%, P 17.04%
+organic	C10H14NO5PS	291.26	C 41.17%, H 4.65%, N 4.61%, O 27.29%, P 10.88%, S 11.01%
+inorganic	HNaO	40.00	Na 57.31%, O 40.24%, H 2.82%
+inorganic	HKO	56.10	K 69.66%, O 28.30%, H 1.61%
+inorganic	HO	34.01	H 5.68%, O 93.98%
+inorganic	H3N	17.03	N 82.00%, H 17.60%
+inorganic	H2N	32.05	N 87.27%, H 12.62%
+inorganic	H2O3S	82.07	H 2.69%, S 39.21%, O 58.43%
+inorganic	CK2O3	138.20	K 56.53%, C 8.71%, O 34.66%
+inorganic	FeO4S	151.90	Fe 36.67%, S 20.84%, O 42.00%
+inorganic	Na2O4S	142.04	Na 32.65%, S 22.35%, O 45.06%
+inorganic	KNO3	101.10	K 38.75%, N 14.07%, O 47.30%
+inorganic	CaCl2	110.98	Ca 35.98%, Cl 63.74%
+inorganic	Cl3Fe	162.19	Fe 34.37%, Cl 65.54%
+inorganic	Cl2Fe	126.75	Fe 44.33%, Cl 56.15%
+inorganic	AlCl3	133.33	Al 20.46%, Cl 79.48%
+inorganic	HgO	216.59	Hg 92.33%, O 7.51%
+inorganic	BaO4S	233.39	Ba 59.08%, S 13.72%, O 27.47%
+inorganic	SZn	97.44	Zn 66.80%, S 32.84%
+inorganic	Na3O4P	163.94	Na 42.33%, P 19.09%, O 39.25%
+inorganic	Cl2Ni	129.59	Ni 45.57%, Cl 54.56%
+inorganic	Cl2Co	129.83	Co 45.16%, Cl 54.40%

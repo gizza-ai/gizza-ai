@@ -1,0 +1,2 @@
+/* The result is a list of lines, not one big number. */
+#tool-output:not(.error) { font-size: 15px; font-weight: 500; line-height: 1.55; }
