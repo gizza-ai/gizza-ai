@@ -107,6 +107,6 @@ Convert the mass first: multiply the mass of deuterium by 1.008 ÷ 2.014 = 0.500
 <details>
 <summary>Which atomic weights are used?</summary>
 
-The abridged IUPAC standard atomic weights, such as 12.011 for carbon and 1.008 for hydrogen. Books that use 12.0 and 1.0 get slightly different ratios but the same formulas. For technetium, promethium and the elements from polonium to actinium there is no standard value, so the mass number of one isotope is used, with a note.
+The abridged IUPAC standard atomic weights, such as 12.011 for carbon and 1.008 for hydrogen. Many books use 12, 1 and 35.5 instead. That makes a large molecule look one or two hydrogen atoms smaller, so the calculator also checks whether your numbers fit those weights. For technetium, promethium and the elements from polonium to actinium there is no standard value, so the mass number of one isotope is used, with a note.
 
 </details>

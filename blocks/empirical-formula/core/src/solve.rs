@@ -20,6 +20,9 @@ pub const MAX_MASS_ERROR: f64 = 0.05;
 /// with others, such as H 1.0. The second number is the difference allowed for that, in
 /// percentage points.
 const TYPED: [(f64, f64); 2] = [(0.4, 0.01), (0.1, 0.06)];
+/// How often percentages and molar masses are calculated with the atomic weights of school
+/// books, such as C 12, H 1 and Cl 35.5, and are as exact as their digits with those.
+const SCHOOL: f64 = 0.2;
 /// How often percentages are calculated although their sum says otherwise, relative to that.
 const WRONG_SUM: f64 = 0.1;
 /// How often they have errors up to the tolerance.
@@ -49,6 +52,9 @@ const TOO_MUCH_HYDROGEN: f64 = 0.001;
 /// How often a formula with an odd number of bonds is an ion or a radical, which
 /// may have one.
 const UNPAIRED: f64 = 0.2;
+/// The same for a whole molecule of known molar mass. Rounded atomic weights such as H 1.0 make
+/// large molecules look one H too small: C40H56 is 536 g/mol with them, closer to C40H55.
+const UNPAIRED_MOLECULE: f64 = 0.03;
 /// For one number of atoms of the reference element.
 const MAX_PARTIAL: usize = 64;
 /// Numbers of atoms tried on each side of the nearest one.
@@ -76,17 +82,18 @@ impl MolarMass {
         (self.value - mass).abs() <= (self.half * 1.1).max(self.value * BOOK_MASS.1)
     }
 
-    /// Weight of `mass` as the true molar mass.
-    fn weight(&self, mass: f64) -> f64 {
+    /// Weight of `mass` as the true molar mass. `school` is the same with `school_weight`.
+    fn weight(&self, mass: f64, school: f64) -> f64 {
         let off = (self.value - mass).abs();
-        let window = |(share, error): (f64, f64)| {
+        let within = |off: f64, (share, error): (f64, f64)| {
             let half = self.half + self.value * error;
             if off <= half { share / (2.0 * half) } else { 0.0 }
         };
+        let window = |errors| within(off, errors);
         // Nobody writes 323.44 for a rough value.
         let precision = (self.half / self.value / 0.001).clamp(0.05, 1.0);
         let rough = ROUGH_MASS.0 * precision * normal(off, (self.value * ROUGH_MASS.1).hypot(self.half));
-        window(EXACT_MASS) + window(BOOK_MASS) + if self.may_be(mass) { rough } else { 0.0 }
+        window(EXACT_MASS) + window(BOOK_MASS) + within((self.value - school).abs(), (SCHOOL, EXACT_MASS.1)) + if self.may_be(mass) { rough } else { 0.0 }
     }
 
     /// Close enough for a rough molar mass.
@@ -171,6 +178,12 @@ impl Prior {
         Prior { simplicity: ORGANIC, odd: odd.unwrap_or_default(), hydrocarbon: (symbols.len() == 2).then_some((c, h)) }
     }
 
+    /// Whether a molecule of this many units has an odd number of bonds.
+    fn is_unpaired(&self, counts: &[u64], units: u64) -> bool {
+        let bonds: u64 = counts.iter().zip(&self.odd).filter(|(_, odd)| **odd).map(|(c, _)| c).sum();
+        bonds * units % 2 == 1
+    }
+
     /// Of the simplest molecule with this empirical formula, if the molar mass is unknown. The
     /// atoms with an odd number of bonds are even in number, so C4H9 can only be C8H18 or larger
     /// and is not simpler than C9H20. With a molar mass, that says how large the molecule is.
@@ -182,8 +195,7 @@ impl Prior {
         if mass_known {
             return simple(1);
         }
-        let bonds: u64 = counts.iter().zip(&self.odd).filter(|(_, odd)| **odd).map(|(c, _)| c).sum();
-        let odd = bonds % 2 == 1;
+        let odd = self.is_unpaired(counts, 1);
         let units = 1 + u64::from(odd);
         let alkane = self.hydrocarbon.filter(|(c, h)| counts[*h] * units == 2 * counts[*c] * units + 2);
         let unpaired = if odd { UNPAIRED * simple(1) } else { 0.0 };
@@ -208,6 +220,15 @@ fn gcd(a: u64, b: u64) -> u64 {
 
 fn normal(x: f64, sigma: f64) -> f64 {
     (-0.5 * (x / sigma).powi(2)).exp() / (sigma * 2.507)
+}
+
+/// The atomic weight as school books round it: whole, but Cl 35.5 and Cu 63.5.
+fn school_weight(weight: f64) -> f64 {
+    if (0.4..=0.6).contains(&weight.fract()) { weight.floor() + 0.5 } else { weight.round() }
+}
+
+fn school_mass(elements: &[Element], counts: &[u64]) -> f64 {
+    elements.iter().zip(counts).map(|(e, n)| school_weight(e.weight) * *n as f64).sum()
 }
 
 pub fn mass(elements: &[Element], counts: &[u64]) -> f64 {
@@ -265,7 +286,7 @@ impl<'a> Data<'a> {
         // A sum of 99.5 can be an error in one element or in all of them.
         let (scaled, entered) = (compare(|e| e.percent), compare(|e| e.entered));
         let (off, deviation) = if entered.1 < scaled.1 { entered } else { scaled };
-        let window = |errors: &[f64], more: f64| {
+        let within = |off: &[f64], errors: &[f64], more: f64| {
             let mut density = 1.0;
             for (i, (d, e)) in off.iter().zip(errors).enumerate() {
                 if *d > e + more {
@@ -276,6 +297,13 @@ impl<'a> Data<'a> {
                 }
             }
             density
+        };
+        let window = |errors: &[f64], more: f64| within(&off, errors, more);
+        let school = {
+            let total = school_mass(self.elements, &counts);
+            let percents = self.elements.iter().zip(&counts).map(|(e, n)| school_weight(e.weight) * *n as f64 / total * 100.0);
+            let off: Vec<f64> = self.elements.iter().zip(percents).map(|(e, p)| (p - e.percent).abs().min((p - e.entered).abs())).collect();
+            SCHOOL * within(&off, &self.typed, TYPED[0].1)
         };
         let spread = |usual: f64| -> f64 {
             let each = off.iter().zip(&self.typed).enumerate();
@@ -289,6 +317,7 @@ impl<'a> Data<'a> {
             for (share, more) in TYPED {
                 cautious += self.typed_share * share * window(&self.typed, more);
             }
+            cautious += self.typed_share * school;
         } else if deviation <= MAX_GROSS && atoms <= MAX_GROSS_ATOMS {
             cautious = GROSS.0 * spread(GROSS.1);
         }
@@ -362,8 +391,10 @@ pub fn search(elements: &[Element], tolerance: f64, molar_mass: Option<&MolarMas
             let mut c = data.candidate(counts);
             if let Some(m) = molar_mass {
                 let unit = mass(elements, &c.counts);
+                let school = school_mass(elements, &c.counts);
                 let k = nearest_multiple(m.value, unit);
-                let weight = |k: u64| if k == 0 { 0.0 } else { m.weight(unit * k as f64) / k as f64 };
+                let pairs = |k: u64| if prior.is_unpaired(&c.counts, k) { UNPAIRED_MOLECULE } else { 1.0 };
+                let weight = |k: u64| if k == 0 { 0.0 } else { m.weight(unit * k as f64, school * k as f64) * pairs(k) / k as f64 };
                 let all = weight(k - 1) + weight(k) + weight(k + 1);
                 c.units_certainty = if all > 0.0 { weight(k) / all } else { 0.0 };
                 c.mass = WRONG_MASS / m.value + all;

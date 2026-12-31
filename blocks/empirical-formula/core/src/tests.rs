@@ -191,7 +191,7 @@ fn few_digits_are_uncertain() {
     for (text, formula, note) in [
         ("Cu 4 g, O 1 g", "CuO", "so few digits"),
         ("Fe 1 g, O 0.43 g", "Fe2O3", "only if your numbers are more accurate"),
-        ("C 45%, H 5%, O 50%", "C6H8O5", "C6H7O5"),
+        ("C 45%, H 5%, O 50%", "C6H8O5", "The digits entered also allow"),
         // Pentacene, C22H14, has 94.93 % C and 5.07 % H.
         ("C 94.9%, H 5.1%", "C3H2", "The digits entered also allow C11H7"),
         ("Mg 3 g, O 2 g", "MgO", "so few digits"),
@@ -661,5 +661,49 @@ fn the_error_assumed_for_the_molar_mass_is_stated() {
         let o = solve("C 40.0%, H 6.71%, O 53.28%", mass);
         assert_eq!((o.molecular.unwrap().multiple, o.certain), (33304, false), "{mass}");
         assert!(o.notes.concat().contains(range), "{mass}: {:?}", o.notes);
+    }
+}
+
+/// Percentages and molar mass from C 12, H 1, O 16, N 14, as in many school books. A formula
+/// with one H too few has an odd number of bonds, so it must never be called certain.
+#[test]
+fn rounded_atomic_weights_do_not_lose_a_hydrogen() {
+    let (mut wrong, mut uncertain, mut all) = (Vec::new(), 0, 0);
+    let mut check = |c: u64, h: u64, n: u64, o: u64| {
+        let total = 12 * c + h + 14 * n + 16 * o;
+        for digits in [1, 2] {
+            let part = |symbol: &str, mass: u64| if mass == 0 { String::new() } else { format!("{symbol} {:.digits$}%, ", mass as f64 / total as f64 * 100.0) };
+            let text = [part("C", 12 * c), part("H", h), part("N", 14 * n), part("O", 16 * o)].concat();
+            let (_, molecular, certain, _) = found(text.trim_end_matches(", "), &total.to_string());
+            let atoms = |symbol: &str, n: u64| match n { 0 => String::new(), 1 => symbol.to_string(), _ => format!("{symbol}{n}") };
+            let expected = [atoms("C", c), atoms("H", h), atoms("N", n), atoms("O", o)].concat();
+            all += 1;
+            if !certain {
+                uncertain += 1;
+            } else if molecular.as_deref() != Some(&expected) {
+                wrong.push(format!("{expected} {digits}: {molecular:?}"));
+            }
+        }
+    };
+    check(40, 56, 0, 0);
+    check(27, 46, 0, 1);
+    for c in 4..=40 {
+        check(c, 2 * c + 2, 0, 0);
+        check(c, 2 * c, 0, 0);
+        check(c, 2 * c - 2, 0, 0);
+        check(c, 2 * c, 0, 2);
+        check(c, 2 * c + 2, 0, 1);
+        check(c, 2 * c + 3, 1, 0);
+    }
+    assert!(wrong.is_empty(), "{} of {all}, {uncertain} uncertain: {wrong:?}", wrong.len());
+    println!("{uncertain} uncertain of {all}");
+}
+
+/// Ions and radicals do have an odd number, and good numbers still find them.
+#[test]
+fn ions_with_a_molar_mass() {
+    for (text, molar_mass, formula) in [("C 40.68%, H 5.12%, O 54.20%", "59.04", "C2H3O2"), ("C 79.89%, H 20.11%", "15.035", "CH3")] {
+        let (_, molecular, _, notes) = found(text, molar_mass);
+        assert_eq!(molecular.as_deref(), Some(formula), "{notes:?}");
     }
 }
