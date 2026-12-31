@@ -43,3 +43,17 @@ test('molecular-weight-calculator page — query-param deep-link prefills and au
   await expect(page.locator('#tool-output')).toContainText('"molar_mass": 180.16', { timeout: 15000 });
   expect(await outputText(page)).toContain('"hill_formula": "C6H12O6"');
 });
+
+test('molecular-weight-calculator page — decimal subscript is an error, not a hydrate', async ({ page }) => {
+  await page.goto('/tools/molecular-weight-calculator/');
+  await page.fill('#in-formula', 'Fe0.95O');
+  await expect(page.locator('body')).toContainText("fractional amounts such as '0.95' are not supported", { timeout: 15000 });
+  expect(await outputText(page)).not.toContain('"molar_mass"');
+});
+
+test('molecular-weight-calculator page — pasted subscripts and dot operator', async ({ page }) => {
+  await page.goto('/tools/molecular-weight-calculator/');
+  await page.fill('#in-formula', 'CuSO₄⋅5H₂O');
+  await page.fill('#in-decimals', '3');
+  await expect(page.locator('#tool-output')).toContainText('"molar_mass": 249.677', { timeout: 15000 });
+});
