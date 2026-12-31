@@ -1,0 +1,57 @@
+{
+  "name": "gizza-ai/error-propagation",
+  "version": "0.1.0",
+  "interface": "handler@v1",
+  "summary": "Propagate measurement uncertainties through a formula, with the contribution of each variable",
+  "role": "skill",
+  "tool": {
+    "description": "Error propagation (uncertainty) calculator. Give a formula and measured values with their uncertainties; get the result with its standard uncertainty from the first-order law of propagation of uncertainty (GUM, JCGM 100:2008, equations 10 and 13), using partial derivatives of the whole formula, so x - x gives 0 and x*x is right. Returns summary, value, uncertainty, relative_uncertainty_percent, rounded (value, uncertainty, text such as 9.811 ± 0.044, concise such as 9.811(44)), expanded, contributions (for each variable: sensitivity = partial derivative, contribution = |sensitivity| × uncertainty, share_percent of the squared uncertainty), correlation_share_percent, check, warnings and notes. Variables are independent unless correlations are given. check is a simulation with 20,000 normally distributed draws; low and high contain 68% of its results. If first_order_ok is false, tell the user the warning: near a point where the slope is zero (x^2 at 0) or with large uncertainties, the first-order uncertainty is wrong or rough. If uncertainty is missing, this method cannot give it at these values: report the simulated range from low to high, never ± 0. Read the notes: they say how unclear input was read. It does not find the uncertainty of repeated readings or fit data.",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "angle_unit": {
+          "default": "radians",
+          "description": "Unit of the angles in sin, cos and tan, and of the results of asin, acos, atan and atan2: radians (default) or degrees. With degrees, the angle and its uncertainty are both in degrees. It does not convert angles outside these functions, as in r*theta.",
+          "enum": [
+            "radians",
+            "degrees"
+          ],
+          "type": "string"
+        },
+        "correlations": {
+          "description": "Optional. Correlation coefficients from -1 to 1, one pair per line (or separated by ;): \"r(V, I) = -0.36\" or \"V, I = -0.36\". Pairs that are not listed are independent. Not covariances: divide a covariance by both uncertainties first. A pair with an exact value has no effect. At most 10000 characters.",
+          "type": "string"
+        },
+        "coverage_factor": {
+          "default": 1.0,
+          "description": "Optional, 1 to 10. With 2, the result also has the expanded uncertainty U = 2u, about 95% if the result is normally distributed. Default 1: no expanded uncertainty. It does not change the input: values always needs standard uncertainties.",
+          "maximum": 10,
+          "minimum": 1,
+          "type": "number"
+        },
+        "digits": {
+          "default": "2",
+          "description": "Significant digits of the rounded uncertainty: 1 or 2 (default 2). The value is rounded to the same decimal place. The unrounded numbers are always included.",
+          "enum": [
+            "1",
+            "2"
+          ],
+          "type": "string"
+        },
+        "formula": {
+          "description": "One formula with the names used in values, such as \"V / I * cos(phi)\" or \"R = V/I\". Operators + - * / ^ (or **) and brackets; -x^2 is -(x^2). Functions: sqrt, cbrt, abs, exp, ln, log10, log2, sin, cos, tan, asin, acos, atan, atan2(y, x), sinh, cosh, tanh, asinh, acosh, atanh. log is refused, because it could be ln or log10. Constants: pi, and e = 2.71828 unless values has its own e. Write every multiplication sign: 2x and x y work, with a note, but xy is one name, and 1/2x is an error. Capital and small letters are different. Decimal point only, no thousands separators, no units, no ± in the formula. At most 1000 characters and 100 levels of brackets.",
+          "type": "string"
+        },
+        "values": {
+          "description": "One variable per line (or separated by ;): name = value ± standard uncertainty. Accepted: \"x = 5.1 ± 0.2\", \"x = 5.1 +/- 0.2\", \"x = 5.1(2)\" (last digits, so 0.2), \"x = 5.1(0.2)\" (the same number of decimals; \"0.0123(1.5)\" is an error, because it could be ± 1.5 or ± 0.00015), \"x = 5.1 ± 2%\" (2% of the value), \"x = (5.1 ± 0.2)e-3\", \"x = 5.1e-3 ± 2e-4\". Without ± the value is exact. All uncertainties must be of the same kind, normally one standard deviation; divide an expanded uncertainty (k=2, 95%) by its factor first, and a rectangular tolerance ±a by sqrt(3). No units: convert first (mA to A). \"5,1\" is read as 5.1 with a note; \"1,500\" is an error, because it could be 1500 or 1.5. Not possible: different uncertainties for plus and minus, two uncertainties for one value, percentages as values. Names start with a letter and have at most 40 characters. At most 30 variables and 10000 characters; sizes from 1e-100 to 1e100.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "formula",
+        "values"
+      ],
+      "type": "object"
+    }
+  }
+}
