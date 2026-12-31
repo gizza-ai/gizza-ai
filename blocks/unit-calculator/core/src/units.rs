@@ -314,6 +314,10 @@ const UNCLEAR: &[(&[&str], &str)] = &[
 const SPELLINGS: &[(&str, &str, &str)] = &[
     ("C", "C", "“C” was read as coulomb; for degrees Celsius write degC"),
     ("F", "F", "“F” was read as farad; for degrees Fahrenheit write degF"),
+    ("Calorie", "Cal", "“Calorie” with a capital C was read as the food calorie, 1 kcal; for the small calorie write cal"),
+    ("Calories", "Cal", "“Calories” with a capital C was read as food calories, 1 kcal each; for the small calorie write cal"),
+    ("KN", "kN", "“KN” was read as kilonewtons; for knots write kn"),
+    ("PA", "Pa", "“PA” was read as pascals"),
     ("KB", "kB", "“KB” was read as kB, 1000 bytes; for 1024 bytes write KiB"),
     ("ML", "ML", "“ML” was read as megalitres; the millilitre is mL"),
     ("Mg", "Mg", "“Mg” was read as megagrams, which are tonnes; the milligram is mg"),

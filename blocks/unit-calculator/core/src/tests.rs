@@ -270,6 +270,18 @@ fn several_target_units() {
     refused("1.75 m in ft + s", "cannot convert");
 }
 
+/// Food labels write Calories, and capitals are common for kN and Pa.
+#[test]
+fn everyday_capitals() {
+    assert_eq!(result("2000 Calories in kJ"), "8368 kJ");
+    assert_eq!(result("1 Calorie in J"), "4184 J");
+    assert_eq!(result("2000 calories in kJ"), "8.368 kJ");
+    noted("2000 Calories in kJ", "food calories");
+    noted("2000 calories in kJ", "food labels is the kcal");
+    noted("5 KN * 2 m", "kilonewtons");
+    assert_eq!(result("3 PA in Pa"), "3 Pa");
+}
+
 #[test]
 fn spellings() {
     for (a, b) in [

@@ -7,7 +7,7 @@
 | The age from a percentage | | `25%` | | `5730 years` | 11460 years |
 | The half-life | `2.5 kg` | `2.1 kg` | `5 min` | | 19.8777 min |
 | The start amount | | `20 mg` | `1 day` | `8 h` | 160 mg |
-| Only the percentage | | | `15 years` | `5.27 years` | 13.9046% |
+| Only the percentage | | | `15 years` | `5.27 years` | 13.9052% |
 | The number of half-lives | `80 mg` | `10 mg` | | | 3 |
 | Decay constant and mean lifetime | | | | `5.27 years` | 0.131527 per year, 7.603 years |
 

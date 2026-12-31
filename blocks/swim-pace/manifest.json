@@ -10,7 +10,7 @@
       "additionalProperties": false,
       "properties": {
         "distance": {
-          "description": "The distance of one swim, with its unit: \"400 m\", \"1650 yd\", \"3.8 km\", \"2.4 mi\", or \"64 lengths\" if pool is given. Leave it out to calculate it from time and pace. A number without a unit is in the unit of the pool, with a note, and an error without a pool. \"mile\" is an error: write \"1650 yd\" (the mile in a yard pool), \"1500 m\" (the metric mile) or \"1 mi\" (1760 yd). \"laps\" is an error, because a lap can be one length or two. m means metres and mi miles; \"400M\" is read as metres, but below 50 a capital M is an error. \"1,500 m\" is 1500 m, with a note. Sets such as \"10 x 100 m\" are not accepted. From 10 m to 200 km, at most 100 characters.",
+          "description": "The distance of one swim, with its unit: \"400 m\", \"1650 yd\", \"3.8 km\", \"2.4 mi\", or \"64 lengths\" if pool is given. Leave it out to calculate it from time and pace. A number without a unit is in the unit of the pool, with a note, and an error without a pool. \"mile\" without a number is an error: write \"1650 yd\" (the mile in a yard pool), \"1500 m\" (the metric mile) or \"1 mi\" (1760 yd). \"laps\" is an error, because a lap can be one length or two. m means metres and mi miles; \"400M\" is read as metres, but below 50 a capital M is an error. \"1,500 m\" is 1500 m, with a note. Sets such as \"10 x 100 m\" are not accepted. From 10 m to 200 km, at most 100 characters.",
           "type": "string"
         },
         "pace": {
