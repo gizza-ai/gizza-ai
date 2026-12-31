@@ -128,7 +128,7 @@ test('htaccess-generate: examples and reset', async ({ page }) => {
     ['React or Vue app', 'FallbackResource "/index.html"'],
     ['Faster static site', 'ExpiresByType text/css "access plus 1 week"'],
     ['Password for a folder', 'AuthName "Staff only"'],
-    ['Block visitors', '<Files "403.html">'],
+    ['Block visitors', `<If "%{REQUEST_URI} == '/403.html'">`],
   ]) {
     await page.getByRole('button', { name: label }).click();
     await expect(page.locator(file)).toContainText(text);

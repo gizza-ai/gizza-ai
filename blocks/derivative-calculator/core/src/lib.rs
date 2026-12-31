@@ -229,6 +229,7 @@ pub fn calculate(input: &Input) -> Result<Outcome, String> {
     let mut current = parsed.ast.clone();
     let mut last = Ex::zero();
     let mut all = Vec::new();
+    let mut lower = Vec::new();
     for k in 1..=input.order {
         if input.order > 1 && walk.steps.len() < MAX_STEPS {
             walk.steps.push(format!("Derivative {k}:"));
@@ -237,6 +238,9 @@ pub fn calculate(input: &Input) -> Result<Outcome, String> {
             Trouble::TooBig => too_big(input.order, k),
             Trouble::Undefined => "Expression: there is no derivative with real numbers, because the formula divides by zero, or has a power, root or logarithm of a constant for which there is none, such as sqrt(-1) or 0^x.".to_string(),
         })?;
+        if k > 1 {
+            lower.push(last);
+        }
         last = simplify(&raw, style);
         // Every two parts have at least one character, and writing takes time.
         if last.size() > 2 * MAX_RESULT {
@@ -271,7 +275,7 @@ pub fn calculate(input: &Input) -> Result<Outcome, String> {
     if !values.is_empty() {
         let point: Vec<(String, Ast)> = values.into_iter().map(|v| (v.name.unwrap_or_else(|| variable.clone()), v.ast)).collect();
         let style = Style { variable: &variable, decimals: parsed.decimals || point_decimals };
-        at = Some(at_point(&parsed.ast, &last, &point, &variable, style, &mut notes)?);
+        at = Some(at_point(&parsed.ast, &lower, &last, &point, &variable, style, &mut notes)?);
         if parsed.ast.calls(ast::F::takes_angle) {
             notes.push("Angles are in radians.".into());
         }
@@ -293,7 +297,7 @@ pub fn calculate(input: &Input) -> Result<Outcome, String> {
     })
 }
 
-fn at_point(f: &Ast, derivative: &Ex, point: &[(String, Ast)], variable: &str, style: Style, notes: &mut Vec<String>) -> Result<AtPoint, String> {
+fn at_point(f: &Ast, lower: &[Ex], derivative: &Ex, point: &[(String, Ast)], variable: &str, style: Style, notes: &mut Vec<String>) -> Result<AtPoint, String> {
     let mut numbers = Vec::new();
     for (name, a) in point {
         match a.value(&|_| None) {
@@ -348,6 +352,19 @@ fn at_point(f: &Ast, derivative: &Ex, point: &[(String, Ast)], variable: &str, s
     let no_value = |why: &str| {
         format!("The derivative has no value at {shown}: {why}. The graph may have a corner, a jump or a vertical tangent there; if the formula gives 0/0, only a limit can tell.")
     };
+    // The second derivative of abs(x) is 0 as a formula, but at 0 there is not even a first one.
+    for (k, d) in lower.iter().enumerate() {
+        let why = match attempt(FUEL, || substitute(d, &exact)) {
+            Ok(e) => match present(&simplify(&e, style), style).value(&look(0.0)) {
+                Err(NoValue::Undefined(why)) if free.is_empty() || !why.ends_with("has no value") => why,
+                _ => continue,
+            },
+            Err(Trouble::Undefined) => "its formula divides by zero, or has a root or logarithm of a number for which there is none".into(),
+            Err(Trouble::TooBig) => continue,
+        };
+        out.problem = Some(format!("Derivative {} has no value at {shown}, so the higher ones have none there either: {why}. If the formula gives 0/0, only a limit can tell.", k + 1));
+        return Ok(out);
+    }
     let formula = present(derivative, style);
     let value = match attempt(FUEL, || substitute(derivative, &exact)) {
         Ok(e) => {

@@ -303,6 +303,13 @@ fn points() {
     }
     let a = point("x*abs(x)", 1, "0").at.unwrap();
     assert_eq!((a.exact.as_deref(), a.decimal, a.function), (Some("0"), Some(0.0), Some(0.0)));
+    // A higher derivative needs all lower ones at that point, even if its formula is 0.
+    for (f, order, p) in [("abs(x)", 2, "0"), ("abs(x)", 3, "0"), ("abs(x-1)", 2, "1"), ("sqrt(x^2)", 2, "0"), ("x*abs(x)", 3, "0")] {
+        let a = point(f, order, p).at.unwrap();
+        assert!(a.exact.is_none() && a.decimal.is_none() && a.problem.is_some_and(|p| p.contains("so the higher ones have none")), "{f}");
+    }
+    assert_eq!(point("abs(x)", 2, "3").at.unwrap().exact.as_deref(), Some("0"));
+    assert_eq!(point("x^5", 4, "0").at.unwrap().exact.as_deref(), Some("0"));
     assert!(point("x^(3/2)", 1, "0").notes.iter().any(|n| n.contains("derivative from above")));
     // Real roots of negative numbers: (-8)^(1/3) = -2, so the slope is 1/(3*4).
     let r = point("x^(1/3)", 1, "-8");

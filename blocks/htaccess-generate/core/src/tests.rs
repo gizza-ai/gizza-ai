@@ -158,16 +158,16 @@ fn apache_query_and_index() {
     assert_eq!(redirects("/index.html /").0, "RewriteEngine On\nRewriteCond \"%{THE_REQUEST}\" \"^[^?]*/index\\.html/?[\\s?]\"\nRewriteRule \"^index\\.html/?$\" \"/\" [R=301,L,NE]");
 }
 
-/// Without <Files> a blocked visitor gets Apache's plain message; without REDIRECT_STATUS the HTTPS
+/// Without <If> a blocked visitor gets Apache's plain message; without REDIRECT_STATUS the HTTPS
 /// rule sends the error page on, so that no login window opens.
 #[test]
 fn apache_error_page_for_blocked() {
     let input = Input { force_https: true, auth_file: "/srv/.htpasswd", error_pages: "401 /err/401.html\n403 /403.html\n404 /404.html", ..Input::default() };
     let text = rules(input).join("\n");
-    assert!(text.contains("<Files \"401.html\">\nRequire all granted\n</Files>\nRewriteEngine On\nRewriteCond \"%{ENV:REDIRECT_STATUS}\" \"^$\"\n"), "{text}");
-    assert!(!text.contains("<Files \"403.html\">"));
+    assert!(text.contains("<If \"%{REQUEST_URI} == '/err/401.html'\">\nRequire all granted\n</If>\nRewriteEngine On\nRewriteCond \"%{ENV:REDIRECT_STATUS}\" \"^$\"\n"), "{text}");
+    assert!(!text.contains("== '/403.html'") && !text.contains("<Files"));
     let r = build(Input { block_ips: "192.0.2.1", error_pages: "403 /index.php", ..Input::default() });
-    assert!(!r.htaccess.contains("<Files"));
+    assert!(!r.htaccess.contains("<If") && !r.htaccess.contains("<Files"));
     assert!(r.notes.join("\n").contains("so it stays blocked"));
 }
 

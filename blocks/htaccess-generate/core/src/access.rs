@@ -401,7 +401,7 @@ impl ErrorPages {
             .filter(|(_, used)| *used)
             .filter_map(|(code, _)| self.pages.get(code))
             .filter(|p| p.starts_with('/'))
-            .filter_map(|p| p.split(['?', '#']).next()?.rsplit('/').next())
+            .filter_map(|p| p.split(['?', '#']).next())
             .collect();
         files.dedup();
         files
@@ -430,7 +430,7 @@ impl ErrorPages {
         }
         let (closed, open): (Vec<&str>, Vec<&str>) = self.open_files(access).into_iter().partition(|f| !can_open(f));
         if !open.is_empty() {
-            notes.push(format!("{} can be opened by everyone, or blocked visitors could not see it. Put its styles inside the page; other files stay blocked.", open.join(" and ")));
+            notes.push(format!("{} can be opened by everyone, or blocked visitors could not see it. Put its styles inside the page; all other addresses stay blocked.", open.join(" and ")));
         }
         if !closed.is_empty() {
             notes.push("An error page for blocked visitors is an index file, has no file ending or has a special character in its name, so it stays blocked and they see Apache's plain message. Use a page of its own, such as /403.html.".into());
@@ -442,12 +442,14 @@ impl ErrorPages {
             out.push_str(&format!("ErrorDocument {code} \"{page}\"\n"));
         }
         for file in self.open_files(access).into_iter().filter(|f| can_open(f)) {
-            out.push_str(&format!("<Files \"{file}\">\n    Require all granted\n</Files>\n"));
+            out.push_str(&format!("<If \"%{{REQUEST_URI}} == '{file}'\">\n    Require all granted\n</If>\n"));
         }
     }
 }
 
-/// <Files> compares the name only and reads * ? [ ] as wildcards; index.php may be the whole site.
-fn can_open(file: &str) -> bool {
-    is_file(file) && !file.to_ascii_lowercase().starts_with("index.") && file.bytes().all(|b| b.is_ascii_alphanumeric() || b"-_.".contains(&b))
+/// Whether the path can be compared in <If>, which has the exact address. <Files> would also open
+/// files with the same name in all subfolders. index.php may be the whole site.
+fn can_open(path: &str) -> bool {
+    let name = path.rsplit('/').next().unwrap_or_default();
+    is_file(name) && !name.to_ascii_lowercase().starts_with("index.") && path.bytes().all(|b| b.is_ascii_alphanumeric() || b"-_./".contains(&b))
 }
