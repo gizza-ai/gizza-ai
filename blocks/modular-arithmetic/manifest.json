@@ -1,0 +1,43 @@
+{
+  "name": "gizza-ai/modular-arithmetic",
+  "version": "0.1.0",
+  "interface": "handler@v1",
+  "summary": "GCD, LCM, Bezout coefficients, modular power, modular inverse and remainder, exactly",
+  "role": "skill",
+  "tool": {
+    "description": "Exact number theory with whole numbers of up to 1250 digits: GCD (GCF, HCF) and LCM of a list, extended Euclidean algorithm with Bezout coefficients, modular exponentiation a^b mod m, modular inverse, and a mod m. Results modulo m are never negative: -7 mod 3 is 2, while % in C or JavaScript gives -1. All numbers in the result are text. Every result has operation, read_as (how the input was read; check it), answer (one line; numbers over 50 digits are shortened there, the other fields have them in full), steps and notes. gcd_lcm returns gcd and lcm, never negative; gcd(0, 0) = 0, and the lcm of a list with 0 is 0. extended_gcd returns gcd, x, y and check (a × x + b × y = gcd); x and y are not unique, this is the pair from the standard algorithm, and all others are x + k*x_step, y + k*y_step. power, inverse and mod return result, from 0 to |m| - 1; mod also returns quotient. If an inverse is needed and gcd(a, m) is not 1, there is none: result is null, gcd gives the common divisor and answer explains it. Steps are left out for numbers over 50 digits or more than 20 numbers. For prime factors, divisors and Euler's totient use prime-factorization; to convert bases use number-base-convert.",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "exponent": {
+          "description": "The exponent b of a^b mod m, such as \"128\". Required for power, and an error for mod; the other operations ignore it, with a note. A whole number with at most 1250 digits, written as in numbers. A negative exponent uses the inverse of a, which exists only if gcd(a, m) = 1. 0^0 is taken as 1.",
+          "type": "string"
+        },
+        "modulus": {
+          "description": "The modulus m, such as \"13\". Required for power, inverse and mod; gcd_lcm and extended_gcd ignore it, with a note. A whole number with at most 1250 digits, written as in numbers. 0 is an error. Modulo 1 every result is 0. A negative modulus gives the same result as |m|, from 0 to |m| - 1, and a note gives the value that Python shows.",
+          "type": "string"
+        },
+        "numbers": {
+          "description": "Whole numbers as text. For gcd_lcm 2 to 1000 numbers, such as \"48, 36, 120\"; for extended_gcd two, such as \"240, 46\"; for power, inverse and mod only a, such as \"7\". Negative numbers and 0 are allowed (on the command line write numbers=-7). Separate a list with commas, semicolons, spaces or new lines. In a list \"1,500\" is 1 and 500, and a note says so; \"1,500, 2,000\" and \"1,500; 2,000\" are rejected as unclear, so write 1500, 2000. Where one number is expected, 1,500 is 1500, with a note. Also accepted: hexadecimal with 0x, and the forms 2^64, 2^255-19, 1e9 and 1e9+7. Rejected: decimals such as 2.5 or 1.500, fractions and other calculations. At most 1250 digits per number (enough for 4096 bits), 20000 digits in a list and 30000 characters. Send large numbers as text: JSON numbers lose digits above 9007199254740992.",
+          "type": "string"
+        },
+        "operation": {
+          "description": "What to calculate. gcd_lcm: greatest common divisor and least common multiple of the list in numbers. extended_gcd: gcd of a and b with Bezout coefficients x and y, so that a*x + b*y = gcd (numbers holds a and b). power: a^b mod m. inverse: the x with a*x = 1 modulo m. mod: a mod m, with the quotient. For power, inverse and mod, a goes in numbers and m in modulus.",
+          "enum": [
+            "gcd_lcm",
+            "extended_gcd",
+            "power",
+            "inverse",
+            "mod"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "operation",
+        "numbers"
+      ],
+      "type": "object"
+    }
+  }
+}
