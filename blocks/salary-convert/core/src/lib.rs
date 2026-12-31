@@ -46,9 +46,13 @@ pub struct Breakdown {
     pub summary: String,
 }
 
-/// Round a money figure to 2 decimal places.
+/// Round a money figure to 2 decimal places. Half a cent goes up, also when
+/// floating point holds it a hair too low (189.07 x 26.5 = 5010.355).
 fn round2(x: f64) -> f64 {
-    (x * 100.0).round() / 100.0
+    let cents = x * 100.0;
+    // Above 1e12 cents the correction itself would be visible.
+    let hair = if cents.abs() < 1e12 { cents * 1e-15 } else { 0.0 };
+    (cents + hair).round() / 100.0
 }
 
 /// Format a money figure with a currency prefix and thousands separators, 2 dp.
@@ -528,5 +532,14 @@ mod tests {
         assert!(j.contains("\"annual\": 52000.0"));
         assert!(j.contains("\"hourly\": 25.0"));
         assert!(j.contains("\"input_period\": \"annual\""));
+    }
+
+    #[test]
+    fn half_a_cent_goes_up() {
+        // 189.07 x 53 / 2 = 5010.355 exactly.
+        assert_eq!(convert(189.07, "biweekly", 40.0, 5.0, 53.0, "$").unwrap().annual, 5010.36);
+        assert_eq!(round2(1.005), 1.01);
+        assert_eq!(round2(1.00499999), 1.0);
+        assert_eq!(round2(1e13), 1e13);
     }
 }

@@ -56,6 +56,8 @@ const MAX_SIDES: f64 = 1e15;
 /// How far measured lengths may disagree before they are called contradictory.
 /// Generous, because people enter heights rounded to two figures.
 const FIT_TOLERANCE: f64 = 0.05;
+/// How far rounding may have moved each leg when both are off.
+const LEG_ROUNDING: f64 = 0.03;
 
 /// Round to 6 decimals to keep output tidy and deterministic across platforms.
 /// Below 0.1 that would leave too few digits (or none), so small values keep 6
@@ -157,9 +159,9 @@ fn close(a: f64, b: f64) -> bool {
 }
 
 /// A slanted side joins two parallel lines `height` apart, so it cannot be
-/// shorter than `height` (0.1% is allowed for figures rounded differently).
+/// shorter than `height`, apart from rounding.
 fn reaches(side: f64, height: f64) -> bool {
-    side >= height * 0.999
+    side >= height || close(side, height)
 }
 
 fn require_reaches(label: &str, side: f64, height: f64) -> Result<(), String> {
@@ -175,14 +177,24 @@ fn require_reaches(label: &str, side: f64, height: f64) -> Result<(), String> {
 /// Can legs `a` and `b` join two parallel sides that are `height` apart and
 /// differ in length by `offset`? A triangle is the case where one parallel side
 /// is zero, so `offset` is its base.
-fn legs_fit(offset: f64, height: f64, a: f64, b: f64) -> bool {
+/// `longest` is the longer parallel side, which may be rounded as well.
+fn legs_fit(offset: f64, longest: f64, height: f64, a: f64, b: f64) -> bool {
+    let run = |leg: f64| (leg - height).max(0.0).sqrt() * (leg + height).sqrt();
     // From one leg, the other must span the rest of the offset; a leg may also
     // lean outwards.
     let follows = |known: f64, other: f64| {
-        let run = (known - height).max(0.0).sqrt() * (known + height).sqrt();
-        close(height.hypot(offset - run), other) || close(height.hypot(offset + run), other)
+        close(height.hypot(offset - run(known)), other)
+            || close(height.hypot(offset + run(known)), other)
     };
-    reaches(a, height) && reaches(b, height) && (follows(a, b) || follows(b, a))
+    // One rounded digit in a nearly upright leg moves its foot a long way, so
+    // also try every length that both legs may have had before rounding.
+    let range = |leg: f64| (run(leg * (1.0 - LEG_ROUNDING)), run(leg * (1.0 + LEG_ROUNDING)));
+    let ((a_min, a_max), (b_min, b_max)) = (range(a), range(b));
+    let slack = FIT_TOLERANCE * longest;
+    let between = |low: f64, high: f64| offset + slack >= low && offset - slack <= high;
+    let rounded = between(a_min + b_min, a_max + b_max)
+        || between((a_min - b_max).max(b_min - a_max), (a_max - b_min).max(b_max - a_min));
+    reaches(a, height) && reaches(b, height) && (follows(a, b) || follows(b, a) || rounded)
 }
 
 /// Check that three sides, a base and a height describe the same triangle.
@@ -196,7 +208,7 @@ fn check_triangle(base: f64, h: f64, a: f64, b: f64, c: f64) -> Result<(), Strin
     }
     if !with_base_first
         .iter()
-        .any(|t| close(t.0, base) && legs_fit(base, h, t.1, t.2))
+        .any(|t| close(t.0, base) && legs_fit(base, base, h, t.1, t.2))
     {
         return Err(format!(
             "height={h} on base={base} does not match a triangle with side_a={a}, \
@@ -348,7 +360,7 @@ pub fn compute(shape: &str, d: &Dimensions) -> Result<Geometry, String> {
                 }
             }
             if let (Some(la), Some(lb)) = (d.opt("side_a"), d.opt("side_b")) {
-                if !legs_fit((base - top).abs(), h, la, lb) {
+                if !legs_fit((base - top).abs(), base.max(top), h, la, lb) {
                     return Err(format!(
                         "legs side_a={la} and side_b={lb} cannot join parallel sides \
                          base={base} and top={top} at height={h}; check the figures, \
@@ -1014,5 +1026,42 @@ mod tests {
             let g = run("trapezoid", &[("base", base), ("top", top), ("height", 4.0)]);
             assert_eq!(val(&g.unwrap(), "area"), 32.0);
         }
+    }
+
+    #[test]
+    fn rounded_measurements_of_real_shapes_are_accepted() {
+        let tri = |base, height, a, b, c| {
+            run("triangle", &[("base", base), ("height", height), ("side_a", a), ("side_b", b), ("side_c", c)])
+        };
+        // Right angles rounded so that a side is just shorter than the height.
+        assert!(tri(10.0, 8.7, 10.0, 8.66, 13.23).is_ok());
+        assert!(tri(7.07, 7.1, 7.07, 7.07, 10.0).is_ok());
+        assert!(tri(1.0, 0.9, 1.0, 1.0, 1.0).is_ok());
+        assert!(tri(3.0, 4.0, 3.0, 4.0, 6.0).is_err());
+        assert!(tri(10.0, 5.0, 10.0, 10.0, 10.0).is_err());
+        let trap = [("base", 54.0), ("top", 28.0), ("height", 11.0), ("side_a", 18.0), ("side_b", 17.0)];
+        assert!(run("trapezoid", &trap).is_ok());
+
+        // Every shape on a grid, measured to two figures, if that moves none by
+        // more than 2%.
+        let two = |x: f64| format!("{x:.1e}").parse::<f64>().unwrap();
+        let mut tried = 0;
+        for step in 0..9_000 {
+            let base = 11.0 + (step % 30) as f64 * 2.9;
+            let foot = base * ((step / 30 % 20) as f64 * 0.1 - 0.5);
+            let h = 7.0 + (step / 600) as f64 * 5.3;
+            let (left, right) = (h.hypot(foot), h.hypot(base - foot));
+            if [base, base + 20.0, h, left, right].iter().any(|x| (two(*x) / x - 1.0).abs() > 0.02) {
+                continue;
+            }
+            tried += 1;
+            let shape = [("base", two(base)), ("height", two(h)), ("side_a", two(base)), ("side_b", two(left)), ("side_c", two(right))];
+            if two(left) + two(right) > two(base) && (two(left) - two(right)).abs() < two(base) {
+                assert!(run("triangle", &shape).is_ok(), "{shape:?}");
+            }
+            let shape = [("base", two(base + 20.0)), ("top", two(20.0)), ("height", two(h)), ("side_a", two(left)), ("side_b", two(right))];
+            assert!(run("trapezoid", &shape).is_ok(), "{shape:?}");
+        }
+        assert!(tried > 1_000, "{tried}");
     }
 }

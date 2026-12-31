@@ -370,7 +370,6 @@ mod tests {
             ("exp(200.3)", "9.7540443342177e+86"),
             ("asin(sin(pi/2))", "1.5707963267949"),
             ("acos(cos(1)^2+sin(1)^2)", "0"),
-            ("tan(pi/2)", "1.63312393531954e+16"), // as Python math.tan
         ] {
             assert_eq!(text_of(expr), want, "{expr}");
         }
@@ -525,6 +524,41 @@ mod tests {
     fn error_messages_stay_short() {
         for expr in ["9".repeat(9000) + "(", "x".repeat(9000), "é".repeat(9000)] {
             assert!(calculate(&expr).err().unwrap().len() < 400);
+        }
+    }
+
+    #[test]
+    fn nothing_is_made_of_undefined_steps() {
+        for (expr, why) in [
+            ("1/(1/0)", "division by zero"),
+            ("(-(1/0))^0", "division by zero"),
+            ("7339%2/(5/0)", "division by zero"),
+            ("max(1, sqrt(-1))", "undefined"),
+            ("atan(1/0)", "division by zero"),
+            ("5/sin(pi)", "division by zero"),
+            ("1/cos(pi/2)", "division by zero"),
+            ("sin(pi)^-1", "division by zero"),
+            ("sin(pi)/sin(pi)", "0/0"),
+            ("tan(pi/2)", "tan has no value"),
+            ("tan(-3*pi/2)", "tan has no value"),
+            ("exp(50)%7", "not known"),
+            ("sqrt(2)*1e20%7", "not known"),
+            ("10^20.5%3", "not known"),
+            ("5%0", "remainder by zero"),
+        ] {
+            let err = evaluate(expr).unwrap_err();
+            assert!(err.contains(why), "{expr}: {err}");
+        }
+        for (expr, want) in [
+            ("1/(1+exp(1000))", "0"),
+            ("tan(pi/4)", "1"),
+            ("tan(1.57)", "1255.76559150069"),
+            ("exp(5)%7", "1.4131591025766"),
+            ("sqrt(2)*1e10%7", "0.73095"),
+            ("10^20%7", "2"),
+            ("1/sin(1e-15)", "1000000000000000"),
+        ] {
+            assert_eq!(text_of(expr), want, "{expr}");
         }
     }
 }

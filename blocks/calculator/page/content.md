@@ -43,7 +43,8 @@ Yes, once the page has loaded.
 
 You get an error, not `Infinity`. Any expression whose result is non-finite —
 `1/0`, huge overflows, `sqrt(-1)` — is rejected with a clear message instead of
-returning a misleading number.
+returning a misleading number. That also holds inside an expression, as in
+`1/(1/0)`, and for `tan(pi/2)` or `1/sin(pi)`.
 
 </details>
 

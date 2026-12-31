@@ -77,6 +77,14 @@ impl Number {
         }
     }
 
+    /// Whether this is zero, or rounding noise around zero such as sin(pi).
+    fn may_be_zero(&self) -> bool {
+        match self {
+            Exact(r) => r.is_zero(),
+            Approx { value, error } => value.abs() <= *error,
+        }
+    }
+
     fn is_finite(&self) -> bool {
         !matches!(self, Approx { value, .. } if !value.is_finite())
     }
@@ -266,7 +274,13 @@ pub fn evaluate(expr: &str, tokens: &[Token]) -> Result<Number, String> {
         };
         if let (Approx { value, .. }, None) = (&result, &reason) {
             if !value.is_finite() && args.iter().all(Number::is_finite) {
-                reason = Some(explain::non_finite(*value, &token));
+                let why = explain::non_finite(*value, &token, args.last().is_some_and(|a| a.parts().0 == 0.0));
+                // 1/(1/0) is not 0. A number that is only too large may still
+                // end well, as in 1/(1+exp(1000)).
+                if value.is_nan() || !overflows(&token, &args) {
+                    return Err(why);
+                }
+                reason = Some(why);
             }
         }
         stack.push(result);
@@ -277,6 +291,16 @@ pub fn evaluate(expr: &str, tokens: &[Token]) -> Result<Number, String> {
         Ok(result)
     } else {
         Err(reason.unwrap_or_else(|| explain::undefined(value)))
+    }
+}
+
+/// Whether an infinite result of `token` is just too large, not undefined.
+fn overflows(token: &Token, args: &[Number]) -> bool {
+    match token {
+        Token::Func(name, _) => matches!(name.as_str(), "exp" | "sinh" | "cosh"),
+        Token::Binary(Operation::Div) => !args[1].may_be_zero(),
+        Token::Binary(Operation::Pow) => !args[0].may_be_zero(),
+        _ => true,
     }
 }
 
@@ -312,9 +336,13 @@ fn binary(op: Operation, a: &Number, b: &Number) -> Number {
         Operation::Minus => rounded(x - y, dx + dy),
         Operation::Times => rounded(x * y, x.abs() * dy + y.abs() * dx + dx * dy),
         Operation::Div => {
+            // cos(pi/2) is only noise around zero.
+            if b.may_be_zero() {
+                return rounded(if a.may_be_zero() { f64::NAN } else { f64::INFINITY }, 0.0);
+            }
             let q = x / y;
+            // Above zero, unless y is so small that it has lost its digits.
             let smallest = y.abs() - dy;
-            // As with tan(pi/2), nothing is known about 1/cos(pi/2).
             let error = if smallest > 0.0 {
                 (dx + q.abs() * dy) / smallest
             } else {
@@ -327,13 +355,15 @@ fn binary(op: Operation, a: &Number, b: &Number) -> Number {
             // sqrt(3)^2 % 3 is 0, although sqrt(3)^2 is just under 3 in f64.
             let from_multiple = (x - (x / y).round() * y).abs();
             if error >= y.abs() / 2.0 {
-                rounded(x % y, 0.0)
+                // exp(50) is not known to the unit, so neither is exp(50) % 7.
+                rounded(f64::NAN, 0.0)
             } else if from_multiple <= error {
                 Exact(BigRational::zero())
             } else {
                 rounded(x % y, error)
             }
         }
+        Operation::Pow if y < 0.0 && a.may_be_zero() => rounded(f64::INFINITY, 0.0),
         Operation::Pow => {
             // A large power magnifies what x and y lost as f64, so put it back:
             // (x + dx)^(y + dy) = x^y * exp(y*dx/x + ln(x)*dy).
@@ -402,6 +432,11 @@ fn function(name: &str, args: &[Number], f: impl Fn(&[f64]) -> f64) -> Number {
     }
     // sin(pi/2) is 1, so asin(sin(pi/2)) must not suffer from the noise in it.
     let args: Vec<Number> = args.iter().map(Number::cleaned).collect();
+    if let ("tan", Approx { value, error }) = (name, &args[0]) {
+        if value.cos().abs() <= *error {
+            return rounded(f64::INFINITY, 0.0); // pi/2 itself
+        }
+    }
     let parts: Vec<(f64, f64)> = args.iter().map(Number::parts).collect();
     let mut at: Vec<f64> = parts.iter().map(|p| p.0).collect();
     let plain = f(&at);
@@ -427,7 +462,7 @@ fn function(name: &str, args: &[Number], f: impl Fn(&[f64]) -> f64) -> Number {
             moved = moved.max((f(&at) - plain).abs()); // max ignores NaN
         }
         at[i] = x;
-        // Next to a pole, as in tan(pi/2), the change says nothing.
+        // Next to a pole the change says nothing.
         if moved < plain.abs().max(1.0) {
             error += moved;
         }

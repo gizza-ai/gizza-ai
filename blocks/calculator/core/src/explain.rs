@@ -33,14 +33,22 @@ pub fn error(expr: &str, error: &Error) -> String {
 }
 
 /// Explain why `token`, an operator or function, has no finite result.
-pub fn non_finite(v: f64, token: &Token) -> String {
+/// `by_zero`: its last argument is zero.
+pub fn non_finite(v: f64, token: &Token, by_zero: bool) -> String {
     let name = match token {
         Token::Func(name, _) => name.as_str(),
         Token::Binary(Operation::Rem) => "%",
         _ => "",
     };
     let reason = match name {
-        "%" => "remainder by zero; the number after % cannot be 0",
+        "%" if by_zero => "remainder by zero; the number after % cannot be 0",
+        "%" => {
+            return "the remainder is not known: the number before % is too large, or the one after \
+                    it too small, for the 15 digits that are kept of numbers such as exp(50) or \
+                    sqrt(2)"
+                .into()
+        }
+        "tan" => "tan has no value at pi/2, 3*pi/2 and so on",
         "ln" if v.is_infinite() => "the logarithm of zero is undefined",
         "asin" | "acos" => "asin and acos take a number from -1 to 1",
         "acosh" => "acosh takes a number of 1 or more",
