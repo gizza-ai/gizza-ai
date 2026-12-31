@@ -1,0 +1,59 @@
+slug          = "half-life-calc"
+title         = "Half-Life Calculator: Remaining Amount, Time, Decay"
+description   = "Calculate the remaining amount, start amount, elapsed time or half-life of a decay, with percent left, decay constant and mean lifetime. Units are converted."
+tags          = ["half-life calculator", "radioactive decay", "exponential decay", "decay constant", "mean lifetime", "carbon dating", "remaining quantity", "drug half-life", "physics", "chemistry"]
+h1            = "Half-Life Calculator"
+hero_subtitle = "Enter three values and leave the fourth empty. It is calculated in your browser."
+wasm          = "gizza_ai_half_life_calc_web"
+export        = "run"
+live          = false
+output_label  = "Result"
+format        = "text"
+
+[[input]]
+name        = "start_amount"
+label       = "Start amount (mg, g, Bq, atoms, %)"
+placeholder = "80 mg"
+source      = "field"
+
+[[input]]
+name        = "remaining_amount"
+label       = "Remaining amount, or percent left"
+placeholder = "solve"
+source      = "field"
+
+[[input]]
+name        = "elapsed_time"
+label       = "Elapsed time (s, min, h, days, months, years)"
+placeholder = "24 h"
+source      = "field"
+
+[[input]]
+name        = "half_life"
+label       = "Half-life (or decay constant, such as 0.132 per year)"
+placeholder = "8 h"
+source      = "field"
+
+[[example]]
+label  = "80 mg after 24 hours"
+params = { start_amount = "80 mg", remaining_amount = "", elapsed_time = "24 h", half_life = "8 h" }
+
+[[example]]
+label  = "Carbon-14: 25% left"
+params = { start_amount = "", remaining_amount = "25%", elapsed_time = "", half_life = "5730 years" }
+
+[[example]]
+label  = "Find the half-life"
+params = { start_amount = "2.5 kg", remaining_amount = "2.1 kg", elapsed_time = "5 min", half_life = "" }
+
+[[example]]
+label  = "Find the start amount"
+params = { start_amount = "", remaining_amount = "20 mg", elapsed_time = "1 day", half_life = "8 h" }
+
+[[example]]
+label  = "Percent left after 5 half-lives"
+params = { start_amount = "100%", remaining_amount = "", elapsed_time = "5 half-lives", half_life = "" }
+
+[[example]]
+label  = "Half-life to decay constant"
+params = { start_amount = "", remaining_amount = "", elapsed_time = "", half_life = "5.27 years" }
