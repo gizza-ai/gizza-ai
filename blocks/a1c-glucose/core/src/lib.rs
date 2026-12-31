@@ -185,7 +185,9 @@ pub fn convert(value: &str) -> Result<Conversion, String> {
     } else if shown > 10.0 {
         notes.push("Only 1.5% of the samples in the study were outside 4 to 10% A1C, so the result is less reliable here.".into());
     }
-    if !(4.1..=LAST).contains(&shown) {
+    // 13 to 15% is seen in untreated diabetes, so with a % it is no reason to doubt the unit.
+    let usual = if unit == Unit::Percent { 15.0 } else { LAST };
+    if !(4.1..=usual).contains(&shown) {
         let found = readings(v, Some(unit), |u| (FIRST..=LAST).contains(&u.percent(v)));
         if !found.is_empty() {
             notes.push(format!("{input} is very unusual. Did you mean {found}?"));

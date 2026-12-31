@@ -201,6 +201,8 @@ fn chosen_reading_is_noted() {
     assert_eq!(note(room("12' x 15' x 8'6"), "8'6 was read as 8 ft 6 in").wall_area_sq_ft, 459.0);
     assert_eq!(note(walls("1,500 sq ft"), "1,500 was read as 1500").wall_area_sq_ft, 1500.0);
     assert_eq!(note(walls("2,5 m x 4 m"), "2,5 was read as 2.5").wall_area_sq_m, 10.0);
+    // The height typed first.
+    assert_eq!(note(room("8 ft x 12 ft x 15 ft"), "The last measurement is the height").wall_area_sq_ft, 600.0);
     // Two walls, or a room of 2 x 12 x 8 ft.
     assert_eq!(note(walls("2 x 12 ft x 8 ft"), "2 equal walls of 12 ft × 8 ft").wall_area_sq_ft, 192.0);
     error(walls("10 x 12 x 8 ft"), "set surface to room");

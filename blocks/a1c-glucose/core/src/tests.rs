@@ -153,7 +153,8 @@ fn chosen_reading_is_noted() {
         ("7,5%", "A1C of 7.5%", "7,5 was read as 7.5, with a decimal comma"),
         ("48 mg/dL", "glucose of 48 mg/dL", "Did you mean 48 mmol/mol (A1C)?"),
         ("12 mmol/mol", "A1C of 12 mmol/mol", "Did you mean 12% (A1C) or 12 mmol/L"),
-        ("14%", "A1C of 14%", "Did you mean 14 mmol/L (average glucose)?"),
+        ("16%", "A1C of 16%", "Did you mean 16 mmol/L (average glucose)?"),
+        ("14%", "A1C of 14%", "covers 5 to 12%"),
         ("130 mmol/mol", "A1C of 130 mmol/mol", "Did you mean 130 mg/dL (average glucose)?"),
         ("4.5%", "A1C of 4.5%", "covers 5 to 12%"),
         ("90 mg/dL", "glucose of 90 mg/dL", "covers 5 to 12%"),
@@ -167,6 +168,7 @@ fn chosen_reading_is_noted() {
     for value in ["5%", "7%", "10%", "31 mmol/mol", "97 mg/dL", "8.6 mmol/L"] {
         assert!(ok(value).notes.is_empty(), "{value}: {:?}", ok(value).notes);
     }
+    assert!(!ok("14%").notes.iter().any(|n| n.contains("Did you mean")));
     // 90 mg/dL is a normal average, so no question about the unit.
     assert_eq!(ok("90 mg/dL").notes.len(), 1);
 }

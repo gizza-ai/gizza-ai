@@ -229,6 +229,11 @@ fn days_and_gaps() {
     assert_eq!(listed("Mon: 8, Wed = 7:30 h, Tue off"), [8.0, 0.0, 7.5]);
     assert_eq!(listed("Monday 8 hours 15 minutes\nTues. 7 hrs"), [8.25, 7.0]);
     assert!(run("17:30, 8", US).notes[0].contains("not a time of day"));
+    // A part-timer's week of 16 hours would get double time as one day, so the reading is said.
+    let is_said = |hours, rules| run(hours, rules).notes.iter().any(|n| n.contains("ONE day of 16:00 hours"));
+    assert!(is_said("16", CA));
+    assert!(!is_said("Mon 16", CA) && !is_said("16, 8", CA) && !is_said("16", US));
+    assert!(run("8", CA).notes.is_empty());
 }
 
 /// Which day is the seventh depends on the start of the workweek.
@@ -284,7 +289,7 @@ fn unpaid_breaks() {
     assert_eq!(split(&w), [24.0, 0.0, 0.0]);
     assert!(w.notes[0].contains("30 minutes of unpaid break"));
     assert_eq!(with(run("8:30", "0:30")).total_hours, 8.0);
-    assert!(with(run("8:30", "15")).notes[1].contains("20 minutes or less"));
+    assert!(with(run("8:30", "15")).notes.iter().any(|n| n.contains("20 minutes or less")));
     for pause in ["0.5", "241", "-5", "x", "99999999999999999999"] {
         assert!(error(run("8:30", pause)).contains("whole minutes from 0 to 240"), "{pause}");
     }

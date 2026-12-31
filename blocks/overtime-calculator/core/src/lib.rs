@@ -392,6 +392,10 @@ pub fn calculate(input: &Input, names: &Names) -> Result<Week, String> {
                     notes.push(format!("{label} has {} hours of work. Please check that this is not a time of day.", clock(*h)));
                 }
             }
+            let daily = rules.daily.or(rules.daily_double).unwrap_or(read::DAY);
+            if let ([only], false, true) = (&hours[..], was_named, hours.iter().any(|h| *h > daily)) {
+                notes.push(format!("The hours were read as ONE day of {} hours, not as the total of a week. For a week, enter each day, such as Mon-Thu 4.", clock(*only)));
+            }
             if rules.seventh_day && hours.len() == 7 && hours.iter().all(|h| *h > 0) {
                 let last = &labels[6];
                 notes.push(if start.is_none() && was_named {
