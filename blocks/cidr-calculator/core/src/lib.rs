@@ -17,7 +17,7 @@
 //! `format = "json"` renders a machine-readable JSON object (built by hand, no
 //! serde dep in core).
 
-use std::net::{Ipv4Addr, Ipv6Addr};
+use std::net::{IpAddr, Ipv4Addr, Ipv6Addr};
 
 /// Compute the subnet report for `input` (a CIDR string) in the chosen
 /// `format` (`"text"` | `"json"`).
@@ -30,7 +30,7 @@ pub fn calculate(input: &str, format: &str) -> Result<String, String> {
     let fmt = if fmt.is_empty() { "text" } else { fmt };
     let fmt = fmt.to_ascii_lowercase();
     if fmt != "text" && fmt != "json" {
-        return Err(format!("invalid format {format:?}: expected 'text' or 'json'"));
+        return Err(format!("invalid format {}: expected 'text' or 'json'", quoted(format)));
     }
 
     let report = parse(input)?;
@@ -61,7 +61,7 @@ struct V4Report {
     total: u64,
     /// Usable host count.
     usable: u64,
-    /// True for an RFC 1918 / loopback / link-local etc. private network.
+    /// True if the whole block lies inside one of `PRIVATE_V4`.
     is_private: bool,
 }
 
@@ -76,31 +76,99 @@ struct V6Report {
 }
 
 fn parse(input: &str) -> Result<Report, String> {
-    let (addr_str, prefix_str) = input.split_once('/').ok_or_else(|| {
-        format!("missing prefix length: expected ADDRESS/PREFIX (e.g. 192.168.1.0/24), got {input:?}")
-    })?;
+    let Some((addr_str, prefix_str)) = input.split_once('/') else {
+        return Err(missing_prefix(input));
+    };
     let addr_str = addr_str.trim();
     let prefix_str = prefix_str.trim();
 
     if let Ok(v4) = addr_str.parse::<Ipv4Addr>() {
-        let prefix: u8 = prefix_str
-            .parse()
-            .map_err(|_| format!("invalid prefix length {prefix_str:?}: expected 0-32 for IPv4"))?;
+        if let Some(hint) = mask_hint(v4, prefix_str) {
+            return Err(hint);
+        }
+        let prefix = parse_prefix(prefix_str)
+            .ok_or_else(|| format!("invalid prefix length {}: expected 0-32 for IPv4", quoted(prefix_str)))?;
         if prefix > 32 {
             return Err(format!("IPv4 prefix length {prefix} out of range: expected 0-32"));
         }
-        return Ok(Report::V4(calc_v4(input, v4, prefix)));
+        return Ok(Report::V4(calc_v4(&format!("{addr_str}/{prefix}"), v4, prefix)));
     }
     if let Ok(v6) = addr_str.parse::<Ipv6Addr>() {
-        let prefix: u8 = prefix_str
-            .parse()
-            .map_err(|_| format!("invalid prefix length {prefix_str:?}: expected 0-128 for IPv6"))?;
+        let prefix = parse_prefix(prefix_str)
+            .ok_or_else(|| format!("invalid prefix length {}: expected 0-128 for IPv6", quoted(prefix_str)))?;
         if prefix > 128 {
             return Err(format!("IPv6 prefix length {prefix} out of range: expected 0-128"));
         }
-        return Ok(Report::V6(calc_v6(input, v6, prefix)));
+        return Ok(Report::V6(calc_v6(&format!("{addr_str}/{prefix}"), v6, prefix)));
     }
-    Err(format!("invalid IP address {addr_str:?}: not a valid IPv4 or IPv6 address"))
+    Err(format!("invalid IP address {}: {}", quoted(addr_str), address_hint(addr_str)))
+}
+
+/// A prefix length is digits only; `u8::from_str` alone would also take "+8".
+fn parse_prefix(s: &str) -> Option<u8> {
+    if s.bytes().all(|b| b.is_ascii_digit()) {
+        s.parse().ok()
+    } else {
+        None
+    }
+}
+
+/// User text for an error message, quoted and cut to a readable length.
+fn quoted(s: &str) -> String {
+    const MAX: usize = 60;
+    match s.char_indices().nth(MAX) {
+        Some((end, _)) => format!("{:?}... (shortened)", &s[..end]),
+        None => format!("{s:?}"),
+    }
+}
+
+/// The error for input without a slash.
+fn missing_prefix(input: &str) -> String {
+    if let Ok(ip) = input.parse::<IpAddr>() {
+        let single = if ip.is_ipv4() { 32 } else { 128 };
+        return format!(
+            "missing prefix length: add one after a slash, e.g. {ip}/{single} for this single address"
+        );
+    }
+    // "192.168.1.0 255.255.255.0", as in router configurations.
+    if let Some((addr, mask)) = input.split_once(char::is_whitespace) {
+        if let Some(hint) = addr.parse().ok().and_then(|ip| mask_hint(ip, mask.trim())) {
+            return hint;
+        }
+    }
+    format!(
+        "missing prefix length: expected ADDRESS/PREFIX (e.g. 192.168.1.0/24), got {}",
+        quoted(input)
+    )
+}
+
+/// If `mask` is dotted like an address, the error that names the prefix form.
+fn mask_hint(ip: Ipv4Addr, mask: &str) -> Option<String> {
+    let bits = u32::from(mask.parse::<Ipv4Addr>().ok()?);
+    let (kind, prefix) = if bits.leading_ones() + bits.trailing_zeros() >= 32 {
+        ("netmask", bits.leading_ones())
+    } else if bits.leading_zeros() + bits.trailing_ones() == 32 {
+        ("wildcard mask", bits.leading_zeros())
+    } else {
+        return Some(format!(
+            "{mask} is not a valid netmask: use a prefix length from 0 to 32, e.g. {ip}/24"
+        ));
+    };
+    Some(format!("use a prefix length instead of the {kind} {mask}: {ip}/{prefix}"))
+}
+
+/// What is wrong with an address that is neither IPv4 nor IPv6.
+fn address_hint(addr: &str) -> &'static str {
+    let parts = || addr.split('.');
+    if addr.is_empty() || !parts().all(|p| p.bytes().all(|b| b.is_ascii_digit())) {
+        "not a valid IPv4 or IPv6 address"
+    } else if parts().count() != 4 || parts().any(str::is_empty) {
+        "an IPv4 address needs all four numbers, e.g. 10.0.0.0"
+    } else if parts().any(|p| p.len() > 1 && p.starts_with('0')) {
+        "write the numbers of an IPv4 address without leading zeros"
+    } else {
+        "each number of an IPv4 address must be 0 to 255"
+    }
 }
 
 fn calc_v4(input: &str, ip: Ipv4Addr, prefix: u8) -> V4Report {
@@ -139,22 +207,26 @@ fn calc_v4(input: &str, ip: Ipv4Addr, prefix: u8) -> V4Report {
         last_host,
         total,
         usable,
-        is_private: is_private_v4(net_addr),
+        is_private: is_private_v4(network, prefix),
     }
 }
 
-/// Classify an IPv4 network address as private / special per common ranges
-/// (RFC 1918 private, loopback, link-local, CGNAT, etc.).
-fn is_private_v4(ip: Ipv4Addr) -> bool {
-    ip.is_private()
-        || ip.is_loopback()
-        || ip.is_link_local()
-        || ip.is_unspecified()
-        // 100.64.0.0/10 — RFC 6598 carrier-grade NAT.
-        || {
-            let o = ip.octets();
-            o[0] == 100 && (64..=127).contains(&o[1])
-        }
+/// The ranges reported as private; page/content.md lists the same ones.
+const PRIVATE_V4: [(Ipv4Addr, u8); 6] = [
+    (Ipv4Addr::new(10, 0, 0, 0), 8),     // RFC 1918
+    (Ipv4Addr::new(172, 16, 0, 0), 12),  // RFC 1918
+    (Ipv4Addr::new(192, 168, 0, 0), 16), // RFC 1918
+    (Ipv4Addr::new(127, 0, 0, 0), 8),    // loopback
+    (Ipv4Addr::new(169, 254, 0, 0), 16), // link-local, RFC 3927
+    (Ipv4Addr::new(100, 64, 0, 0), 10),  // carrier-grade NAT, RFC 6598
+];
+
+/// Whether the whole block is private. The network address alone does not tell:
+/// 192.168.0.0/15 starts in a private range and ends outside it.
+fn is_private_v4(network: u32, prefix: u8) -> bool {
+    PRIVATE_V4.iter().any(|&(base, range_prefix)| {
+        prefix >= range_prefix && (network ^ u32::from(base)) >> (32 - range_prefix) == 0
+    })
 }
 
 fn calc_v6(input: &str, ip: Ipv6Addr, prefix: u8) -> V6Report {
@@ -417,5 +489,121 @@ mod tests {
         assert!(calculate("not-an-ip/24", "text").is_err());
         assert!(calculate("192.168.1.0/abc", "text").is_err());
         assert!(calculate("192.168.1.0/24", "xml").is_err());
+    }
+
+    /// Expected values: Python's `ipaddress.ip_network(block, strict=False)
+    /// .subnet_of(range)` for the six documented ranges.
+    #[test]
+    fn scope_is_private_only_for_a_block_wholly_inside_a_private_range() {
+        for (cidr, private) in [
+            // The default route and other blocks that start at 0.0.0.0.
+            ("0.0.0.0/0", false),
+            ("0.0.0.0/1", false),
+            ("0.0.0.0/8", false),
+            ("0.0.0.0/32", false),
+            ("8.8.8.8/1", false),
+            ("1.2.3.4/7", false),
+            // Each range, and the next larger block, which is only partly private.
+            ("10.0.0.0/8", true),
+            ("10.0.0.0/7", false),
+            ("172.16.0.0/12", true),
+            ("172.16.0.0/11", false),
+            ("192.168.0.0/16", true),
+            ("192.168.0.0/15", false),
+            ("127.0.0.0/8", true),
+            ("127.0.0.0/7", false),
+            ("169.254.0.0/16", true),
+            ("169.254.0.0/15", false),
+            ("100.64.0.0/10", true),
+            ("100.64.0.0/9", false),
+            // Last address inside a range, first one after it.
+            ("172.31.255.255/32", true),
+            ("172.32.0.0/32", false),
+            ("100.127.255.255/32", true),
+            ("100.128.0.0/32", false),
+        ] {
+            let text = calculate(cidr, "text").unwrap();
+            let scope = if private { "Private" } else { "Public" };
+            assert!(text.ends_with(&format!("Scope:              {scope}")), "{cidr}: {text}");
+            let json: serde_json::Value =
+                serde_json::from_str(&calculate(cidr, "json").unwrap()).unwrap();
+            assert_eq!(json["is_private"], private, "{cidr}");
+        }
+    }
+
+    /// RFC 4632 section 3.1: the prefix length is a decimal number. Python's
+    /// `ipaddress` also refuses a sign and reads "08" as 8.
+    #[test]
+    fn prefix_is_digits_only_and_echoed_in_canonical_form() {
+        for bad in ["10.0.0.0/+8", "10.0.0.0/-8", "10.0.0.0/", "2001:db8::/+48", "10.0.0.0/8.0"] {
+            let err = calculate(bad, "text").unwrap_err();
+            assert!(err.starts_with("invalid prefix length"), "{bad}: {err}");
+        }
+        for (typed, canonical) in [
+            ("10.0.0.0/08", "10.0.0.0/8"),
+            ("192.168.1.0 /24", "192.168.1.0/24"),
+            ("192.168.1.0\n/ 24", "192.168.1.0/24"),
+            ("192.168.1.130/26", "192.168.1.130/26"),
+            ("2001:DB8::/048", "2001:DB8::/48"),
+        ] {
+            let text = calculate(typed, "text").unwrap();
+            assert_eq!(text.lines().next().unwrap(), format!("CIDR:               {canonical}"));
+            let json: serde_json::Value =
+                serde_json::from_str(&calculate(typed, "json").unwrap()).unwrap();
+            assert_eq!(json["input"], canonical);
+        }
+    }
+
+    /// Mask and prefix pairs from the table in RFC 1878 (/24, /20, /25) and from
+    /// Python's `ip_network(...).netmask` / `.hostmask`.
+    #[test]
+    fn dotted_masks_point_to_the_prefix_form() {
+        for (typed, hint) in [
+            ("192.168.1.0/255.255.255.0", "netmask 255.255.255.0: 192.168.1.0/24"),
+            ("192.168.1.0 255.255.255.0", "netmask 255.255.255.0: 192.168.1.0/24"),
+            ("172.16.0.0/255.255.240.0", "netmask 255.255.240.0: 172.16.0.0/20"),
+            ("10.0.0.0/255.255.255.128", "netmask 255.255.255.128: 10.0.0.0/25"),
+            ("10.0.0.1/255.255.255.255", "netmask 255.255.255.255: 10.0.0.1/32"),
+            ("10.0.0.1/0.0.0.0", "netmask 0.0.0.0: 10.0.0.1/0"),
+            ("10.0.0.0/0.0.0.255", "wildcard mask 0.0.0.255: 10.0.0.0/24"),
+            ("10.0.0.0/255.0.255.0", "255.0.255.0 is not a valid netmask"),
+        ] {
+            let err = calculate(typed, "text").unwrap_err();
+            assert!(err.contains(hint), "{typed}: {err}");
+        }
+    }
+
+    #[test]
+    fn errors_say_what_to_type_instead() {
+        for (typed, hint) in [
+            ("192.168.1.1", "192.168.1.1/32 for this single address"),
+            ("2001:db8::1", "2001:db8::1/128 for this single address"),
+            ("10.0/8", "all four numbers"),
+            ("10/8", "all four numbers"),
+            ("10.0.0./8", "all four numbers"),
+            ("192.168.001.0/24", "without leading zeros"),
+            ("192.168.256.0/24", "0 to 255"),
+            ("/24", "not a valid IPv4 or IPv6 address"),
+            ("example.com/24", "not a valid IPv4 or IPv6 address"),
+        ] {
+            let err = calculate(typed, "text").unwrap_err();
+            assert!(err.contains(hint), "{typed}: {err}");
+        }
+    }
+
+    #[test]
+    fn errors_do_not_echo_long_input() {
+        let long = "\u{e9}".repeat(50_000);
+        for (input, format) in [
+            (long.clone(), "text"),
+            (format!("10.0.0.0/{long}"), "text"),
+            (format!("2001:db8::/{long}"), "text"),
+            (format!("{long}/24"), "text"),
+            ("10.0.0.0/8".to_string(), long.as_str()),
+        ] {
+            let err = calculate(&input, format).unwrap_err();
+            assert!(err.contains("(shortened)"), "{err}");
+            assert!(err.chars().count() < 250, "{} characters", err.chars().count());
+        }
     }
 }

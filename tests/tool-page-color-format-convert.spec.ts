@@ -14,3 +14,11 @@ test('color converter errors on an invalid color', async ({ page }) => {
   await page.fill('#in-color', 'notacolor');
   await expect(page.locator('#tool-output')).toContainText('unrecognized', { timeout: 15000 });
 });
+
+test('color converter reads CSS Level 4 syntax and keeps alpha in the hex', async ({ page }) => {
+  await page.goto('/tools/color-format-convert/?color=' + encodeURIComponent('rgb(52 152 219 / 0.5)'));
+  const out = page.locator('#tool-output');
+  // 50% opacity is the hex pair 80.
+  await expect(out).toContainText('#3498db80', { timeout: 15000 });
+  await expect(out).toContainText('rgba(52, 152, 219, 0.5)');
+});

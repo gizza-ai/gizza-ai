@@ -52,7 +52,8 @@ struct Tool;
 to a CIDR like '192.168.1.0/24', '10.0.0.0/8', '192.168.1.130/26', '2001:db8::/48', or \
 '2001:db8::/64'. For IPv4 it returns the network address, broadcast address, netmask, wildcard \
 mask, usable host range (first-last assignable host), total address count, usable host count, \
-and whether the block is private (RFC 1918/loopback/link-local/CGNAT) or public. A non-aligned \
+and whether the block is private (all of it inside one RFC 1918/loopback/link-local/CGNAT \
+range) or public. A non-aligned \
 base is normalized to its network address (192.168.1.130/26 -> 192.168.1.128). /31 is treated \
 as a point-to-point link (both addresses usable, RFC 3021) and /32 as a single host. For IPv6 \
 it returns the network address, prefix length, first and last address, and the total address \

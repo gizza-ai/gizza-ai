@@ -33,12 +33,22 @@ works offline once the page has loaded.
 ### How the values are computed
 
 Standard arithmetic is used throughout — `percent_of` is `percent/100 · base`,
-`what_percent` is `part/whole · 100`, `change` is `(to − from)/from · 100`,
+`what_percent` is `part/whole · 100`, `change` is `(to − from)/|from| · 100`,
 `apply_change` is `base · (1 + percent/100)`, and `percent_of_total` is
 `value/total · 100`. Inputs may be negative; only divisors (`whole`, `from`,
-`total`) must be non-zero. Results are rounded to six decimal places.
+`total`) must be non-zero. `|from|` is the starting value without its sign, so a
+rise from −50 to 50 is a 200% increase. Results are rounded to six decimal
+places; a result smaller than 0.000001 is given to six significant digits.
 
 ### FAQ
+
+<details>
+<summary>How do I write the numbers?</summary>
+
+As plain digits with a point for decimals: `15`, not `15%`, and `1200.5`, not
+`$1,200.50`.
+
+</details>
 
 <details>
 <summary>Which numbers do I enter?</summary>
@@ -52,8 +62,8 @@ are ignored. The field labels list which question each number belongs to.
 <summary>Can I use negative numbers?</summary>
 
 Yes. A negative `percent` in `apply_change`
-decreases the base, and negative values are allowed anywhere except as a
-divisor.
+decreases the base, and negative values are allowed in every field. Only zero is
+refused, and only where the calculation divides by it.
 
 </details>
 

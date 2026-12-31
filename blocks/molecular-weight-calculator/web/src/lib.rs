@@ -13,7 +13,7 @@ pub fn run(formula: &str, decimals: &str) -> Result<String, JsValue> {
         decimals
             .trim()
             .parse::<u32>()
-            .map_err(|_| JsValue::from_str("decimals must be a whole number from 0 to 10"))?
+            .map_err(|_| JsValue::from_str(gizza_ai_molecular_weight_calculator_core::DECIMALS_ERROR))?
     };
     gizza_ai_molecular_weight_calculator_core::analyze_json(formula, decimals)
         .map_err(|e| JsValue::from_str(&e))

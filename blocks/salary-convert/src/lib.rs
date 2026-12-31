@@ -46,7 +46,7 @@ struct Args {
 fn descriptor() -> ToolDescriptor {
     ToolDescriptor::new(Input::None)
         .param(
-            Param::number("amount").required().min(0.0).describe(
+            Param::number("amount").required().min(0.0).max(1e15).describe(
                 "The pay figure to convert, as a plain number (no currency symbol or thousands \
                  separators) — e.g. 25 for $25/hour or 52000 for a $52,000 salary. This is the \
                  amount for the `period` you choose below.",
@@ -90,13 +90,14 @@ fn descriptor() -> ToolDescriptor {
                 .max(53.0)
                 .describe(
                     "Paid weeks worked per year. Default 52. Lower it for unpaid time off — e.g. \
-                     50 for two unpaid weeks.",
+                     50 for two unpaid weeks. `amount` is kept as entered, so for an annual or \
+                     monthly amount this raises the hourly figure.",
                 ),
         )
         .param(
             Param::string("currency").default("$").describe(
                 "Currency symbol shown in the summary text only (e.g. $, £, €). Does not change \
-                 the numeric figures. Default '$'.",
+                 the numeric figures. At most 20 characters. Default '$'.",
             ),
         )
 }
@@ -149,12 +150,12 @@ mod tests {
             r#"{
                 "type": "object",
                 "properties": {
-                    "amount": { "type": "number", "minimum": 0, "description": "The pay figure to convert, as a plain number (no currency symbol or thousands separators) — e.g. 25 for $25/hour or 52000 for a $52,000 salary. This is the amount for the `period` you choose below." },
+                    "amount": { "type": "number", "minimum": 0, "maximum": 1000000000000000, "description": "The pay figure to convert, as a plain number (no currency symbol or thousands separators) — e.g. 25 for $25/hour or 52000 for a $52,000 salary. This is the amount for the `period` you choose below." },
                     "period": { "type": "string", "enum": ["hourly", "daily", "weekly", "biweekly", "monthly", "annual"], "default": "annual", "description": "Which pay period `amount` is given in. 'annual' (default) treats it as a yearly salary; 'hourly' as an hourly wage; 'biweekly' is every two weeks; the result always shows ALL six figures. Aliases like hr/day/week/month/year are accepted." },
                     "hours_per_week": { "type": "number", "default": 40.0, "minimum": 0, "maximum": 168, "description": "Hours worked per week, used for the hourly figure. Default 40. Use 20 for half-time, 37.5 for a 7.5-hour day, etc." },
                     "days_per_week": { "type": "number", "default": 5.0, "minimum": 0, "maximum": 7, "description": "Days worked per week, used for the daily figure. Default 5 (Mon–Fri)." },
-                    "weeks_per_year": { "type": "number", "default": 52.0, "minimum": 0, "maximum": 53, "description": "Paid weeks worked per year. Default 52. Lower it for unpaid time off — e.g. 50 for two unpaid weeks." },
-                    "currency": { "type": "string", "default": "$", "description": "Currency symbol shown in the summary text only (e.g. $, £, €). Does not change the numeric figures. Default '$'." }
+                    "weeks_per_year": { "type": "number", "default": 52.0, "minimum": 0, "maximum": 53, "description": "Paid weeks worked per year. Default 52. Lower it for unpaid time off — e.g. 50 for two unpaid weeks. `amount` is kept as entered, so for an annual or monthly amount this raises the hourly figure." },
+                    "currency": { "type": "string", "default": "$", "description": "Currency symbol shown in the summary text only (e.g. $, £, €). Does not change the numeric figures. At most 20 characters. Default '$'." }
                 },
                 "required": ["amount"],
                 "additionalProperties": false

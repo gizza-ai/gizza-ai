@@ -18,7 +18,7 @@
         },
         "currency_symbol": {
           "default": "$",
-          "description": "Currency symbol printed in the table summary, up to 3 characters. Default $. Cosmetic only; no conversion is applied.",
+          "description": "Currency symbol printed in the table summary, up to 3 characters. Default $, also when blank. Cosmetic only; no conversion is applied.",
           "type": "string"
         },
         "extra_one_time": {
@@ -30,7 +30,7 @@
         },
         "extra_one_time_period": {
           "default": 1,
-          "description": "1-based payment number where extra_one_time is applied. Default 1. Must be within the scheduled term when a lump sum is entered.",
+          "description": "1-based payment number where extra_one_time is applied. Default 1. Must be within the scheduled term when a lump sum is entered. If the loan is already paid off by then, the lump sum is not applied and the result says so.",
           "maximum": 5000,
           "minimum": 1,
           "type": "integer"
@@ -68,7 +68,7 @@
         },
         "loan_years": {
           "default": 30.0,
-          "description": "Whole years in the loan term. Default 30. Combine with loan_months for terms like 5 years 6 months.",
+          "description": "Whole years in the loan term. Default 30. Combine with loan_months for terms like 5 years 6 months. A term that is not a whole number of payments is rounded to the nearest one, and the result states the term used.",
           "maximum": 100,
           "minimum": 0,
           "type": "number"
@@ -97,7 +97,7 @@
         },
         "start_date": {
           "default": "2026-01-01",
-          "description": "First payment date. Use YYYY-MM-DD (also accepts YYYY/MM/DD, MM/DD/YYYY, DD.MM.YYYY). Blank uses 2026-01-01 for deterministic output.",
+          "description": "First payment date. Use YYYY-MM-DD (also accepts YYYY/MM/DD, MM/DD/YYYY, DD.MM.YYYY); the year needs four digits. Blank uses 2026-01-01 for deterministic output.",
           "type": "string"
         }
       },

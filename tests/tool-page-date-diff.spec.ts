@@ -37,3 +37,15 @@ test('date-diff page flags reversed order', async ({ page }) => {
   await expect(out).toContainText('"negative": true', { timeout: 15000 });
   await expect(out).toContainText('end is before start');
 });
+
+test('date-diff page rejects a two-digit year instead of using year 24', async ({ page }) => {
+  await page.goto('/tools/date-diff/');
+
+  await page.fill('#in-start', '1/2/24');
+  await page.fill('#in-end', '1/2/2025');
+  await expect(page.locator('body')).toContainText('the year needs four digits', { timeout: 15000 });
+
+  // 366 days: date(2025, 1, 2) - date(2024, 1, 2) in Python.
+  await page.fill('#in-start', '1/2/2024');
+  await expect(page.locator('#tool-output')).toContainText('"total_days": 366', { timeout: 15000 });
+});

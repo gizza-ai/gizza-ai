@@ -47,13 +47,13 @@ source      = "field"
 
 [[input]]
 name        = "radius_a"
-label       = "Semi-major axis (ellipse)"
+label       = "First radius / semi-axis (ellipse, either order)"
 placeholder = "4"
 source      = "field"
 
 [[input]]
 name        = "radius_b"
-label       = "Semi-minor axis (ellipse)"
+label       = "Second radius / semi-axis (ellipse, either order)"
 placeholder = "2"
 source      = "field"
 
@@ -65,7 +65,7 @@ source      = "field"
 
 [[input]]
 name        = "top"
-label       = "Top / shorter parallel side (trapezoid)"
+label       = "Top / side parallel to the base (trapezoid)"
 placeholder = "4"
 source      = "field"
 
@@ -77,18 +77,18 @@ source      = "field"
 
 [[input]]
 name        = "side_a"
-label       = "Side A (parallelogram slant; optional triangle/trapezoid edge)"
+label       = "Side A (parallelogram slant; optional triangle side or trapezoid leg)"
 placeholder = "3"
 source      = "field"
 
 [[input]]
 name        = "side_b"
-label       = "Side B (optional triangle/trapezoid edge)"
+label       = "Side B (optional triangle side or trapezoid leg)"
 placeholder = "4"
 source      = "field"
 
 [[input]]
 name        = "side_c"
-label       = "Side C (optional triangle edge)"
+label       = "Side C (optional triangle side)"
 placeholder = "5"
 source      = "field"

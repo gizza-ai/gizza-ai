@@ -26,11 +26,11 @@
           "type": "number"
         },
         "radius_a": {
-          "description": "Semi-major axis (longer radius). Used by ellipse.",
+          "description": "First radius (semi-axis). Used by ellipse; radius_a and radius_b work in either order.",
           "type": "number"
         },
         "radius_b": {
-          "description": "Semi-minor axis (shorter radius). Used by ellipse.",
+          "description": "Second radius (semi-axis). Used by ellipse; radius_a and radius_b work in either order.",
           "type": "number"
         },
         "shape": {
@@ -58,23 +58,23 @@
           "type": "number"
         },
         "side_a": {
-          "description": "Side A length. The slant side of a parallelogram; one triangle/trapezoid edge (optional, enables perimeter).",
+          "description": "Side A length. The slant side of a parallelogram (at least the height); one triangle side or trapezoid leg (optional, the perimeter needs all three triangle sides or both legs).",
           "type": "number"
         },
         "side_b": {
-          "description": "Side B length. A triangle/trapezoid edge (optional, enables perimeter).",
+          "description": "Side B length. A triangle side or trapezoid leg (optional, used with side_a for the perimeter).",
           "type": "number"
         },
         "side_c": {
-          "description": "Side C length. The third triangle edge (optional, enables perimeter).",
+          "description": "Side C length. The third triangle side (optional, used with side_a and side_b for the perimeter).",
           "type": "number"
         },
         "sides": {
-          "description": "Number of sides (>= 3). Used by regular_polygon.",
+          "description": "Number of sides (a whole number from 3 to 1000000000000000). Used by regular_polygon.",
           "type": "number"
         },
         "top": {
-          "description": "Top (shorter parallel side). Used by trapezoid.",
+          "description": "Top (the parallel side opposite the base; may be the shorter or the longer one). Used by trapezoid.",
           "type": "number"
         },
         "width": {

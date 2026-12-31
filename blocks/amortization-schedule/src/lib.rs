@@ -57,17 +57,17 @@ impl Args {
 const LOAN_AMOUNT_DESC: &str = "Amount borrowed / principal balance to amortize. Default 300000. Must be greater than 0 and at most 1000000000.";
 const RATE_DESC: &str =
     "Nominal annual interest rate as a percent, e.g. 6 for 6% APR. Default 6. Range 0–100.";
-const YEARS_DESC: &str = "Whole years in the loan term. Default 30. Combine with loan_months for terms like 5 years 6 months.";
+const YEARS_DESC: &str = "Whole years in the loan term. Default 30. Combine with loan_months for terms like 5 years 6 months. A term that is not a whole number of payments is rounded to the nearest one, and the result states the term used.";
 const MONTHS_DESC: &str = "Additional months in the loan term beyond loan_years. Default 0. The total term must be at least one month.";
 const FREQUENCY_DESC: &str = "Payment frequency used for the amortization schedule and per-period interest: weekly, biweekly, monthly, quarterly, semiannual, or annual. Default monthly.";
-const START_DATE_DESC: &str = "First payment date. Use YYYY-MM-DD (also accepts YYYY/MM/DD, MM/DD/YYYY, DD.MM.YYYY). Blank uses 2026-01-01 for deterministic output.";
+const START_DATE_DESC: &str = "First payment date. Use YYYY-MM-DD (also accepts YYYY/MM/DD, MM/DD/YYYY, DD.MM.YYYY); the year needs four digits. Blank uses 2026-01-01 for deterministic output.";
 const EXTRA_DESC: &str = "Extra principal paid every period, on top of the scheduled payment. Default 0. It shortens the payoff and reduces interest.";
 const LUMP_DESC: &str =
     "One-time extra principal amount applied in extra_one_time_period. Default 0.";
-const LUMP_PERIOD_DESC: &str = "1-based payment number where extra_one_time is applied. Default 1. Must be within the scheduled term when a lump sum is entered.";
+const LUMP_PERIOD_DESC: &str = "1-based payment number where extra_one_time is applied. Default 1. Must be within the scheduled term when a lump sum is entered. If the loan is already paid off by then, the lump sum is not applied and the result says so.";
 const VIEW_DESC: &str = "Schedule density: period returns every payment row; annual groups rows by loan year. Default period.";
 const FORMAT_DESC: &str = "Output format: table for a readable aligned report, csv for spreadsheet rows, or json for the full structured schedule. Default table.";
-const SYMBOL_DESC: &str = "Currency symbol printed in the table summary, up to 3 characters. Default $. Cosmetic only; no conversion is applied.";
+const SYMBOL_DESC: &str = "Currency symbol printed in the table summary, up to 3 characters. Default $, also when blank. Cosmetic only; no conversion is applied.";
 
 fn descriptor() -> ToolDescriptor {
     ToolDescriptor::new(Input::None)

@@ -26,8 +26,11 @@ fn descriptor() -> ToolDescriptor {
         .param(
             Param::string("birthdate").required().describe(
                 "The date of birth. Accepts YYYY-MM-DD, YYYY-MM-DDTHH:MM:SS, \
-                 RFC-3339 (with Z/offset), and common variants like YYYY/MM/DD, \
-                 MM/DD/YYYY, DD.MM.YYYY.",
+                 RFC-3339 (with Z/offset), YYYY/MM/DD, MM/DD/YYYY (slash dates \
+                 are month first) and DD.MM.YYYY (day first). The year needs four \
+                 digits, 0001 to 9999. Any time and UTC offset are ignored. A 29 \
+                 February birthday counts on 28 February in years that are not \
+                 leap years.",
             ),
         )
         .param(
@@ -59,7 +62,7 @@ struct Tool;
     interface = "handler@v1",
     summary = "Exact age in years, months, and days",
     skill(
-        description = "Calculate a person's exact age from their birthdate as of a target date (or today if omitted). Returns a calendar breakdown (years, months, days), flat totals (total months, weeks, days, hours), the weekday they were born on, the date and countdown to their next birthday, the Western zodiac sign, and a human-readable summary.",
+        description = "Calculate a person's exact age from their birthdate as of a target date (or today if omitted). Returns a calendar breakdown (years, months, days), flat totals (total months, weeks, days, and hours, minutes and seconds counted as whole days of 24 hours), the weekday they were born on, the date and countdown to their next birthday, the Western zodiac sign, the Chinese zodiac animal (changes at Chinese New Year; outside 1901-2100 a birth between 17 January and 22 February gives both possible animals), the generation label (Pew Research Center birth years up to Generation Z, so everyone born before 1928 is Greatest Generation; everyone born from 2013 on is Generation Alpha), and a human-readable summary.",
         parameters = schema_json()
     ),
 )]
@@ -87,7 +90,7 @@ mod tests {
             r#"{
                 "type": "object",
                 "properties": {
-                    "birthdate": { "type": "string", "description": "The date of birth. Accepts YYYY-MM-DD, YYYY-MM-DDTHH:MM:SS, RFC-3339 (with Z/offset), and common variants like YYYY/MM/DD, MM/DD/YYYY, DD.MM.YYYY." },
+                    "birthdate": { "type": "string", "description": "The date of birth. Accepts YYYY-MM-DD, YYYY-MM-DDTHH:MM:SS, RFC-3339 (with Z/offset), YYYY/MM/DD, MM/DD/YYYY (slash dates are month first) and DD.MM.YYYY (day first). The year needs four digits, 0001 to 9999. Any time and UTC offset are ignored. A 29 February birthday counts on 28 February in years that are not leap years." },
                     "as_of": { "type": "string", "description": "Optional 'as of' date to compute the age at, in the same accepted formats as `birthdate`. Defaults to today (UTC) when omitted." }
                 },
                 "required": ["birthdate"],

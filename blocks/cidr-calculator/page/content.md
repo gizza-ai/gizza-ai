@@ -9,7 +9,7 @@ For an **IPv4** block it returns:
 - **Netmask** and **wildcard mask** — e.g. `/24` gives `255.255.255.0` and `0.0.0.255`.
 - **Usable host range** — the first and last assignable host. A `/31` is treated as an RFC 3021 point-to-point link (both addresses usable) and a `/32` as a single host.
 - **Total addresses** and **usable hosts**.
-- **Scope** — whether the block is private (RFC 1918 `10/8`, `172.16/12`, `192.168/16`, loopback, link-local, or CGNAT `100.64/10`) or public.
+- **Scope** — whether the block is private (all of it inside RFC 1918 `10/8`, `172.16/12` or `192.168/16`, loopback, link-local, or CGNAT `100.64/10`) or public.
 
 For an **IPv6** block it returns the network address, prefix length, the first and last address in the block, and the total address count — exact even for a `/0`, which spans 2^128 addresses.
 
@@ -60,5 +60,9 @@ IPv4 blocks.
 For IPv4, the scope check covers RFC 1918 (`10.0.0.0/8`, `172.16.0.0/12`,
 `192.168.0.0/16`), loopback (`127.0.0.0/8`), link-local (`169.254.0.0/16`), and
 carrier-grade NAT (`100.64.0.0/10`). Anything else is reported as public.
+
+A block is private only if all of its addresses are in one of these ranges.
+`192.168.0.0/15` is public because it also covers `192.169.0.0/16`, and so is
+`0.0.0.0/0`, which is every IPv4 address.
 
 </details>

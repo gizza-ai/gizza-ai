@@ -17,7 +17,9 @@ use serde::Serialize;
 /// Structured result of a date difference.
 #[derive(Debug, Clone, PartialEq, Serialize)]
 pub struct DateDiff {
-    /// The earlier endpoint, normalized to `YYYY-MM-DD` or `YYYY-MM-DDTHH:MM:SS`.
+    /// The earlier endpoint, normalized to `YYYY-MM-DD` or `YYYY-MM-DDTHH:MM:SS`
+    /// (plus any fraction). When both inputs had a UTC offset, both endpoints are
+    /// written as datetimes with the start's offset.
     pub from: String,
     /// The later endpoint, normalized.
     pub to: String,
@@ -25,7 +27,8 @@ pub struct DateDiff {
     /// positive magnitude, but flag the direction).
     pub negative: bool,
     /// Calendar breakdown: largest-unit-first, each component is the remainder
-    /// after the larger units are removed.
+    /// after the larger units are removed. `seconds` and the totals are whole
+    /// units, rounded down; `summary` keeps a fraction of a second.
     pub years: i64,
     pub months: i64,
     pub days: i64,
@@ -42,49 +45,119 @@ pub struct DateDiff {
     pub summary: String,
 }
 
-/// Parse a flexible date or datetime string into a naive datetime.
+/// A parsed input: its wall-clock value, and its UTC offset if it had one.
+struct Input {
+    local: NaiveDateTime,
+    offset: Option<FixedOffset>,
+}
+
+/// Parse a flexible date or datetime string.
 ///
 /// Accepts (in order):
-/// - RFC-3339 with offset/Z (`2024-01-02T03:04:05Z`, `...+02:00`) — the
-///   wall-clock value is kept; `diff` handles two offsets that differ.
-/// - `YYYY-MM-DDTHH:MM:SS` / `YYYY-MM-DD HH:MM:SS`
+/// - RFC-3339 with offset/Z (`2024-01-02T03:04:05Z`, `...+02:00`); the seconds
+///   and the colon in the offset may be left out
+/// - `YYYY-MM-DDTHH:MM:SS` / `YYYY-MM-DD HH:MM:SS`, with optional fraction
 /// - `YYYY-MM-DDTHH:MM` / `YYYY-MM-DD HH:MM`
 /// - `YYYY-MM-DD`, `YYYY/MM/DD`, `MM/DD/YYYY`, `DD.MM.YYYY` (midnight)
-fn parse_datetime(s: &str) -> Result<NaiveDateTime, String> {
+///
+/// The year needs four digits everywhere, see [`check_year_digits`].
+fn parse_input(s: &str) -> Result<Input, String> {
     let t = s.trim();
     if t.is_empty() {
         return Err("empty date".into());
     }
+    let input = parse_formats(t).ok_or_else(|| parse_error(t))?;
+    check_year_digits(t)?;
+    // chrono stores second 60 as an overflowing fraction of second 59.
+    if input.local.nanosecond() >= 1_000_000_000 {
+        return Err(format!(
+            "'{t}' is a leap second (:60), which this tool does not count — use :59, or 00 of the next minute"
+        ));
+    }
+    Ok(input)
+}
 
-    // RFC-3339 / ISO-8601 with timezone: the wall-clock value.
-    if let Ok(dt) = chrono::DateTime::parse_from_rfc3339(t) {
-        return Ok(dt.naive_local());
+fn parse_formats(t: &str) -> Option<Input> {
+    let with_offset = |dt: DateTime<FixedOffset>| Input {
+        local: dt.naive_local(),
+        offset: Some(*dt.offset()),
+    };
+    let without_offset = |local| Input {
+        local,
+        offset: None,
+    };
+
+    if let Ok(dt) = DateTime::parse_from_rfc3339(t) {
+        return Some(with_offset(dt));
+    }
+    // `%#z` takes Z, +02:00, +0200 and +02.
+    for fmt in [
+        "%Y-%m-%dT%H:%M:%S%.f%#z",
+        "%Y-%m-%d %H:%M:%S%.f%#z",
+        "%Y-%m-%dT%H:%M%#z",
+        "%Y-%m-%d %H:%M%#z",
+    ] {
+        if let Ok(dt) = DateTime::parse_from_str(t, fmt) {
+            return Some(with_offset(dt));
+        }
     }
 
     // Datetime forms with 'T' or space separator.
     for fmt in [
-        "%Y-%m-%dT%H:%M:%S",
-        "%Y-%m-%d %H:%M:%S",
+        "%Y-%m-%dT%H:%M:%S%.f",
+        "%Y-%m-%d %H:%M:%S%.f",
         "%Y-%m-%dT%H:%M",
         "%Y-%m-%d %H:%M",
-        "%Y/%m/%d %H:%M:%S",
+        "%Y/%m/%d %H:%M:%S%.f",
         "%Y/%m/%d %H:%M",
     ] {
         if let Ok(dt) = NaiveDateTime::parse_from_str(t, fmt) {
-            return Ok(dt);
+            return Some(without_offset(dt));
         }
     }
 
     // Date-only forms → midnight.
-    for fmt in ["%Y-%m-%d", "%Y/%m/%d", "%m/%d/%Y", "%d.%m.%Y"] {
-        if let Ok(d) = NaiveDate::parse_from_str(t, fmt) {
-            return Ok(d.and_time(NaiveTime::from_hms_opt(0, 0, 0).unwrap()));
+    ["%Y-%m-%d", "%Y/%m/%d", "%m/%d/%Y", "%d.%m.%Y"]
+        .iter()
+        .find_map(|fmt| NaiveDate::parse_from_str(t, fmt).ok())
+        .map(|d| without_offset(d.and_time(NaiveTime::MIN)))
+}
+
+/// chrono's `%Y` also takes `24` and reads it as the year 24 AD. Before the
+/// first colon, only a year written in full has four digits in a row.
+fn check_year_digits(t: &str) -> Result<(), String> {
+    let date = t.split(':').next().unwrap_or(t);
+    if date
+        .split(|c: char| !c.is_ascii_digit())
+        .any(|run| run.len() >= 4)
+    {
+        return Ok(());
+    }
+    Err(format!(
+        "could not parse '{t}' as a date — the year needs four digits, e.g. 2024-01-31"
+    ))
+}
+
+/// The error for text in none of the accepted formats, naming the mistake when
+/// it is a common one.
+fn parse_error(t: &str) -> String {
+    let failed = format!("could not parse '{t}' as a date");
+    if let Ok(d) = NaiveDate::parse_from_str(t, "%d/%m/%Y") {
+        if let Err(e) = check_year_digits(t) {
+            return e;
+        }
+        return format!(
+            "{failed} — dates with slashes are month/day/year; for day first write {} or {}",
+            d.format("%d.%m.%Y"),
+            d.format("%Y-%m-%d")
+        );
+    }
+    if t.len() == 8 && t.bytes().all(|b| b.is_ascii_digit()) {
+        if let Ok(d) = NaiveDate::parse_from_str(t, "%Y%m%d") {
+            return format!("{failed} — it needs separators: {}", d.format("%Y-%m-%d"));
         }
     }
-
-    Err(format!(
-        "could not parse '{t}' as a date — use e.g. 2024-01-31 or 2024-01-31T08:30:00"
-    ))
+    format!("{failed} — use e.g. 2024-01-31 or 2024-01-31T08:30:00")
 }
 
 /// Step `dt` forward by whole calendar months without overflowing day-of-month
@@ -104,33 +177,26 @@ fn add_months(dt: NaiveDateTime, months: i64) -> NaiveDateTime {
 }
 
 fn last_day_of_month(year: i32, month: u32) -> u32 {
-    let (ny, nm) = if month == 12 {
-        (year + 1, 1)
-    } else {
-        (year, month + 1)
-    };
-    let first_next = NaiveDate::from_ymd_opt(ny, nm, 1).unwrap();
-    (first_next - Duration::days(1)).day()
+    (28..=31)
+        .rev()
+        .find(|&day| NaiveDate::from_ymd_opt(year, month, day).is_some())
+        .unwrap()
 }
 
 /// Compute the difference between two date/datetime strings.
 pub fn diff(start: &str, end: &str) -> Result<DateDiff, String> {
-    let a = parse_datetime(start)?;
-    let mut b = parse_datetime(end)?;
+    let (start, end) = (parse_input(start)?, parse_input(end)?);
+    let (a, mut b) = (start.local, end.local);
     // Two offsets make both inputs real instants: express the end on the
     // start's clock so equal instants compare equal whatever their offsets.
     let mut shown_offset: Option<FixedOffset> = None;
-    if let (Ok(sa), Ok(sb)) = (
-        DateTime::parse_from_rfc3339(start.trim()),
-        DateTime::parse_from_rfc3339(end.trim()),
-    ) {
-        if sa.offset() != sb.offset() {
-            b = sb.with_timezone(sa.offset()).naive_local();
-            shown_offset = Some(*sa.offset());
-        }
+    if let (Some(oa), Some(ob)) = (start.offset, end.offset) {
+        let shift = Duration::seconds((oa.local_minus_utc() - ob.local_minus_utc()).into());
+        b = b.checked_add_signed(shift).ok_or("date out of range")?;
+        shown_offset = Some(oa);
     }
     let label = |dt: NaiveDateTime| match shown_offset {
-        Some(off) => format!("{}{off}", dt.format("%Y-%m-%dT%H:%M:%S")),
+        Some(off) => format!("{}{off}", dt.format("%Y-%m-%dT%H:%M:%S%.f")),
         None => fmt_dt(dt),
     };
 
@@ -156,6 +222,7 @@ pub fn diff(start: &str, end: &str) -> Result<DateDiff, String> {
     let hours = after_days / 3_600;
     let minutes = (after_days % 3_600) / 60;
     let seconds = after_days % 60;
+    let nanos = rem.subsec_nanos();
 
     // Flat totals over the whole span.
     let whole = hi - lo;
@@ -165,7 +232,7 @@ pub fn diff(start: &str, end: &str) -> Result<DateDiff, String> {
     let total_days = total_seconds / 86_400;
     let total_weeks = total_days / 7;
 
-    let summary = build_summary(years, months, days, hours, minutes, seconds, negative);
+    let summary = build_summary(years, months, days, hours, minutes, seconds, nanos, negative);
 
     Ok(DateDiff {
         from: label(lo),
@@ -187,10 +254,10 @@ pub fn diff(start: &str, end: &str) -> Result<DateDiff, String> {
 }
 
 fn fmt_dt(dt: NaiveDateTime) -> String {
-    if dt.hour() == 0 && dt.minute() == 0 && dt.second() == 0 {
+    if dt.hour() == 0 && dt.minute() == 0 && dt.second() == 0 && dt.nanosecond() == 0 {
         dt.format("%Y-%m-%d").to_string()
     } else {
-        dt.format("%Y-%m-%dT%H:%M:%S").to_string()
+        dt.format("%Y-%m-%dT%H:%M:%S%.f").to_string()
     }
 }
 
@@ -201,6 +268,7 @@ fn build_summary(
     hours: i64,
     minutes: i64,
     seconds: i64,
+    nanos: i32,
     negative: bool,
 ) -> String {
     let mut parts: Vec<String> = Vec::new();
@@ -214,7 +282,12 @@ fn build_summary(
     push(&mut parts, days, "day");
     push(&mut parts, hours, "hour");
     push(&mut parts, minutes, "minute");
-    push(&mut parts, seconds, "second");
+    if nanos == 0 {
+        push(&mut parts, seconds, "second");
+    } else {
+        let exact = format!("{seconds}.{nanos:09}");
+        parts.push(format!("{} seconds", exact.trim_end_matches('0')));
+    }
     if parts.is_empty() {
         return "0 seconds (same instant)".into();
     }
@@ -364,5 +437,108 @@ mod tests {
         let d = diff("2024-06-01T12:00:00+02:00", "2024-06-01T13:00:00").unwrap();
         assert_eq!(d.total_seconds, 3600);
         assert_eq!(d.from, "2024-06-01T12:00:00");
+    }
+
+    #[test]
+    fn year_must_have_four_digits() {
+        for bad in [
+            "1/2/24", "3/4/24", "12/25/24", "13/4/24", "25/12/99", "1.2.24", "24-01-02", "24/1/2",
+            "024-01-02", "+24-01-02", "24-01-02T10:00", "24-01-02 10:00:00.1234", "24/01/02 10:00",
+            "24-01-02T10:00Z", "24-01-02T10:00:00+0200",
+        ] {
+            for r in [diff(bad, "2025-01-02"), diff("2025-01-02", bad)] {
+                let e = r.unwrap_err();
+                assert!(e.contains("could not parse") && e.contains("four digits"), "{bad}: {e}");
+            }
+        }
+        // Written in full, an early year is what the user asked for.
+        assert_eq!(diff("0024-12-25", "2024-12-25").unwrap().years, 2000);
+        // Python: date(2025, 1, 2) - date(2024, 1, 2) and date(2024, 3, 4) - date(2024, 1, 2).
+        let d = diff("1/2/2024", "1/2/2025").unwrap();
+        assert_eq!((d.summary.as_str(), d.total_days), ("1 year", 366));
+        let d = diff("1/2/2024", "3/4/2024").unwrap();
+        assert_eq!((d.summary.as_str(), d.total_days), ("2 months and 2 days", 62));
+    }
+
+    #[test]
+    fn eight_days_is_not_split_into_weeks() {
+        let d = diff("2024-01-01", "2024-01-09").unwrap();
+        assert_eq!((d.summary.as_str(), d.days), ("8 days", 8));
+        assert_eq!((d.total_days, d.total_weeks), (8, 1));
+    }
+
+    /// Expected spans from Python's `datetime` subtraction.
+    #[test]
+    fn fractional_seconds_are_kept() {
+        let d = diff("2024-01-01T10:00:00.250Z", "2024-01-01T10:00:00.900Z").unwrap();
+        assert_eq!(d.summary, "0.65 seconds");
+        assert_eq!((d.seconds, d.total_seconds), (0, 0));
+        assert_eq!(d.from, "2024-01-01T10:00:00.250+00:00");
+        assert_eq!(d.to, "2024-01-01T10:00:00.900+00:00");
+        // Borrowing: 1 day, 0:00:59.6 apart.
+        let d = diff("2024-01-01 10:00:00.9", "2024-01-02T10:01:00.5").unwrap();
+        assert_eq!(d.summary, "1 day and 59.6 seconds");
+        assert_eq!((d.seconds, d.total_seconds), (59, 86_459));
+        let d = diff("2024/01/01 00:00:00.5", "2024-01-01").unwrap();
+        assert_eq!(d.summary, "0.5 seconds (end is before start)");
+        assert_eq!((d.from.as_str(), d.to.as_str()), ("2024-01-01", "2024-01-01T00:00:00.500"));
+        let d = diff("2024-01-01T10:00:00.000Z", "2024-01-01T10:00:00Z").unwrap();
+        assert_eq!(d.summary, "0 seconds (same instant)");
+    }
+
+    #[test]
+    fn near_miss_formats_say_what_is_wrong() {
+        let e = diff("13/04/2024", "2024-05-01").unwrap_err();
+        assert!(e.contains("month/day/year"), "{e}");
+        assert!(e.contains("13.04.2024") && e.contains("2024-04-13"), "{e}");
+        let e = diff("20240101", "2024-05-01").unwrap_err();
+        assert!(e.contains("separators") && e.contains("2024-01-01"), "{e}");
+        for bad in ["99999999", "30/02/2024", "2024-01-01T10:00 CET"] {
+            let e = diff(bad, "2024-05-01").unwrap_err();
+            assert!(e.contains("could not parse") && e.contains("use e.g."), "{bad}: {e}");
+        }
+    }
+
+    /// ISO 8601 also writes offsets as Z, +hhmm and +hh, and allows hh:mm times.
+    #[test]
+    fn short_offset_forms_are_instants() {
+        for (end, hours) in [
+            ("2024-01-01T10:00Z", 10),
+            ("2024-01-01 10:00Z", 10),
+            ("2024-01-01T10:00+02:00", 8),
+            ("2024-01-01T10:00:00+0200", 8),
+            ("2024-01-01T10:00:00-0530", 15),
+            ("2024-01-01 10:00:00+02", 8),
+        ] {
+            let d = diff("2024-01-01T00:00:00Z", end).unwrap();
+            assert_eq!(d.total_hours, hours, "{end}");
+        }
+    }
+
+    /// 2016-12-31T23:59:60Z was a real leap second (IERS Bulletin C 52).
+    #[test]
+    fn leap_seconds_are_rejected() {
+        for leap in ["2016-12-31T23:59:60Z", "2016-12-31T23:59:60.5Z", "2016-12-31 23:59:60"] {
+            let e = diff(leap, "2017-01-01T00:00:00Z").unwrap_err();
+            assert!(e.contains("leap second"), "{leap}: {e}");
+        }
+    }
+
+    #[test]
+    fn instants_are_echoed_with_their_offset() {
+        let t = "2024-01-01T10:00:00+02:00";
+        let d = diff(t, t).unwrap();
+        assert_eq!((d.from.as_str(), d.to.as_str()), (t, t));
+        let d = diff("2024-01-01T00:00:00Z", "2024-01-02T00:00:00Z").unwrap();
+        assert_eq!(d.from, "2024-01-01T00:00:00+00:00");
+        assert_eq!(d.to, "2024-01-02T00:00:00+00:00");
+        // Without two offsets there is no instant to name.
+        assert_eq!(diff("2024-01-01", "2024-01-02T00:00:00Z").unwrap().to, "2024-01-02");
+    }
+
+    #[test]
+    fn largest_year_does_not_panic() {
+        assert_eq!(diff("+262142-12-01", "+262142-12-31").unwrap().days, 30);
+        assert!(diff("+262142-12-31T23:00-05:00", "+262142-12-31T23:00-06:00").is_err());
     }
 }

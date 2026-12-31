@@ -45,7 +45,8 @@ pub struct Age {
     pub days_until_next_birthday: i64,
     /// Western (tropical) zodiac sign for the birthdate.
     pub zodiac_sign: String,
-    /// Chinese zodiac animal for the birth year.
+    /// Chinese zodiac animal, changing at Chinese New Year. Two candidates
+    /// ("Rooster or Dog") when the New Year date is not known.
     pub chinese_zodiac: String,
     /// Cultural generation label for the birth year (e.g. "Millennial").
     pub generation: String,
@@ -60,10 +61,13 @@ pub struct Age {
 /// - `YYYY-MM-DDTHH:MM:SS` / `YYYY-MM-DD HH:MM:SS`
 /// - `YYYY-MM-DDTHH:MM` / `YYYY-MM-DD HH:MM`
 /// - `YYYY-MM-DD`, `YYYY/MM/DD`, `MM/DD/YYYY`, `DD.MM.YYYY`
-fn parse_date(s: &str) -> Result<NaiveDate, String> {
+///
+/// The year needs four digits everywhere, see [`check_year_digits`]. `field` is
+/// the parameter name used in error messages.
+fn parse_date(field: &str, s: &str) -> Result<NaiveDate, String> {
     let t = s.trim();
     if t.is_empty() {
-        return Err("empty date".into());
+        return Err(format!("{field} is empty — enter a date such as 1990-05-15"));
     }
 
     // RFC-3339 / ISO-8601 with timezone: keep the wall-clock date, drop offset.
@@ -79,6 +83,7 @@ fn parse_date(s: &str) -> Result<NaiveDate, String> {
         "%Y-%m-%d %H:%M",
     ] {
         if let Ok(dt) = NaiveDateTime::parse_from_str(t, fmt) {
+            check_year_digits(field, t)?;
             return Ok(dt.date());
         }
     }
@@ -86,12 +91,39 @@ fn parse_date(s: &str) -> Result<NaiveDate, String> {
     // Date-only forms.
     for fmt in ["%Y-%m-%d", "%Y/%m/%d", "%m/%d/%Y", "%d.%m.%Y"] {
         if let Ok(d) = NaiveDate::parse_from_str(t, fmt) {
+            check_year_digits(field, t)?;
             return Ok(d);
         }
     }
 
     Err(format!(
-        "could not parse date `{t}` — try YYYY-MM-DD (or RFC-3339, YYYY/MM/DD, MM/DD/YYYY, DD.MM.YYYY)"
+        "could not parse {field} `{t}` as a date — try YYYY-MM-DD (or RFC-3339, YYYY/MM/DD, \
+         MM/DD/YYYY, DD.MM.YYYY). Slash dates are read month first; for day first, use \
+         DD.MM.YYYY"
+    ))
+}
+
+/// chrono's `%Y` also takes `90` and reads it as the year 90 AD. No other part
+/// of the accepted formats has four digits in a row, so a run of four means the
+/// year was written in full.
+fn check_year_digits(field: &str, t: &str) -> Result<(), String> {
+    if t.split(|c: char| !c.is_ascii_digit()).any(|run| run.len() >= 4) {
+        return Ok(());
+    }
+    Err(format!(
+        "{field} `{t}` needs a four-digit year — write it like 1990-05-15"
+    ))
+}
+
+/// Years the calculator accepts: the ones that fit the four digits of `YYYY`.
+const YEARS: std::ops::RangeInclusive<i32> = 1..=9999;
+
+fn check_year_range(field: &str, d: NaiveDate) -> Result<(), String> {
+    if YEARS.contains(&d.year()) {
+        return Ok(());
+    }
+    Err(format!(
+        "{field} {d} is out of range — the year must be between 0001 and 9999"
     ))
 }
 
@@ -113,20 +145,66 @@ fn zodiac(month: u32, day: u32) -> &'static str {
     }
 }
 
-/// Chinese zodiac animal for a year. The 12-animal cycle is anchored so that
-/// 2020 = Rat (the start of the cycle); uses Gregorian-year approximation (the
-/// animal actually changes at Chinese New Year in late Jan/Feb, but the
-/// year-based mapping is the convention used by mainstream age calculators).
-fn chinese_zodiac(year: i32) -> &'static str {
+/// Chinese New Year as the day of the (Gregorian) year, 1901–2100: 27 is 27
+/// January, 32 is 1 February. Source: the Hong Kong Observatory's
+/// Gregorian-Lunar Calendar Conversion Tables,
+/// <https://www.hko.gov.hk/en/gts/time/conversion1_text.htm>.
+const NEW_YEAR_FIRST: i32 = 1901;
+#[rustfmt::skip]
+const NEW_YEAR_DAY: [u8; 200] = [
+    50, 39, 29, 47, 35, 25, 44, 33, 22, 41, // 1901–1910
+    30, 49, 37, 26, 45, 34, 23, 42, 32, 51, // 1911–1920
+    39, 28, 47, 36, 24, 44, 33, 23, 41, 30, // 1921–1930
+    48, 37, 26, 45, 35, 24, 42, 31, 50, 39, // 1931–1940
+    27, 46, 36, 25, 44, 33, 22, 41, 29, 48, // 1941–1950
+    37, 27, 45, 34, 24, 43, 31, 49, 39, 28, // 1951–1960
+    46, 36, 25, 44, 33, 21, 40, 30, 48, 37, // 1961–1970
+    27, 46, 34, 23, 42, 31, 49, 38, 28, 47, // 1971–1980
+    36, 25, 44, 33, 51, 40, 29, 48, 37, 27, // 1981–1990
+    46, 35, 23, 41, 31, 50, 38, 28, 47, 36, // 1991–2000
+    24, 43, 32, 22, 40, 29, 49, 38, 26, 45, // 2001–2010
+    34, 23, 41, 31, 50, 39, 28, 47, 36, 25, // 2011–2020
+    43, 32, 22, 41, 29, 48, 37, 26, 44, 34, // 2021–2030
+    23, 42, 31, 50, 39, 28, 46, 35, 24, 43, // 2031–2040
+    32, 22, 41, 30, 48, 37, 26, 45, 33, 23, // 2041–2050
+    42, 32, 50, 39, 28, 46, 35, 24, 43, 33, // 2051–2060
+    21, 40, 29, 48, 36, 26, 45, 34, 23, 42, // 2061–2070
+    31, 50, 38, 27, 46, 36, 24, 43, 33, 22, // 2071–2080
+    40, 29, 48, 37, 26, 45, 34, 24, 41, 30, // 2081–2090
+    49, 38, 27, 46, 36, 25, 43, 32, 21, 40, // 2091–2100
+];
+
+/// Animal of the Chinese year that starts in Gregorian `year` (2020 = Rat).
+fn animal(year: i32) -> &'static str {
     const ANIMALS: [&str; 12] = [
         "Rat", "Ox", "Tiger", "Rabbit", "Dragon", "Snake", "Horse", "Goat", "Monkey", "Rooster",
         "Dog", "Pig",
     ];
-    let idx = (year - 2020).rem_euclid(12) as usize;
-    ANIMALS[idx]
+    ANIMALS[(year - 2020).rem_euclid(12) as usize]
 }
 
-/// Cultural generation label for a birth year (common Western groupings).
+/// Chinese zodiac animal for a birthdate. The animal changes at Chinese New
+/// Year, so births before it belong to the previous year's animal. Outside the
+/// table, New Year still falls between 17 January and 22 February; a birth in
+/// that window gets both candidates ("Rooster or Dog") instead of a guess.
+fn chinese_zodiac(birth: NaiveDate) -> String {
+    let year = birth.year();
+    let (this, previous) = (animal(year), animal(year - 1));
+    let new_year = usize::try_from(year - NEW_YEAR_FIRST)
+        .ok()
+        .and_then(|i| NEW_YEAR_DAY.get(i));
+    match (new_year, birth.ordinal()) {
+        (Some(&day), born) if born < u32::from(day) => previous.into(),
+        (Some(_), _) => this.into(),
+        (None, ..=16) => previous.into(),
+        (None, 17..=53) => format!("{previous} or {this}"),
+        (None, _) => this.into(),
+    }
+}
+
+/// Cultural generation label for a birth year, in the Pew Research Center
+/// grouping: everyone born before 1928 is "Greatest Generation", and Generation
+/// Z ends in 2012. Everyone later is "Generation Alpha".
 fn generation(year: i32) -> &'static str {
     match year {
         i32::MIN..=1927 => "Greatest Generation",
@@ -165,8 +243,11 @@ fn add_months(d: NaiveDate, months: i64) -> NaiveDate {
 /// Compute the age of someone born on `birth` as of the date `as_of`.
 ///
 /// `as_of` must not be earlier than `birth`; an earlier `as_of` is an error
-/// (you cannot have a negative age).
+/// (you cannot have a negative age). Both years must be in [`YEARS`], and so
+/// must the next birthday.
 pub fn age_at(birth: NaiveDate, as_of: NaiveDate) -> Result<Age, String> {
+    check_year_range("birthdate", birth)?;
+    check_year_range("as_of", as_of)?;
     if as_of < birth {
         return Err(format!(
             "the target date ({as_of}) is before the birthdate ({birth}) — age cannot be negative"
@@ -195,6 +276,11 @@ pub fn age_at(birth: NaiveDate, as_of: NaiveDate) -> Result<Age, String> {
 
     // Next birthday relative to as_of.
     let next_bday = next_birthday_on_or_after(birth, as_of);
+    if !YEARS.contains(&next_bday.year()) {
+        return Err(format!(
+            "as_of {as_of} is out of range — the next birthday would fall after the year 9999"
+        ));
+    }
     let days_until = (next_bday - as_of).num_days();
 
     let summary = format!(
@@ -220,7 +306,7 @@ pub fn age_at(birth: NaiveDate, as_of: NaiveDate) -> Result<Age, String> {
         next_birthday: next_bday.to_string(),
         days_until_next_birthday: days_until,
         zodiac_sign: zodiac(birth.month(), birth.day()).to_string(),
-        chinese_zodiac: chinese_zodiac(birth.year()).to_string(),
+        chinese_zodiac: chinese_zodiac(birth),
         generation: generation(birth.year()).to_string(),
         summary,
     })
@@ -250,11 +336,11 @@ fn plural(n: i64) -> &'static str {
 /// Convenience: parse string inputs and compute the age. `as_of` falls back to
 /// `default_today` (the caller's resolved "today") when the string is empty.
 pub fn age(birth: &str, as_of: &str, default_today: NaiveDate) -> Result<Age, String> {
-    let b = parse_date(birth)?;
+    let b = parse_date("birthdate", birth)?;
     let a = if as_of.trim().is_empty() {
         default_today
     } else {
-        parse_date(as_of)?
+        parse_date("as_of", as_of)?
     };
     age_at(b, a)
 }
@@ -339,10 +425,10 @@ mod tests {
 
     #[test]
     fn chinese_zodiac_and_generation_cycle() {
-        assert_eq!(chinese_zodiac(2020), "Rat");
-        assert_eq!(chinese_zodiac(2021), "Ox");
-        assert_eq!(chinese_zodiac(2008), "Rat");
-        assert_eq!(chinese_zodiac(2019), "Pig");
+        assert_eq!(animal(2020), "Rat");
+        assert_eq!(animal(2021), "Ox");
+        assert_eq!(animal(2008), "Rat");
+        assert_eq!(animal(2019), "Pig");
         assert_eq!(generation(1990), "Millennial");
         assert_eq!(generation(2000), "Generation Z");
         assert_eq!(generation(2015), "Generation Alpha");
@@ -393,7 +479,7 @@ mod tests {
     #[test]
     fn leap_day_birthday_completes_a_year_on_feb_28() {
         let at = |b: &str, a: &str| {
-            let r = age_at(parse_date(b).unwrap(), parse_date(a).unwrap()).unwrap();
+            let r = age(b, a, d(2026, 6, 22)).unwrap();
             (r.years, r.months, r.days, r.days_until_next_birthday)
         };
         assert_eq!(at("2000-02-29", "2025-02-28"), (25, 0, 0, 0));
@@ -407,10 +493,116 @@ mod tests {
 
     #[test]
     fn months_never_reach_twelve() {
-        let birth = parse_date("2000-02-29").unwrap();
+        let birth = d(2000, 2, 29);
         for n in 0..3000 {
             let r = age_at(birth, birth + chrono::Duration::days(n)).unwrap();
             assert!((0..12).contains(&r.months) && (0..31).contains(&r.days), "{r:?}");
         }
+    }
+
+    #[test]
+    fn year_must_have_four_digits() {
+        let today = d(2026, 6, 22);
+        for bad in [
+            "01/02/90", "5.4.90", "90-05-15", "90/5/15", "5/4/12", "990-05-15", "+90-05-15",
+            "90-05-15T10:00", "90-05-15 10:00:00",
+        ] {
+            let e = age(bad, "2026-12-31", today).unwrap_err();
+            assert!(e.contains("birthdate") && e.contains("four-digit year"), "{bad}: {e}");
+            let e = age("0001-01-01", bad, today).unwrap_err();
+            assert!(e.contains("as_of") && e.contains("four-digit year"), "{bad}: {e}");
+        }
+        // Written in full, an early year is what the user asked for.
+        assert_eq!(age("0090-01-02", "", today).unwrap().birthdate, "0090-01-02");
+        for ok in ["1990-1-2", "1990/1/2", "1/2/1990", "2.1.1990", "1990-1-2 8:30"] {
+            assert_eq!(age(ok, "", today).unwrap().birthdate, "1990-01-02", "{ok}");
+        }
+    }
+
+    /// New Year dates from the ICU Chinese calendar (Node's `Intl`,
+    /// `en-u-ca-chinese`), not from the Observatory table in the code.
+    #[test]
+    fn chinese_zodiac_changes_at_new_year() {
+        for (y, m, day, before, from) in [
+            (1920, 2, 20, "Goat", "Monkey"),
+            (1966, 1, 21, "Snake", "Horse"),
+            (1985, 2, 20, "Rat", "Ox"),
+            (1990, 1, 27, "Snake", "Horse"),
+            (2000, 2, 5, "Rabbit", "Dragon"),
+            (2024, 2, 10, "Rabbit", "Dragon"),
+            (2100, 2, 9, "Goat", "Monkey"),
+        ] {
+            let new_year = d(y, m, day);
+            assert_eq!(chinese_zodiac(new_year.pred_opt().unwrap()), before, "{new_year}");
+            assert_eq!(chinese_zodiac(new_year), from, "{new_year}");
+            assert_eq!(chinese_zodiac(d(y, 1, 1)), before, "{y}");
+            assert_eq!(chinese_zodiac(d(y, 12, 31)), from, "{y}");
+        }
+    }
+
+    /// A Chinese year has 12 or 13 lunar months: 353–355 or 383–385 days.
+    #[test]
+    fn new_year_table_has_no_impossible_year_length() {
+        let dates: Vec<NaiveDate> = (NEW_YEAR_FIRST..)
+            .zip(NEW_YEAR_DAY)
+            .map(|(y, n)| NaiveDate::from_yo_opt(y, n.into()).unwrap())
+            .collect();
+        assert_eq!(dates.last().unwrap().year(), 2100);
+        for w in dates.windows(2) {
+            let len = (w[1] - w[0]).num_days();
+            assert!(matches!(len, 353..=355 | 383..=385), "{} is {len} days", w[0]);
+        }
+    }
+
+    #[test]
+    fn chinese_zodiac_outside_the_table_names_both_candidates() {
+        // 1850 was a Dog year (it began on 12 February), 1849 a Rooster year.
+        assert_eq!(chinese_zodiac(d(1850, 1, 16)), "Rooster");
+        assert_eq!(chinese_zodiac(d(1850, 1, 17)), "Rooster or Dog");
+        assert_eq!(chinese_zodiac(d(1850, 2, 22)), "Rooster or Dog");
+        assert_eq!(chinese_zodiac(d(1850, 2, 23)), "Dog");
+        assert_eq!(chinese_zodiac(d(2101, 2, 1)), "Monkey or Rooster");
+    }
+
+    #[test]
+    fn extreme_years_are_errors_not_panics() {
+        let today = d(2026, 6, 22);
+        for (b, a) in [
+            ("+262142-01-01", "+262142-12-31"),
+            ("2000-01-01", "+10000-01-01"),
+            ("0000-06-01", "2026-01-01"),
+            ("-0001-06-01", "2026-01-01"),
+            ("0000-06-01T00:00:00Z", "2026-01-01"),
+        ] {
+            let e = age(b, a, today).unwrap_err();
+            assert!(e.contains("between 0001 and 9999"), "{b} {a}: {e}");
+        }
+        assert!(age_at(NaiveDate::MIN, NaiveDate::MAX).is_err());
+        let e = age("2000-01-01", "9999-12-31", today).unwrap_err();
+        assert!(e.contains("after the year 9999"), "{e}");
+        let r = age("0001-12-31", "9999-12-31", today).unwrap();
+        assert_eq!((r.years, r.next_birthday.as_str()), (9998, "9999-12-31"));
+    }
+
+    #[test]
+    fn errors_say_what_to_do() {
+        let today = d(2026, 6, 22);
+        for bad in ["13/01/1990", "15-05-1990"] {
+            let e = age(bad, "", today).unwrap_err();
+            assert!(e.contains("birthdate") && e.contains("month first"), "{e}");
+            assert!(e.contains("DD.MM.YYYY"), "{e}");
+        }
+        assert!(age(" ", "", today).unwrap_err().starts_with("birthdate is empty"));
+        assert!(age("1990-01-01", "junk", today).unwrap_err().contains("as_of `junk`"));
+    }
+
+    /// Pew Research Center, "The Whys and Hows of Generations Research" (2015):
+    /// the Greatest Generation is everyone born before 1928.
+    #[test]
+    fn generation_follows_pew() {
+        assert_eq!(generation(1890), "Greatest Generation");
+        assert_eq!(generation(1927), "Greatest Generation");
+        assert_eq!(generation(1928), "Silent Generation");
+        assert_eq!(generation(2026), "Generation Alpha");
     }
 }

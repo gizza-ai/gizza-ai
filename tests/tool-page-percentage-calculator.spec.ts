@@ -67,3 +67,34 @@ test('percentage-calculator shows a prompt before any number is entered', async 
   const out = page.locator('#tool-output');
   await expect(out).toContainText('Enter the numbers', { timeout: 15000 });
 });
+
+test('percentage-calculator says what to type when the browser drops 15%', async ({ page }) => {
+  // The field is type="number", so the browser empties it instead of passing "15%" on.
+  await page.goto('/tools/percentage-calculator/?mode=percent_of&percent=15%25&base=200');
+  await expect(page.locator('body')).toContainText('enter plain digits, e.g. 15, not 15%', { timeout: 15000 });
+  await page.fill('#in-percent', '15');
+  await expect(page.locator('#tool-output')).toContainText('15% of 200 = 30');
+});
+
+test('percentage-calculator explains a change from zero', async ({ page }) => {
+  await page.goto('/tools/percentage-calculator/?mode=change&from=0&to=5');
+  await expect(page.locator('body')).toContainText('a percent change from 0 is undefined', { timeout: 15000 });
+});
+
+test('percentage-calculator keeps small answers, no-change wording and negative starts', async ({ page }) => {
+  const out = page.locator('#tool-output');
+  // 1 / 8e9 * 100 = 1.25e-8
+  await page.goto('/tools/percentage-calculator/?mode=what_percent&part=1&whole=8000000000');
+  await expect(out).toContainText('1 is 0.0000000125% of 8000000000', { timeout: 15000 });
+  await page.goto('/tools/percentage-calculator/?mode=change&from=3&to=3');
+  await expect(out).toContainText('from 3 to 3 is no change (0%)', { timeout: 15000 });
+  // (50 - -50) / |-50| * 100 = 200, and the page states that formula.
+  await page.goto('/tools/percentage-calculator/?mode=change&from=-50&to=50');
+  await expect(out).toContainText('200% increase', { timeout: 15000 });
+  await expect(page.locator('body')).toContainText('(to − from)/|from| · 100');
+});
+
+test('percentage-calculator reports an answer that is too large', async ({ page }) => {
+  await page.goto('/tools/percentage-calculator/?mode=percent_of&percent=1e308&base=1e308');
+  await expect(page.locator('body')).toContainText('too large to calculate', { timeout: 15000 });
+});

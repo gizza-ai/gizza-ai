@@ -109,32 +109,29 @@ fn descriptor() -> ToolDescriptor {
             "Radius. Used by circle, sphere, cylinder, and cone.",
         ))
         .param(Param::number("radius_a").describe(
-            "Semi-major axis (longer radius). Used by ellipse.",
+            "First radius (semi-axis). Used by ellipse; radius_a and radius_b work in either order.",
         ))
         .param(Param::number("radius_b").describe(
-            "Semi-minor axis (shorter radius). Used by ellipse.",
+            "Second radius (semi-axis). Used by ellipse; radius_a and radius_b work in either order.",
         ))
         .param(Param::number("base").describe(
             "Base length. Used by triangle, trapezoid, parallelogram, and the \
              square base of a pyramid.",
         ))
         .param(Param::number("top").describe(
-            "Top (shorter parallel side). Used by trapezoid.",
+            "Top (the parallel side opposite the base; may be the shorter or the longer one). Used by trapezoid.",
         ))
         .param(Param::number("sides").describe(
-            "Number of sides (>= 3). Used by regular_polygon.",
+            "Number of sides (a whole number from 3 to 1000000000000000). Used by regular_polygon.",
         ))
         .param(Param::number("side_a").describe(
-            "Side A length. The slant side of a parallelogram; one triangle/\
-             trapezoid edge (optional, enables perimeter).",
+            "Side A length. The slant side of a parallelogram (at least the height); one triangle side or trapezoid leg (optional, the perimeter needs all three triangle sides or both legs).",
         ))
         .param(Param::number("side_b").describe(
-            "Side B length. A triangle/trapezoid edge (optional, enables \
-             perimeter).",
+            "Side B length. A triangle side or trapezoid leg (optional, used with side_a for the perimeter).",
         ))
         .param(Param::number("side_c").describe(
-            "Side C length. The third triangle edge (optional, enables \
-             perimeter).",
+            "Side C length. The third triangle side (optional, used with side_a and side_b for the perimeter).",
         ))
 }
 
@@ -186,14 +183,14 @@ mod tests {
                     "height": { "type": "number", "description": "Height. Used by rectangle, triangle, trapezoid, parallelogram, rectangular_prism, cylinder, cone, and pyramid." },
                     "length": { "type": "number", "description": "Length (depth). Used by rectangular_prism." },
                     "radius": { "type": "number", "description": "Radius. Used by circle, sphere, cylinder, and cone." },
-                    "radius_a": { "type": "number", "description": "Semi-major axis (longer radius). Used by ellipse." },
-                    "radius_b": { "type": "number", "description": "Semi-minor axis (shorter radius). Used by ellipse." },
+                    "radius_a": { "type": "number", "description": "First radius (semi-axis). Used by ellipse; radius_a and radius_b work in either order." },
+                    "radius_b": { "type": "number", "description": "Second radius (semi-axis). Used by ellipse; radius_a and radius_b work in either order." },
                     "base": { "type": "number", "description": "Base length. Used by triangle, trapezoid, parallelogram, and the square base of a pyramid." },
-                    "top": { "type": "number", "description": "Top (shorter parallel side). Used by trapezoid." },
-                    "sides": { "type": "number", "description": "Number of sides (>= 3). Used by regular_polygon." },
-                    "side_a": { "type": "number", "description": "Side A length. The slant side of a parallelogram; one triangle/trapezoid edge (optional, enables perimeter)." },
-                    "side_b": { "type": "number", "description": "Side B length. A triangle/trapezoid edge (optional, enables perimeter)." },
-                    "side_c": { "type": "number", "description": "Side C length. The third triangle edge (optional, enables perimeter)." }
+                    "top": { "type": "number", "description": "Top (the parallel side opposite the base; may be the shorter or the longer one). Used by trapezoid." },
+                    "sides": { "type": "number", "description": "Number of sides (a whole number from 3 to 1000000000000000). Used by regular_polygon." },
+                    "side_a": { "type": "number", "description": "Side A length. The slant side of a parallelogram (at least the height); one triangle side or trapezoid leg (optional, the perimeter needs all three triangle sides or both legs)." },
+                    "side_b": { "type": "number", "description": "Side B length. A triangle side or trapezoid leg (optional, used with side_a for the perimeter)." },
+                    "side_c": { "type": "number", "description": "Side C length. The third triangle side (optional, used with side_a and side_b for the perimeter)." }
                 },
                 "required": ["shape"],
                 "additionalProperties": false

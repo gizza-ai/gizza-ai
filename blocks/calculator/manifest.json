@@ -10,7 +10,7 @@
       "additionalProperties": false,
       "properties": {
         "expr": {
-          "description": "Arithmetic expression to evaluate (e.g. '2+2*3', 'sqrt(16)', '3.14 * 2^2').",
+          "description": "Arithmetic expression to evaluate (e.g. '2+2*3', 'sqrt(16)', '3.14 * 2^2'). Operators: + - * / ^ (power) and % (remainder, not percent: write 50/100*200 for 50% of 200). Multiplication needs a *, as in 2*(3+4). Write 1000, not 1,000. Functions: sqrt, abs, exp, ln (natural logarithm; for base 10 use ln(x)/ln(10)), sin, cos, tan, asin, acos, atan, atan2, sinh, cosh, tanh, asinh, acosh, atanh (angles in radians), floor, ceil, round, signum, min, max. Constants: pi, e.",
           "type": "string"
         }
       },

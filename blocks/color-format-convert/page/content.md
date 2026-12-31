@@ -10,8 +10,8 @@ representation at once:
 - **CMYK** (`cmyk(76%, 31%, 0%, 14%)`)
 
 Paste a `#hex` (3, 4, 6, or 8 digits — 4/8 include alpha), an `rgb()` / `rgba()`,
-or an `hsl()` / `hsla()` value and it parses it and converts to all the rest,
-preserving the alpha channel.
+or an `hsl()` / `hsla()` value and it parses it and converts to all the rest.
+Alpha is kept in the HEX and RGBA results.
 
 ### Privacy
 
@@ -40,19 +40,34 @@ first.
 <summary>Do I have to include the # before a hex code?</summary>
 
 No. A bare value like `3498db` is recognized as hex as long as it contains
-only hex digits. Components inside `rgb()` may be numbers or percentages, the
-hue in `hsl()` may carry a `deg` suffix, and both comma and slash separators
-are accepted — so CSS Level 4 syntax like `rgb(52 152 219 / 0.5)` parses too.
+only hex digits. That includes plain numbers: `123` is read as `#112233`.
+
+</details>
+
+<details>
+<summary>How can I write rgb() and hsl() values?</summary>
+
+With commas, like `rgba(52, 152, 219, 0.5)`, or in the CSS Level 4 form with
+spaces and a slash before the alpha, like `rgb(52 152 219 / 0.5)`. Components
+inside `rgb()` may be numbers from 0 to 255 or percentages, but with commas not
+a mix of both. The hue in `hsl()` is in degrees, with or without `deg`. Values
+outside the range are not an error: as in a browser, `rgb(300, 0, 0)` is read
+as `rgb(255, 0, 0)`.
+
+Fractions from 0 to 1, like `hsl(210, 0.5, 0.4)`, are rejected because they
+could also mean 0.5% and 0.4%. Write `hsl(210, 50%, 40%)` instead.
 
 </details>
 
 <details>
 <summary>What happens to the alpha channel?</summary>
 
-It is preserved through every conversion. A 4- or 8-digit hex carries alpha in
-its last digit(s), and `rgba()` / `hsla()` accept alpha as `0–1` or a
-percentage (values outside that range are clamped). The result shows it as
-`#rrggbbaa`, in `rgba(...)`, and as a separate `alpha` value.
+A 4- or 8-digit hex carries alpha in its last digit(s), and `rgb()` / `rgba()`
+and `hsl()` / `hsla()` accept alpha as `0–1` or a percentage (values outside
+that range are clamped). If the color is not fully opaque, the HEX result is
+`#rrggbbaa`: `rgba(52, 152, 219, 0.5)` gives `#3498db80`. The RGBA result shows
+alpha too, while RGB, HSL, HSV and CMYK leave it out. The gizza CLI and chat
+also return it as a separate `alpha` value.
 
 </details>
 
