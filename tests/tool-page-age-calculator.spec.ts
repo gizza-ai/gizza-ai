@@ -37,3 +37,23 @@ test('age-calculator page defaults as-of to today when blank', async ({ page }) 
   await expect(out.locator('.age-info-card-value').nth(2)).toContainText('Cancer', { timeout: 15000 });
   await expect(out.locator('.age-info-card-sub').nth(1)).toContainText('Birthdate: 2000-06-22');
 });
+
+test('age-calculator page switches the Chinese zodiac at Chinese New Year', async ({ page }) => {
+  await page.goto('/tools/age-calculator/');
+  const zodiac = page.locator('#tool-output .age-info-card-value').nth(2);
+
+  // Chinese New Year 1990 was 27 January (Hong Kong Observatory).
+  await page.fill('#in-as_of', '2026-06-22');
+  await page.fill('#in-birthdate', '1990-01-26');
+  await expect(zodiac).toHaveText('Aquarius / Snake', { timeout: 15000 });
+  await page.fill('#in-birthdate', '1990-01-27');
+  await expect(zodiac).toHaveText('Aquarius / Horse', { timeout: 15000 });
+});
+
+test('age-calculator page explains an out-of-range date', async ({ page }) => {
+  await page.goto('/tools/age-calculator/');
+  await page.fill('#in-birthdate', '2000-01-01');
+  await page.fill('#in-as_of', '9999-12-31');
+  await expect(page.getByText('the next birthday would fall after the year 9999')).toBeVisible({ timeout: 15000 });
+  await expect(page.locator('.age-result-hero-text')).toHaveCount(0);
+});
