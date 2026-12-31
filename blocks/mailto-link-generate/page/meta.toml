@@ -1,0 +1,61 @@
+slug          = "mailto-link-generate"
+title         = "Mailto Link Generator: cc, bcc, Subject and Body"
+description   = "Build a mailto link with recipients, cc, bcc, subject and body. Correctly encoded, with line breaks, ready to copy as a link, HTML or Markdown. Free, in your browser."
+tags          = ["mailto", "mailto link generator", "email link", "html email link", "url", "url encode", "cc", "bcc", "markdown link"]
+h1            = "Mailto Link Generator"
+hero_subtitle = "Fill in the email and get a link that opens it, ready to send, in the visitor's own email program. What you type stays in your browser."
+wasm          = "gizza_ai_mailto_link_generate_web"
+export        = "run"
+live          = false
+output_label  = "Your link"
+format        = "text"
+wide          = true
+
+[[input]]
+name        = "to"
+label       = "To (separate several addresses with commas)"
+placeholder = "jane@example.com, bob@example.com"
+source      = "field"
+
+[[input]]
+name        = "cc"
+label       = "Cc (optional)"
+placeholder = "team@example.com"
+source      = "field"
+
+[[input]]
+name        = "bcc"
+label       = "Bcc (optional, readable in the link)"
+placeholder = "archive@example.com"
+source      = "field"
+
+[[input]]
+name        = "subject"
+label       = "Subject"
+placeholder = "Question about my order"
+source      = "field"
+
+[[input]]
+name        = "body"
+label       = "Message (plain text)"
+placeholder = "Hello, I have a question about my order."
+source      = "field"
+multiline   = true
+
+[[input]]
+name        = "link_text"
+label       = "Text to click on (optional)"
+placeholder = "Email us"
+source      = "field"
+
+[[example]]
+label  = "Contact link"
+params = { to = "hello@example.com", cc = "", bcc = "", subject = "Question about my order", body = "Hello,\n\nmy order number is: ", link_text = "Email us" }
+
+[[example]]
+label  = "Two recipients and cc"
+params = { to = "jane@example.com, bob@example.com", cc = "team+sales@example.com", bcc = "", subject = "Q&A: 50% off?", body = "", link_text = "" }
+
+[[example]]
+label  = "Share a page"
+params = { to = "", cc = "", bcc = "", subject = "Worth reading", body = "I thought you might like this:\nhttps://example.com/article?id=7&lang=en", link_text = "Share by email" }
