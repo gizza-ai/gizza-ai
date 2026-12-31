@@ -1,0 +1,68 @@
+{
+  "name": "gizza-ai/home-affordability",
+  "version": "0.1.0",
+  "interface": "handler@v1",
+  "summary": "Estimate the highest home price that fits your income, debts and down payment under the 28/36 rule",
+  "role": "skill",
+  "tool": {
+    "description": "Estimate the highest home price someone can afford from income before tax, monthly debts, down payment and mortgage rate. Housing alone may take 28% of income (front end) and housing plus debts 36% (back end); both can be changed. Property tax and insurance as a percentage of the price are solved together with the price, and mortgage insurance is counted under 20% down if pmi_rate is given. Returns summary, affordable (false with a price of 0 if the debts or fees leave no room), max_home_price (rounded down to a whole unit), loan_amount, down_payment, monthly_cost (total and its parts), binding_limit (front_end, back_end, both, or mortgage_insurance if a higher price would need mortgage insurance that does not fit), front_end_max_housing, back_end_max_housing, housing_percent_of_income, total_debt_percent_of_income and notes: read them, they say what was not counted. It knows no current rates, taxes or premiums: ask the user, and say which values you assumed. It is an estimate, not a lender's decision; credit score, closing costs, reserves and upkeep are not counted. For the payment on a known price use mortgage-calculator, for rent use rent-affordability.",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "back_end_limit": {
+          "default": "36%",
+          "description": "Back-end limit: the highest part of the income for housing plus monthly_debts, from 1% to 100%, such as 36 or \"36%\". Default 36%. FHA loans usually use 43%, VA loans 41%. Above 50% gets a note. A plain number of 1 or less is an error, because 0.36 could be 36%.",
+          "type": "string"
+        },
+        "down_payment": {
+          "description": "Down payment: an amount such as 60000 or \"60k\", or a percentage of the price such as \"20%\" (0% to 90%). 0 if there is none. A plain number from above 0 to 100 is an error, because 20 could be 20% or an amount. Closing costs, often 2% to 5% of the price, are not counted, so leave them out of this amount.",
+          "type": "string"
+        },
+        "front_end_limit": {
+          "default": "28%",
+          "description": "Front-end limit: the highest part of the income for housing alone (loan payment, property tax, insurance, HOA fees, mortgage insurance), from 1% to 100%, such as 28 or \"28%\". Default 28%. FHA loans usually use 31%. \"none\" switches it off, as for VA loans. A plain number of 1 or less is an error, because 0.28 could be 28%.",
+          "type": "string"
+        },
+        "hoa_fees": {
+          "description": "Homeowners association or condo fees, such as 150; a plain number is per month, \"1800/year\" also works. Empty is 0.",
+          "type": "string"
+        },
+        "home_insurance": {
+          "description": "Home insurance, in the same form as property_tax: \"0.5%\" of the price per year (0% to 10%), \"1800/year\" or \"150/month\". A plain number other than 0 is an error. Empty is not counted, with a note.",
+          "type": "string"
+        },
+        "income": {
+          "description": "Income before tax, with its period: \"90000/year\", \"7500/month\", \"1700/week\" or \"3400 every two weeks\". A number without a period is an error, because it could be per year or per month. Add several incomes with +, each with its period: \"60000/year + 1500/month\" (at most 20). Income after tax is an error. In all amounts a currency sign or code is optional (\"$90,000/year\", \"EUR 7500/month\") and must be the same everywhere; nothing is converted. k is thousand, M is an error. \"1,500\" is 1500, \"1.500\" is an error because it could be 1500 or 1.5, and \"12,5\" is 12.5 with a note. No ranges or calculations. At most 1000000000000 per amount and 200 characters per field.",
+          "type": "string"
+        },
+        "interest_rate": {
+          "description": "Yearly interest rate of the mortgage, such as 6.5 or \"6.5%\", from 0% to 100%. The tool knows no current rates, so ask the user. A plain number between 0 and 1 is an error, because 0.065 could be 0.065% or 6.5%; write \"0.5%\" for a rate that low. A plain number above 25 gets a note, and so does an APR, because it includes fees. Fixed rate, charged monthly as in the US; Canadian mortgages compound twice a year and differ slightly.",
+          "type": "string"
+        },
+        "loan_term": {
+          "default": "30",
+          "description": "Length of the loan in years, such as 30 or \"15 years\", or \"180 months\". From 1 to 50 years, in whole months. Default 30.",
+          "type": "string"
+        },
+        "monthly_debts": {
+          "description": "Payments on other debts per month: car, student and personal loans, minimum card payments, support. Not the balance still owed, not the current rent, not living costs. Such as 500 or \"350 + 150\"; a plain number is per month, \"6000/year\" also works. At most 20 amounts. Empty counts as 0, with a note, so ask the user.",
+          "type": "string"
+        },
+        "pmi_rate": {
+          "description": "Private mortgage insurance: yearly rate as a percentage of the loan, such as \"0.5%\", from 0% to 5%. Counted only while the down payment is under 20% of the price. A plain number below 0.1 is an error, because 0.005 could be 0.005% or 0.5%. Empty is not counted, with a note if the down payment is under 20%. Upfront fees, such as those of FHA loans, are not counted.",
+          "type": "string"
+        },
+        "property_tax": {
+          "description": "Property tax: per year as a percentage of the home price, such as \"1.1%\" (0% to 10%), which is solved together with the price; or an amount with its period, such as \"4800/year\" or \"400/month\", which stays the same whatever the price. A plain number other than 0 is an error. Empty is not counted, with a note, and makes the price too high, so ask the user.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "income",
+        "down_payment",
+        "interest_rate"
+      ],
+      "type": "object"
+    }
+  }
+}
