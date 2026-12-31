@@ -12,8 +12,7 @@ fn num(label: &str, s: &str, default: f64) -> Result<f64, String> {
     if t.is_empty() {
         return Ok(default);
     }
-    t.parse::<f64>()
-        .map_err(|_| format!("{label} must be a number (got '{t}')"))
+    gizza_ai_salary_convert_core::parse_number(label, t)
 }
 
 /// Compute every salary figure and return a pretty-printed JSON object.
@@ -26,14 +25,7 @@ pub fn run(
     weeks_per_year: &str,
     currency: &str,
 ) -> Result<String, JsValue> {
-    let amount_t = amount.trim();
-    if amount_t.is_empty() {
-        return Err(JsValue::from_str("enter a pay amount to convert"));
-    }
-    let amount = amount_t
-        .replace([',', '$', '£', '€'], "")
-        .parse::<f64>()
-        .map_err(|_| JsValue::from_str(&format!("amount must be a number (got '{amount_t}')")))?;
+    let amount = gizza_ai_salary_convert_core::parse_amount(amount).map_err(js)?;
     let period = {
         let p = period.trim();
         if p.is_empty() {

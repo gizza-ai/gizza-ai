@@ -41,3 +41,24 @@ test('salary-convert deep-links a monthly salary via query params', async ({ pag
   await expect(out).toContainText('"input_period": "monthly"');
   await expect(out).toContainText('£60,000.00');
 });
+
+test('salary-convert reads a decimal comma and refuses an unclear one', async ({ page }) => {
+  await page.goto('/tools/salary-convert/?amount=12,50&period=hourly');
+  const out = page.locator('#tool-output');
+  // 12.50 × 40 × 52 = 26,000, not 2,600,000.
+  await expect(out).toContainText('"annual": 26000.0', { timeout: 15000 });
+
+  // Typed key by key: a number field would drop the comma. 30 × 7.5 × 52 = 11,700.
+  await page.fill('#in-amount', '');
+  await page.locator('#in-amount').pressSequentially('30,00');
+  await page.fill('#in-hours_per_week', '');
+  await page.locator('#in-hours_per_week').pressSequentially('7,5');
+  await expect(out).toContainText('"annual": 11700.0');
+
+  await page.fill('#in-amount', '£52,000');
+  await page.selectOption('#in-period', 'annual');
+  await expect(out).toContainText('"annual": 52000.0');
+
+  await page.fill('#in-amount', '12,5000');
+  await expect(out).toContainText("amount '12,5000' is unclear");
+});

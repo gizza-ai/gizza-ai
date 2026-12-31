@@ -19,21 +19,25 @@ Everything pivots through an annual figure and an explicit work schedule:
 - **annual = hourly × hours-per-week × weeks-per-year** (e.g. 25 × 40 × 52 = 52,000)
 - **hourly = annual ÷ (hours-per-week × weeks-per-year)**
 - **weekly = annual ÷ weeks-per-year**
-- **biweekly = annual ÷ 26** (annual ÷ (weeks-per-year ÷ 2))
+- **biweekly = annual ÷ (weeks-per-year ÷ 2)**, which is annual ÷ 26 at the default 52 weeks
 - **monthly = annual ÷ 12** — *not* weekly × 4
 - **daily = annual ÷ (days-per-week × weeks-per-year)**
 
 The defaults (40 hours/week, 5 days/week, 52 weeks/year) give the standard 2,080-hour work year;
-change any of them for part-time, compressed, or PTO-adjusted schedules.
+change any of them for part-time, compressed, or PTO-adjusted schedules. The amount you enter is
+kept as it is, and the other figures are rounded to the cent.
 
 ## Inputs
 
-- **Pay amount** — a plain number; currency symbols and thousands separators are ignored.
+- **Pay amount** — a number up to 1,000,000,000,000,000. A `$`, `£` or `€` before or after it is
+  ignored. `52,000` is read as 52000, and a comma before one or two last digits is a decimal comma:
+  `12,50` is 12.50. Other uses of commas give an error. The fields below read
+  commas the same way.
 - **This amount is per** — the period your amount is quoted in.
 - **Hours per week** — default 40. Drives the hourly figure.
 - **Days per week** — default 5. Drives the daily figure.
 - **Paid weeks per year** — default 52. Lower it to model unpaid time off (e.g. 50 for two unpaid weeks).
-- **Currency symbol** — cosmetic; shown in the summary text only, it never changes the numbers.
+- **Currency symbol** — cosmetic; shown in the summary text only, it never changes the numbers. At most 20 characters.
 
 Everything runs locally in your browser; no pay data leaves your machine.
 
@@ -60,16 +64,21 @@ roughly a month's pay over the year. This converter always computes **monthly = 
 <details>
 <summary>How do I account for unpaid time off?</summary>
 
-Lower the **paid weeks per year**. The default 52 assumes every week is paid. If you take two
-unpaid weeks, set it to 50; the annual and per-period figures drop accordingly while your hourly
-rate stays the same.
+Lower the **paid weeks per year**. The default 52 assumes every week is paid; for two unpaid weeks,
+set it to 50. The amount you enter stays fixed, so the effect depends on its period:
+
+- **Hourly, daily, weekly or biweekly amount** — annual and monthly pay drop. `$25/hour` becomes
+  `$50,000/year` instead of `$52,000`.
+- **Annual or monthly amount** — annual and monthly pay stay the same, and the other figures rise
+  because the pay is spread over fewer weeks. `$52,000/year` becomes `$26.00/hour` instead of `$25.00`.
 
 </details>
 
 <details>
 <summary>What's the difference between biweekly and semi-monthly?</summary>
 
-**Biweekly** means every two weeks — 26 paychecks a year (annual ÷ 26), which this tool shows.
+**Biweekly** means every two weeks — 26 paychecks a year (annual ÷ 26), which this tool shows
+at the default 52 paid weeks. With fewer paid weeks it divides by half that number, e.g. 25 for 50.
 **Semi-monthly** means twice a month — 24 paychecks a year (annual ÷ 24). They're close but not
 equal; biweekly paychecks are slightly smaller because there are more of them.
 
