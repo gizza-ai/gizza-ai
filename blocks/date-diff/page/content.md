@@ -23,6 +23,10 @@ You can mix and match these on either field:
   an offset they are compared as real instants)
 - `2024/01/31`, `01/31/2024` (US month/day/year), and `31.01.2024`
 
+Write the year with four digits: `1/31/24` is rejected, because the century would
+be a guess. Seconds can have a fraction (`08:30:00.250`). The summary keeps it;
+the numeric fields are whole units, rounded down.
+
 ### How the breakdown is computed
 
 Calendar units are counted by stepping the calendar forward, not by dividing a
@@ -38,13 +42,14 @@ leap year counts that extra day correctly.
 Yes, when both timestamps carry an offset (`Z` or `+02:00`): `12:00-07:00` and
 `12:00+02:00` on the same day are 9 hours apart. If only one has an offset, there
 is nothing to convert the other from, so both are compared as wall-clock values.
+With two offsets, `from` and `to` are both shown in the start date's offset.
 
 </details>
 
 <details>
-<summary>Why is the order-independent?</summary>
+<summary>Does the order of the dates matter?</summary>
 
-If you put the later date first, the magnitude
+No. If you put the later date first, the magnitude
 is still reported as a positive duration, and the result is flagged so you know
 the end was before the start.
 
@@ -55,7 +60,15 @@ the end was before the start.
 
 The breakdown
 mixes units (years + months + days …); the totals each express the entire span in
-one unit. For example 8 days is "1 week and 1 day" in the breakdown, but "8" total
-days and "1" total week in the totals.
+one unit, rounded down. For example, from 1 to 9 January the breakdown is "8 days"
+(it has no weeks), while the totals are 8 days or 1 week.
+
+</details>
+
+<details>
+<summary>Are leap seconds counted?</summary>
+
+No. Every day has 86,400 seconds, as in Unix time, and a time ending in `:60` is
+rejected.
 
 </details>
