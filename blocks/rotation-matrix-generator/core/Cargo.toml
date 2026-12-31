@@ -1,0 +1,10 @@
+[package]
+name = "gizza-ai-rotation-matrix-generator-core"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.82"
+
+[dependencies]
+num-integer = "0.1"
+num-rational = { version = "0.4", default-features = false }
+num-traits = "0.2"

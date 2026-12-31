@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "htaccess-generate"
+version = "0.1.0"
+abi = 1
+summary = "Build an Apache .htaccess: HTTPS, www, redirects, error pages, caching, gzip, access"

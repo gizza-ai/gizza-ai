@@ -1,0 +1,75 @@
+{
+  "name": "gizza-ai/csp-generate",
+  "version": "0.1.0",
+  "interface": "handler@v1",
+  "summary": "Build a Content-Security-Policy header, with nginx, Apache and meta tag versions",
+  "role": "skill",
+  "tool": {
+    "description": "Build a Content-Security-Policy (CSP) from a preset and the sources that each directive allows. Returns policy (the header value), header, report_only_header, reporting_header (only with report_url), nginx and apache (configuration lines), meta (a meta tag, empty if not possible) and notes. Give at least a preset or one directive. Read the notes: they say how unclear input was read, warn about 'unsafe-inline', * and missing directives, and explain the placeholder {RANDOM}, which must be replaced by a new random nonce for every response. Follows the W3C standard CSP Level 3: keywords get single quotes, hosts none, 'none' stands alone, and commas or semicolons in a source are an error. The meta tag is without frame-ancestors, sandbox and report-uri, which browsers ignore there. If the site already sends another policy, both apply. It does not visit the site or find out which sources it uses. To grade existing headers use http-header-analyzer.",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "connect_src": {
+          "description": "Where scripts may connect with fetch, XMLHttpRequest, WebSocket and EventSource, such as 'self' https://api.example.com wss://live.example.com.",
+          "type": "string"
+        },
+        "default_src": {
+          "description": "Sources for every kind of resource without its own directive, such as 'self'. Written with spaces between sources, not commas. All source parameters take: 'self' (your own site), 'none' (nothing, only alone), * (every site), hosts such as cdn.example.com or *.example.com, addresses such as https://example.com/js/, schemes with a colon such as data: or https:, and keywords such as 'unsafe-inline'. Missing quotes around keywords are added, with a note. A specific directive replaces default-src for its kind and does not add to it. It is no fallback for base-uri, form-action and frame-ancestors. Write hosts with non-ASCII letters in their xn-- form. At most 10000 bytes per parameter.",
+          "type": "string"
+        },
+        "directives": {
+          "description": "Other directives, one per line or separated by semicolons: the name and its value, such as \"object-src 'none'\", \"base-uri 'self'\", \"media-src https://media.example.com\", \"worker-src blob:\", \"upgrade-insecure-requests\", \"sandbox allow-scripts\" or \"require-trusted-types-for 'script'\". Also takes script-src-elem, script-src-attr, style-src-elem, style-src-attr, child-src, manifest-src, trusted-types, report-uri and report-to, or a whole existing policy. A directive that is given twice, unknown or obsolete is an error.",
+          "type": "string"
+        },
+        "font_src": {
+          "description": "Sources for fonts, such as 'self' https://fonts.gstatic.com.",
+          "type": "string"
+        },
+        "form_action": {
+          "description": "Where forms on the page may send data, such as 'self' https://pay.example.com. Has no fallback.",
+          "type": "string"
+        },
+        "frame_ancestors": {
+          "description": "Sites that may embed this page in a frame: 'none', 'self' or sites such as https://partner.example.com, without a path. Protects against clickjacking. Has no fallback, and does not work in a meta tag.",
+          "type": "string"
+        },
+        "frame_src": {
+          "description": "Sites that this page may show in an iframe, such as https://www.youtube.com. For who may embed this page, use frame_ancestors.",
+          "type": "string"
+        },
+        "img_src": {
+          "description": "Sources for images, such as 'self' data: https://images.example.com.",
+          "type": "string"
+        },
+        "preset": {
+          "default": "empty",
+          "description": "What to start from. empty (default): only what you write in the other parameters. strict: the nonce-based strict policy of web.dev, script-src 'nonce-{RANDOM}' 'strict-dynamic'; object-src 'none'; base-uri 'none', best against injected scripts, for pages that a server renders. self-only: default-src, base-uri, form-action and frame-ancestors 'self', for sites that load everything from their own domain. Your sources are added to those of the preset, so with self-only every source list also has 'self'; 'none' replaces the list.",
+          "enum": [
+            "empty",
+            "strict",
+            "self-only"
+          ],
+          "type": "string"
+        },
+        "report_only": {
+          "default": false,
+          "description": "Set to true to write the nginx and Apache lines with Content-Security-Policy-Report-Only, which reports but blocks nothing, to test a policy. There is then no meta tag, because it cannot be report-only. The Report-Only header is in the result either way. It is without sandbox and upgrade-insecure-requests, which browsers ignore there.",
+          "type": "boolean"
+        },
+        "report_url": {
+          "description": "Optional. One address that receives reports of what was blocked, such as https://example.com/csp-reports or /csp-reports. Writes report-uri, report-to and the header Reporting-Endpoints that report-to needs. The address must start with https:// or /.",
+          "type": "string"
+        },
+        "script_src": {
+          "description": "Sources for JavaScript, such as 'self' https://cdn.example.com. Also a nonce, always written as the placeholder 'nonce-{RANDOM}' because it must be new for every response, a hash such as 'sha256-...' in base64, 'strict-dynamic', 'unsafe-eval' or 'wasm-unsafe-eval'. 'unsafe-inline' removes most of the protection and gives a warning.",
+          "type": "string"
+        },
+        "style_src": {
+          "description": "Sources for stylesheets and inline styles, such as 'self' 'unsafe-inline' https://fonts.googleapis.com.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "dmarc-record-validator"
+version = "0.1.0"
+abi = 1
+summary = "Validate the text of a DMARC record: tags, policy, percentage and report addresses, by RFC 9989"

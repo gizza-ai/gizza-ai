@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "swim-pace"
+version = "0.1.0"
+abi = 1
+summary = "Swim pace per 100 m and 100 yd, finish time, splits and critical swim speed"

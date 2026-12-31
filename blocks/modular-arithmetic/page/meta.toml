@@ -1,0 +1,64 @@
+slug          = "modular-arithmetic"
+title         = "Modular Arithmetic Calculator: Power, Inverse, GCD, LCM"
+description   = "Calculate a^b mod m, the modular inverse, a mod m, GCD and LCM of a list, and Bézout coefficients. Exact for numbers of up to 1250 digits, with steps."
+tags          = ["modular arithmetic", "modular exponentiation", "modular inverse", "gcd calculator", "lcm calculator", "greatest common divisor", "least common multiple", "extended euclidean algorithm", "bezout coefficients", "modulo calculator", "number theory", "algebra", "math"]
+h1            = "Modular Arithmetic, GCD and LCM Calculator"
+hero_subtitle = "GCD and LCM of a list, a^b mod m, modular inverse, a mod m, and Bézout coefficients. Exact, with steps, in your browser."
+wasm          = "gizza_ai_modular_arithmetic_web"
+export        = "run"
+live          = false
+output_label  = "Result"
+format        = "text"
+wide          = true
+
+[[input]]
+name        = "operation"
+label       = "Operation"
+placeholder = "gcd_lcm"
+source      = "field"
+
+[input.labels]
+gcd_lcm      = "GCD and LCM of a list"
+extended_gcd = "Extended GCD: a·x + b·y = gcd"
+power        = "Power: a^b mod m"
+inverse      = "Inverse of a modulo m"
+mod          = "Remainder: a mod m"
+
+[[input]]
+name        = "numbers"
+label       = "Numbers: a list such as 48, 36 for GCD and LCM; only a for power, inverse and remainder"
+placeholder = "48, 36"
+source      = "field"
+multiline   = true
+
+[[input]]
+name        = "exponent"
+label       = "Exponent b (only for power)"
+placeholder = "128"
+source      = "field"
+
+[[input]]
+name        = "modulus"
+label       = "Modulus m (for power, inverse and remainder)"
+placeholder = "13"
+source      = "field"
+
+[[example]]
+label  = "GCD and LCM of 48, 36, 120"
+params = { operation = "gcd_lcm", numbers = "48, 36, 120", exponent = "", modulus = "" }
+
+[[example]]
+label  = "7^128 mod 13"
+params = { operation = "power", numbers = "7", exponent = "128", modulus = "13" }
+
+[[example]]
+label  = "Inverse of 3 mod 11"
+params = { operation = "inverse", numbers = "3", exponent = "", modulus = "11" }
+
+[[example]]
+label  = "Bézout for 240 and 46"
+params = { operation = "extended_gcd", numbers = "240, 46", exponent = "", modulus = "" }
+
+[[example]]
+label  = "-7 mod 3"
+params = { operation = "mod", numbers = "-7", exponent = "", modulus = "3" }

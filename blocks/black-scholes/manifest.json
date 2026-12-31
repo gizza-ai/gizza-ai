@@ -1,0 +1,78 @@
+{
+  "name": "gizza-ai/black-scholes",
+  "version": "0.1.0",
+  "interface": "handler@v1",
+  "summary": "Price European options with Black-Scholes, with the Greeks, or get the implied volatility",
+  "role": "skill",
+  "tool": {
+    "description": "Black-Scholes-Merton calculator for European calls and puts on an asset with a continuous dividend yield. Pass spot, strike, time with its unit, rate in percent, and volatility in percent for the price and Greeks. For the implied volatility pass volatility \"implied\", market_price and option_type; the Greeks are then at that volatility. Percentages are percent, not decimals: write \"20%\", not 0.2. Returns summary, call and put (price, delta, gamma, vega_per_point, theta_per_day, theta_per_year, rho_per_point, dividend_rho_per_point, intrinsic_value, time_value, break_even, probability_in_the_money_percent, which is risk-neutral and not a forecast), volatility_percent and volatility_from, implied_volatility, d1, d2, inputs, assumptions and notes: read the notes, they say how unclear input was read and when an implied volatility is uncertain. Vega and rho are per 1 percentage point; multiply by 100 for the textbook values per 1.00. Theta is per day (calendar or trading day, see day_count) and per year. All values are per share. A Greek is null where it is not defined, such as exactly at the money at expiry. Not for American options: most options on single stocks are American and can be worth more, above all puts and calls before a dividend; say this to the user. No market data. Not financial advice.",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "day_count": {
+          "default": "calendar_365",
+          "description": "How days become years, and the day of theta_per_day. calendar_365 (default): days are calendar days, 365 a year. trading_252: days are trading days, 252 a year, so 30 days are about 6 weeks. Weeks, months and years are not affected.",
+          "enum": [
+            "calendar_365",
+            "trading_252"
+          ],
+          "type": "string"
+        },
+        "dividend_yield": {
+          "description": "Dividend yield of the asset in percent per year, continuous: \"1.5\". Default 0. -20 to 200. Same format as rate. It is a yield, not an amount of money per share.",
+          "type": "string"
+        },
+        "market_price": {
+          "description": "Observed price of the option, to get its implied volatility. Needs option_type call or put. Per share, not per contract: a contract for 100 shares that costs 250 is 2.50 here. Same format as spot. A price outside the no-arbitrage limits, or at one of them, has no implied volatility; the error then gives the limits. So does time 0. An implied volatility above 1000% is an error.",
+          "type": "string"
+        },
+        "option_type": {
+          "description": "What market_price is the price of: call or put. Needed with market_price, no default. Otherwise not used: the result always contains the call and the put.",
+          "enum": [
+            "call",
+            "put"
+          ],
+          "type": "string"
+        },
+        "rate": {
+          "description": "Risk-free interest rate in percent per year, continuously compounded: \"5\" or \"4.25%\". -20 to 200. Use 0 to ignore interest. The % sign is optional, but a number between -1 and 1 without it is an error, because 0.05 could be 0.05% or 5%. A rate quoted with yearly compounding, i, is 100 × ln(1 + i/100) here: 5% becomes 4.879%.",
+          "type": "string"
+        },
+        "spot": {
+          "description": "Price of the underlying asset now, such as \"42\". Above 0, at most 12 digits before and 12 after the decimal point. A sign or code such as $ or EUR is optional and must be the same in all prices; nothing is converted. \"1,500\" is read as 1500 and \"1.500\" as 1.5, with a note, and both are an error if another price shows a decimal comma (\"99,50\"). No spaces inside a number, no \"5k\", no fractions such as 5 1/4. For an option on a future, enter the futures price and set dividend_yield equal to rate. For a currency option, enter the exchange rate and use the foreign interest rate as dividend_yield. For known cash dividends before expiry, subtract their present value here and leave dividend_yield at 0.",
+          "type": "string"
+        },
+        "strike": {
+          "description": "Strike (exercise) price of the option, in the same unit as spot. Same format as spot.",
+          "type": "string"
+        },
+        "time": {
+          "description": "Time from today until expiry, best with its unit: \"30 days\", \"6 months\", \"0.5 years\". A number without a unit needs time_unit, otherwise it is an error, because 1 could be a day or a year. A unit in the text wins over time_unit, with a note. A week is 7/365 year, a month 1/12 year. 0 means that the option expires now. At most 100 years. No dates: count the days first. Hours are a part of a day: 6 hours are \"0.25 days\".",
+          "type": "string"
+        },
+        "time_unit": {
+          "description": "Unit of time if time is only a number: days, weeks, months or years. No default. Less than 1 with the unit days is an error, because 0.5 is often meant in years: write \"0.5 days\" or \"0.5 years\" in time.",
+          "enum": [
+            "days",
+            "weeks",
+            "months",
+            "years"
+          ],
+          "type": "string"
+        },
+        "volatility": {
+          "description": "Volatility in percent per year: \"20\" or \"20%\". 0 to 1000. Gives the price. A number above 0 and below 3 without the % sign is an error, because 0.2 could be 0.2% or 20%, and 1.5 could be 1.5% or 150%: write \"20%\", \"1.5%\" or \"150%\". Write \"implied\" to get the implied volatility from market_price instead. With a number and a market_price, you get the implied volatility, and the price and Greeks at this volatility.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "spot",
+        "strike",
+        "time",
+        "rate",
+        "volatility"
+      ],
+      "type": "object"
+    }
+  }
+}

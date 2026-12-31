@@ -1,0 +1,93 @@
+slug          = "rotation-matrix-generator"
+title         = "Rotation Matrix Calculator: 2D, 3D Axis-Angle and Euler Angles"
+description   = "Get the rotation matrix for a 2D angle, an axis and angle, or Euler angles in all 12 sequences, with exact values, quaternion, inverse and rotated point."
+tags          = ["rotation matrix", "rotation matrix calculator", "euler angles", "axis angle", "rodrigues formula", "quaternion", "yaw pitch roll", "3d rotation", "2d rotation", "linear algebra", "geometry", "algebra", "robotics"]
+h1            = "Rotation Matrix Generator"
+hero_subtitle = "Enter an angle, an axis and an angle, or three Euler angles. You also get the quaternion, the inverse and a rotated point."
+wasm          = "gizza_ai_rotation_matrix_generator_web"
+export        = "run"
+live          = false
+output_label  = "Result"
+format        = "text"
+wide          = true
+
+# The example link on the page uses all placeholders, so they must fit together. The command-line
+# example uses only the first field, so that one must be enough by itself.
+[[input]]
+name        = "angle"
+label       = "Angle, or three Euler angles such as 10, 20, 30"
+placeholder = "90"
+source      = "field"
+
+[[input]]
+name   = "unit"
+label  = "Unit of the angles"
+source = "field"
+
+[input.labels]
+degrees = "Degrees"
+radians = "Radians"
+
+[[input]]
+name        = "axis"
+label       = "Axis for one angle: x, y, z or a vector (empty for 2D)"
+placeholder = "z"
+source      = "field"
+
+[[input]]
+name   = "sequence"
+label  = "Sequence (only for three angles)"
+source = "field"
+
+[input.labels]
+ZYX = "ZYX (yaw, pitch, roll)"
+
+[[input]]
+name   = "frame"
+label  = "Euler axes (only for three angles)"
+source = "field"
+
+[input.labels]
+intrinsic = "Intrinsic: axes move with the object"
+extrinsic = "Extrinsic: axes stay fixed"
+
+[[input]]
+name        = "point"
+label       = "Point to rotate (optional)"
+placeholder = "(1, 0, 0)"
+source      = "field"
+
+[[input]]
+name   = "convention"
+label  = "Convention"
+source = "field"
+
+[input.labels]
+active  = "Active: turn the point"
+passive = "Passive: turn the axes (transpose)"
+
+[[input]]
+name        = "decimals"
+label       = "Decimals (2 to 12)"
+placeholder = "10"
+source      = "field"
+
+[[example]]
+label  = "2D, 30°"
+params = { angle = "30", unit = "degrees", axis = "", sequence = "ZYX", frame = "intrinsic", point = "(1, 0)", convention = "active", decimals = "10" }
+
+[[example]]
+label  = "90° about z"
+params = { angle = "90", unit = "degrees", axis = "z", sequence = "ZYX", frame = "intrinsic", point = "(1, 0, 0)", convention = "active", decimals = "10" }
+
+[[example]]
+label  = "Axis (1, 1, 1) and 2π/3"
+params = { angle = "2pi/3", unit = "radians", axis = "(1, 1, 1)", sequence = "ZYX", frame = "intrinsic", point = "", convention = "active", decimals = "10" }
+
+[[example]]
+label  = "Yaw, pitch, roll"
+params = { angle = "10, 20, 30", unit = "degrees", axis = "", sequence = "ZYX", frame = "intrinsic", point = "", convention = "active", decimals = "10" }
+
+[[example]]
+label  = "Direction cosine matrix"
+params = { angle = "10, 20, 30", unit = "degrees", axis = "", sequence = "ZYX", frame = "intrinsic", point = "(1, 0, 0)", convention = "passive", decimals = "10" }

@@ -1,0 +1,50 @@
+{
+  "name": "gizza-ai/slope-grade-converter",
+  "version": "0.1.0",
+  "interface": "handler@v1",
+  "summary": "Convert a slope between percent grade, degrees, ratio, roof pitch and per mille",
+  "role": "skill",
+  "tool": {
+    "description": "Convert a slope between percent grade, degrees, ratio (1:20 or 2H:1V), roof pitch (rise over 12) and per mille, or calculate it from two of rise, run and slope length. With a slope and one length, it calculates the other two lengths, such as the run of a ramp for its rise or the length of a rafter. Enter slope, or two lengths, or slope and one length. Returns summary, read_as (how the input was read), direction (up, down or flat), grade_percent (rise over run), degrees, degrees_minutes_seconds, run_per_rise (the n of 1:n, null if flat), ratio_rise_to_run, ratio_horizontal_to_vertical, rise_per_12, per_mille, percent_of_slope_length (rise over slope length), slope_length_per_run, rise, run and slope_length in length_unit (null if no length was given; length_unit is null if the lengths had no unit) and notes: read them, they say how unclear input was read. It does not check building codes.",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "grade_basis": {
+          "default": "run",
+          "description": "What the percentage, per mille or ratio in slope is a part of. run (default): rise over horizontal run (tangent), the usual meaning, 100% is 45 degrees. slope_length: rise over the distance along the slope (sine), as when the road distance was measured; it must be below 100%, and 100% would be vertical. Not used for degrees or if slope is left out. The result always gives both percentages.",
+          "enum": [
+            "run",
+            "slope_length"
+          ],
+          "type": "string"
+        },
+        "ratio_order": {
+          "default": "rise_to_run",
+          "description": "Which part of an unlabelled ratio with a colon or \"to\" comes first. rise_to_run (default): 1:20 is 1 up for 20 along, 5%, as for ramps. run_to_rise: horizontal to vertical, as in earthworks, so 2:1 is 2 along for 1 up, 50%. With H and V in the ratio (2H:1V) this is not used. \"1 in 20\", \"1/4 in per ft\" and percent always have the rise first; 4/12 with run_to_rise is an error. A ratio steeper than 45 degrees gets a note with the other reading.",
+          "enum": [
+            "rise_to_run",
+            "run_to_rise"
+          ],
+          "type": "string"
+        },
+        "rise": {
+          "description": "Optional. Vertical height, such as \"30 in\", \"8'6\\\"\", \"8 ft 6 in\", \"10 1/2 in\" or \"-2 m\" (down). Units: ft or ', in or \", yd, mi, mm, cm, m, km. Without a unit only if no other length has one; then all are in the same unit. \"1,500 ft\" is read as 1500 with a note; \"1,500 m\", \"1,500 mm\" and \"1.500 mm\" are errors. From 0.001 mm to 1000 km (0.000001 to 1000000 without a unit), or 0; at most 200 characters.",
+          "type": "string"
+        },
+        "run": {
+          "description": "Optional. Horizontal length, not the distance along the slope. Written like rise, but above 0. With slope and one length, the other two lengths are calculated.",
+          "type": "string"
+        },
+        "slope": {
+          "description": "The slope with its unit: \"5%\", \"5 deg\" (or 4°45'49\"), \"50‰\" (per mille), a ratio \"1:20\" or \"1 in 20\" (rise to run), a labelled ratio \"2H:1V\", a roof pitch \"4/12\", or a length per length \"1/4 in per ft\", \"250 ft/mi\". A minus sign at the start means downhill. 100% is 45 degrees. A number without a unit, such as 5 or 0.05, is an error, and so are \"1,500%\", \"4-12\", \"1 in 20 ft\", \"1/4 pitch\" and \"5 grad\", which can mean two things. \"2,5%\" is read as 2.5 with a note. From 0.0001% (1:1000000) to 1000000% (89.994 degrees), or 0; 90 degrees is vertical and has no grade. At most 200 characters. Leave it out to calculate the slope from two of rise, run and slope_length.",
+          "type": "string"
+        },
+        "slope_length": {
+          "description": "Optional. Distance along the slope, such as a ramp surface, a rafter or a road. Written like rise, but above 0. It must be longer than the rise. If more values are given than needed, they must agree to within 1%.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  }
+}

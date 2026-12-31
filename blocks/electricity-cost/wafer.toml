@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "electricity-cost"
+version = "0.1.0"
+abi = 1
+summary = "Work out what appliances cost to run per day, month and year from watts, hours and price per kWh"

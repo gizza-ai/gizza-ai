@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "csp-generate"
+version = "0.1.0"
+abi = 1
+summary = "Build a Content-Security-Policy header, with nginx, Apache and meta tag versions"

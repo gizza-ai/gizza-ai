@@ -1,0 +1,58 @@
+slug          = "primer-melting-temp"
+title         = "Primer Tm Calculator: Nearest Neighbor, GC, Wallace"
+description   = "Calculate the melting temperature (Tm) of a DNA primer by nearest neighbor, GC formula and Wallace rule, with salt, Mg2+, GC content and length checks."
+tags          = ["primer tm calculator", "melting temperature", "nearest neighbor", "wallace rule", "gc content", "pcr primer", "santalucia", "oligo", "chemistry", "genetics"]
+h1            = "Primer Melting Temperature Calculator"
+hero_subtitle = "Enter a DNA primer of 8 to 60 bases to get its Tm by three methods, its GC content and simple checks. It is calculated in your browser."
+wasm          = "gizza_ai_primer_melting_temp_web"
+export        = "run"
+live          = false
+output_label  = "Result"
+format        = "text"
+
+[[input]]
+name        = "sequence"
+label       = "Primer sequence (one primer, 5' to 3')"
+placeholder = "TTGCTGACAGGATGCAGAAG"
+source      = "field"
+multiline   = true
+
+[[input]]
+name        = "primer_nanomolar"
+label       = "Primer concentration (nM)"
+placeholder = "50"
+source      = "field"
+
+[[input]]
+name        = "sodium_millimolar"
+label       = "Na+ and K+ (mM)"
+placeholder = "50"
+source      = "field"
+
+[[input]]
+name        = "magnesium_millimolar"
+label       = "Mg2+ (mM)"
+placeholder = "0"
+source      = "field"
+
+[[input]]
+name        = "dntp_millimolar"
+label       = "dNTPs, all four together (mM)"
+placeholder = "0"
+source      = "field"
+
+[[example]]
+label  = "20-base primer"
+params = { sequence = "TTGCTGACAGGATGCAGAAG", primer_nanomolar = "50", sodium_millimolar = "50", magnesium_millimolar = "0", dntp_millimolar = "0" }
+
+[[example]]
+label  = "In a PCR buffer with Mg2+"
+params = { sequence = "TTGCTGACAGGATGCAGAAG", primer_nanomolar = "250", sodium_millimolar = "50", magnesium_millimolar = "1.5", dntp_millimolar = "0.8" }
+
+[[example]]
+label  = "Degenerate primer (27F)"
+params = { sequence = "AGAGTTTGATCMTGGCTCAG", primer_nanomolar = "50", sodium_millimolar = "50", magnesium_millimolar = "0", dntp_millimolar = "0" }
+
+[[example]]
+label  = "Self-complementary"
+params = { sequence = "CGCGAATTCGCG", primer_nanomolar = "50", sodium_millimolar = "50", magnesium_millimolar = "0", dntp_millimolar = "0" }

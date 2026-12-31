@@ -1,0 +1,8 @@
+/* Columns need a fixed-width font. The rows are short enough for a phone; long notes wrap. */
+#tool-output:not(.error) {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "DejaVu Sans Mono", monospace;
+  font-size: 0.8rem; font-weight: 400; line-height: 1.5; white-space: pre-wrap;
+}
+@media (max-width: 600px) { .tool-content table { display: block; overflow-x: auto; } }
+/* g/mol in capitals would be wrong. */
+.tool-widget label { text-transform: none; }
