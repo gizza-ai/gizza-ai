@@ -50,3 +50,11 @@ test('amortization-schedule page — query-param deep-link prefills and runs', a
   await expect(page.locator('#in-format')).toHaveValue('csv');
   await expect(page.locator('#tool-output')).toContainText('1,2026-01-01,88.85,78.85,10.00,0.00,921.15', { timeout: 15000 });
 });
+
+test('amortization-schedule page — states a rounded term and an unused one-time extra', async ({ page }) => {
+  // 5 years 3 months of annual payments is 5.25, so 5. Extra 60,000 a year clears 100,000 at payment 2.
+  await page.goto('/tools/amortization-schedule/?loan_amount=100000&annual_interest_rate_percent=5&loan_years=5&loan_months=3&payment_frequency=annual&extra_payment=60000&extra_one_time=500&extra_one_time_period=4');
+  const output = page.locator('#tool-output');
+  await expect(output).toContainText('for 5 years (rounded from 5 years 3 months to whole annual payments)', { timeout: 15000 });
+  await expect(output).toContainText('$500.00 at payment 4 (not applied: the loan is paid off at payment 2 without it)');
+});

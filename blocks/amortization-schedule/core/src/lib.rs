@@ -131,7 +131,8 @@ pub struct Row {
     pub principal: f64,
     /// Interest accrued and paid this period.
     pub interest: f64,
-    /// Extra principal paid this period (recurring extra + any lump sum).
+    /// Principal paid this period beyond the scheduled payment (recurring extra
+    /// + any lump sum, or what was still owed of them on the payoff row).
     pub extra: f64,
     /// Balance still owed after this payment.
     pub balance: f64,
@@ -212,6 +213,12 @@ pub struct Schedule {
     pub annual_schedule: Vec<YearRow>,
     /// Plain-language one-line summary.
     pub summary: String,
+    /// The term the schedule covers, plus the entered term when it was rounded.
+    #[serde(skip)]
+    term_text: String,
+    /// Why the one-time extra was not (fully) applied, if it was not.
+    #[serde(skip)]
+    one_time_note: Option<String>,
 }
 
 /// Every input, each `None` when unset so the documented default applies. All
@@ -240,7 +247,7 @@ pub struct Inputs {
     pub schedule_view: Option<String>,
     /// One of [`FORMAT_NAMES`]. Default `table`.
     pub format: Option<String>,
-    /// Symbol prefixed to money in the summary/totals. Default `$`.
+    /// Symbol prefixed to money in the summary/totals. Blank → `$`.
     pub currency_symbol: Option<String>,
 }
 
@@ -299,7 +306,8 @@ fn rate_str(rate: f64) -> String {
 }
 
 /// Parse a date string. Accepts `YYYY-MM-DD` (canonical), `YYYY/MM/DD`,
-/// `MM/DD/YYYY` and `DD.MM.YYYY`.
+/// `MM/DD/YYYY` and `DD.MM.YYYY`. The year needs four digits: chrono's `%Y`
+/// also takes one or two, which reads `1/2/26` as 26 February of year 1.
 fn parse_date(s: &str) -> Result<NaiveDate, String> {
     let t = s.trim();
     if t.is_empty() {
@@ -307,11 +315,16 @@ fn parse_date(s: &str) -> Result<NaiveDate, String> {
     }
     for fmt in ["%Y-%m-%d", "%Y/%m/%d", "%m/%d/%Y", "%d.%m.%Y"] {
         if let Ok(d) = NaiveDate::parse_from_str(t, fmt) {
-            return Ok(d);
+            if t.split(|c: char| !c.is_ascii_digit())
+                .any(|run| run.len() >= 4)
+            {
+                return Ok(d);
+            }
+            break;
         }
     }
     Err(format!(
-        "could not parse start date '{}' — use YYYY-MM-DD (e.g. 2026-01-01)",
+        "could not parse start date '{}' — use YYYY-MM-DD with a four-digit year (e.g. 2026-01-01)",
         t
     ))
 }
@@ -324,6 +337,14 @@ fn payment_date(first: NaiveDate, step: Step, period: usize) -> NaiveDate {
         Step::Months(m) => first
             .checked_add_months(Months::new(m * n as u32))
             .unwrap_or(first),
+    }
+}
+
+/// The currency symbol to print: `$` when unset or blank.
+fn symbol_of(inputs: &Inputs) -> String {
+    match inputs.currency_symbol.as_deref().map(str::trim) {
+        None | Some("") => "$".into(),
+        Some(s) => s.into(),
     }
 }
 
@@ -378,13 +399,16 @@ fn simulate(
                 0
             };
         let mut principal = payment_cents - interest + extra;
+        // The exact payment always exceeds the interest, so this is only ever
+        // the rounding to cents.
         if principal <= 0 {
             return Err(format!(
-                "the level payment of {} does not cover the {} of interest that accrues in period \
-                 {} — lower the interest rate, shorten the term, or add an extra payment",
+                "the loan is too small or the term too long for payments in whole cents: the \
+                 payment rounds to {} and the interest in period {} to {}, which leaves nothing \
+                 to repay the loan — raise the loan amount or shorten the term",
                 plain(payment_cents),
-                plain(interest),
-                period
+                period,
+                plain(interest)
             ));
         }
         // The last scheduled payment absorbs the cent-level rounding drift, so
@@ -392,10 +416,14 @@ fn simulate(
         if principal >= balance || period == periods {
             principal = balance;
         }
+        // Extra is only what goes beyond the scheduled payment, which on the
+        // payoff row can be less than was offered, or nothing.
+        let scheduled_principal = payment_cents - interest;
+        let extra = extra.min((principal - scheduled_principal).max(0));
         let paid = interest + principal;
         balance -= principal;
         total_interest += interest;
-        rows.push((interest, principal, extra.min(principal), paid, balance));
+        rows.push((interest, principal, extra, paid, balance));
         if balance <= 0 {
             break;
         }
@@ -458,7 +486,8 @@ pub fn build(inputs: &Inputs, today: NaiveDate) -> Result<Schedule, String> {
         )
     })?;
 
-    let periods = (total_months * freq.per_year / 12.0).round() as i64;
+    let exact_periods = total_months * freq.per_year / 12.0;
+    let periods = exact_periods.round() as i64;
     if periods < 1 {
         return Err(format!(
             "the term is shorter than one {} payment — lengthen the term or choose a more \
@@ -508,12 +537,7 @@ pub fn build(inputs: &Inputs, today: NaiveDate) -> Result<Schedule, String> {
         ));
     }
 
-    let symbol = inputs
-        .currency_symbol
-        .clone()
-        .unwrap_or_else(|| "$".into())
-        .trim()
-        .to_string();
+    let symbol = symbol_of(inputs);
     if symbol.chars().count() > 3 {
         return Err(format!(
             "currency_symbol must be at most 3 characters (got '{}')",
@@ -602,17 +626,49 @@ pub fn build(inputs: &Inputs, today: NaiveDate) -> Result<Schedule, String> {
     let interest_saved = (baseline_interest - total_interest).max(0);
     let payments_saved = baseline_periods.saturating_sub(payments_made);
 
-    let term_years = (total_months / 12.0).floor() as u32;
-    let term_months = (total_months - term_years as f64 * 12.0).round() as u32;
+    let whole_months = total_months.round() as u32;
+    let (term_years, term_months) = (whole_months / 12, whole_months % 12);
+    // A term that is not a whole number of payments was rounded to one, so say
+    // which term the schedule covers. The tolerance lets 8.3333 years be 100 months.
+    let term_text = if (exact_periods - periods as f64).abs() < 1e-3 {
+        term_label(term_years, term_months)
+    } else {
+        format!(
+            "{} (rounded from {} to whole {} payments)",
+            covered_term_label(periods as u32, freq),
+            entered_term_label(total_months),
+            freq.label
+        )
+    };
+
+    // The part of the one-time extra that its payment still had room for.
+    let one_time_applied = sim
+        .rows
+        .get(one_time_period - 1)
+        .map_or(0, |(_, _, ex, _, _)| (ex - extra_cents).max(0));
+    let one_time_note = if one_time_applied == one_time_cents {
+        None
+    } else if one_time_applied == 0 {
+        Some(format!(
+            "not applied: the loan is paid off at payment {} without it",
+            payments_made
+        ))
+    } else {
+        Some(format!(
+            "only {} applied: that pays off the loan",
+            money(one_time_applied, &symbol)
+        ))
+    };
 
     let mut summary = format!(
-        "{} borrowed at {}% over {} in {} {} payments of {} — total interest {}, total paid {}, \
+        "{} borrowed at {}% over {} in {} {} payment{} of {} — total interest {}, total paid {}, \
          paid off {}.",
         money(loan_cents, &symbol),
         rate_str(rate),
-        term_label(term_years, term_months),
+        term_text,
         payments_made,
         freq.label,
+        plural(payments_made as u32),
         money(payment_cents, &symbol),
         money(total_interest, &symbol),
         money(total_paid, &symbol),
@@ -620,10 +676,19 @@ pub fn build(inputs: &Inputs, today: NaiveDate) -> Result<Schedule, String> {
     );
     if interest_saved > 0 || payments_saved > 0 {
         summary.push_str(&format!(
-            " The extra payments save {} in interest and cut {} payments ({}).",
+            " The extra payments save {} in interest and cut {} payment{} ({}).",
             money(interest_saved, &symbol),
             payments_saved,
+            plural(payments_saved as u32),
             time_saved_label(payments_saved, freq.per_year)
+        ));
+    }
+    if let Some(note) = &one_time_note {
+        summary.push_str(&format!(
+            " One-time extra of {} at payment {}: {}.",
+            money(one_time_cents, &symbol),
+            one_time_period,
+            note
         ));
     }
 
@@ -658,6 +723,8 @@ pub fn build(inputs: &Inputs, today: NaiveDate) -> Result<Schedule, String> {
         schedule,
         annual_schedule,
         summary,
+        term_text,
+        one_time_note,
     })
 }
 
@@ -667,6 +734,40 @@ fn term_label(years: u32, months: u32) -> String {
         (0, m) => format!("{} month{}", m, plural(m)),
         (y, 0) => format!("{} year{}", y, plural(y)),
         (y, m) => format!("{} year{} {} month{}", y, plural(y), m, plural(m)),
+    }
+}
+
+/// The entered term, keeping a fraction of a month: `5 years 1.5 months`.
+fn entered_term_label(total_months: f64) -> String {
+    let years = (total_months / 12.0).floor();
+    let months = rate_str(total_months - years * 12.0);
+    match (years as u32, months.as_str()) {
+        (y, "0") => term_label(y, 0),
+        (0, m) => format!("{} month{}", m, if m == "1" { "" } else { "s" }),
+        (y, m) => format!(
+            "{} {} month{}",
+            term_label(y, 0),
+            m,
+            if m == "1" { "" } else { "s" }
+        ),
+    }
+}
+
+/// The time `periods` payments cover: `15 years 6 months`, `5 years 4 weeks`.
+fn covered_term_label(periods: u32, freq: &Freq) -> String {
+    let per_year = freq.per_year as u32;
+    let (years, rest) = (periods / per_year, periods % per_year);
+    match freq.step {
+        Step::Months(m) => term_label(years, rest * m),
+        Step::Days(d) => {
+            let weeks = rest * d as u32 / 7;
+            let weeks_label = format!("{} week{}", weeks, plural(weeks));
+            match (years, weeks) {
+                (0, _) => weeks_label,
+                (y, 0) => term_label(y, 0),
+                (y, _) => format!("{} {}", term_label(y, 0), weeks_label),
+            }
+        }
     }
 }
 
@@ -725,7 +826,7 @@ fn render_table(s: &Schedule, symbol: &str) -> String {
         "Amortization schedule — {} at {}% for {}, paid {}\n\n",
         money(cents(s.loan_amount), symbol),
         rate_str(s.annual_interest_rate_percent),
-        term_label(s.term_years, s.term_months),
+        s.term_text,
         s.payment_frequency
     ));
     let mut facts: Vec<(&str, String)> = vec![
@@ -755,9 +856,13 @@ fn render_table(s: &Schedule, symbol: &str) -> String {
             (
                 "One-time extra",
                 format!(
-                    "{} at payment {}",
+                    "{} at payment {}{}",
                     money(cents(s.extra_one_time), symbol),
-                    s.extra_one_time_period
+                    s.extra_one_time_period,
+                    s.one_time_note
+                        .as_ref()
+                        .map(|n| format!(" ({})", n))
+                        .unwrap_or_default()
                 ),
             ),
         );
@@ -889,25 +994,12 @@ pub fn render(inputs: &Inputs, today: NaiveDate) -> Result<String, String> {
             FORMAT_NAMES.join(", ")
         ));
     }
-    let symbol = {
-        let s = inputs
-            .currency_symbol
-            .clone()
-            .unwrap_or_else(|| "$".into())
-            .trim()
-            .to_string();
-        if s.is_empty() {
-            "$".to_string()
-        } else {
-            s
-        }
-    };
     let schedule = build(inputs, today)?;
     Ok(match format.as_str() {
         "csv" => render_csv(&schedule),
         "json" => serde_json::to_string_pretty(&schedule)
             .map_err(|e| format!("could not serialize the schedule: {}", e))?,
-        _ => render_table(&schedule, &symbol),
+        _ => render_table(&schedule, &symbol_of(inputs)),
     })
 }
 
@@ -979,7 +1071,8 @@ mod tests {
         assert_eq!(s.total_interest, 256_341.57);
         assert_eq!(s.interest_saved, 91_173.87);
         assert_eq!(s.payments_saved, 81);
-        assert_eq!(s.total_extra, 55_800.0);
+        // 278 full extras; payment 279 (716.87) is below the scheduled 1,798.65.
+        assert_eq!(s.total_extra, 55_600.0);
         assert!(s.summary.contains("save $91,173.87 in interest"));
     }
 
@@ -1303,5 +1396,253 @@ mod tests {
         .unwrap();
         assert_eq!(s.schedule[1].date, "2026-02-28");
         assert_eq!(s.schedule[2].date, "2026-03-31");
+    }
+
+    fn loan(amount: f64, rate: f64, years: f64, months: f64, frequency: &str) -> Inputs {
+        Inputs {
+            loan_amount: Some(amount),
+            annual_interest_rate_percent: Some(rate),
+            loan_years: Some(years),
+            loan_months: Some(months),
+            payment_frequency: Some(frequency.into()),
+            ..base()
+        }
+    }
+
+    #[test]
+    fn start_date_year_needs_four_digits() {
+        let with_start = |date: &str| Inputs {
+            start_date: Some(date.into()),
+            ..loan(1000.0, 6.0, 0.0, 2.0, "monthly")
+        };
+        for bad in [
+            "1/2/26",
+            "12/25/26",
+            "15.1.26",
+            "26-01-15",
+            "26/1/15",
+            "1/2/6",
+            "026-01-15",
+            "1/2/026",
+            "+26-01-15",
+        ] {
+            let err = build(&with_start(bad), d(2026, 1, 1)).unwrap_err();
+            assert!(
+                err.contains("could not parse start date") && err.contains("four-digit year"),
+                "{bad}: {err}"
+            );
+        }
+        // 25 December 2026 in each documented order.
+        for good in ["2026-12-25", "2026/12/25", "12/25/2026", "25.12.2026"] {
+            let s = build(&with_start(good), d(2026, 1, 1)).unwrap();
+            assert_eq!(s.first_payment_date, "2026-12-25", "{good}");
+            assert_eq!(s.payoff_date, "2027-01-25", "{good}");
+        }
+    }
+
+    #[test]
+    fn a_rounded_term_is_stated() {
+        // Payment counts are term * payments per year / 12, worked by hand.
+        for (years, months, frequency, payments, term) in [
+            (
+                5.0,
+                3.0,
+                "annual",
+                5,
+                "5 years (rounded from 5 years 3 months to whole annual payments)",
+            ),
+            (
+                15.0,
+                3.0,
+                "semiannual",
+                31,
+                "15 years 6 months (rounded from 15 years 3 months to whole semiannual payments)",
+            ),
+            (
+                0.0,
+                1.0,
+                "weekly",
+                4,
+                "4 weeks (rounded from 1 month to whole weekly payments)",
+            ),
+            (
+                5.0,
+                1.0,
+                "biweekly",
+                132,
+                "5 years 4 weeks (rounded from 5 years 1 month to whole biweekly payments)",
+            ),
+            (
+                0.0,
+                1.5,
+                "monthly",
+                2,
+                "2 months (rounded from 1.5 months to whole monthly payments)",
+            ),
+            // Whole numbers of payments: nothing was rounded.
+            (5.0, 3.0, "quarterly", 21, "5 years 3 months"),
+            (0.0, 3.0, "weekly", 13, "3 months"),
+            (2.5, 0.0, "monthly", 30, "2 years 6 months"),
+            (8.3333, 0.0, "monthly", 100, "8 years 4 months"),
+        ] {
+            let inputs = loan(100_000.0, 5.0, years, months, frequency);
+            let s = build(&inputs, d(2026, 1, 1)).unwrap();
+            assert_eq!(s.scheduled_payments, payments, "{term}");
+            assert!(
+                s.summary.contains(&format!("over {term} in ")),
+                "{}",
+                s.summary
+            );
+            let table = render(&inputs, d(2026, 1, 1)).unwrap();
+            assert!(
+                table.contains(&format!("5% for {term}, paid {frequency}\n")),
+                "{table}"
+            );
+        }
+        // 23.7 months is 24 payments, so 2 years and not "1 year 12 months".
+        let s = build(&loan(1000.0, 6.0, 0.0, 23.7, "monthly"), d(2026, 1, 1)).unwrap();
+        assert_eq!((s.term_years, s.term_months), (2, 0));
+    }
+
+    /// Expected values come from a separate Python `decimal` simulation.
+    #[test]
+    fn extra_on_the_payoff_row_excludes_the_scheduled_payment() {
+        let s = build(
+            &Inputs {
+                extra_payment: Some(100.0),
+                extra_one_time: Some(500.0),
+                extra_one_time_period: Some(3.0),
+                ..loan(10_000.0, 5.0, 1.0, 0.0, "monthly")
+            },
+            d(2026, 1, 1),
+        )
+        .unwrap();
+        let last = s.schedule.last().unwrap();
+        assert_eq!((last.period, last.payment, last.extra), (11, 168.54, 0.0));
+        assert_eq!((s.total_extra, s.total_interest), (1500.0, 229.24));
+
+        // Partly needed: 1,368.97 paid, 193.33 of it scheduled.
+        let inputs = Inputs {
+            extra_payment: Some(2000.0),
+            ..loan(10_000.0, 6.0, 5.0, 0.0, "monthly")
+        };
+        let s = build(&inputs, d(2026, 1, 1)).unwrap();
+        let last = s.schedule.last().unwrap();
+        assert_eq!(
+            (last.period, last.principal, last.extra),
+            (5, 1362.16, 1175.64)
+        );
+        assert_eq!((s.total_extra, s.total_interest), (9175.64, 142.29));
+        let annual = Inputs {
+            schedule_view: Some("annual".into()),
+            ..inputs
+        };
+        let s = build(&annual, d(2026, 1, 1)).unwrap();
+        assert_eq!(s.annual_schedule[0].extra, 9175.64);
+
+        // The rounding drift in a normal final payment is not an extra payment.
+        let s = build(&loan(100_000.0, 5.0, 5.0, 0.0, "annual"), d(2026, 1, 1)).unwrap();
+        assert_eq!((s.schedule[4].payment, s.total_extra), (23_097.49, 0.0));
+    }
+
+    #[test]
+    fn a_one_time_extra_that_is_not_applied_is_reported() {
+        let with_lump = |extra: f64, lump: f64, period: f64| Inputs {
+            extra_payment: Some(extra),
+            extra_one_time: Some(lump),
+            extra_one_time_period: Some(period),
+            ..loan(10_000.0, 6.0, 5.0, 0.0, "monthly")
+        };
+        // Python reference: extra 2000 pays this loan off at payment 5; a lump
+        // of 50,000 at payment 2 has room for 9,712.62.
+        for (inputs, note) in [
+            (
+                with_lump(2000.0, 500.0, 30.0),
+                "not applied: the loan is paid off at payment 5 without it",
+            ),
+            (
+                with_lump(2000.0, 500.0, 5.0),
+                "not applied: the loan is paid off at payment 5 without it",
+            ),
+            (
+                with_lump(0.0, 50_000.0, 2.0),
+                "only $9,712.62 applied: that pays off the loan",
+            ),
+        ] {
+            let table = render(&inputs, d(2026, 1, 1)).unwrap();
+            assert_eq!(table.matches(note).count(), 2, "{table}");
+            let s = build(&inputs, d(2026, 1, 1)).unwrap();
+            assert!(s.summary.ends_with(&format!("{note}.")), "{}", s.summary);
+        }
+        // Applied in full, or none entered: no note.
+        for inputs in [with_lump(0.0, 500.0, 30.0), with_lump(2000.0, 0.0, 30.0)] {
+            let table = render(&inputs, d(2026, 1, 1)).unwrap();
+            assert!(!table.contains("applied"), "{table}");
+        }
+    }
+
+    #[test]
+    fn a_blank_currency_symbol_is_a_dollar_everywhere() {
+        let with_symbol = |symbol: Option<&str>| {
+            let inputs = Inputs {
+                currency_symbol: symbol.map(Into::into),
+                ..loan(1000.0, 6.0, 1.0, 0.0, "monthly")
+            };
+            render(&inputs, d(2026, 1, 1)).unwrap()
+        };
+        let default = with_symbol(None);
+        assert!(default.contains("\n$1,000.00 borrowed at 6%"), "{default}");
+        for blank in ["", "  "] {
+            assert_eq!(with_symbol(Some(blank)), default);
+        }
+    }
+
+    #[test]
+    fn a_single_payment_is_singular() {
+        // One month at 6%: 1000 plus 0.5% interest.
+        let s = build(&loan(1000.0, 6.0, 0.0, 1.0, "monthly"), d(2026, 1, 1)).unwrap();
+        assert!(
+            s.summary
+                .contains("over 1 month in 1 monthly payment of $1,005.00"),
+            "{}",
+            s.summary
+        );
+        // Python reference: 12 payments become 11.
+        let one_saved = Inputs {
+            extra_payment: Some(100.0),
+            ..loan(10_000.0, 5.0, 1.0, 0.0, "monthly")
+        };
+        let s = build(&one_saved, d(2026, 1, 1)).unwrap();
+        assert_eq!(s.payments_saved, 1);
+        assert!(
+            s.summary.contains("cut 1 payment (1 month)"),
+            "{}",
+            s.summary
+        );
+    }
+
+    #[test]
+    fn a_loan_too_small_for_cents_says_so() {
+        // By hand: 1000 * 0.36/52 = 6.923 interest; the payment is under 0.001 more.
+        for (inputs, figure) in [
+            (loan(1.0, 6.0, 30.0, 0.0, "monthly"), "rounds to 0.01"),
+            (loan(1000.0, 36.0, 25.0, 0.0, "weekly"), "rounds to 6.92"),
+            (loan(1.0, 0.0, 30.0, 0.0, "monthly"), "rounds to 0.00"),
+        ] {
+            // An extra payment does not get around it, so it is not suggested.
+            for extra in [0.0, 5.0] {
+                let inputs = Inputs {
+                    extra_payment: Some(extra),
+                    ..inputs.clone()
+                };
+                let err = build(&inputs, d(2026, 1, 1)).unwrap_err();
+                assert!(
+                    err.contains("too small or the term too long")
+                        && err.contains(figure)
+                        && !err.contains("extra payment"),
+                    "{err}"
+                );
+            }
+        }
     }
 }
