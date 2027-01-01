@@ -1,0 +1,11 @@
+[package]
+name = "gizza-ai-stoichiometry-calculator-core"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.82"
+
+[dependencies]
+# One balancer and one table of atomic weights for all chemistry tools.
+gizza-ai-chem-equation-balancer-core = { path = "../../chem-equation-balancer/core" }
+gizza-ai-molecular-weight-calculator-core = { path = "../../molecular-weight-calculator/core" }
+gizza-ai-number-text = { path = "../../../number-text" }

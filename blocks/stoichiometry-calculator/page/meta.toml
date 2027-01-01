@@ -1,0 +1,57 @@
+slug          = "stoichiometry-calculator"
+title         = "Stoichiometry Calculator: Limiting Reagent and Yield"
+description   = "Find the limiting reagent, the amounts used, left and formed, and the theoretical and percent yield of a reaction from grams, moles, solutions or gas volumes."
+tags          = ["stoichiometry calculator", "stoichiometry", "limiting reagent calculator", "limiting reactant", "theoretical yield", "percent yield", "excess reagent", "moles to grams", "chemistry", "chemical equation"]
+h1            = "Stoichiometry Calculator"
+hero_subtitle = "Enter a reaction and the amounts you have. The equation is balanced first, then everything is calculated in your browser."
+wasm          = "gizza_ai_stoichiometry_calculator_web"
+export        = "run"
+live          = false
+output_label  = "Result"
+format        = "text"
+
+[[input]]
+name        = "equation"
+label       = "Chemical equation (does not have to be balanced)"
+placeholder = "H2 + O2 -> H2O"
+source      = "field"
+wide        = true
+
+[[input]]
+name        = "amounts"
+label       = "Amounts you have, one substance per line"
+placeholder = "10 g H2; 100 g O2"
+source      = "field"
+multiline   = true
+
+[[input]]
+name        = "actual_yield"
+label       = "Product really obtained, for the percent yield (optional)"
+placeholder = "80 g H2O"
+source      = "field"
+
+[[input]]
+name        = "gas_temperature"
+label       = "Temperature of gas volumes"
+placeholder = "0 °C"
+default     = "0 °C"
+source      = "field"
+
+[[input]]
+name        = "gas_pressure"
+label       = "Pressure of gas volumes"
+placeholder = "1 atm"
+default     = "1 atm"
+source      = "field"
+
+[[example]]
+label  = "Limiting reagent and percent yield"
+params = { equation = "N2 + H2 -> NH3", amounts = "28.0 g N2\n9.0 g H2", actual_yield = "25 g NH3", gas_temperature = "0 °C", gas_pressure = "1 atm" }
+
+[[example]]
+label  = "Solution and gas: zinc in acid"
+params = { equation = "Zn(s) + HCl(aq) -> ZnCl2(aq) + H2(g)", amounts = "5 g Zn\n100 mL of 2 M HCl", actual_yield = "", gas_temperature = "25 °C", gas_pressure = "1 atm" }
+
+[[example]]
+label  = "What is needed for 16 g of product"
+params = { equation = "MgCl2 + NaOH -> Mg(OH)2 + NaCl", amounts = "16 g Mg(OH)2", actual_yield = "", gas_temperature = "0 °C", gas_pressure = "1 atm" }
