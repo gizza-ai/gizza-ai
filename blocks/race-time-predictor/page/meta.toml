@@ -1,0 +1,48 @@
+slug          = "race-time-predictor"
+title         = "Race Time Predictor: 5K, 10K, Half Marathon and Marathon"
+description   = "Predict your 5K, 10K, half marathon and marathon times from one recent race, with the Riegel formula and Daniels-Gilbert VDOT, paces and a realistic range."
+tags          = ["race time predictor", "marathon time predictor", "half marathon predictor", "riegel formula", "vdot calculator", "5k to marathon", "running calculator", "race pace", "math", "physics"]
+h1            = "Race Time Predictor"
+hero_subtitle = "Enter one recent race. You get your likely times and paces from 1500 m to the marathon, by two published methods, with a range measured on real runners."
+wasm          = "gizza_ai_race_time_predictor_web"
+export        = "run"
+live          = false
+output_label  = "Predicted times"
+format        = "text"
+wide          = true
+
+[[input]]
+name        = "distance"
+label       = "Race distance, such as 5K, 10 mi or half marathon"
+placeholder = "10 km"
+source      = "field"
+
+[[input]]
+name        = "time"
+label       = "Finish time"
+placeholder = "50:00"
+source      = "field"
+
+[[input]]
+name        = "target"
+label       = "Other distance to predict (optional)"
+placeholder = "20 mi"
+source      = "field"
+
+[[input]]
+name        = "exponent"
+label       = "Riegel exponent, 1 to 1.25"
+placeholder = "1.06"
+source      = "field"
+
+[[example]]
+label  = "10K in 50:00"
+params = { distance = "10 km", time = "50:00", target = "", exponent = "1.06" }
+
+[[example]]
+label  = "5K in 25:00, for a marathon"
+params = { distance = "5K", time = "25:00", target = "marathon", exponent = "1.06" }
+
+[[example]]
+label  = "Half marathon in 1:45:00, for 30 km"
+params = { distance = "half marathon", time = "1:45:00", target = "30 km", exponent = "1.06" }

@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "race-time-predictor"
+version = "0.1.0"
+abi = 1
+summary = "Race times at other distances from one race, with the Riegel formula and the Daniels-Gilbert equations (VDOT)"
