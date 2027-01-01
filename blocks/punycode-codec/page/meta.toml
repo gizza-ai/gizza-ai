@@ -1,0 +1,50 @@
+slug          = "punycode-codec"
+title         = "Punycode Converter: Domain Names to and from xn--"
+description   = "Convert international domain names to Punycode (xn--) and back, one or up to 1,000. See each label, its scripts, and why a name is refused."
+tags          = ["punycode", "punycode converter", "idn converter", "internationalized domain names", "xn--", "idna", "domain", "dns", "unicode", "url", "encoding"]
+h1            = "Punycode Converter"
+hero_subtitle = "Convert domain names between Unicode and the xn-- form, and see what is wrong with a name that is refused. It runs in your browser."
+wasm          = "gizza_ai_punycode_codec_web"
+export        = "run"
+live          = false
+output_label  = "Result"
+format        = "text"
+wide          = true
+
+[[input]]
+name        = "input"
+label       = "Domain names, URLs or e-mail addresses"
+placeholder = "bücher.de\nxn--r8jz45g.jp\nhttps://straße.de/a"
+source      = "field"
+multiline   = true
+
+[[input]]
+name   = "direction"
+label  = "Direction"
+source = "field"
+
+[input.labels]
+auto       = "Automatic"
+to_ascii   = "To ASCII (xn--)"
+to_unicode = "To Unicode"
+
+[[input]]
+name   = "mode"
+label  = "Mode"
+source = "field"
+
+[input.labels]
+idna = "Domain names (UTS 46, as browsers)"
+raw  = "Raw Punycode of one string (RFC 3492)"
+
+[[example]]
+label  = "bücher.de"
+params = { input = "bücher.de", direction = "auto", mode = "idna" }
+
+[[example]]
+label  = "Decode a list"
+params = { input = "xn--mnchen-3ya.de\nxn--r8jz45g.jp\nxn--h1alffa9f.xn--p1ai", direction = "auto", mode = "idna" }
+
+[[example]]
+label  = "Mixed scripts"
+params = { input = "xn--pypal-4ve.com", direction = "auto", mode = "idna" }
