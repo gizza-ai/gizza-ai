@@ -1,0 +1,68 @@
+slug          = "betting-odds-parser"
+title         = "Betting Odds Converter: Decimal, Fractional, American and More"
+description   = "Convert betting odds between decimal, fractional, American, Hong Kong, Indonesian and Malay. Get implied probability, payout, and fair odds without the margin."
+tags          = ["odds converter", "betting odds calculator", "implied probability", "american odds", "fractional odds", "decimal odds", "no vig calculator", "overround", "parlay calculator", "math"]
+h1            = "Betting Odds Converter"
+hero_subtitle = "Enter odds in any form, one value or a list. Get all the other forms, the implied probability, the payout, and fair odds for a whole market."
+wasm          = "gizza_ai_betting_odds_parser_web"
+export        = "run"
+live          = false
+output_label  = "Converted odds"
+format        = "text"
+wide          = true
+
+[[input]]
+name        = "odds"
+label       = "Odds: one value, or a list with semicolons or one per line"
+placeholder = "5/2; 3.50; +250; -120; evens; 40%"
+source      = "field"
+multiline   = true
+
+[[input]]
+name   = "odds_format"
+label  = "Form of plain numbers"
+source = "field"
+[input.labels]
+auto        = "Automatic"
+decimal     = "Decimal (2.50)"
+fractional  = "Fractional (3/2)"
+american    = "American (+150)"
+hong_kong   = "Hong Kong (1.50)"
+indonesian  = "Indonesian (1.50 or -1.20)"
+malay       = "Malay (0.80 or -0.50)"
+probability = "Probability (40%)"
+
+[[input]]
+name   = "mode"
+label  = "What the values are"
+source = "field"
+[input.labels]
+convert = "Convert each value"
+market  = "All outcomes of one market: remove the margin"
+parlay  = "Legs of one parlay (accumulator)"
+
+[[input]]
+name        = "stake"
+label       = "Stake (optional)"
+placeholder = "100"
+source      = "field"
+
+[[example]]
+label  = "Fractional odds 5/2"
+params = { odds = "5/2", odds_format = "auto", mode = "convert", stake = "100" }
+
+[[example]]
+label  = "Mixed list"
+params = { odds = "5/2\n3.50\n+250\n-120\nevens\n40%", odds_format = "auto", mode = "convert", stake = "" }
+
+[[example]]
+label  = "Two-way market at -110"
+params = { odds = "-110\n-110", odds_format = "auto", mode = "market", stake = "" }
+
+[[example]]
+label  = "Home, draw, away"
+params = { odds = "Home: 2.10\nDraw: 3.40\nAway: 3.60", odds_format = "auto", mode = "market", stake = "" }
+
+[[example]]
+label  = "Parlay with 3 legs"
+params = { odds = "2.10\n5/4\n-120", odds_format = "auto", mode = "parlay", stake = "10" }
