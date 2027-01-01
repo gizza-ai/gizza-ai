@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "datamatrix-generator"
+version = "0.1.0"
+abi = 1
+summary = "Make a Data Matrix (ECC 200) barcode as SVG or PNG from text, bytes or GS1 data"

@@ -1,0 +1,73 @@
+slug          = "grade-calc"
+title         = "Grade Calculator: Final Exam Score You Need"
+description   = "Find the score you need on your final exam to reach a target grade, or work out your course grade from weighted categories, with the best and worst case."
+tags          = ["grade calculator", "final grade calculator", "final exam calculator", "weighted grade", "course grade", "what do i need on my final", "math"]
+h1            = "Grade Calculator"
+hero_subtitle = "Find the score you need on the final exam, or your course grade from weighted categories. Your grades stay in your browser."
+wasm          = "gizza_ai_grade_calc_web"
+export        = "run"
+live          = false
+output_label  = "Result"
+format        = "text"
+wide          = true
+
+# First, because the CLI example on the page uses the first field and this one works alone.
+# custom.js shows it after the three fields for the final.
+[[input]]
+name        = "categories"
+label       = "Or list your categories instead of the current grade: name, score, weight (- if not graded yet)"
+placeholder = "Homework, 92, 20%\nQuizzes, 45/50, 10%\nMidterm, 78, 30%\nFinal, -, 40%"
+source      = "field"
+multiline   = true
+
+[[input]]
+name        = "current"
+label       = "Current grade, without the final (percent, or points like 352/400)"
+placeholder = "88"
+source      = "field"
+
+[[input]]
+name        = "final_weight"
+label       = "The final counts for (%)"
+placeholder = "25"
+source      = "field"
+
+[[input]]
+name        = "target"
+label       = "Grade you want"
+placeholder = "90"
+source      = "field"
+
+[[input]]
+name        = "final_points"
+label       = "Points possible on the final (optional)"
+placeholder = "for example 80"
+source      = "field"
+
+[[input]]
+name        = "weights_total"
+label       = "The weights add up to (only if they are not percentages)"
+placeholder = "for example 500"
+source      = "field"
+
+[[input]]
+name        = "max_grade"
+label       = "Highest possible grade (if not 100)"
+placeholder = "for example 10"
+source      = "field"
+
+[[example]]
+label  = "88% now, final counts 25%, want 90%"
+params = { current = "88", final_weight = "25", target = "90", final_points = "", categories = "", weights_total = "", max_grade = "" }
+
+[[example]]
+label  = "Weighted categories"
+params = { current = "", final_weight = "", target = "85", final_points = "", categories = "Homework, 92, 20%\nQuizzes, 45/50, 10%\nMidterm, 78, 30%\nFinal, -, 40%", weights_total = "", max_grade = "" }
+
+[[example]]
+label  = "Course counted in points"
+params = { current = "", final_weight = "", target = "90", final_points = "", categories = "Homework, 180/200\nMidterm, 85/100\nFinal, -/100", weights_total = "", max_grade = "" }
+
+[[example]]
+label  = "Grades from 0 to 10"
+params = { current = "7.5", final_weight = "40", target = "8", final_points = "", categories = "", weights_total = "", max_grade = "10" }

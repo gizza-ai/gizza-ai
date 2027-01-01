@@ -1,0 +1,72 @@
+slug          = "slope-grade-converter"
+title         = "Slope Converter: Percent Grade, Degrees, Ratio and Roof Pitch"
+description   = "Convert a slope between percent grade, degrees, a ratio such as 1:20, roof pitch and per mille, or work it out from rise, run and slope length."
+tags          = ["slope converter", "percent grade", "slope to degrees", "slope calculator", "ramp slope", "roof pitch", "gradient", "rise over run", "construction", "math"]
+h1            = "Slope and Grade Converter"
+hero_subtitle = "Enter a slope as a percentage, an angle or a ratio, or enter two lengths. You get it in every form."
+wasm          = "gizza_ai_slope_grade_converter_web"
+export        = "run"
+live          = false
+output_label  = "Result"
+format        = "text"
+
+# The example link on the page uses all placeholders, so they must agree.
+[[input]]
+name        = "slope"
+label       = "Slope, such as 5%, 5 deg, 1:20, 4/12 or 1/4 in per ft"
+placeholder = "1:12"
+source      = "field"
+
+[[input]]
+name   = "ratio_order"
+label  = "Order of a ratio such as 2:1"
+source = "field"
+[input.labels]
+rise_to_run = "Rise to run (ramps, roofs: 1:12)"
+run_to_rise = "Horizontal to vertical (earthworks: 2:1)"
+
+[[input]]
+name        = "rise"
+label       = "Rise, the height (optional)"
+placeholder = "30 in"
+source      = "field"
+
+[[input]]
+name        = "run"
+label       = "Run, the horizontal length (optional)"
+placeholder = "30 ft"
+source      = "field"
+
+[[input]]
+name        = "slope_length"
+label       = "Slope length, along the surface (optional)"
+placeholder = "30.1 ft"
+source      = "field"
+
+[[input]]
+name   = "grade_basis"
+label  = "The slope you entered is the rise divided by"
+source = "field"
+[input.labels]
+run          = "Horizontal run (usual)"
+slope_length = "Slope length, along the surface"
+
+[[example]]
+label  = "5% grade"
+params = { slope = "5%", ratio_order = "rise_to_run", rise = "", run = "", slope_length = "", grade_basis = "run" }
+
+[[example]]
+label  = "1:12 ramp, 30 in high"
+params = { slope = "1:12", ratio_order = "rise_to_run", rise = "30 in", run = "", slope_length = "", grade_basis = "run" }
+
+[[example]]
+label  = "4/12 roof, 12 ft run"
+params = { slope = "4/12", ratio_order = "rise_to_run", rise = "", run = "12 ft", slope_length = "", grade_basis = "run" }
+
+[[example]]
+label  = "2:1 embankment"
+params = { slope = "2:1", ratio_order = "run_to_rise", rise = "", run = "", slope_length = "", grade_basis = "run" }
+
+[[example]]
+label  = "1.5 m rise over 20 m"
+params = { slope = "", ratio_order = "rise_to_run", rise = "1.5 m", run = "20 m", slope_length = "", grade_basis = "run" }

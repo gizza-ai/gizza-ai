@@ -1,0 +1,63 @@
+{
+  "name": "gizza-ai/lorem-ipsum-generator",
+  "version": "0.1.0",
+  "interface": "handler@v1",
+  "summary": "Generate lorem ipsum placeholder text by paragraphs, sentences, words or characters",
+  "role": "skill",
+  "tool": {
+    "description": "Generate lorem ipsum placeholder (dummy, filler) text: an exact number of paragraphs, sentences, words or characters, as plain text, HTML paragraphs or Markdown. By default it begins with the standard passage, word for word; the rest is random Latin words from the passage and from Cicero, without meaning. The same request with the same seed always gives the same text. Returns text, the real counts (words, sentences, paragraphs, characters with spaces and with the blank lines between paragraphs, characters_without_spaces), characters_with_tags for HTML, seed, and notes. The counts are for the text without HTML tags. Only paragraphs gives more than one paragraph. For names, addresses and other test records use fake-data-generator.",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "count": {
+          "description": "How many of the unit to make, as a whole number in digits only (1500, not 1,500). Limits per request: 200 paragraphs, 1000 sentences, 10000 words, or 2 to 100000 characters. Zero, negative numbers and more than the limit are an error.",
+          "maximum": 100000,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "format": {
+          "default": "plain",
+          "description": "plain (default): a blank line between paragraphs. html: each paragraph in <p>...</p> on its own line. markdown: the same text as plain, because Markdown also separates paragraphs with a blank line. The words are the same in every format.",
+          "enum": [
+            "plain",
+            "html",
+            "markdown"
+          ],
+          "type": "string"
+        },
+        "seed": {
+          "default": 1,
+          "description": "Picks the random text: the same request with the same seed always gives the same text, here and on the web page. Whole number from 0 to 4294967295, default 1. Change it to get other text; 0 is a seed like any other. It does not change the classic text, so one paragraph with start=passage is the same for every seed.",
+          "maximum": 4294967295,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "start": {
+          "default": "passage",
+          "description": "How the text begins. passage (default): the whole standard passage, from \"Lorem ipsum dolor sit amet\" to \"id est laborum.\" (69 words, 4 sentences), then random text; a shorter request gives the first part of it, and with paragraphs the passage is the first paragraph. opening: only \"Lorem ipsum dolor sit amet, consectetur adipiscing elit.\", then random text. random: no classic text. Fewer than 8 characters may be too short to begin with \"Lorem\"; a note says so.",
+          "enum": [
+            "passage",
+            "opening",
+            "random"
+          ],
+          "type": "string"
+        },
+        "unit": {
+          "description": "What count counts; there is no default. paragraphs: 4 to 7 sentences each. sentences: 6 to 14 words each, in one paragraph; those of the standard passage have up to 19. words: exactly that many, in one paragraph; the last sentence is shortened if needed, and a note says so. characters: exactly that many, in one paragraph, with spaces and punctuation but without HTML tags; it always ends with a whole word and a full stop, and a note says if the ending was fitted for that.",
+          "enum": [
+            "paragraphs",
+            "sentences",
+            "words",
+            "characters"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "count",
+        "unit"
+      ],
+      "type": "object"
+    }
+  }
+}

@@ -1,0 +1,113 @@
+slug          = "datamatrix-generator"
+title         = "Data Matrix Generator (ECC 200) with GS1, SVG and PNG"
+description   = "Make a Data Matrix barcode from text, hex bytes or GS1 data. Square or rectangular, 10x10 to 144x144, as SVG or PNG, with the capacity left."
+tags          = ["barcode", "svg", "data matrix generator", "datamatrix", "ecc 200", "gs1 datamatrix", "2d barcode generator", "datamatrix svg", "label barcode"]
+h1            = "Data Matrix Generator"
+hero_subtitle = "Turn text, bytes or GS1 data into a Data Matrix ECC 200 symbol. It is made in your browser; nothing is uploaded."
+wasm          = "gizza_ai_datamatrix_generator_web"
+export        = "run"
+live          = false
+output_label  = "Data Matrix symbol"
+format        = "svg"
+
+[[input]]
+name        = "data"
+label       = "Data to encode"
+placeholder = "SN-2024-00042"
+source      = "field"
+multiline   = true
+
+[[input]]
+name   = "input_type"
+label  = "Read the data as"
+source = "field"
+
+[input.labels]
+auto = "Text (asks if it looks like GS1)"
+text = "Text, exactly as typed"
+gs1  = "GS1 DataMatrix, (01)... in brackets"
+hex  = "Hex bytes, such as 48 65 6C"
+
+[[input]]
+name   = "size"
+label  = "Symbol size (rows x columns)"
+source = "field"
+
+[input.labels]
+square    = "Smallest square that fits"
+rectangle = "Smallest rectangle that fits"
+smallest  = "Smallest of both"
+
+[[input]]
+name   = "charset"
+label  = "Charset for é, €, 漢 and the like"
+source = "field"
+
+[input.labels]
+auto     = "Latin-1 if possible, else UTF-8 with ECI"
+latin1   = "Latin-1 only"
+utf8_eci = "UTF-8 with ECI"
+utf8     = "UTF-8 without ECI"
+
+[[input]]
+name   = "format"
+label  = "Image format"
+source = "field"
+
+[input.labels]
+svg = "SVG"
+png = "PNG"
+
+[[input]]
+name        = "module_size"
+label       = "Module size in pixels"
+placeholder = "10"
+source      = "field"
+kind        = "slider"
+min         = "1"
+max         = "40"
+step        = "1"
+
+[[input]]
+name        = "quiet_zone"
+label       = "Quiet zone in modules"
+placeholder = "2"
+source      = "field"
+kind        = "slider"
+min         = "0"
+max         = "10"
+step        = "1"
+
+[[input]]
+name        = "dark_color"
+label       = "Module colour"
+placeholder = "#000000"
+source      = "field"
+kind        = "color"
+
+[[input]]
+name        = "light_color"
+label       = "Background colour, or transparent"
+placeholder = "#ffffff"
+source      = "field"
+kind        = "color"
+
+[[example]]
+label  = "Serial number"
+params = { data = "SN-2024-00042", input_type = "auto", size = "square", charset = "auto" }
+
+[[example]]
+label  = "GS1 medicine pack"
+params = { data = "(01)09521234543213(17)261231(10)ABC123(21)SN42", input_type = "gs1", size = "square", charset = "auto" }
+
+[[example]]
+label  = "Narrow label"
+params = { data = "PCB-7731-A", input_type = "auto", size = "rectangle", charset = "auto" }
+
+[[example]]
+label  = "Accents"
+params = { data = "Müller Café 5°", input_type = "auto", size = "square", charset = "auto" }
+
+[[example]]
+label  = "Bytes"
+params = { data = "DE AD BE EF 00 1D", input_type = "hex", size = "square", charset = "auto" }

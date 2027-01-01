@@ -1,0 +1,55 @@
+slug          = "empirical-formula"
+title         = "Empirical Formula Calculator from Percent or Mass"
+description   = "Find the empirical formula of a compound from percent composition or masses in grams, and the molecular formula from its molar mass, with all mole ratios."
+tags          = ["empirical formula calculator", "empirical formula", "molecular formula", "percent composition", "mole ratio", "elemental analysis", "stoichiometry", "chemistry", "chemical formula", "molar mass"]
+h1            = "Empirical Formula Calculator"
+hero_subtitle = "Enter the percentage or mass of each element. Add the molar mass to get the molecular formula too. It is calculated in your browser."
+wasm          = "gizza_ai_empirical_formula_web"
+export        = "run"
+live          = false
+output_label  = "Result"
+format        = "text"
+wide          = true
+
+[[input]]
+name        = "composition"
+label       = "Elements with their percentage by mass or their mass"
+placeholder = "C 40.0%, H 6.71%, O 53.28%"
+source      = "field"
+multiline   = true
+
+[[input]]
+name        = "molar_mass"
+label       = "Molar mass in g/mol, for the molecular formula (optional)"
+placeholder = "180.16"
+source      = "field"
+
+[[input]]
+name        = "tolerance"
+label       = "Tolerance in percentage points (0.1 to 5)"
+placeholder = "0.4"
+source      = "field"
+
+[[example]]
+label  = "Glucose from percent"
+params = { composition = "C 40.0%, H 6.71%, O 53.28%", molar_mass = "180.16", tolerance = "0.4" }
+
+[[example]]
+label  = "Iron oxide from grams"
+params = { composition = "Fe 34.97 g, O 15.03 g", molar_mass = "", tolerance = "0.4" }
+
+[[example]]
+label  = "Caffeine, four elements"
+params = { composition = "C 49.47%, H 5.201%, N 28.84%, O 16.48%", molar_mass = "194.2", tolerance = "0.4" }
+
+[[example]]
+label  = "One element is the rest"
+params = { composition = "C 24.3%, H 4.1%, Cl rest", molar_mass = "99", tolerance = "0.4" }
+
+[[example]]
+label  = "Table sugar, ratio 1.09"
+params = { composition = "C 42.1%, H 6.48%, O 51.4%", molar_mass = "342.3", tolerance = "0.4" }
+
+[[example]]
+label  = "Burnt magnesium, measured"
+params = { composition = "Mg 2.43 g, O 1.50 g", molar_mass = "", tolerance = "2" }

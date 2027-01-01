@@ -1,0 +1,18 @@
+.tool-output:not(.error) { font-size: 15px; font-weight: 400; line-height: 1.5; white-space: normal; overflow-wrap: anywhere; }
+.tool-output h3 { margin: 22px 0 6px; font-size: 16px; }
+.tool-output p { margin: 10px 0; }
+.dmarc-summary { font-weight: 600; }
+.dmarc-part { margin-top: 12px; }
+.dmarc-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; font-size: 14px; font-weight: 600; }
+.dmarc-text { margin: 0; padding: 10px 12px; max-height: 260px; overflow: auto; border: 1px solid #cbd5e1; border-radius: 8px;
+  background: #fff; color: #0f172a; font: 14px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+.dmarc-copy { flex: none; padding: 4px 10px; border: 1px solid #cbd5e1; border-radius: 8px; background: #fff; color: #0f172a; font: inherit; font-weight: 400; cursor: pointer; }
+.dmarc-copy:hover { border-color: var(--tool-accent); }
+.dmarc-warnings, .dmarc-notes { margin: 0; padding-left: 20px; }
+.dmarc-warnings { font-weight: 600; }
+.dmarc-warnings li + li, .dmarc-notes li + li { margin-top: 6px; }
+.dmarc-tags { width: 100%; border-collapse: collapse; }
+.dmarc-tags th, .dmarc-tags td { padding: 6px 8px 6px 0; border-top: 1px solid #cbd5e1; text-align: left; vertical-align: top; }
+.dmarc-tags th { width: 34%; font: 600 14px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+@media (max-width: 600px) { .tool-content table { display: block; overflow-x: auto; } }
+.tool-content p code, .tool-content li code { overflow-wrap: anywhere; }

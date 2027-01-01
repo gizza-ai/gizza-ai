@@ -1,0 +1,65 @@
+slug          = "error-propagation"
+title         = "Error Propagation Calculator for Any Formula"
+description   = "Enter a formula and values such as 5.1 ± 0.2 to get the uncertainty of the result, with partial derivatives and the contribution of each variable."
+tags          = ["error propagation", "propagation of uncertainty", "uncertainty calculator", "measurement uncertainty", "partial derivatives", "standard uncertainty", "GUM", "physics", "statistics"]
+h1            = "Error Propagation Calculator"
+hero_subtitle = "Get the uncertainty of a result from your formula and measured values, and see which measurement matters most. Your numbers stay in your browser."
+wasm          = "gizza_ai_error_propagation_web"
+export        = "run"
+live          = false
+output_label  = "Result"
+format        = "text"
+wide          = true
+
+[[input]]
+name        = "formula"
+label       = "Formula"
+placeholder = "g = 4*pi^2*L/T^2"
+source      = "field"
+
+[[input]]
+name        = "values"
+label       = "Values, one variable per line"
+placeholder = "L = 1.000 ± 0.002\nT = 2.006(4)"
+source      = "field"
+multiline   = true
+
+[[input]]
+name    = "angle_unit"
+label   = "Angle unit for sin, cos and tan"
+source  = "field"
+default = "radians"
+[input.labels]
+radians = "Radians"
+degrees = "Degrees"
+
+[[input]]
+name    = "digits"
+label   = "Digits of the rounded uncertainty"
+source  = "field"
+default = "2"
+
+[[input]]
+name        = "correlations"
+label       = "Correlations, optional"
+placeholder = "r(V, I) = -0.36"
+source      = "field"
+multiline   = true
+
+[[input]]
+name        = "coverage_factor"
+label       = "Coverage factor k, optional (2 for about 95%)"
+placeholder = "1"
+source      = "field"
+
+[[example]]
+label  = "g from a pendulum"
+params = { formula = "g = 4*pi^2*L/T^2", values = "L = 1.000 ± 0.002\nT = 2.006 ± 0.004", angle_unit = "radians", digits = "2", correlations = "", coverage_factor = "1" }
+
+[[example]]
+label  = "Resistance with correlated readings"
+params = { formula = "R = V/I*cos(phi)", values = "V = 4.9990(32)\nI = 0.0196610(95)\nphi = 1.04446(75)", angle_unit = "radians", digits = "2", correlations = "r(V, I) = -0.36\nr(V, phi) = 0.86\nr(I, phi) = -0.65", coverage_factor = "1" }
+
+[[example]]
+label  = "Refraction in degrees"
+params = { formula = "b = asin(sin(a)/n)", values = "a = 30 ± 0.5\nn = 1.33 ± 0.01", angle_unit = "degrees", digits = "1", correlations = "", coverage_factor = "1" }
