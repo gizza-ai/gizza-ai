@@ -395,3 +395,27 @@ fn odd_text_everywhere() {
         }
     }
 }
+
+/// RFC 7208, section 4.6: terms are tried from left to right, and the first match decides.
+#[test]
+fn new_senders_behind_a_term_that_refuses_them() {
+    let old = |record| merge(record);
+    for (input, warning) in [
+        (Input { use_mx: "true", ..old("v=spf1 -mx/24 ~all") }, "`mx` has no effect: `-mx/24` comes first"),
+        (Input { use_a: "true", ..old("v=spf1 ~a/24 -all") }, "`a` has no effect: `~a/24` comes first"),
+        (Input { hosts: "mail.example.com", ..old("v=spf1 -a:mail.example.com/28 ~all") }, "`a:mail.example.com` has no effect"),
+        (Input { ip_addresses: "192.0.2.0/23", ..old("v=spf1 -ip4:192.0.2.0/24 ~all") }, "only counts in part: `-ip4:192.0.2.0/24` comes first"),
+    ] {
+        let warnings = ok(input).warnings;
+        assert!(has(&warnings, warning), "{warnings:?}");
+    }
+    for input in [
+        Input { use_mx: "true", ..old("v=spf1 -a/24 ~all") },
+        Input { use_mx: "true", ..old("v=spf1 mx/24 ~all") },
+        Input { ip_addresses: "192.0.2.0/23", ..old("v=spf1 ip4:192.0.2.0/24 ~all") },
+        Input { ip_addresses: "198.51.100.0/24", ..old("v=spf1 -ip4:192.0.2.0/24 ~all") },
+    ] {
+        let warnings = ok(input).warnings;
+        assert!(!has(&warnings, "comes first"), "{warnings:?}");
+    }
+}

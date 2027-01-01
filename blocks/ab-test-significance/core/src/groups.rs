@@ -428,7 +428,7 @@ fn heading(line: &str, notes: &mut Vec<String>) -> Result<Option<Heading>, Strin
     Ok(Some(Heading { separator, columns }))
 }
 
-fn row_with_heading(line: &str, heading: &Heading) -> Result<Raw, String> {
+fn row_with_heading(line: &str, heading: &Heading, notes: &mut Vec<String>) -> Result<Raw, String> {
     let wanted = heading.columns.len();
     let mut cells = cells_of(line, heading.separator);
     if heading.separator == ',' && cells.len() != wanted {
@@ -456,6 +456,12 @@ fn row_with_heading(line: &str, heading: &Heading) -> Result<Raw, String> {
         (None, Some(r)) if is_rate(r) => r,
         (None, r) => return Err(format!("has the rate \"{}\". Write it with a percent sign, such as 2.5%, or give the conversions", shorten(r.unwrap_or("")))),
     };
+    // Not an error: an open rate next to clicks is another rate.
+    if let (Some(c), Some(r)) = (get(Kind::Conversions), get(Kind::Rate)) {
+        if is_rate(r) && !is_rate(c) && !rate_fits(visitors, c, r) && !notes.iter().any(|n| n.starts_with("The rate column")) {
+            notes.push(format!("The rate column was not used. It does not match the counts: one line says {}, next to {} of {}.", shorten(r), shorten(c), shorten(visitors)));
+        }
+    }
     Ok(raw(get(Kind::Name).unwrap_or(""), visitors, conversions))
 }
 
@@ -540,7 +546,7 @@ pub fn groups(text: &str, notes: &mut Vec<String>) -> Result<Vec<Group>, String>
     let mut groups: Vec<Group> = Vec::new();
     for (i, line) in lines.iter().enumerate() {
         let raw = match &heading {
-            Some(h) => row_with_heading(line, h),
+            Some(h) => row_with_heading(line, h, notes),
             None => row(line),
         }
         .map_err(|e| fail(line, e))?;

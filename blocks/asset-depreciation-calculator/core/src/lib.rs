@@ -443,7 +443,7 @@ pub fn calculate(input: &Input) -> Result<Schedule, String> {
         if let Some((_, calculated)) = cut.filter(|_| whole_years) {
             notes.push(format!("In {} the calculated {} was cut to {}, because the book value may not fall below the salvage value.", label(i), money_text(to_cents(calculated)), money_text(amount)));
         } else if cut.is_some() {
-            notes.push(format!("From {} the calculated depreciation was cut, because the book value may not fall below the salvage value.", label(i)));
+            notes.push(format!("From {} the depreciation is less than the rate gives. Each year of use, counted from the first month, is calculated first, may not end below the salvage value, and is then divided over two book years. Applying the rate to each book year instead gives other amounts at the end, with the same total.", label(i)));
         }
         if amount != own && complete && Some(i) == last && !(whole_years && cut.is_some()) {
             notes.push(format!("Every year is rounded to cents. The last depreciation, in {}, is {} instead of {}, so that the total is exact.", label(i), money_text(amount), money_text(own)));

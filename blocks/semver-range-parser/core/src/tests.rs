@@ -222,9 +222,9 @@ fn two_readings() {
     assert_eq!(cargo(">=1.2.0, <2.0.0", "").normalized, ">=1.2.0, <2.0.0");
     assert!(error(">=1.2.0 <2.0.0", "cargo").contains("put a comma"));
     // 6. Operators of Ruby and Python.
-    noted(&npm("~>1.2", ""), "In Ruby");
-    noted(&npm("~> 1.2", ""), "In Ruby");
-    noted(&npm("~=1.4", ""), "In Python");
+    noted(&npm("~>1.2", ""), "Ruby differs");
+    noted(&npm("~> 1.2", ""), "Ruby differs");
+    noted(&npm("~=1.4", ""), "Python differs");
     // 7. Nothing next to a ||.
     noted(&npm("1.2.3 || ", "9.0.0"), "matches any version");
     // 8. A partial version after > and <=.
@@ -363,4 +363,13 @@ Your versions, lowest first:
 
 Not valid versions, skipped:
 - 1.2: a version needs three numbers, such as 1.2.0");
+}
+
+#[test]
+fn notes_are_true_for_the_input() {
+    let a = npm("<0.0.0-0", "");
+    assert!(a.notes.iter().any(|n| n == "No version can match <0.0.0-0."), "{:?}", a.notes);
+    // PEP 440: ~=1.4.2 is >=1.4.2, ==1.4.*, as here. Only ~=1.4 differs.
+    let a = npm("~=1.4.2", "");
+    assert!(a.notes.iter().any(|n| n.contains("Python differs for two numbers")), "{:?}", a.notes);
 }

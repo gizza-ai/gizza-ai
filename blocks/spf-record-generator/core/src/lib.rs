@@ -300,6 +300,17 @@ fn senders(input: &Input, domain: &str, items: &mut Vec<Item>, notes: &mut Vec<S
 /// Addresses that an earlier or a wider term has already decided about.
 fn overlaps(items: &[Item], warnings: &mut Vec<String>, notes: &mut Vec<String>) {
     let mut inside = Vec::new();
+    // -mx/24 in the existing record also decides about a new mx, and about part of a new network.
+    for (i, item) in items.iter().enumerate().filter(|(_, item)| item.new && item.qualifier == '+') {
+        let other = |o: &&Item| o.qualifier != '+';
+        if item.net.is_none() {
+            if let Some(block) = items[..i].iter().filter(other).find(|o| o.key.split_once('/').is_some_and(|(k, _)| k == item.key)) {
+                warnings.push(format!("{} has no effect: {} comes first and decides about the same servers. Remove it from the existing record to allow them.", show(&item.text()), show(&block.text())));
+            }
+        } else if let Some(block) = items[..i].iter().filter(other).find(|o| item.net.zip(o.net).is_some_and(|(new, old)| new != old && new.covers(&old))) {
+            warnings.push(format!("{} only counts in part: {} comes first and decides about its addresses. Remove that term from the existing record to allow them too.", show(&item.text()), show(&block.text())));
+        }
+    }
     for (i, item) in items.iter().enumerate() {
         let Some(net) = item.net else { continue };
         let covering = |o: &&Item| o.net.is_some_and(|n| n.covers(&net));

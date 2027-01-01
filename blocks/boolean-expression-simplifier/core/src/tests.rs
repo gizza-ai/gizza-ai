@@ -435,3 +435,13 @@ fn long_names() {
     let s = with(&format!("{} & !{} | {}", name("x"), name("é"), name("z")), Options::default());
     assert!(report(&s).contains("Karnaugh map"));
 }
+
+#[test]
+fn numbered_m_could_be_minterms() {
+    let s = with("m0 + m1 + m5", Options::default());
+    assert!(s.notes.iter().any(|n| n.contains("For minterms, write m(0,1,5)")), "{:?}", s.notes);
+    for (text, names) in [("m0 + m1", "m0, m1"), ("m0 + x", ""), ("m1", ""), ("a + b", "")] {
+        let s = with(text, Options { variables: names, ..Default::default() });
+        assert!(!s.notes.iter().any(|n| n.contains("minterms")), "{text}: {:?}", s.notes);
+    }
+}
