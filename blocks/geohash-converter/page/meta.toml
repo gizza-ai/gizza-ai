@@ -1,0 +1,74 @@
+slug          = "geohash-converter"
+title         = "Geohash Converter: Lat/Long to Geohash and Back"
+description   = "Encode latitude and longitude to a geohash of 1 to 12 characters, or decode one to its center, corners and size. Shows neighbors, parent and children."
+tags          = ["geohash converter", "geohash encoder", "geohash decoder", "lat long to geohash", "geohash to lat long", "geohash neighbors", "geohash precision", "bounding box", "gps coordinates", "geocoding", "encoding"]
+h1            = "Geohash Converter"
+hero_subtitle = "Turn coordinates into geohashes and geohashes into cells, one or a whole list. It is calculated in your browser; nothing is uploaded."
+wasm          = "gizza_ai_geohash_converter_web"
+export        = "run"
+live          = false
+output_label  = "Result"
+format        = "text"
+wide          = true
+
+[[input]]
+name        = "locations"
+label       = "Coordinates (latitude, longitude) or geohashes, one per line"
+placeholder = "57.64911, 10.40744\nezs42"
+source      = "field"
+multiline   = true
+
+[[input]]
+name   = "precision"
+label  = "Length of new geohashes (cell size at the equator)"
+source = "field"
+
+[input.labels]
+1  = "1 character (5000 × 5000 km)"
+2  = "2 characters (1250 × 625 km)"
+3  = "3 characters (157 × 156 km)"
+4  = "4 characters (39 × 19 km)"
+5  = "5 characters (4.9 × 4.9 km)"
+6  = "6 characters (1.2 × 0.6 km)"
+7  = "7 characters (153 × 152 m)"
+8  = "8 characters (38 × 19 m)"
+9  = "9 characters (4.8 × 4.7 m)"
+10 = "10 characters (119 × 59 cm)"
+11 = "11 characters (15 × 15 cm)"
+12 = "12 characters (37 × 19 mm)"
+
+[[input]]
+name   = "order"
+label  = "Order of plain coordinates"
+source = "field"
+
+[input.labels]
+lat_lon = "Latitude, longitude (most maps)"
+lon_lat = "Longitude, latitude (GeoJSON, x, y)"
+
+[[input]]
+name   = "related"
+label  = "Neighbors and children"
+source = "field"
+
+[input.labels]
+auto      = "Both for one place, none for a list"
+neighbors = "Neighbors only"
+all       = "Neighbors and children"
+none      = "None"
+
+[[example]]
+label  = "Coordinates to geohash"
+params = { locations = "57.64911, 10.40744", precision = "11", order = "lat_lon", related = "auto" }
+
+[[example]]
+label  = "Geohash to coordinates"
+params = { locations = "ezs42", precision = "9", order = "lat_lon", related = "auto" }
+
+[[example]]
+label  = "Mixed list"
+params = { locations = "48.85837, 2.29448\n40°41'21\"N 74°2'40\"W\n-33.85678, 151.21530\n9q8yyk8y", precision = "7", order = "lat_lon", related = "auto" }
+
+[[example]]
+label  = "GeoJSON order"
+params = { locations = "[2.29448, 48.85837]\n[151.21530, -33.85678]", precision = "8", order = "lon_lat", related = "auto" }
