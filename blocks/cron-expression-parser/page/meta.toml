@@ -1,0 +1,43 @@
+slug          = "cron-expression-parser"
+title         = "Cron Expression Parser: Explain a Crontab Schedule in English"
+description   = "Paste a cron expression to read it in plain English, see the values every field matches, and get warnings about steps, day fields and dates that never occur."
+tags          = ["cron expression", "cron parser", "crontab", "cron explainer", "cron to english", "cron schedule", "crontab syntax", "developer"]
+h1            = "Cron Expression Parser"
+hero_subtitle = "Enter a crontab schedule to see what it means, which values each field matches, and where it may not do what it seems to say. It runs in your browser."
+wasm          = "gizza_ai_cron_expression_parser_web"
+export        = "run"
+live          = false
+output_label  = "Meaning"
+format        = "text"
+wide          = true
+
+[[input]]
+name        = "expression"
+label       = "Cron expression: minute, hour, day of month, month, day of week"
+placeholder = "0 9 * * MON-FRI"
+source      = "field"
+
+[[input]]
+name   = "clock"
+label  = "Times"
+source = "field"
+
+[input.labels]
+"24h" = "24-hour (17:30)"
+"12h" = "12-hour (5:30 PM)"
+
+[[example]]
+label  = "Working hours"
+params = { expression = "*/15 9-17 * * MON-FRI", clock = "24h" }
+
+[[example]]
+label  = "The 13th or Friday"
+params = { expression = "0 0 13 * FRI", clock = "24h" }
+
+[[example]]
+label  = "Not every 7 days"
+params = { expression = "0 0 */7 * *", clock = "24h" }
+
+[[example]]
+label  = "With seconds"
+params = { expression = "*/30 * * * * *", clock = "24h" }

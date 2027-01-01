@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "ab-test-significance"
+version = "0.1.0"
+abi = 1
+summary = "Test whether the difference between the variants of an A/B test is real"

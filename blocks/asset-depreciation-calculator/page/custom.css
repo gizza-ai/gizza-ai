@@ -1,0 +1,6 @@
+/* The fields of the other methods; the shared styles would show them. */
+.tool-field-label[hidden], .tool-input[hidden], .tool-checkbox[hidden] { display: none; }
+/* Monospace, so that the columns of the table line up. */
+#tool-output:not(.error) { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "DejaVu Sans Mono", monospace; font-size: 13px; font-weight: 500; line-height: 1.5; }
+@media (max-width: 600px) { #tool-output:not(.error) { font-size: 10px; letter-spacing: -0.25px; padding: 10px 6px; } }
+@media (max-width: 600px) { .tool-content table { display: block; overflow-x: auto; } }

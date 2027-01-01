@@ -1,0 +1,20 @@
+{
+  "name": "gizza-ai/http-status-explainer",
+  "version": "0.1.0",
+  "interface": "handler@v1",
+  "summary": "Explain an HTTP status code: meaning, usual causes, headers and whether to try again",
+  "role": "skill",
+  "tool": {
+    "description": "Explain HTTP status codes: name, meaning, usual causes, whether to send the request again, the headers that go with the code, cache rule and defining standard. Built in: the 64 codes of the IANA registry as of 2026-12-08 (registry_updated) and 30 unofficial codes of nginx, Cloudflare, AWS, Shopify, Microsoft and others. Returns answers (one per code) and, for a class, range, vendor or empty query, list (code, name, registration, retry, used_by). registration is registered, temporary, reserved (no meaning, 306 and 418), obsolete, unofficial (see used_by), unassigned (no known meaning) or invalid (600 to 999); treated_as is the code that a client must assume if it does not know this one. retry is yes (any method), if_idempotent (GET, HEAD, OPTIONS, TRACE, PUT, DELETE; POST and PATCH only if the server recognizes repeats), after_change (the same request will fail again), no, not_needed or redirect (go to the Location address); retry_advice says how. cacheable is by_default, only_if_allowed or never. Tell the user about input_notes (how unclear input was read) and also_used_for (the same number has another meaning with another vendor). The causes are the usual ones, not a diagnosis: the tool does not contact any server and does not know the reason for a particular error.",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "query": {
+          "description": "What to explain: a code (\"404\"), a name, also an older one (\"too many requests\", \"Payload Too Large\"), or a status line (\"HTTP/1.1 503\", \"404 Not Found\"). If number and name do not agree, the number counts and a note says so. Several at once: separate them with commas or line breaks, at most 50 entries and 5000 characters; a code that is repeated is explained once. For a list of codes without explanations: a class (\"4xx\"), a range (\"520-526\"), a vendor (\"nginx\", \"cloudflare\", \"aws\", \"shopify\"), or leave it empty for all codes. A copied response with headers works too: only its status lines are read. A word that fits several codes (\"timeout\") gives an error that names them. An entry that cannot be read gets its own error and the others are still answered; if none can be read, the call fails.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  }
+}

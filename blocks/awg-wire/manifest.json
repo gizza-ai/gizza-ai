@@ -1,0 +1,64 @@
+{
+  "name": "gizza-ai/awg-wire",
+  "version": "0.1.0",
+  "interface": "handler@v1",
+  "summary": "Look up an AWG wire gauge: diameter, area, resistance and voltage drop, or the gauge for a diameter or area",
+  "role": "skill",
+  "tool": {
+    "description": "Look up American Wire Gauge (AWG) sizes and calculate voltage drop. Give a gauge (40 to 4/0), a diameter or an area (mm², kcmil, circular mils), and get the diameter in mm and inches, the area, the resistance per km and per 1000 ft at a temperature, and the nearest metric size (IEC 60228, nearest and not equal). For a diameter or area it also gives the nearest, next thicker and next thinner gauge. With length, current and voltage it adds the voltage drop in volts and percent, the power lost, the smallest size within the allowed drop and the longest run. With wire \"find\" it looks for that smallest size. A larger gauge number is a thinner wire. Values are calculated for solid, round copper or aluminium wire from the ASTM B258 formula, so handbook tables can differ in the last digit. Not included: the safe current (ampacity), which depends on insulation, bundling, ambient temperature and the electrical code, such as NEC table 310.16. A small voltage drop is not a safety rating; tell the user so. Also not included: reactance, skin effect, power factor and fuse sizes.",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "current": {
+          "description": "Current of the load, such as \"15 A\" or \"350 mA\". Without a unit it is A. For AC the RMS value. From 1 µA to 100 kA. Power in watts is an error that says how to convert it. It is not checked whether the wire can carry this current safely.",
+          "type": "string"
+        },
+        "length": {
+          "description": "One-way length from the source to the load with its unit, such as \"30 m\" or \"100 ft\". Not the length there and back: the way back is added here. A number without a unit is an error, because feet and metres differ by a factor of 3.3. Units: m, ft, yd, km, mi, cm, mm, in; from 1 cm to 1000 km. Leave it out if you only need the wire data.",
+          "type": "string"
+        },
+        "max_drop": {
+          "default": "3",
+          "description": "Largest allowed voltage drop in percent of the supply voltage, such as \"3\" or \"3%\", from 0.01% to 50%. Default 3. A number below 1 needs the percent sign, because 0.03 could also mean 3%. Only used with length, current and voltage.",
+          "type": "string"
+        },
+        "metal": {
+          "default": "copper",
+          "description": "Metal of the wire. Resistivity at 20 °C: copper 1.7241e-8 Ω·m (annealed, 100% IACS), aluminium 2.8264e-8 Ω·m (61% IACS). Default copper.",
+          "enum": [
+            "copper",
+            "aluminium"
+          ],
+          "type": "string"
+        },
+        "system": {
+          "default": "dc",
+          "description": "Kind of circuit for the voltage drop. dc and single-phase: two conductors, drop = 2 × I × R × one-way length. three-phase: balanced, drop between two lines = √3 × I × R × one-way length. Only resistance, with power factor 1. Default dc.",
+          "enum": [
+            "dc",
+            "single-phase",
+            "three-phase"
+          ],
+          "type": "string"
+        },
+        "temperature": {
+          "default": "20",
+          "description": "Temperature of the metal, not of the air, such as \"20\", \"75 °C\" or \"167 °F\". Without a unit it is °C. From -50 to 200 °C. Default 20. Use 75 for a fully loaded wire: copper then has 22% more resistance.",
+          "type": "string"
+        },
+        "voltage": {
+          "description": "Supply voltage, such as \"12 V\", \"230 V\" or \"0.4 kV\", needed for the percentage and the smallest size. Without a unit it is V. For three-phase the voltage between two lines, such as 400 V or 480 V. \"120/240 V\" is an error: enter the one that the load is connected to. \"230 VAC\" with system dc is an error too. From 1 mV to 1000 kV.",
+          "type": "string"
+        },
+        "wire": {
+          "description": "One wire. A gauge from 40 (thin) to 4/0 (thick): \"12\", \"12 AWG\", \"1/0\" (the same as \"0\", not 1), \"4/0\", \"0000\" or \"-3\". Or a diameter with its unit (mm, µm, in, mil): \"2.05 mm\", \"0.081 in\". Or an area (mm², kcmil or MCM, cmil): \"2.5 mm2\", \"250 kcmil\", at most 2000 kcmil (1013.4 mm²); the thinnest diameter is 0.0754 mm. Or \"find\" for the smallest wire that keeps the voltage drop within max_drop; that needs length, current and voltage. A whole number without a unit is a gauge, so write \"10 mm2\" for a metric cable. \"2.5 mm\" is read as the diameter, with a note, although people often call a 2.5 mm² cable that. \"2.5\", \"12/2\" and \"AWG-3\" are errors that say what to write. Diameters are for one bare, solid wire: stranded wire of the same gauge is larger overall. Not for SWG: enter that diameter in mm. At most 100 characters, as for every parameter.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "wire"
+      ],
+      "type": "object"
+    }
+  }
+}

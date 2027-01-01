@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "betting-odds-parser"
+version = "0.1.0"
+abi = 1
+summary = "Convert betting odds between decimal, fractional, American, Hong Kong, Indonesian and Malay, with implied probability"

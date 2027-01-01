@@ -1,0 +1,85 @@
+slug          = "awg-wire"
+title         = "AWG Wire Gauge Calculator: Size, Resistance, Voltage Drop"
+description   = "Convert AWG to mm, mm² and back, with resistance per km and 1000 ft. Add a cable run to get the voltage drop and the smallest wire gauge for it."
+tags          = ["awg", "wire gauge calculator", "awg to mm", "awg to mm2", "mm2 to awg", "wire resistance", "voltage drop calculator", "wire size calculator", "american wire gauge", "kcmil", "electronics"]
+h1            = "AWG Wire Gauge Calculator"
+hero_subtitle = "Look up a gauge, or find the gauge for a diameter, an area or a cable run. No safe current (ampacity) is given."
+wasm          = "gizza_ai_awg_wire_web"
+export        = "run"
+live          = false
+output_label  = "Result"
+format        = "text"
+
+[[input]]
+name        = "wire"
+label       = "Wire: 12, 4/0, 2.05 mm or 2.5 mm² (empty: find the smallest)"
+placeholder = "12"
+source      = "field"
+wide        = true
+
+[[input]]
+name        = "metal"
+label       = "Metal"
+source      = "field"
+
+[input.labels]
+copper    = "Copper"
+aluminium = "Aluminium"
+
+[[input]]
+name        = "temperature"
+label       = "Wire temperature (°C or °F)"
+placeholder = "20 °C"
+default     = "20"
+source      = "field"
+
+[[input]]
+name        = "system"
+label       = "Circuit, for the voltage drop"
+source      = "field"
+
+[input.labels]
+"dc"           = "DC"
+"single-phase" = "AC, single-phase"
+"three-phase"  = "AC, three-phase"
+
+[[input]]
+name        = "length"
+label       = "One-way length (m or ft)"
+placeholder = "100 ft"
+source      = "field"
+
+[[input]]
+name        = "current"
+label       = "Current (A)"
+placeholder = "15 A"
+source      = "field"
+
+[[input]]
+name        = "voltage"
+label       = "Supply voltage (V)"
+placeholder = "120 V"
+source      = "field"
+
+[[input]]
+name        = "max_drop"
+label       = "Allowed drop (%)"
+placeholder = "3%"
+default     = "3"
+source      = "field"
+
+[[example]]
+label  = "AWG 12"
+params = { wire = "12", metal = "copper", temperature = "20", system = "dc", length = "", current = "", voltage = "", max_drop = "3" }
+
+[[example]]
+label  = "2.5 mm² to AWG"
+params = { wire = "2.5 mm²", metal = "copper", temperature = "20", system = "dc", length = "", current = "", voltage = "", max_drop = "3" }
+
+[[example]]
+label  = "Drop: AWG 12, 100 ft, 15 A, 120 V"
+params = { wire = "12", metal = "copper", temperature = "20", system = "single-phase", length = "100 ft", current = "15 A", voltage = "120 V", max_drop = "3" }
+
+[[example]]
+label  = "Find the wire: 12 V, 20 ft, 15 A"
+params = { wire = "", metal = "copper", temperature = "20", system = "dc", length = "20 ft", current = "15 A", voltage = "12 V", max_drop = "3" }

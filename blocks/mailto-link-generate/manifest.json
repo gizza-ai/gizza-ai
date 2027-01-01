@@ -1,0 +1,40 @@
+{
+  "name": "gizza-ai/mailto-link-generate",
+  "version": "0.1.0",
+  "interface": "handler@v1",
+  "summary": "Build a mailto: link with recipients, cc, bcc, subject and body, correctly encoded",
+  "role": "skill",
+  "tool": {
+    "description": "Build a mailto: link that opens a new email with recipients, cc, bcc, subject and body filled in, encoded as RFC 6068 requires. Give at least one of to, cc, bcc, subject or body, all as plain text. Returns uri (the link), html (an <a> element, ready to paste), markdown, length (characters in uri), to, cc and bcc (the addresses as they were read: check them) and notes. Use uri, html and markdown unchanged; encoding them again breaks them. Tell the user about notes that matter: they say how unclear input was read, and warn about long links. Nothing is sent: whoever clicks the link sees the message in their own email program and sends it from there. A link cannot set the sender, attach files or format text, and it does nothing on a device without an email program. The addresses can be read by anyone, also by spam robots; to hide a single address on a web page use email-obfuscator.",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "bcc": {
+          "description": "Blind copy recipients, written like to. Not secret in a link: everyone who has the link can read them.",
+          "type": "string"
+        },
+        "body": {
+          "description": "Message as plain text, not percent-encoded. Real line breaks are kept (as %0D%0A in the link); a backslash followed by n is not a line break and stays as typed, with a note. HTML tags are shown as typed, because a mailto link cannot hold formatting or attachments. Keep the link short: above 2000 characters a note warns that some browsers and email programs may cut or ignore it, and above 32000 it is an error. In a link a space takes 3 characters, a line break or an accented letter 6, an emoji 12 or more.",
+          "type": "string"
+        },
+        "cc": {
+          "description": "Copy recipients, written like to.",
+          "type": "string"
+        },
+        "link_text": {
+          "description": "Text to click on in the HTML and Markdown versions, on one line; HTML and Markdown signs in it are shown as typed. Default: the address if to has exactly one, otherwise \"Send email\".",
+          "type": "string"
+        },
+        "subject": {
+          "description": "Subject as plain text on one line; do not percent-encode it (\"Hello%20World\" would be shown as such, with a note). Line breaks and tabs are refused.",
+          "type": "string"
+        },
+        "to": {
+          "description": "Recipients as plain text, not percent-encoded, separated by commas: \"jane@example.com, bob@example.com\". Semicolons work too, with a note. May be empty: the sender then fills in the recipient. Names are accepted but left out of the link, with a note, because the standard allows only addresses; a name with a comma needs double quotes: \"Doe, Jane\" <jane@example.com>. A plus sign (jane+news@example.com) is kept. A domain such as münchen.example is written in its ASCII form (xn--...). An address that is repeated, also between to, cc and bcc, is used once, with a note. Refused: line breaks, two addresses without a comma, invalid addresses. It is not checked whether an address exists.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  }
+}

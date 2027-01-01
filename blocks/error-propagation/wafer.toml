@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "error-propagation"
+version = "0.1.0"
+abi = 1
+summary = "Propagate measurement uncertainties through a formula, with the contribution of each variable"

@@ -1,0 +1,5 @@
+.tool-widget label { text-transform: none; }
+/* The steps are a table that is aligned with spaces. */
+#tool-output:not(.error) { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 14px; font-weight: 400; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.root-steps { display: block; overflow-x: auto; white-space: pre; overflow-wrap: normal; }
+@media (max-width: 600px) { .tool-content table { display: block; overflow-x: auto; } }

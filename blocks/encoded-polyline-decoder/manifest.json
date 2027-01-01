@@ -1,0 +1,62 @@
+{
+  "name": "gizza-ai/encoded-polyline-decoder",
+  "version": "0.1.0",
+  "interface": "handler@v1",
+  "summary": "Decode an encoded polyline to coordinates, CSV, GeoJSON or GPX, or encode coordinates",
+  "role": "skill",
+  "tool": {
+    "description": "Decode a Google encoded polyline (precision 5 or 6) to latitude/longitude points, or encode points or a GeoJSON LineString to a polyline. Returns text (the answer in a sentence), action (decode or encode), output (the points in the chosen format, or the polyline), format, escaped_output (when encoding, the polyline with doubled backslashes for source code; null if it has none), precision, point_count, length_m (sum of the haversine distances, mean Earth radius 6371.0088 km, in meters), bounding_box (south, west, north, east; west is greater than east if the route crosses the 180 degree meridian), start, end and notes. Length, box, start and end are of the points as the polyline holds them, after rounding. Read the notes: they say how unclear input was read and when another precision or backslash reading is possible. Not for polylines with elevations, drawing a map or finding a route. To make a route simpler use gpx-simplify; for the distance and bearing between two points use haversine-distance.",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "escaped": {
+          "default": "auto",
+          "description": "Whether each backslash in the polyline is written twice (\\\\), as in source code or raw JSON. Only for decoding. auto: if all backslashes come in pairs, each pair is read as one, unless only the other reading is a valid polyline; a note says so and gives the other reading if that is valid too. yes: always read two as one. no: take the string as it is; use this if it comes from a parsed JSON value.",
+          "enum": [
+            "auto",
+            "yes",
+            "no"
+          ],
+          "type": "string"
+        },
+        "format": {
+          "default": "lines",
+          "description": "How decoded points are written in output. lines: \"38.5, -120.2\" per line, latitude first. csv: with the heading latitude,longitude. geojson: a LineString geometry, longitude first (a Point if there is only one). gpx: a GPX 1.1 track without times or elevations. Not used for encoding, which gives a polyline.",
+          "enum": [
+            "lines",
+            "csv",
+            "geojson",
+            "gpx"
+          ],
+          "type": "string"
+        },
+        "input": {
+          "description": "An encoded polyline to decode, or coordinates to encode; the tool sees which it is. Polyline: one string, such as _p~iF~ps|U_ulLnnqC_mqNvxq`@ (quotes around it, enc: in front and codes such as %7C from a web address are removed, with a note). Coordinates: decimal degrees, one point per line, latitude first unless order says otherwise, such as \"38.5, -120.2\" or \"38.5 N, 120.2 W\", with a comma, semicolon, tab or space between them; or (38.5, -120.2), (40.7, -120.95); or a table with a heading that names lat and lon columns in any order; or a list of {\"lat\": 38.5, \"lng\": -120.2}; or GeoJSON with exactly one LineString (longitude first, elevations left out). Use a dot for decimals; a decimal comma works only if a semicolon or tab separates the values. Errors: degrees with minutes, several points on a line without brackets or |, KML, WKT, HERE flexible polylines, and a polyline inside a JSON response (give only its value). At most 100000 points and 5000000 bytes. If one point is wrong, the whole call fails and the error names it.",
+          "type": "string"
+        },
+        "order": {
+          "default": "lat_lon",
+          "description": "Which value comes first in coordinates that you enter: lat_lon or lon_lat. Not used for GeoJSON (always longitude first), a table with a lat/lon heading, values with N, S, E or W, or objects with lat and lng; and it does not change the result of decoding. Set lon_lat for bare lists copied from GeoJSON, such as [[-120.2, 38.5], [-120.95, 40.7]].",
+          "enum": [
+            "lat_lon",
+            "lon_lat"
+          ],
+          "type": "string"
+        },
+        "precision": {
+          "default": "5",
+          "description": "Number of decimals in the polyline, for decoding and encoding. 5: Google Maps and most others. 6: polyline6 of OSRM and Valhalla, and Mapbox with geometries=polyline6. A polyline does not say which one it has. With 5, data of precision 6 gives coordinates 10 times too large, which is an error if they are not on Earth; within 9 degrees of the equator and 18 degrees of Greenwich it cannot be noticed. With 6, data of precision 5 gives coordinates near 0, 0, and a note shows the other start.",
+          "enum": [
+            "5",
+            "6"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "input"
+      ],
+      "type": "object"
+    }
+  }
+}

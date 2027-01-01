@@ -1,0 +1,115 @@
+{
+  "name": "gizza-ai/htaccess-generate",
+  "version": "0.1.0",
+  "interface": "handler@v1",
+  "summary": "Build an Apache .htaccess: HTTPS, www, redirects, error pages, caching, gzip, access",
+  "role": "skill",
+  "tool": {
+    "description": "Build an .htaccess file for the Apache web server, version 2.4: force HTTPS, www or non-www, redirects (301 or 302), error pages, a fallback for single-page apps, browser caching, gzip, blocked or allowed IP addresses, and a login with an existing password file. All options are optional and off by default. Returns htaccess, the text to save as .htaccess in the root folder of the website (or, with only access rules, error pages, caching or gzip, in the folder they are for), and notes: read them, they say how unclear input was read and what to check first. Access rules use Require (Apache 2.4), not the Order and Deny of 2.2. The server must allow .htaccess (AllowOverride) and have mod_rewrite for HTTPS and www. nginx and IIS do not read this file. It does not contact or test the site, and does not edit an existing .htaccess: add the result to it, above the WordPress block if there is one.",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "allow_ips": {
+          "description": "If given, only these addresses get in, all others get error 403. Written and limited like block_ips. An address in both lists is an error; block_ips can take addresses out of an allowed network.",
+          "type": "string"
+        },
+        "auth_file": {
+          "description": "Ask for a user name and password (basic authentication): the full path of an existing password file on the server's disk, such as \"/home/user/.htpasswd\" or \"C:/Apache/.htpasswd\", made with Apache's htpasswd program. A relative path or a web address is an error. Never send the content of the file. Together with IP rules, visitors need both. At most 2000 bytes.",
+          "type": "string"
+        },
+        "auth_name": {
+          "description": "Text that names the protected area in the login window, only with auth_file. Default \"Restricted area\". At most 100 characters, without double quotes or backslashes.",
+          "type": "string"
+        },
+        "behind_proxy": {
+          "default": false,
+          "description": "Set to true if a proxy, load balancer or CDN such as Cloudflare handles HTTPS and talks to Apache over http. force_https and host then read the header X-Forwarded-Proto that it must send; without that header nothing is redirected. IP rules then see the proxy's address unless the server uses mod_remoteip.",
+          "type": "boolean"
+        },
+        "block_ips": {
+          "description": "Addresses to keep out, separated by lines, spaces or commas: 203.0.113.7, 2001:db8::1, networks such as 203.0.113.0/24 or 203.0.113.0/255.255.255.0, or a beginning such as 203.0.113 or 203.0.113.* (with a note). No ranges with a dash, host names or countries. At most 500, 50000 bytes.",
+          "type": "string"
+        },
+        "cache_code": {
+          "default": "off",
+          "description": "How long browsers keep CSS and JavaScript: same values, default off. For long times change the file name with each version. HTML is then always checked again.",
+          "enum": [
+            "off",
+            "1-hour",
+            "1-day",
+            "1-week",
+            "1-month",
+            "6-months",
+            "1-year"
+          ],
+          "type": "string"
+        },
+        "cache_media": {
+          "default": "off",
+          "description": "How long browsers keep images, fonts, audio and video: off (default), 1-hour, 1-day, 1-week, 1-month, 6-months or 1-year. HTML is then always checked again.",
+          "enum": [
+            "off",
+            "1-hour",
+            "1-day",
+            "1-week",
+            "1-month",
+            "6-months",
+            "1-year"
+          ],
+          "type": "string"
+        },
+        "compress": {
+          "default": false,
+          "description": "Send HTML, CSS, JavaScript, JSON, XML, plain text and SVG compressed with gzip (mod_deflate).",
+          "type": "boolean"
+        },
+        "domain": {
+          "description": "Optional, such as \"example.com\" (www. in front is ignored). Limits host to this domain and its www name. Without it, host applies to every host name that the folder serves, so www is also added to shop.example.com. Also used to find redirects that go in circles. Write names with non-ASCII letters in their xn-- form.",
+          "type": "string"
+        },
+        "error_pages": {
+          "description": "One per line: one or more error codes and a page on this site, such as \"404 /404.html\" or \"500,502,503 /error.html\". Only pages, no texts. A full address on another site also works, but then visitors get a redirect instead of the error code; it is an error for 401. Codes are those that Apache accepts from 400 to 511. At most 50 lines, 50000 bytes.",
+          "type": "string"
+        },
+        "force_https": {
+          "default": false,
+          "description": "Redirect http:// to https://, keeping the path and query. HTTPS must already work. If a CDN or load balancer handles HTTPS, also set behind_proxy, or the redirect goes in circles.",
+          "type": "boolean"
+        },
+        "hide_listings": {
+          "default": false,
+          "description": "Refuse the list of files that Apache may show for a folder without an index page (Options -Indexes). If the host does not allow Options in .htaccess, the site answers with error 500; then leave it off.",
+          "type": "boolean"
+        },
+        "host": {
+          "default": "keep",
+          "description": "One name for the site: www redirects example.com to www.example.com, non-www the other way, keep (default) changes nothing. Combined with force_https in one redirect.",
+          "enum": [
+            "keep",
+            "www",
+            "non-www"
+          ],
+          "type": "string"
+        },
+        "redirect_code": {
+          "default": "301",
+          "description": "301 (permanent, default) or 302 (temporary) for force_https, host and all redirects without their own code. Browsers remember a 301, so test with 302 first.",
+          "enum": [
+            "301",
+            "302"
+          ],
+          "type": "string"
+        },
+        "redirects": {
+          "description": "One redirect per line: old address, space, new address, and optionally 301 or 302, such as \"/old-page /new-page\" or \"/blog/* https://blog.example.com/* 302\". A plain path matches only itself, with or without a final slash, not pages below it. /old/* matches the folder and everything below it; end the new address with /* too to keep the rest of the path, or without to send all to one page (then no # in it). \"/* https://new.example/*\" moves a whole site; / alone is the home page and is an error for a target on another site, where /$ means home page only. \"/page.php?id=5 /new\" matches exactly that query. Spaces: quotes around the address, or %20. No regular expressions, no directives. The most specific address wins, in any order. Redirects that go in circles are an error. Comments after a space and # are left out. At most 500 lines, 50000 bytes, 2000 bytes per address.",
+          "type": "string"
+        },
+        "spa_fallback": {
+          "description": "For single-page apps (React, Vue, Angular) and front controllers: the file that answers every address without a file of its own, such as \"/index.html\" or \"/app/index.html\". It must exist. Empty for none. At most 2000 bytes.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  }
+}

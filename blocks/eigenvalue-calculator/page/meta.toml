@@ -1,0 +1,51 @@
+slug          = "eigenvalue-calculator"
+title         = "Eigenvalue and Eigenvector Calculator"
+description   = "Find the eigenvalues and eigenvectors of a square matrix up to 20 × 20: real or complex, multiplicity, characteristic polynomial. Runs in your browser."
+tags          = ["eigenvalue calculator", "eigenvector calculator", "eigenvalues of a matrix", "complex eigenvalues", "characteristic polynomial", "defective matrix", "diagonalizable matrix", "linear algebra", "matrix", "algebra"]
+h1            = "Eigenvalue Calculator"
+hero_subtitle = "Enter a square matrix to get its real and complex eigenvalues and its eigenvectors. The calculation runs in your browser."
+wasm          = "gizza_ai_eigenvalue_calculator_web"
+export        = "run"
+live          = false
+output_label  = "Eigenvalues"
+format        = "text"
+wide          = true
+
+[[input]]
+name        = "matrix"
+label       = "Square matrix, one row per line"
+placeholder = "4 1\n6 3"
+source      = "field"
+multiline   = true
+
+[[input]]
+name   = "eigenvectors"
+label  = "Eigenvectors"
+source = "field"
+
+[input.labels]
+simple = "Simple numbers"
+unit   = "Length 1"
+none   = "Do not show"
+
+[[input]]
+name        = "digits"
+label       = "Significant digits for decimals (2 to 15)"
+placeholder = "10"
+source      = "field"
+
+[[example]]
+label  = "2 × 2"
+params = { matrix = "4 1\n6 3", eigenvectors = "simple", digits = "10" }
+
+[[example]]
+label  = "Complex pair"
+params = { matrix = "0 1 0\n0 0 1\n1 0 0", eigenvectors = "simple", digits = "10" }
+
+[[example]]
+label  = "Defective"
+params = { matrix = "3 1 0\n0 3 1\n0 0 3", eigenvectors = "simple", digits = "10" }
+
+[[example]]
+label  = "Symmetric, length 1"
+params = { matrix = "2 1 1\n1 2 1\n1 1 2", eigenvectors = "unit", digits = "6" }

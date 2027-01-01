@@ -1,0 +1,27 @@
+{
+  "name": "gizza-ai/dmarc-record-validator",
+  "version": "0.1.0",
+  "interface": "handler@v1",
+  "summary": "Validate the text of a DMARC record: tags, policy, percentage and report addresses, by RFC 9989",
+  "role": "skill",
+  "tool": {
+    "description": "Validate the text of a DMARC TXT record by RFC 9989 (May 2026), which replaced RFC 7489: v=DMARC1 first and in capitals, the tags p, sp, np, rua, ruf, adkim, aspf, fo, t and psd, separators, repeated and unknown tags, and report addresses. The dropped tags pct, rf and ri are checked by RFC 7489, and reported as ignored by newer receivers. Returns valid (false if the record breaks the format, is at the wrong name, or receivers would ignore it), summary, findings (error, warning or info, each with a fix), effect (status applied, treated_as_none, no_dmarc, unclear or report_authorization, and the policy requested and applied for the domain, its subdomains and subdomains that do not exist, after defaults and t=y), tags (each explained, with defaults), report_addresses (own, external, unclear or unknown, with the DNS record that an external one needs) and publish_at. A missing p is an error without a usable rua address, and a warning with one, because receivers then assume p=none. It does not query DNS: it cannot say whether a domain publishes this record, whether there is a second one at the same name, or whether an external address is authorized. It does not check SPF or DKIM.",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "domain": {
+          "description": "Optional: the domain that the record is for, such as example.com. Used to name the place to publish the record, and to find report addresses at another organization, which need a DNS record at the receiving domain; its exact name is given. Without DNS this is judged by the names: if one is inside the other (example.com and mail.example.com) they count as one organization; if they only share a parent (a.example.com and b.example.com, or one.co.uk and two.co.uk) the result is unclear. Not needed if the record has its full name in front; a different name is an error. A domain in xn-- form, not an email or web address.",
+          "type": "string"
+        },
+        "record": {
+          "description": "Text of one DMARC record, such as v=DMARC1; p=reject; rua=mailto:dmarc@example.com. Not a domain name: DNS is not queried, so look up the TXT record at _dmarc.<domain> first. Also accepts the record in quotes, a line from a zone file, dig or nslookup (_dmarc.example.com. 300 IN TXT \"v=DMARC1; p=none\"), and several quoted parts, which are joined without a space as DNS does. A name in front is checked: it must start with _dmarc, or be a report authorization such as example.com._report._dmarc.example.net. Refused: two DMARC records, a second quoted line that could be part of the record, a line break that is not next to a semicolon or comma, and any other text around the record. Read with a finding: other quoted TXT records (left out), \\; (read as ;), a line break next to a semicolon or comma (a space), a zone file line without quotes, tag names in capitals. Not valid: pct outside 0 to 100, or with a percent sign or decimals; a repeated tag; ;; ; addresses without mailto:. A warning starts at more than 255 characters without quotes or in one quoted part. International domain names must be in xn-- form. At most 10,000 characters; at most 50 tags, 50 findings and 20 report addresses are listed.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "record"
+      ],
+      "type": "object"
+    }
+  }
+}

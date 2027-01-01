@@ -1,0 +1,30 @@
+slug          = "capacitor-code-decoder"
+title         = "Capacitor Code Decoder: 104, 472J, 2A104J to nF and µF"
+description   = "Read the code on a ceramic or film capacitor: value in pF, nF and µF, tolerance range and voltage, explained digit by digit. Or enter a value to get its code."
+tags          = ["capacitor code", "capacitor code calculator", "104 capacitor", "ceramic capacitor", "capacitor marking", "capacitor tolerance", "capacitor voltage code", "smd capacitor code", "electronics"]
+h1            = "Capacitor Code Decoder"
+hero_subtitle = "Enter the code on a capacitor to get its value, tolerance and voltage, or a value to get its code. It runs in your browser."
+wasm          = "gizza_ai_capacitor_code_decoder_web"
+export        = "run"
+live          = false
+output_label  = "Result"
+format        = "text"
+wide          = true
+
+[[input]]
+name        = "marking"
+label       = "Code or value"
+placeholder = "2A104J"
+source      = "field"
+
+[[example]]
+label  = "104"
+params = { marking = "104" }
+
+[[example]]
+label  = "2A104J"
+params = { marking = "2A104J" }
+
+[[example]]
+label  = "Code for 4.7 nF"
+params = { marking = "4.7 nF" }

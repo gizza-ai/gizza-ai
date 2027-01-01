@@ -1,0 +1,61 @@
+slug          = "plus-code"
+title         = "Plus Code Converter: Coordinates to Plus Code and Back"
+description   = "Convert latitude and longitude to a Google Plus Code, or decode one to coordinates. Handles short codes, 2 to 15 digits and degrees, minutes and seconds."
+tags          = ["plus code converter", "google plus code", "open location code", "plus code to lat long", "lat long to plus code", "coordinates to plus code", "plus code decoder", "short plus code", "geocoding", "gps coordinates", "encoding"]
+h1            = "Plus Code Converter"
+hero_subtitle = "Turn coordinates into a Plus Code, or a Plus Code into coordinates. It is calculated in your browser; nothing is uploaded."
+wasm          = "gizza_ai_plus_code_web"
+export        = "run"
+live          = false
+output_label  = "Result"
+format        = "text"
+wide          = true
+
+[[input]]
+name        = "location"
+label       = "Coordinates (latitude, longitude) or Plus Code"
+placeholder = "47.3656, 8.5248"
+source      = "field"
+
+[[input]]
+name        = "reference"
+label       = "Point nearby, for short codes (coordinates or a full code)"
+placeholder = "47.4, 8.6"
+source      = "field"
+
+[[input]]
+name   = "digits"
+label  = "Length of a new code (cell size at the equator)"
+source = "field"
+
+[input.labels]
+2  = "2 digits (2226 km)"
+4  = "4 digits (111 km)"
+6  = "6 digits (5.6 km)"
+8  = "8 digits (278 m)"
+10 = "10 digits (13.9 m), usual"
+11 = "11 digits (2.8 × 3.5 m)"
+12 = "12 digits (56 × 87 cm)"
+13 = "13 digits (11 × 22 cm)"
+14 = "14 digits (2 × 5 cm)"
+15 = "15 digits (4 × 14 mm)"
+
+[[example]]
+label  = "Eiffel Tower to code"
+params = { location = "48.858370, 2.294481", reference = "", digits = "10" }
+
+[[example]]
+label  = "Code to coordinates"
+params = { location = "8FVC9G8F+6W", reference = "", digits = "10" }
+
+[[example]]
+label  = "Short code near Zürich"
+params = { location = "9G8F+6W Zürich", reference = "47.37, 8.54", digits = "10" }
+
+[[example]]
+label  = "Make short codes"
+params = { location = "47.3656, 8.5248", reference = "47.373313, 8.537562", digits = "10" }
+
+[[example]]
+label  = "Degrees, minutes, seconds, 11 digits"
+params = { location = "33°51'24.4\"S 151°12'55.1\"E", reference = "", digits = "11" }

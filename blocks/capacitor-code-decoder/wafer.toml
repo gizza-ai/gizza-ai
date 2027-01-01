@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "capacitor-code-decoder"
+version = "0.1.0"
+abi = 1
+summary = "Decode capacitor codes such as 104K or 2A104J, and find the code for a value"

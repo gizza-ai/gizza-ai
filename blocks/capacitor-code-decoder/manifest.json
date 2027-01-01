@@ -1,0 +1,23 @@
+{
+  "name": "gizza-ai/capacitor-code-decoder",
+  "version": "0.1.0",
+  "interface": "handler@v1",
+  "summary": "Decode capacitor codes such as 104K or 2A104J, and find the code for a value",
+  "role": "skill",
+  "tool": {
+    "description": "Read the marking on a small ceramic or film capacitor (104, 472J, 4R7, 4n7, 2A104J, A5) and the reverse: find the codes for a value such as 100 nF. Returns text (one line per capacitor) and capacitors. Each has input, form (three_digit, plain_picofarads, plain_microfarads, decimal_r, letter_multiplier, eia_198 or value), capacitance (text, pf, nf, uf, farads), tolerance (letter, text, lowest and highest, each in all units; null if not printed), voltage (volts, code, current dc or ac if known, source; null if not printed: then do not assume one), dielectric, parts (how each character was read), codes for the same value (three_digit, decimal_r, letter, eia_198, plain; null if the code cannot express the value), nearest_e24 (standard values around it, if it is not one), alternatives (other readings of the same marking) and notes. Show the alternatives and notes: 100 is 10 pF on a ceramic part, but 100 µF if printed on an electrolytic one. Voltage codes are from the tables of Murata and Nichicon; other makers can differ. For resistor bands use resistor-color-code.",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "marking": {
+          "description": "What is printed on the capacitor, or a value to find its code. Codes: three digits in pF (104 is 100 nF; 100 is 10 pF; last digit 8 is × 0.01 and 9 is × 0.1), with R as the point (4R7 is 4.7 pF), with p, n, u or µ as unit and point (4n7, n47, 100n, u1), the two-character SMD code of EIA-198 (A5; capital and small letters differ), one or two digits in pF (47). One digit, J, K or M and a voltage is the form of film capacitors, in µF: 1J63 is 1 µF ±5% 63 V; .1K63 is 0.1 µF. Values: 100 nF, 0.1 uF, 4700 pF, 1e-7 F; always with the unit. Allowed next to the code: a tolerance letter (B C D F G H J K M N Q S T W Z; K is ±10%, not kilo) or ±10% (below 100% down, at most 250% up), a voltage from 1 V to 100 kV (50V, 1kV, 250VAC, or a code such as 2A in 2A104J, 104J2A), and X7R or C0G, which is only named. Examples: 104K, 2A104J, 104K 50V, 100 nF ±5%. A number with a decimal point and no unit is read as µF (0.1). Refused because they have several readings: four or more digits without a unit (1000), a leading zero (047), R5, 2A alone, 10F and 100F (farads or tolerance F), 10K63 (10 µF or 10 pF), 104N. Several capacitors: separate them with a semicolon, a new line, or a comma and a space; at most 50 and 2000 characters, and one wrong entry fails the whole call. Leave out logos, series names and date codes. Range 0.001 pF to 10,000 F, at most 12 digits. Not for color codes, resistors, or the meaning of X7R and polarity marks.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "marking"
+      ],
+      "type": "object"
+    }
+  }
+}

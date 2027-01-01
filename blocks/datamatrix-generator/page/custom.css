@@ -1,0 +1,6 @@
+/* The report has one fact per line; it is text, not a headline number. */
+#tool-output { font-size: 0.95rem; font-weight: 400; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+/* Very small symbols stay sharp, large ones stay on the screen. */
+#tool-output-media { max-height: 420px; image-rendering: pixelated; border: 1px solid rgb(128 128 128 / 35%); border-radius: 0; }
+.tool-widget label { text-transform: none; }
+@media (max-width: 600px) { .tool-content table { display: block; overflow-x: auto; } }

@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "http-status-explainer"
+version = "0.1.0"
+abi = 1
+summary = "Explain an HTTP status code: meaning, usual causes, headers and whether to try again"

@@ -1,0 +1,56 @@
+slug          = "linear-programming-solver"
+title         = "Linear Programming Solver with Exact Fractions"
+description   = "Maximize or minimize a linear objective under constraints typed as text. Get the exact optimum, slack, shadow prices, or why there is no solution."
+tags          = ["linear programming solver", "linear programming calculator", "simplex method calculator", "lp solver", "linear optimization", "maximize subject to constraints", "shadow price", "operations research", "linear algebra", "algebra"]
+h1            = "Linear Programming Solver"
+hero_subtitle = "Type an objective and its constraints to get the exact optimum. The calculation runs in your browser."
+wasm          = "gizza_ai_linear_programming_solver_web"
+export        = "run"
+live          = false
+output_label  = "Solution"
+format        = "text"
+wide          = true
+
+[[input]]
+name        = "problem"
+label       = "Objective and constraints, one per line"
+placeholder = "max 3x + 5y\nx + 2y <= 14\n3x - y >= 0\nx - y <= 2"
+source      = "field"
+multiline   = true
+
+[[input]]
+name   = "variables"
+label  = "Variables whose sign is not stated"
+source = "field"
+
+[input.labels]
+nonnegative = "Are >= 0 (usual in textbooks)"
+free        = "Can be negative"
+
+[[example]]
+label  = "Two variables"
+params = { problem = "max 3x + 5y\nx + 2y <= 14\n3x - y >= 0\nx - y <= 2", variables = "nonnegative" }
+
+[[example]]
+label  = "Product mix"
+params = { problem = "max 45 tables + 80 chairs\nwood: 5 tables + 20 chairs <= 400\nlabor: 10 tables + 15 chairs <= 450", variables = "nonnegative" }
+
+[[example]]
+label  = "Minimum cost diet"
+params = { problem = "min 0.6 oats + 0.9 milk\nenergy: 110 oats + 160 milk >= 2000\nprotein: 4 oats + 8 milk >= 55\noats <= 12", variables = "nonnegative" }
+
+[[example]]
+label  = "Variable that can be negative"
+params = { problem = "min -x + 4y\n-3x + y <= 6\nx + 2y <= 4\ny >= -3\nx free", variables = "nonnegative" }
+
+[[example]]
+label  = "Several optimal solutions"
+params = { problem = "max 2x + 2y\nx + y <= 6\nx <= 4", variables = "nonnegative" }
+
+[[example]]
+label  = "No solution"
+params = { problem = "max x + y\nx + y <= 4\nx >= 3\ny >= 2", variables = "nonnegative" }
+
+[[example]]
+label  = "Unbounded"
+params = { problem = "max x + 2y\nx - y <= 1", variables = "nonnegative" }

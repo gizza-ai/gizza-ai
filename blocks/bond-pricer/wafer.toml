@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "bond-pricer"
+version = "0.1.0"
+abi = 1
+summary = "Price a fixed-coupon bond from its yield, or find the yield from its price, with duration and convexity"

@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "gray-code-converter"
+version = "0.1.0"
+abi = 1
+summary = "Convert numbers between binary and reflected Gray code, or list the n-bit Gray sequence"

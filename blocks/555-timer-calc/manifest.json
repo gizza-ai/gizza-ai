@@ -1,0 +1,72 @@
+{
+  "name": "gizza-ai/555-timer-calc",
+  "version": "0.1.0",
+  "interface": "handler@v1",
+  "summary": "Calculate 555 timer frequency, duty cycle and pulse width from R and C, or the resistors for a wanted result",
+  "role": "skill",
+  "tool": {
+    "description": "Calculate a 555 timer (NE555, LM555) in astable or monostable mode, in both directions. Give c with r1 and r2 to get the frequency, duty cycle, period, time high and time low; c with frequency and duty, and \"solve\" for r1 and r2, to get R1 and R2; in monostable mode c with r1 to get the pulse width, or c with pulse_width and \"solve\" for r1 to get the resistor; r2 is then \"none\". Exact formulas: time high = ln 2 × (R1 + R2) × C, time low = ln 2 × R2 × C, with a diode across R2 time high = ln 2 × R1 × C, monostable pulse = ln 3 × R1 × C; datasheet_constant_result has the value with the rounded 1.44 or 1.1, which differs by 0.19% or 0.13% (for the standard resistors if resistors are calculated). Returns result (short text), the parts in Ω and F, and the timing in Hz, s and percent with 6 significant digits. If resistors are calculated, r1_ohm, r2_ohm and the timing beside them are exact, and standard has the nearest E12 or E24 resistors, what they really give, and error_percent of the frequency or pulse width; tell the user both. With a tolerance, spread has the [lowest, highest] result of the circuit that would be built (the standard values if there are any), without the error of the timer itself. Always read the notes: they say how an unclear input was read and warn when values are outside the ranges of the datasheet (R below 1 kΩ, too large resistors, C below 1 nF or above 100 µF, above 100 kHz, pulses below 10 µs, the diode voltage). It does not do special limits of CMOS versions, modulation with the control pin, or simulation.",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "c": {
+          "description": "Timing capacitor, always needed, such as \"100n\", \"0.1 uF\" or \"10 µF\". Units: pF, nF, µF, uF or F; 4n7 is 4.7 nF. From 1 pF to 10,000 µF. A value without a unit is an error, except below 0.0001, which is read as farads (1e-7 is 100 nF). mF and MFD are an error, because they can be microfarads or millifarads. Printed codes such as 104 are an error that tells the value. In all value fields: \"1,500\" is read as 1500, with a note; only one value per field, without a tolerance, voltage, range or calculation; at most 100 characters.",
+          "type": "string"
+        },
+        "c_tolerance": {
+          "description": "Tolerance of the capacitor in percent, such as \"10%\", to get the lowest and highest result. Same rules as r_tolerance. Electrolytic capacitors are often ±20%.",
+          "type": "string"
+        },
+        "duty": {
+          "description": "To calculate R1 and R2: the wanted duty cycle, which is the time high divided by the period, such as \"60%\". Without % a number from 1 is a percentage; below 1 it is an error, because 0.6 could be 60%. From 0.1% to 99.9%, and above 50% in the mode astable. Astable modes only.",
+          "type": "string"
+        },
+        "e_series": {
+          "default": "E24",
+          "description": "Series for the nearest standard resistors: E12 or E24. Nearest in ohms, each resistor by itself; of two equally near values the higher one. Only used when resistors are calculated.",
+          "enum": [
+            "E12",
+            "E24"
+          ],
+          "type": "string"
+        },
+        "frequency": {
+          "description": "To calculate R1 and R2: the wanted frequency, such as \"50 Hz\" or \"1.5 kHz\". Needs duty and c, with r1 and r2 as \"solve\". Without a unit it is Hz. A time such as \"20 ms\" is read as the period, with a note. From 0.00001 Hz to 1 MHz; above 100 kHz the result has a warning. Astable modes only.",
+          "type": "string"
+        },
+        "mode": {
+          "default": "astable",
+          "description": "Circuit. astable: the standard oscillator with R1 (supply to pin 7), R2 (pin 7 to pins 2 and 6) and C; its duty cycle is always above 50%. astable_diode: the same with a diode across R2 that carries the charging current, for any duty cycle, also 50% and less; approximate, because the diode voltage is left out. monostable: one pulse per trigger, with one resistor (r1) and C.",
+          "enum": [
+            "astable",
+            "astable_diode",
+            "monostable"
+          ],
+          "type": "string"
+        },
+        "pulse_width": {
+          "description": "To calculate the resistor in monostable mode: the wanted pulse width, such as \"10 ms\" or \"5 min\". Needs c, with r1 as \"solve\" and r2 as \"none\". Units: µs, us, ms, s, min or h; without a unit it is seconds, with a note; \"5m\" is an error. From 1 µs to 1,000,000 s; below 10 µs the result has a warning.",
+          "type": "string"
+        },
+        "r1": {
+          "description": "To calculate the frequency and duty cycle: R1, such as \"4.7k\", \"4k7\", \"470 ohm\" or \"1M\". In monostable mode this is the only resistor. Without a unit it is Ω. M is mega; a small m is an error. From 1 Ω to 100 MΩ. Below 1 kΩ, or with a timing resistance (R1 + R2, or the larger one with a diode) above 3.4 MΩ, the result has a warning. Write \"solve\" to calculate the resistors from frequency and duty or from pulse_width. In every field except c and the lists, \"solve\", \"none\" and \"?\" mean that it is not given.",
+          "type": "string"
+        },
+        "r2": {
+          "description": "To calculate the frequency and duty cycle: R2, in the same forms as r1. Needed together with r1 in the two astable modes. Write \"solve\" to calculate it, and \"none\" in monostable mode, which has only one resistor.",
+          "type": "string"
+        },
+        "r_tolerance": {
+          "description": "Tolerance of the resistors in percent, such as \"5%\", to get the lowest and highest result. From 0% to 50%, the same in both directions. Below 1 it needs the % sign. Left out: no range, or ±0% if only c_tolerance is given.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "c",
+        "r1",
+        "r2"
+      ],
+      "type": "object"
+    }
+  }
+}
