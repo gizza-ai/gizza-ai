@@ -292,10 +292,10 @@ fn sets(text: &str, dialect: Dialect, pre: bool, notes: &mut Vec<String>) -> Res
         notes.push("One part of the range is *, so npm reduces the whole range to * and ignores the other parts.".to_string());
     }
     if text.contains("~>") {
-        notes.push("npm reads ~> as ~. In Ruby, ~> 1.2 means something else: >=1.2 and <2.0.".to_string());
+        notes.push("npm reads ~> as ~. Ruby differs for two numbers: there ~> 1.2 means >=1.2 and <2.0.".to_string());
     }
     if text.contains("~=") {
-        notes.push("npm reads ~= as ~. In Python, ~=1.4 means something else: >=1.4 and <2.".to_string());
+        notes.push("npm reads ~= as ~. Python differs for two numbers: there ~=1.4 means >=1.4 and <2.".to_string());
     }
     if text.contains('+') {
         notes.push("Build metadata (after +) is ignored in a range: npm compares only what comes before it.".to_string());
@@ -410,7 +410,11 @@ pub fn analyze(input: &Input) -> Result<Analysis, String> {
         let dead = info.iter().find(|i| !i.can_match).map(|i| cut(&i.text)).unwrap_or_default();
         let and = if dialect == Dialect::Npm { "a space" } else { "a comma" };
         let or = if dialect == Dialect::Npm { " Write || if you meant OR." } else { "" };
-        notes.push(format!("No version can match {dead}. {} means AND: one version must pass every comparator.{or}", report::capital(and)));
+        notes.push(if dead.contains([' ', ',']) {
+            format!("No version can match {dead}. {} means AND: one version must pass every comparator.{or}", report::capital(and))
+        } else {
+            format!("No version can match {dead}.")
+        });
     }
 
     let many = sets.len() > 1;

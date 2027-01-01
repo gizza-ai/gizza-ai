@@ -321,7 +321,7 @@ fn advice(domain: &str, s: &Settings, warnings: &mut Vec<String>, notes: &mut Ve
     if s.rua.is_empty() {
         warnings.push(match s.p {
             Policy::None if strictest == Policy::None => "There is no address for aggregate reports. With the policy none, the record then does nothing. Add an address, such as dmarc@example.com at your own domain.".into(),
-            p => format!("There is no address for aggregate reports, so you will not see if {} of your own mail fails. Add one before you publish this record.", if p == Reject { "receivers refuse some" } else { "some" }),
+            p => format!("There is no address for aggregate reports, so you will not see if {}. Add one before you publish this record.", if p == Reject { "receivers refuse some of your own mail" } else { "some of your own mail fails" }),
         });
     }
     if let Some(parent) = parent {
@@ -426,6 +426,9 @@ const BEFORE: [&str; 3] = [
     "Keep quarantine for at least a month too. In the reports, rows with the disposition quarantine must only be sources that are not yours. Your own sources should pass with dkim, not only with spf, because SPF breaks when mail is forwarded. Ask your users about mail that landed in spam, and whether they write to mailing lists: then RFC 9989 advises to stay at quarantine.",
 ];
 
+/// The first step if `np` is set.
+const ONLY_MADE_UP: &str = "Set up SPF and DKIM for everything that sends mail as your domain, and the mailbox for the reports. This step changes delivery only for mail from subdomains that do not exist in DNS. Check that none of your systems sends with such a name.";
+
 /// The policy for subdomains rises with the one for the domain, up to the one chosen. Names that
 /// do not exist send no real mail, so their policy needs no steps.
 fn rollout(s: &Settings) -> Vec<Step> {
@@ -434,7 +437,7 @@ fn rollout(s: &Settings) -> Vec<Step> {
         .enumerate()
         .map(|(i, level)| {
             let step = Settings { p: level, sp: s.sp.map(|sp| if sp < level { sp } else { level }), test: false, pct: None, ..s.clone() };
-            Step { step: i + 1, policy: level.name(), value: step.record(), chosen: (step.p, step.sp, step.np) == (s.p, s.sp, s.np), before: BEFORE[i] }
+            Step { step: i + 1, policy: level.name(), value: step.record(), chosen: (step.p, step.sp, step.np) == (s.p, s.sp, s.np), before: if i == 0 && step.np.is_some_and(|np| np != Policy::None) { ONLY_MADE_UP } else { BEFORE[i] } }
         })
         .collect()
 }

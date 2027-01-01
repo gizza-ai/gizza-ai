@@ -124,6 +124,13 @@ fn from_expression(text: &str, listed: &str, options: &Options) -> Result<Functi
     let mut notes = t.notes;
     if listed.trim().is_empty() {
         notes.extend(t.variables.iter().filter_map(|name| hidden_operator(name)));
+        // m0 + m1 + m5 in a textbook is a list of minterms.
+        let numbered = |letter: char| t.variables.iter().all(|v| v.strip_prefix(letter).is_some_and(|n| !n.is_empty() && n.bytes().all(|b| b.is_ascii_digit())));
+        for (letter, what, form) in [('m', "minterms", "m(0,1,5)"), ('M', "maxterms", "M(0,1,5)")] {
+            if t.variables.len() > 1 && numbered(letter) {
+                notes.push(format!("{} are read as variables. For {what}, write {form} with your numbers.", t.variables.join(", ")));
+            }
+        }
     }
     if !options.dont_cares.trim().is_empty() {
         let text = options.dont_cares.trim();

@@ -36,7 +36,7 @@ Both have 3 terms and 7 literals. The simplest product of sums is `(A + B)(A + C
 
 ## How your expression is read
 
-NOT comes first, then AND, then OR or XOR, then implication, then "if and only if". The line "Read as" shows the expression with all brackets written out. Brackets are required where there is no agreed order: OR next to XOR or XNOR, as in `A OR B XOR C`, and NAND or NOR next to AND, OR, XOR or another NAND or NOR.
+NOT comes first, then AND, then OR or XOR, then implication, then "if and only if". The line "Read as" shows the expression with its brackets written out, except around NOT. Brackets are required where there is no agreed order: OR next to XOR or XNOR, as in `A OR B XOR C`, and NAND or NOR next to AND, OR, XOR or another NAND or NOR.
 
 `AB` could be one variable or A AND B, so the tool asks. Write `A*B`, tick "Read AB as A AND B", or list the variables. Names that differ only in capital letters, such as `A` and `a`, are rejected. Put spaces around operators that are words: `notB` is a variable with that name, and the tool adds a note. A point between two digits, as in `1.0` or `I0.1`, is rejected, and so is a letter with a line above it, such as `ā`, unless you list it as a variable. For NOT write `A'` or `!A`.
 

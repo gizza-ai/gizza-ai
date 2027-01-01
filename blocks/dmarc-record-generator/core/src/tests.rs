@@ -346,3 +346,14 @@ fn odd_input_does_not_panic() {
     assert!(generate(&Input { domain: &"é".repeat(100_000), ..BASE }).is_err());
     assert!(rua(&"a@".repeat(2500)).is_err() && rua(&"\"".repeat(4999)).is_err() && rua(&format!("a@{}.com", "ü".repeat(4990))).is_err());
 }
+
+/// RFC 9989, section 4.7: np is the policy for subdomains that do not exist.
+#[test]
+fn the_first_step_says_what_it_changes() {
+    let input = Input { policy: "reject", aggregate_reports: "a@example.com", ..BASE };
+    assert!(ok(input).rollout[0].before.contains("changes nothing about delivery"));
+    assert!(ok(Input { nonexistent_subdomain_policy: "none", ..input }).rollout[0].before.contains("changes nothing about delivery"));
+    let first = &ok(Input { nonexistent_subdomain_policy: "reject", ..input }).rollout[0];
+    assert!(first.value.contains("p=none; np=reject") && first.before.contains("only for mail from subdomains that do not exist"));
+    assert!(ok(Input { policy: "reject", ..BASE }).warnings.iter().any(|w| w.contains("see if receivers refuse some of your own mail. Add one")));
+}

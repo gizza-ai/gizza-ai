@@ -364,3 +364,12 @@ Your versions, lowest first:
 Not valid versions, skipped:
 - 1.2: a version needs three numbers, such as 1.2.0");
 }
+
+#[test]
+fn notes_are_true_for_the_input() {
+    let a = npm("<0.0.0-0", "");
+    assert!(a.notes.iter().any(|n| n == "No version can match <0.0.0-0."), "{:?}", a.notes);
+    // PEP 440: ~=1.4.2 is >=1.4.2, ==1.4.*, as here. Only ~=1.4 differs.
+    let a = npm("~=1.4.2", "");
+    assert!(a.notes.iter().any(|n| n.contains("Python differs for two numbers")), "{:?}", a.notes);
+}
