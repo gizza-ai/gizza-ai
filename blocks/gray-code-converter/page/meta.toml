@@ -1,0 +1,66 @@
+slug          = "gray-code-converter"
+title         = "Gray Code Converter: Binary to Gray and Gray to Binary"
+description   = "Convert numbers from binary to Gray code or from Gray code to binary, one at a time or as a list, in binary, decimal or hex, and list the Gray code sequence."
+tags          = ["gray code converter", "binary to gray code", "gray code to binary", "reflected binary code", "gray code table", "gray code generator", "gray code decoder", "rotary encoder", "karnaugh map", "encoding", "electronics"]
+h1            = "Gray Code Converter"
+hero_subtitle = "Convert between ordinary binary and reflected Gray code, in either direction. Enter one value or a list in binary, decimal or hex. It runs in your browser."
+wasm          = "gizza_ai_gray_code_converter_web"
+export        = "run"
+live          = false
+output_label  = "Result"
+format        = "text"
+wide          = true
+
+[[input]]
+name        = "values"
+label       = "Values, one per line or separated by commas"
+placeholder = "0110"
+source      = "field"
+multiline   = true
+
+[[input]]
+name   = "mode"
+label  = "Direction"
+source = "field"
+
+[input.labels]
+binary_to_gray = "Binary to Gray: the values are ordinary numbers"
+gray_to_binary = "Gray to binary: the values are Gray code"
+sequence       = "Sequence: list all Gray codes of a bit width"
+
+[[input]]
+name   = "base"
+label  = "The values are written in"
+source = "field"
+
+[input.labels]
+auto    = "Auto (only 0 and 1 means binary)"
+binary  = "Binary"
+decimal = "Decimal"
+hex     = "Hex"
+
+[[input]]
+name        = "bits"
+label       = "Width in bits (optional; for a sequence 1 to 12)"
+placeholder = "from the values"
+source      = "field"
+
+[[example]]
+label  = "Binary 0110 to Gray"
+params = { values = "0110", mode = "binary_to_gray", base = "auto", bits = "" }
+
+[[example]]
+label  = "Gray 0101 to binary"
+params = { values = "0101", mode = "gray_to_binary", base = "auto", bits = "" }
+
+[[example]]
+label  = "Decimal list, 8 bits"
+params = { values = "5, 100, 255", mode = "binary_to_gray", base = "decimal", bits = "8" }
+
+[[example]]
+label  = "Encoder readings in hex"
+params = { values = "0x0C0\n0x0C1\n0x0C3", mode = "gray_to_binary", base = "hex", bits = "10" }
+
+[[example]]
+label  = "4-bit Gray code table"
+params = { values = "", mode = "sequence", base = "auto", bits = "4" }
