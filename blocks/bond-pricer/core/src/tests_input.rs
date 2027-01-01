@@ -185,3 +185,14 @@ fn report() {
     assert!(r.ends_with("No.   Years   Payment  Present value\n1    0.5000     30.00          29.27\n2    1.0000  1,030.00         980.37"), "{r}");
     assert_eq!((number::fixed(1234567.125, 2), number::fixed(-0.001, 2), number::short(0.1 + 0.2, 10)), ("1,234,567.13".into(), "0.00".into(), "0.3".into()));
 }
+
+#[test]
+fn a_misplaced_comma_is_not_a_decimal_comma() {
+    let base = [("settlement", "2008-02-15"), ("maturity", "2017-11-15"), ("coupon", "5.75"), ("yield", "6.5")];
+    let with = |face: &'static str| [base.as_slice(), &[("face", face)]].concat();
+    for face in ["1,0000", "10,0000", "1,23456"] {
+        assert!(error(&with(face)).contains("is not clear"), "{face}");
+    }
+    assert!(calculate(&super::tests::input(&with("10,000"))).is_ok());
+    assert!(calculate(&super::tests::input(&with("946,34"))).is_ok());
+}

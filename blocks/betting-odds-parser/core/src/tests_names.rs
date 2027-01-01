@@ -188,3 +188,15 @@ fn stake_currencies() {
         assert!(e.contains("is not a currency code"), "{text}: {e}");
     }
 }
+
+#[test]
+fn a_line_is_not_odds() {
+    for text in ["o/u 2.5", "O/U 2.5", "Handicap 1.5", "Spread 3.5", "Total 2.5", "Asian handicap 0.5"] {
+        let e = with(text, "", "", "").err().unwrap_or_else(|| panic!("{text} was accepted"));
+        assert!(e.contains("goal or points line"), "{text}: {e}");
+    }
+    // -110 is 1 + 100/110 and 10/11 is the same price.
+    for text in ["Spread -110", "Total 10/11", "Spread 3.5: -110"] {
+        assert!((read(text)[0].1 - 21.0 / 11.0).abs() < 1e-5, "{text}");
+    }
+}

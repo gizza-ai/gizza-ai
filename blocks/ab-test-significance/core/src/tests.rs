@@ -366,3 +366,12 @@ fn p_near_the_limit() {
     assert_eq!((p_text(0.04999996, 0.05), p_text(0.05000004, 0.05)), ("0.04999996".into(), "0.05".into()));
     assert_eq!((p_text(1.0, 0.05), p_text(0.99999999, 0.05), p_text(0.0, 0.05)), ("1".into(), "0.99999999".into(), "below 1e-300".into()));
 }
+
+#[test]
+fn a_rate_column_that_contradicts_the_counts_gets_a_note() {
+    // 50 of 1000 is 5%, not 9%; 60 of 1000 is 6%.
+    let r = run("name,visitors,conversions,rate\nA,1000,50,9%\nB,1000,60,6%").unwrap();
+    assert!(noted(&r, "one line says 9%, next to 50 of 1000"), "{:?}", r.notes);
+    let r = run("name,visitors,conversions,rate\nA,1000,50,5%\nB,1000,60,6.0%").unwrap();
+    assert!(!noted(&r, "rate column"), "{:?}", r.notes);
+}

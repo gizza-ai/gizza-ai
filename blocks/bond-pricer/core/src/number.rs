@@ -102,6 +102,8 @@ fn plain(field: &str, number: &str, kind: Kind, notes: &mut Vec<String>) -> Resu
             notes.push(format!("{field}: \"{shown}\" was read as {}. If the comma is a decimal comma, write a point.", groups.concat()));
             Ok(groups.concat())
         }
+        // 1,0000 is a mistyped 10,000 rather than 1.0000.
+        (1, 0) if large && groups.last().is_some_and(|d| d.len() > 2) => Err(unclear()),
         (1, 0) => Ok(number.replace(',', ".")),
         (_, 0) | (0, _) => if large && grouped(&groups) { Ok(groups.concat()) } else { Err(unclear()) },
         _ => {

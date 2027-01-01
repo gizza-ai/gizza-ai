@@ -259,7 +259,11 @@ fn item(text: &str, out: &mut Vec<(Option<String>, String)>, notes: &mut Notes) 
     }
     if !before.is_empty() && is_odds(last) && !before.iter().any(|p| p.contains(|c: char| c.is_ascii_digit())) {
         let name = before.join(" ");
-        if matches!(name.to_lowercase().as_str(), "over" | "under" | "o" | "u") {
+        // "Spread -110" is a price, "Spread 3.5" is not.
+        let american = last.strip_prefix(['+', '-']).is_some_and(|n| digits_only(n) && n.len() > 2);
+        let line = ["o/u", "ou", "over/under", "total", "totals", "spread", "handicap", "asian handicap", "ah", "line", "points", "goals"];
+        let low = name.to_lowercase();
+        if matches!(low.as_str(), "over" | "under" | "o" | "u") || !american && !last.contains('/') && line.contains(&low.as_str()) {
             return unclear("could be a goal or points line, which is not odds. Write the odds after a colon, such as \"Over 2.5: 1.90\".");
         }
         out.push((Some(name), last.clone()));
