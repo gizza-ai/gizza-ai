@@ -297,6 +297,9 @@ jobs:
       - name: block-utils tests
         run: cargo test --manifest-path block-utils/Cargo.toml
 
+      - name: number-text tests
+        run: cargo test --manifest-path number-text/Cargo.toml
+
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
