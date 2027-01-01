@@ -1,0 +1,9 @@
+[package]
+name = "gizza-ai-boolean-expression-simplifier-core"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.82"
+
+[dependencies]
+# The parser, so both tools read an expression the same way.
+gizza-ai-truth-table-generator-core = { path = "../../truth-table-generator/core" }

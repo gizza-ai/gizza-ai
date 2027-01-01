@@ -1,0 +1,46 @@
+{
+  "name": "gizza-ai/boolean-expression-simplifier",
+  "version": "0.1.0",
+  "interface": "handler@v1",
+  "summary": "Simplify a boolean expression to its minimal sum of products and product of sums",
+  "role": "skill",
+  "tool": {
+    "description": "Simplify a boolean function of up to 10 variables, given as an expression or as minterms or maxterms with don't-cares, to its minimal sum of products and minimal product of sums (Quine-McCluskey with an exact cover search: fewest terms, then fewest literals). Returns sum_of_products and product_of_sums (each with expression, terms, literals, proven_minimal, at_least_terms and other_minimal_forms: if there are any, the minimum is not unique, so do not present one as the only answer; at most 9 others are listed, and all_minimal_forms_listed is false if more may exist), read_as (the input with all brackets written out; check it), variables, kind (tautology, contradiction or contingency), minterms, dont_cares, prime_implicants (the first 100, each with term, pattern such as -100, rows and essential), karnaugh_map (text, for 2 to 4 variables) and notes. Check proven_minimal: the search stops at a fixed amount of work, and if that happens it is false, a note says so, and the form is correct but maybe not the shortest. This can happen with any function that has many non-essential prime implicants, mostly from 8 variables on. Minimal means two levels, AND then OR or OR then AND: it does not factor, use XOR or NAND gates in the result, share terms between outputs, or show algebra steps.",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "dont_cares": {
+          "description": "Optional. Row numbers whose value does not matter, e.g. \"9, 14\" or \"12-15\". Use it with an expression, whose value on these rows is then ignored; with row numbers, d(9,14) in `expression` does the same. A row cannot be both a minterm or maxterm and a don't-care.",
+          "type": "string"
+        },
+        "expression": {
+          "description": "The function, as an expression or as row numbers. Expression, e.g. \"A & !B | A & C\": operators as words in any case or as symbols: NOT ! ~ ¬ or ' after a name; AND & && * . · ∧; OR | || + ∨; XOR ^ ⊕ (^ is never AND); NAND ↑; NOR ↓; XNOR ⊙; IMPLIES -> =>; IFF <-> <=>; constants 0, 1, true, false (T and F are variables). Order: NOT, then AND, then OR or XOR, then IMPLIES, then IFF. Brackets are required where there is no agreed order: OR next to XOR or XNOR, and NAND or NOR next to AND, OR, XOR or another NAND or NOR. AB is rejected as unclear unless `variables` or `single_letters` is set: write A*B. Names that differ only in capital letters are rejected. Row numbers: \"m(4,8,10,11,12,15) + d(9,14)\" for minterms (rows that are 1; also Σm) with don't-cares, or \"M(0,2)\" for maxterms (rows that are 0; also ΠM); small m and capital M differ. Ranges such as 8-11 work. Row numbers are decimal, with the first variable as the highest bit: with A, B, C, row 6 is A=1, B=1, C=0. \"F(A,B,C) = ...\" sets the variables too. At most 10 variables, 1000 characters for an expression, 8000 for row numbers, and 100 nested brackets.",
+          "type": "string"
+        },
+        "notation": {
+          "default": "algebra",
+          "description": "How to write the results: algebra (default, AB' + C, with · between longer names), words (A AND NOT B) OR C, or code (A && !B) || C.",
+          "enum": [
+            "algebra",
+            "words",
+            "code"
+          ],
+          "type": "string"
+        },
+        "single_letters": {
+          "default": false,
+          "description": "true reads every letter in an expression as a variable, with the digits after it, so AB + A'C is A AND B OR NOT A AND C, and x1x2 is x1 AND x2. Ignored if `variables` is set. Default false: AB is rejected as unclear.",
+          "type": "boolean"
+        },
+        "variables": {
+          "description": "Optional. The variables from the highest to the lowest bit of the row numbers, separated by commas, e.g. \"A, B, C, D\". Default for an expression: its names in alphabetical order. Default for row numbers: A, B, C, ..., the fewest that fit the highest row, so m(0,1) is a function of A only; fill this in if there are more. Also makes AB mean A AND B if A and B are listed, and allows names in capitals such as CLK. At most 10 names of at most 30 characters.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "expression"
+      ],
+      "type": "object"
+    }
+  }
+}

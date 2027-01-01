@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "boolean-expression-simplifier"
+version = "0.1.0"
+abi = 1
+summary = "Simplify a boolean expression to its minimal sum of products and product of sums"
