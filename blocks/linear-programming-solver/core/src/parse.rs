@@ -137,6 +137,15 @@ pub fn parse(text: &str, all_free: bool) -> Result<Problem, String> {
     };
     let Reader { mut names, free, nonnegative, constraints } = reader;
     let mut notes = vec![];
+    for statement in &statements {
+        remark(statement, &tokens, &mut notes).map_err(|e| format!("In \"{}\": {e}", show(statement)))?;
+    }
+    let listed = |s: &&&[Token]| s.iter().any(|t| matches!(t.kind, Kind::Relation(..))) && s[0].word().is_none_or(|w| is_max(&w).is_none());
+    let dashed = |s: &&[Token]| s[0].is_sign('-') && s.len() > 1 && !s[1].tight;
+    let count = statements.iter().filter(listed).count();
+    if count > 1 && statements.iter().filter(listed).all(dashed) {
+        notes.push("Every constraint starts with \"- \", which was read as a minus sign. If these are the dashes of a list, remove them.".into());
+    }
     if let Some(name) = objective_name.filter(|n| names.list.contains(n)) {
         return Err(format!("\"{name}\" is the name of the objective and also a variable in the problem. Use another name for the objective, or leave it out: max 3x + 5y."));
     }
@@ -164,6 +173,35 @@ pub fn parse(text: &str, all_free: bool) -> Result<Problem, String> {
         p.decimals = tokens.iter().any(|t| matches!(&t.kind, Kind::Number(_, t) if t.contains('.')));
         p
     })
+}
+
+/// Words after a limit, as in "2x + y <= 100 hours" and "<= 100 (labor)", are not variables.
+fn remark(statement: &[Token], all: &[Token], notes: &mut Vec<String>) -> Result<(), String> {
+    let sides: Vec<&[Token]> = statement.split(|t| matches!(t.kind, Kind::Relation(..))).collect();
+    if sides.len() < 2 {
+        return Ok(());
+    }
+    let named = |side: &[Token]| side.iter().any(|t| t.name().is_some());
+    // "x + y <= 100 x + y <= 80"
+    let run_on = sides.len() == 3 && named(sides[0]) && sides[1].windows(2).any(|w| matches!(w[0].kind, Kind::Number(..)) && w[1].name().is_some() && !w[1].tight);
+    if run_on {
+        return Err("there are two relations, so a line break or a semicolon seems to be missing between two constraints.".into());
+    }
+    let (number, name, spaced) = match sides[sides.len() - 1] {
+        [Token { kind: Kind::Number(_, n), .. }, name] => (n, name, !name.tight),
+        [Token { kind: Kind::Number(_, n), .. }, open, name, close] if open.is_sign('(') && close.is_sign(')') => (n, name, true),
+        _ => return Ok(()),
+    };
+    let Some(word) = name.name() else { return Ok(()) };
+    if !named(sides[0]) || all.iter().filter(|t| t.name() == Some(word)).count() > 1 {
+        return Ok(());
+    }
+    let (number, word) = (short(number), short(word));
+    if spaced {
+        return Err(format!("\"{word}\" is nowhere else in the problem. If it is a unit or a remark, leave it out, or write it in front as a label: {word}: 2x + y <= {number}. If it is a variable, write {number}*{word}."));
+    }
+    notes.push(format!("\"{word}\" in \"{number}{word}\" was read as a variable, although it is nowhere else in the problem. If it is a unit, leave it out."));
+    Ok(())
 }
 
 /// Could "1.500" be meant as 1500?
