@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "decibel-calc"
+version = "0.1.0"
+abi = 1
+summary = "Convert decibels to power or voltage ratios, dBm, dBW, dBV, dBu and dB SPL to watts, volts and pascals, and combine levels"
