@@ -1,0 +1,96 @@
+slug          = "555-timer-calc"
+title         = "555 Timer Calculator: Frequency, Duty Cycle, R1, R2 and C"
+description   = "Calculate the frequency, duty cycle and pulse width of a 555 timer from R1, R2 and C, or the E12 and E24 resistors for the frequency you want."
+tags          = ["555 timer calculator", "ne555", "lm555", "astable", "monostable", "duty cycle", "frequency", "pulse width", "oscillator", "rc timing", "e12", "e24", "electronics"]
+h1            = "555 Timer Calculator"
+hero_subtitle = "Enter the capacitor and the resistors to get the timing, or the capacitor and the timing to get the resistors. It is calculated in your browser."
+wasm          = "gizza_ai_555_timer_calc_web"
+export        = "run"
+live          = false
+output_label  = "Result"
+format        = "text"
+
+# The page prints a link that fills every field with its placeholder, so the fields that
+# exclude each other have "none" there, and an example in the label.
+[[input]]
+name        = "c"
+label       = "Capacitor C (pF, nF, µF)"
+placeholder = "100n"
+source      = "field"
+
+[[input]]
+name        = "mode"
+label       = "Circuit"
+source      = "field"
+
+[input.labels]
+astable = "Astable (oscillator, duty cycle above 50%)"
+astable_diode = "Astable with a diode across R2 (any duty cycle)"
+monostable = "Monostable (one pulse)"
+
+[[input]]
+name        = "r1"
+label       = "Resistor R1"
+placeholder = "10k"
+source      = "field"
+
+[[input]]
+name        = "r2"
+label       = "Resistor R2"
+placeholder = "68k"
+source      = "field"
+
+[[input]]
+name        = "frequency"
+label       = "or: wanted frequency, such as 1 kHz"
+placeholder = "none"
+source      = "field"
+
+[[input]]
+name        = "duty"
+label       = "or: wanted duty cycle (time high), such as 60%"
+placeholder = "none"
+source      = "field"
+
+[[input]]
+name        = "pulse_width"
+label       = "or: wanted pulse width, such as 10 ms"
+placeholder = "none"
+source      = "field"
+
+[[input]]
+name        = "e_series"
+label       = "Standard resistor values"
+source      = "field"
+
+[input.labels]
+E12 = "E12 (±10%)"
+E24 = "E24 (±5%)"
+
+[[input]]
+name        = "r_tolerance"
+label       = "Resistor tolerance (optional)"
+placeholder = "5%"
+source      = "field"
+
+[[input]]
+name        = "c_tolerance"
+label       = "Capacitor tolerance (optional)"
+placeholder = "10%"
+source      = "field"
+
+[[example]]
+label  = "1 kHz oscillator"
+params = { mode = "astable", c = "10 nF", r1 = "8.2k", r2 = "68k", frequency = "", duty = "", pulse_width = "", e_series = "E24", r_tolerance = "", c_tolerance = "" }
+
+[[example]]
+label  = "Resistors for an LED that flashes once per second"
+params = { mode = "astable", c = "10 µF", r1 = "", r2 = "", frequency = "1 Hz", duty = "60%", pulse_width = "", e_series = "E24", r_tolerance = "5%", c_tolerance = "20%" }
+
+[[example]]
+label  = "50% duty cycle with a diode"
+params = { mode = "astable_diode", c = "10 nF", r1 = "", r2 = "", frequency = "1 kHz", duty = "50%", pulse_width = "", e_series = "E24", r_tolerance = "", c_tolerance = "" }
+
+[[example]]
+label  = "Resistor for a 10 s pulse"
+params = { mode = "monostable", c = "100 µF", r1 = "", r2 = "", frequency = "", duty = "", pulse_width = "10 s", e_series = "E24", r_tolerance = "", c_tolerance = "" }
