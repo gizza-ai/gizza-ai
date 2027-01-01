@@ -1,0 +1,12 @@
+[package]
+name = "gizza-ai-spf-record-generator-core"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.82"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+# xn-- form of international domain names.
+idna = "1"
+# Every record passes the validator of this repository before it is returned.
+gizza-ai-spf-record-validator-core = { path = "../../spf-record-validator/core" }
