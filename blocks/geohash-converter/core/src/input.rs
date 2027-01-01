@@ -50,6 +50,36 @@ fn directions(parts: &[&str]) -> bool {
     parts.len() > 1 && numbers > 1 && letters.len() == 2 && letters.iter().filter(|c| matches!(c, 'N' | 'S')).count() == 1
 }
 
+/// "57d38m57s" or "57d38m57sN", as PROJ and GDAL print angles: with the usual signs. The
+/// letters are also in the geohash alphabet.
+fn dms(part: &str) -> Option<String> {
+    let mut rest = part;
+    let mut out = String::new();
+    for (i, (letter, sign)) in [('d', '°'), ('m', '\''), ('s', '"')].into_iter().enumerate() {
+        let number = rest.trim_start_matches(|c: char| c.is_ascii_digit() || i == 2 && c == '.');
+        let length = rest.len() - number.len();
+        let after = number.strip_prefix([letter, letter.to_ascii_uppercase()]);
+        match after {
+            Some(after) if (1..=3).contains(&length) || i == 2 && length > 0 => {
+                out.push_str(rest.get(..length)?);
+                out.push(sign);
+                rest = after;
+            }
+            _ if i == 2 => break,
+            _ => return None,
+        }
+    }
+    matches!(rest.to_ascii_uppercase().as_str(), "" | "N" | "S" | "E" | "W").then(|| out + rest)
+}
+
+/// Two angles with d, m and s, and the directions if they are there.
+fn dms_pair(text: &str) -> Option<String> {
+    let parts: Vec<&str> = text.split(separator).filter(|p| !p.is_empty()).collect();
+    let angles = parts.iter().filter(|p| dms(p).is_some()).count();
+    let rest = parts.iter().all(|p| dms(p).is_some() || p.trim_start_matches('-').is_empty() || matches!(p.to_ascii_uppercase().as_str(), "N" | "S" | "E" | "W"));
+    (angles == 2 && rest).then(|| parts.iter().map(|p| dms(p).unwrap_or_else(|| p.to_string())).collect::<Vec<_>>().join(" "))
+}
+
 /// 9e1: a geohash, or 90.
 fn exponent(part: &str) -> bool {
     part.split_once(['e', 'E']).is_some_and(|(a, b)| !a.is_empty() && !b.is_empty() && all_digits(a) && all_digits(b))
@@ -68,6 +98,9 @@ fn geohash(text: &str) -> Result<Cell, String> {
 /// What else the geohash could have meant.
 fn other_reading(text: &str) -> Option<String> {
     let lower = text.to_ascii_lowercase();
+    if dms(text).is_some() {
+        return Some(format!("Read as the geohash {lower}, not as degrees, minutes and seconds. Coordinates need both angles on one line."));
+    }
     if all_digits(text) || direction(text).is_some_and(|l| !l.is_empty() && text.len() > 1) {
         return Some(format!("Read as the geohash {lower}, not as a latitude or longitude. Coordinates need both numbers on one line."));
     }
@@ -86,6 +119,15 @@ fn header(text: &str) -> Option<Order> {
     }
 }
 
+/// "x,y" above other lines: x is the longitude. On its own it is two geohashes.
+fn x_y(text: &str) -> Option<Order> {
+    match text.to_lowercase().split(|c| separator(c) || c == ';').map(|p| p.trim_matches(['"', '\''])).filter(|p| !p.is_empty()).collect::<Vec<_>>().as_slice() {
+        ["x", "y"] => Some(Order::LonLat),
+        ["y", "x"] => Some(Order::LatLon),
+        _ => None,
+    }
+}
+
 fn read_point(text: &str, order: Order, notes: &mut Vec<String>) -> Result<Place, String> {
     if text.chars().nth(MAX_LINE).is_some() {
         return Err(format!("coordinates can have at most {MAX_LINE} characters. Enter one place per line"));
@@ -100,6 +142,11 @@ fn segment(line: usize, text: &str, order: Order, out: &mut Vec<Entry>, max: usi
     if let Some((_, rest)) = text.split_once("geohash.org/") {
         let code = rest.split([':', '/', '?', '#']).next().unwrap_or("").trim_end();
         return add(text, geohash(code).map(Place::Cell), notes);
+    }
+    if let Some(signs) = dms_pair(text) {
+        notes.push("Read as degrees, minutes and seconds, not as geohashes.".into());
+        let place = read_point(&signs, order, &mut notes);
+        return add(text, place, notes);
     }
     let parts = parts(text);
     let words = !parts.is_empty() && parts.iter().all(|p| p.bytes().all(|b| b.is_ascii_alphanumeric()) && !is_label(p));
@@ -137,7 +184,8 @@ pub fn read(text: &str, mut order: Order, max: usize, notes: &mut Vec<String>) -
         }
         if !started {
             started = true;
-            if let Some(given) = header(line) {
+            let more = text.lines().skip(i + 1).any(|l| !l.trim_matches(hidden).is_empty());
+            if let Some(given) = header(line).or_else(|| x_y(line).filter(|_| more)) {
                 if given != order {
                     notes.push(format!("The header \"{}\" decides the order of the coordinates, not the order setting.", shorten(line, 40)));
                 }

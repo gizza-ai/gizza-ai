@@ -242,7 +242,18 @@ pub fn empty() -> String {
 /// One capacitor.
 pub fn parse(shown: &str, main: &str, extras: Extras) -> Result<Parsed, String> {
     let shown = shorten(shown, 40);
-    let result = capacitance(&shown, main).and_then(|p| finish(&shown, p, extras.clone()));
+    let mut extras = extras;
+    let (main, volts) = number_behind_unit(&shown, main)?;
+    if let Some(v) = &volts {
+        let voltage = Voltage { code: None, volts: v.f64(), shown: v.grouped(), current: None, source: BARE.into() };
+        extras.merge(Extras { voltage: Some(voltage), ..Default::default() })?;
+    }
+    let result = capacitance(&shown, main).and_then(|p| finish(&shown, p, extras.clone())).map(|mut p| {
+        if let Some(v) = volts {
+            p.notes.push(format!("{0} after the value was read as the rated voltage, {0} V.", v.grouped()));
+        }
+        p
+    });
     result.map_err(|e| {
         // 1O4 with the letter O
         let fixed: String = main.chars().map(|c| match c { 'O' | 'o' => '0', 'I' | 'l' | 'i' => '1', c => c }).collect();
@@ -252,6 +263,35 @@ pub fn parse(shown: &str, main: &str, extras: Extras) -> Result<Parsed, String> 
             e
         }
     })
+}
+
+/// `100n 63`, `4n7 100` and `10 µF 25`: the value is complete, so a number after a space is not
+/// more decimals. Returns the value and the voltage.
+fn number_behind_unit<'a>(shown: &str, main: &'a str) -> Result<(&'a str, Option<Dec>), String> {
+    let Some((value, last)) = main.rsplit_once(' ') else { return Ok((main, None)) };
+    let plain = |t: &str| t.chars().all(|c| c.is_ascii_digit() || ".,".contains(c));
+    if !plain(last) || !last.starts_with(|c: char| c.is_ascii_digit()) {
+        return Ok((main, None));
+    }
+    let squeezed: String = value.chars().filter(|c| *c != ' ').collect();
+    let before = squeezed.trim_start_matches(|c: char| c.is_ascii_digit() || ".,".contains(c));
+    let unit = before.trim_end_matches(|c: char| c.is_ascii_digit());
+    let known = matches!(unit, "p" | "n" | "u" | "µ" | "P" | "N" | "U" | "R" | "r" | "m")
+        || (before == unit && matches!(unit.to_ascii_lowercase().as_str(), "pf" | "nf" | "uf" | "µf" | "mf" | "mfd" | "ufd" | "µfd"));
+    // 2P 104 is the voltage code 2P with a three-digit code.
+    let voltage_code = unit == "P" && last.len() == 3 && tables::voltage(&squeezed).is_some();
+    if !known || voltage_code || squeezed.len() == unit.len() {
+        return Ok((main, None));
+    }
+    let usual = usual_volts(&last.chars().collect::<Vec<_>>());
+    if usual && unit == "m" {
+        // letter_as_point names the two readings of 10m 63.
+        return Ok((main, None));
+    }
+    match Dec::parse(last).filter(|_| usual) {
+        Some(v) => Ok((value, Some(v))),
+        None => Err(format!("\"{shown}\" has a second number, {}, after the value. Write a voltage with a V, as in {value} 50V, separate two capacitors with a semicolon, or leave out the space if the digits belong to the value, as in 4n7.", shorten(last, 20))),
+    }
 }
 
 fn finish(shown: &str, mut p: Parsed, extras: Extras) -> Result<Parsed, String> {
@@ -791,6 +831,13 @@ fn letter_as_point(shown: &str, before: &[char], mark: char, after: &[char], res
     if form == "decimal_r" && rest.first().map_or(true, |l| "JKMjkm".contains(*l)) {
         p.alternatives.push(alternative("the microfarad code of electrolytic capacitors (Nichicon), in which R is the point in µF", value.shift(6)));
     }
+    if rest.is_empty() && "npuµNPU".contains(mark) && !before.is_empty() && after.len() > 1 && usual_volts(after) {
+        let (b, a) = (text(before), text(after));
+        if let Some(v) = Dec::parse(&b) {
+            p.alternatives.push(alternative(format!("{b} {name} with a rated voltage of {a} V, if there is a space in {b}{mark} {a}"), v.shift(power)));
+            p.notes.push(format!("Digits directly after the letter are decimals. If {a} is the voltage, write {b}{mark} {a}V."));
+        }
+    }
     if "NPU".contains(mark) {
         p.notes.push(format!("IEC 60062 now uses a small letter here. The capital {mark} was read as {name}, as on older parts."));
     }
@@ -908,6 +955,10 @@ fn whole_number(shown: &str, d: &[char], rest: &[char], coded: bool) -> Result<P
         three_digit_alternatives(&mut p, d, two, digit, rest.is_empty(), volts.then(|| rest[0].to_ascii_uppercase()));
         if farad {
             p.alternatives.push(alternative(format!("{number} farads, if it is a supercapacitor"), plain.shift(12)));
+        }
+        if rest == ['m'] && !coded {
+            p.alternatives.push(alternative(format!("{number} millifarads, which are written with a small m"), plain.shift(9)));
+            p.notes.push(format!("The small m was read as the tolerance M (±20%). For millifarads write {number} mF."));
         }
     }
     tail(shown, &mut p, rest)?;

@@ -343,3 +343,15 @@ fn report_text() {
          Note: Two standards differ on \"ß\" (U+00DF). Current browsers use \"xn--fa-hia.de\" (non-transitional); software with the older rules (IDNA 2003 or transitional, such as the built-in idna codec of Python) turns the Unicode form into \"fass.de\", which is a different name."
     );
 }
+
+/// Expected hosts from the URL class of Node (WHATWG URL).
+#[test]
+fn slashes_as_browsers_read_them() {
+    for s in ["https:/bücher.de/x", "https:///bücher.de/x", "https:\\\\bücher.de/x", "HTTPS:/bücher.de", "https://bücher.de\\@evil.com/"] {
+        assert_eq!(one(s).ascii.as_deref(), Some("xn--bcher-kva.de"), "{s}");
+    }
+    assert_eq!(one("foo://bücher.de\\@evil.com/").ascii.as_deref(), Some("evil.com"));
+    assert_eq!(one("foo://bücher.de/x").ascii.as_deref(), Some("xn--bcher-kva.de"));
+    assert_eq!(one("http:80").ascii.as_deref(), Some("http"));
+    assert_eq!(one("(bücher.de)").ascii.as_deref(), Some("xn--bcher-kva.de"));
+}

@@ -520,3 +520,44 @@ fn impossible_tolerances_and_voltages() {
     assert_eq!(one("102 50kV").voltage.unwrap().volts, 5e4);
     assert_eq!(one("104 2.5V").voltage.unwrap().volts, 2.5);
 }
+
+/// IEC 60062: decimals follow the letter directly. Film and tantalum parts print the voltage
+/// behind a space, without a V.
+#[test]
+fn a_number_after_a_space_is_the_voltage() {
+    for (text, want, volts) in [
+        ("100n 63", 1e5, 63.0), ("10µ 35", 1e7, 35.0), ("47u 25", 4.7e7, 25.0), ("1u 50", 1e6, 50.0), ("4n7 100", 4700.0, 100.0),
+        ("100 n 63", 1e5, 63.0), ("100nF 63", 1e5, 63.0), ("0.1 µF 400", 1e5, 400.0), ("n47 250", 470.0, 250.0), ("4R7 50", 4.7, 50.0), ("10 MFD 25", 1e7, 25.0),
+    ] {
+        let c = one(text);
+        assert_eq!(c.capacitance.pf, want, "{text}");
+        assert_eq!(c.voltage.as_ref().map(|v| v.volts), Some(volts), "{text}");
+        assert!(c.notes.iter().any(|n| n.contains("read as the rated voltage")), "{text}: {:?}", c.notes);
+    }
+    for text in ["100n 104", "4 n 7", "10u 10", "10u 6.3", "10m 47", "4R 7"] {
+        assert!(err(text).contains("second number"), "{text}: {}", err(text));
+    }
+    assert!(err("100n 63 50V").contains("two voltages"));
+    assert!(err("10m 63").contains("two readings"));
+    assert_eq!(one("100n J 63").voltage.map(|v| v.volts), Some(63.0));
+    // One after the other, and a value with a space between the thousands.
+    assert_eq!(pf("100 000 pF"), 1e5);
+}
+
+#[test]
+fn glued_digits_are_decimals_but_the_voltage_is_named() {
+    for (text, want, other) in [("22u16", 2.216e7, "22 µF"), ("47u25", 4.725e7, "47 µF"), ("1u100", 1.1e6, "1 µF"), ("1n25", 1250.0, "1 nF")] {
+        assert_eq!(pf(text), want, "{text}");
+        assert_eq!(others(text), [other], "{text}");
+    }
+    assert!(others("4n7").is_empty() && others("2u2").is_empty());
+}
+
+#[test]
+fn small_m_behind_a_code() {
+    let c = one("430m");
+    assert_eq!(c.capacitance.pf, 43.0);
+    assert!(c.alternatives.iter().any(|a| a.pf == 4.3e11), "{:?}", c.alternatives);
+    assert!(c.notes.iter().any(|n| n.contains("430 mF")));
+    assert!(one("2A104m").notes.iter().all(|n| !n.contains("millifarads")));
+}

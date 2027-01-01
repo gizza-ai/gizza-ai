@@ -498,3 +498,12 @@ fn odd_text_does_not_panic() {
         }
     }
 }
+
+#[test]
+fn a_capital_m_in_mm_is_mega() {
+    for text in ["30 Mm", "30Mm"] {
+        assert!(parse::length(text, &mut Vec::new()).unwrap_err().contains("mega"), "{text}");
+    }
+    assert!(parse::length("30 M", &mut Vec::new()).is_ok());
+    assert!(parse::length("30 MM", &mut Vec::new()).is_ok());
+}

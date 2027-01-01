@@ -82,7 +82,7 @@ pub struct Parts<'a> {
 }
 
 fn unquote(s: &str) -> &str {
-    for (open, close) in [('"', '"'), ('\'', '\''), ('`', '`'), ('\u{201C}', '\u{201D}'), ('<', '>')] {
+    for (open, close) in [('"', '"'), ('\'', '\''), ('`', '`'), ('\u{201C}', '\u{201D}'), ('<', '>'), ('(', ')')] {
         if let Some(inner) = s.strip_prefix(open).and_then(|r| r.strip_suffix(close)) {
             return inner.trim();
         }
@@ -103,9 +103,17 @@ pub fn parts(item: &str) -> Parts<'_> {
         let name = s.get(..i).unwrap_or("");
         name.starts_with(|c: char| c.is_ascii_alphabetic()) && name.chars().all(|c| c.is_ascii_alphanumeric() || "+-.".contains(c))
     });
+    // Browsers accept any number of slashes here, also https:/ and https:///.
+    let web = s.find(':').filter(|&i| ["http", "https", "ftp", "ws", "wss"].iter().any(|n| s.get(..i).is_some_and(|p| p.eq_ignore_ascii_case(n)))).and_then(|i| {
+        let rest = s.get(i + 1..)?;
+        let host = rest.trim_start_matches(['/', '\\']);
+        (host.len() < rest.len()).then_some(s.len() - host.len())
+    });
     let mailto = s.get(..7).is_some_and(|p| p.eq_ignore_ascii_case("mailto:"));
     let (mut start, ends): (usize, &[char]) = match scheme {
-        Some(i) => (i + 3, &['/', '?', '#', '\\']),
+        _ if web.is_some() => (web.unwrap_or(0), &['/', '?', '#', '\\']),
+        // Only on the web is a backslash the same as a slash.
+        Some(i) => (i + 3, &['/', '?', '#']),
         None if s.starts_with("//") => (2, &['/', '?', '#', '\\']),
         None if mailto => (7, &['?']),
         // Without a scheme, "?" is more often a damaged letter than a query.

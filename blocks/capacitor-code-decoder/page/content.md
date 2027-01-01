@@ -12,6 +12,7 @@
 | `1J63`, `.1K63` | film capacitor: a number in µF, the tolerance and the voltage: 1 µF ±5% 63 V, and 0.1 µF ±10% 63 V |
 | `A5` | two-character SMD code: 100 nF. Capital and small letters differ |
 | `104K 50V`, `2A104J` | a code with tolerance and voltage |
+| `100n 63`, `10µ 35` | a value and, after the space, the voltage without a V: 100 nF 63 V, and 10 µF 35 V. Without the space the digits are decimals |
 | `100 nF`, `0.1 uF`, `4700 pF` | a value, to find its code |
 
 For several capacitors, put a semicolon between them: `104; 223J; 4n7`. The limits are 50 capacitors and 2000 characters.

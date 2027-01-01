@@ -134,6 +134,20 @@ fn shaped(w: &str) -> bool {
         && (addr.contains("::") || groups.iter().any(|g| g.len() > 2) || groups.len() > 6)
 }
 
+/// True for an address with a typing error, such as `1O.0.0.9` or `2001:db8::1g`. Behind a comma
+/// it must be reported as wrong, not be taken for a remark.
+fn mistyped(w: &str) -> bool {
+    let w = unquote(w);
+    let short = |p: &str, most: usize| p.len() <= most && p.chars().all(|c| c.is_ascii_alphanumeric());
+    let four: Vec<&str> = w.split('.').collect();
+    if four.len() == 4 && four.iter().all(|p| !p.is_empty() && short(p, 3)) {
+        return four.iter().filter(|p| p.bytes().all(|b| b.is_ascii_digit())).count() >= 2;
+    }
+    let groups: Vec<&str> = w.split(':').collect();
+    // Not std::string: the first group has to be hexadecimal.
+    w.contains("::") && groups.iter().all(|g| short(g, 4)) && groups[0].chars().all(|c| c.is_ascii_hexdigit())
+}
+
 /// `10.0.0.0/8:` or `10.0.0.1:` before a label. An IPv6 address that ends with
 /// a colon and has nothing after it may be cut off, so it stays wrong.
 fn strip_colon<'a>(w: &'a str, rest: &str) -> &'a str {
@@ -182,7 +196,7 @@ pub fn addresses(text: &str) -> List<Addr> {
         let start = list.items.len();
         let mut words: Vec<&str> = Vec::new();
         for piece in pieces(head) {
-            if list.items.len() > start && !piece.split_whitespace().any(shaped) {
+            if list.items.len() > start && !piece.split_whitespace().any(shaped) && !piece.split_whitespace().next().is_some_and(mistyped) {
                 words.push(piece);
                 continue;
             }

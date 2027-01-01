@@ -350,3 +350,16 @@ fn limits() {
     assert!(notes.contains("10000000 matches in total, so at most the 5 most") && notes.contains("the first 500 are listed"), "{notes}");
     assert!(o.report().contains("and 1995 more"));
 }
+
+#[test]
+fn a_typing_error_behind_a_comma_is_an_error() {
+    for bad in ["1O.0.0.9", "2001:db8::1g", "::g", "10.0.0.l"] {
+        let o = run(&format!("10.0.0.7, {bad}"), "10.0.0.0/8");
+        assert_eq!((o.addresses.len(), o.invalid_address_count), (2, 1), "{bad}");
+        assert!(o.addresses[1].error.is_some(), "{bad}");
+    }
+    for remark in ["web server", "std::string", "v1.2", "1700000000", "example.com", "12:30:45", "www.a.example.com"] {
+        let o = run(&format!("10.0.0.7, {remark}"), "10.0.0.0/8");
+        assert_eq!((o.addresses.len(), o.invalid_address_count), (1, 0), "{remark}");
+    }
+}

@@ -202,6 +202,9 @@ pub fn wire(text: &str, notes: &mut Vec<String>) -> Result<Wire, String> {
     if marked {
         return fail(&format!("could not be read. {FORMS}"));
     }
+    if rest.contains("Mm") {
+        return fail("has a capital M, which is mega. For millimetres write mm.");
+    }
     let n = match read(number) {
         Ok(n) => n,
         Err(_) => return fail(&format!("could not be read. {FORMS}")),
@@ -391,6 +394,9 @@ pub fn length(text: &str, notes: &mut Vec<String>) -> Result<Option<f64>, String
     }
     let (v, unit) = value("length", text, "30 m or 100 ft", notes)?;
     let shown = shorten(text.trim(), 40);
+    if text.contains("Mm") {
+        return Err(format!("length: \"{shown}\" has a capital M, which is mega. For millimetres write mm, and for metres m."));
+    }
     if ["round", "total", "back", "loop", "bothways", "twoway", "2way"].iter().any(|w| unit.contains(w)) {
         return Err(format!("length: \"{shown}\" seems to be the length there and back. Enter the one-way length from the source to the load, which is half of it. The way back is added here."));
     }

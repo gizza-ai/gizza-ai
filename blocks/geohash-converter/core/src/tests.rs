@@ -279,3 +279,25 @@ fn report_for_one_and_for_many() {
     assert!(text.contains("Lines 2, 3: Read as latitude 52"), "{text}");
     assert!(text.contains("Line 4, \"dr5l\": 'l' is not"), "{text}");
 }
+
+/// The notation of PROJ and GDAL; the same place as with the signs.
+#[test]
+fn degrees_with_the_letters_d_m_s() {
+    let want = hash("57°38'57\"N 10°24'27\"E", "");
+    for text in ["57d38m57s N 10d24m27s E", "57d38m57sN 10d24m27sE", "57d38m57sN, 10d24m27sE", "57D38M57SN 10D24M27SE", "10d24m27sE 57d38m57sN"] {
+        assert_eq!(hash(text, ""), want, "{text}");
+    }
+    assert_eq!(hash("57d38m57.0sN 10d24m27.0sE", ""), want);
+    assert_eq!(hash("57d38mN 10d24mE", ""), hash("57°38'N 10°24'E", ""));
+    // On its own it stays a geohash, with a note.
+    let o = run("57d38m57s", "", "", "").unwrap();
+    assert!(format!("{o:?}").contains("not as degrees, minutes and seconds"));
+}
+
+#[test]
+fn x_and_y_above_a_table() {
+    let (xy, lon) = (run("x,y\n10.4,57.6", "", "", "").unwrap(), run("lon,lat\n10.4,57.6", "", "", "").unwrap());
+    assert_eq!(format!("{:?}", xy.results), format!("{:?}", lon.results));
+    assert_eq!(run("y,x\n57.6,10.4", "", "", "").unwrap().results.len(), 1);
+    assert_eq!(run("x,y", "", "", "").unwrap().results.len(), 2);
+}
