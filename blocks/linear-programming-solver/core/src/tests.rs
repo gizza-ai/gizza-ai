@@ -294,7 +294,7 @@ fn words_after_a_limit_are_not_variables() {
     note("max 3x+2y\n- 2x + y <= 100\n- x - y >= -80", "dashes of a list");
     is("max 3x+2y; labor: 2x + y <= 100; x + y <= 80", "180", "x=20 y=60", "1 1");
     // Real variables there are fine, and so is a real minus.
-    for problem in ["max x; x <= 100*z; z <= 2", "max x; x <= 100 z; z <= 2", "max x + z; x <= 2z; z <= 5", "max y; 1 <= x <= 5; y <= 2 x", "max y; 0 <= y <= 2 x; x <= 3", "max x; -x + y <= 3; - x - y >= -9"] {
+    for problem in ["max x; x <= 100*z; z <= 2", "max x; x <= 100 z; z <= 2", "max x + z; x <= 2z; z <= 5", "max y; 1 <= x <= 5; y <= 2 x", "max y; 0 <= y <= 2 x; x <= 3", "max x; -x + y <= 3; - x - y >= -9", "Max P = 5 z; w <= 3; w >= 1", "maximize\nP = 5 z\nw <= 3"] {
         let s = ok(problem);
         assert!(!s.notes.iter().any(|n| n.contains("nowhere") || n.contains("dashes")), "{problem}: {:?}", s.notes);
     }

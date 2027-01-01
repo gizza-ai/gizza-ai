@@ -91,6 +91,7 @@ pub fn parse(text: &str, all_free: bool) -> Result<Problem, String> {
     };
     let mut reader = Reader::default();
     let mut objective: Option<(bool, Linear, Option<String>)> = None;
+    let mut listed: Vec<&[Token]> = vec![];
     let mut k = 0;
     while k < statements.len() {
         let statement = statements[k];
@@ -131,19 +132,20 @@ pub fn parse(text: &str, all_free: bool) -> Result<Problem, String> {
             continue;
         }
         reader.pieces(&pieces(rest), label).map_err(at)?;
+        if rest.iter().any(|t| matches!(t.kind, Kind::Relation(..))) {
+            listed.push(rest);
+        }
     }
     let Some((maximize, objective, objective_name)) = objective else {
         return Err(format!("There is no objective. Start with max or min. {EXAMPLE}"));
     };
     let Reader { mut names, free, nonnegative, constraints } = reader;
     let mut notes = vec![];
-    for statement in &statements {
-        remark(statement, &tokens, &mut notes).map_err(|e| format!("In \"{}\": {e}", show(statement)))?;
+    for constraint in &listed {
+        remark(constraint, &tokens, &mut notes).map_err(|e| format!("In \"{}\": {e}", show(constraint)))?;
     }
-    let listed = |s: &&&[Token]| s.iter().any(|t| matches!(t.kind, Kind::Relation(..))) && s[0].word().is_none_or(|w| is_max(&w).is_none());
     let dashed = |s: &&[Token]| s[0].is_sign('-') && s.len() > 1 && !s[1].tight;
-    let count = statements.iter().filter(listed).count();
-    if count > 1 && statements.iter().filter(listed).all(dashed) {
+    if listed.len() > 1 && listed.iter().all(dashed) {
         notes.push("Every constraint starts with \"- \", which was read as a minus sign. If these are the dashes of a list, remove them.".into());
     }
     if let Some(name) = objective_name.filter(|n| names.list.contains(n)) {
