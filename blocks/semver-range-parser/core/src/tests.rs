@@ -222,9 +222,9 @@ fn two_readings() {
     assert_eq!(cargo(">=1.2.0, <2.0.0", "").normalized, ">=1.2.0, <2.0.0");
     assert!(error(">=1.2.0 <2.0.0", "cargo").contains("put a comma"));
     // 6. Operators of Ruby and Python.
-    noted(&npm("~>1.2", ""), "In Ruby");
-    noted(&npm("~> 1.2", ""), "In Ruby");
-    noted(&npm("~=1.4", ""), "In Python");
+    noted(&npm("~>1.2", ""), "Ruby differs");
+    noted(&npm("~> 1.2", ""), "Ruby differs");
+    noted(&npm("~=1.4", ""), "Python differs");
     // 7. Nothing next to a ||.
     noted(&npm("1.2.3 || ", "9.0.0"), "matches any version");
     // 8. A partial version after > and <=.
