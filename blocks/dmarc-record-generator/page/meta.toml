@@ -1,0 +1,125 @@
+slug          = "dmarc-record-generator"
+title         = "DMARC Record Generator: Policy, Reports, Rollout"
+description   = "Create a DMARC TXT record by RFC 9989: policy, report addresses and alignment, plus the DNS records other domains need and a step-by-step rollout."
+tags          = ["dmarc generator", "dmarc record generator", "create dmarc record", "dmarc policy", "rfc 9989", "dmarcbis", "rua", "ruf", "dmarc pct", "email authentication", "txt record", "dns"]
+h1            = "DMARC Record Generator"
+hero_subtitle = "Enter your domain and pick a policy. Get the TXT record to publish, each tag explained, and the steps from monitoring to reject. Nothing leaves your browser."
+wasm          = "gizza_ai_dmarc_record_generator_web"
+export        = "run"
+live          = false
+output_label  = "Your DMARC record"
+format        = "text"
+wide          = true
+
+[[input]]
+name        = "domain"
+label       = "Domain of your email addresses"
+placeholder = "example.com"
+source      = "field"
+
+[[input]]
+name   = "policy"
+label  = "Policy for mail that fails DMARC"
+source = "field"
+[input.labels]
+none       = "None: only monitor (start here)"
+quarantine = "Quarantine: put it in the spam folder"
+reject     = "Reject: refuse it"
+
+[[input]]
+name        = "aggregate_reports"
+label       = "Addresses for aggregate reports (rua, at most 10)"
+placeholder = "dmarc@example.com"
+source      = "field"
+multiline   = true
+
+[[input]]
+name   = "subdomain_policy"
+label  = "Policy for subdomains (sp)"
+source = "field"
+[input.labels]
+inherit    = "Same as the domain"
+none       = "None: only monitor"
+quarantine = "Quarantine"
+reject     = "Reject"
+
+[[input]]
+name   = "nonexistent_subdomain_policy"
+label  = "Policy for subdomains that do not exist (np)"
+source = "field"
+[input.labels]
+inherit    = "Same as other subdomains"
+none       = "None: only monitor"
+quarantine = "Quarantine"
+reject     = "Reject"
+
+[[input]]
+name   = "dkim_alignment"
+label  = "DKIM alignment (adkim)"
+source = "field"
+[input.labels]
+relaxed = "Relaxed: same organization"
+strict  = "Strict: exactly the same domain"
+
+[[input]]
+name   = "spf_alignment"
+label  = "SPF alignment (aspf)"
+source = "field"
+[input.labels]
+relaxed = "Relaxed: same organization"
+strict  = "Strict: exactly the same domain"
+
+[[input]]
+name        = "failure_reports"
+label       = "Addresses for failure reports (ruf, optional, at most 10)"
+placeholder = "dmarc-failures@example.com"
+source      = "field"
+multiline   = true
+
+[[input]]
+name   = "failure_options"
+label  = "When to send failure reports (fo)"
+source = "field"
+[input.labels]
+"0"     = "0: SPF and DKIM both fail"
+"1"     = "1: SPF or DKIM fails"
+"d"     = "d: a DKIM signature fails"
+"s"     = "s: SPF fails"
+"d:s"   = "d:s"
+"0:d"   = "0:d"
+"0:s"   = "0:s"
+"0:d:s" = "0:d:s"
+"1:d"   = "1:d"
+"1:s"   = "1:s"
+"1:d:s" = "1:d:s: every failure"
+
+[[input]]
+name   = "test_mode"
+label  = "Test mode (t=y): act one level lower"
+source = "field"
+
+[[input]]
+name        = "percentage"
+label       = "Older pct tag in percent (empty leaves it out)"
+placeholder = "0 to 100"
+source      = "field"
+
+[[example]]
+label  = "First step: monitor"
+params = { domain = "example.com", policy = "none", aggregate_reports = "dmarc@example.com", subdomain_policy = "inherit", nonexistent_subdomain_policy = "inherit", dkim_alignment = "relaxed", spf_alignment = "relaxed", failure_reports = "", failure_options = "0", test_mode = "false", percentage = "" }
+
+[[example]]
+label  = "Full protection"
+params = { domain = "example.com", policy = "reject", aggregate_reports = "dmarc@example.com", subdomain_policy = "inherit", nonexistent_subdomain_policy = "inherit", dkim_alignment = "relaxed", spf_alignment = "relaxed", failure_reports = "", failure_options = "0", test_mode = "false", percentage = "" }
+
+[[example]]
+label  = "Reports to a service"
+params = { domain = "example.com", policy = "quarantine", aggregate_reports = "dmarc@example.com\nexample@reports.example.net", subdomain_policy = "inherit", nonexistent_subdomain_policy = "reject", dkim_alignment = "relaxed", spf_alignment = "relaxed", failure_reports = "", failure_options = "0", test_mode = "false", percentage = "" }
+
+[[example]]
+label  = "Test run of reject"
+params = { domain = "example.com", policy = "reject", aggregate_reports = "dmarc@example.com", subdomain_policy = "inherit", nonexistent_subdomain_policy = "inherit", dkim_alignment = "relaxed", spf_alignment = "relaxed", failure_reports = "", failure_options = "0", test_mode = "true", percentage = "0" }
+
+[[example]]
+label  = "Domain that sends no mail"
+params = { domain = "example.org", policy = "reject", aggregate_reports = "", subdomain_policy = "inherit", nonexistent_subdomain_policy = "inherit", dkim_alignment = "strict", spf_alignment = "strict", failure_reports = "", failure_options = "0", test_mode = "false", percentage = "" }
