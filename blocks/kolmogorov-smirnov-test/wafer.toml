@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "kolmogorov-smirnov-test"
+version = "0.1.0"
+abi = 1
+summary = "Kolmogorov-Smirnov test: compare two samples, or one sample with a distribution"
