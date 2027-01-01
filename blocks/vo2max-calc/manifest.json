@@ -1,0 +1,60 @@
+{
+  "name": "gizza-ai/vo2max-calc",
+  "version": "0.1.0",
+  "interface": "handler@v1",
+  "summary": "Estimate VO2 max from a Cooper 12-minute run, a 1.5-mile run or a Rockport walk, with a fitness percentile",
+  "role": "skill",
+  "tool": {
+    "description": "Estimate VO2 max (aerobic fitness, in ml/kg/min) from the result of a field test: the Cooper 12-minute run (distance), a 1.5-mile run (time) or the Rockport one-mile walk (time, heart rate at the end, weight, age and sex). With age (20 to 89) and sex it also gives the fitness percentile. Returns summary, vo2max, typical_error (about 5 ml/kg/min for each test) and likely_range, mets, percentile (the published percentiles around the result, from the 10th to the 90th, and the span with the typical error) or no_percentile (the reason), read_as, formula, calculation, source and notes, which say how unclear input was read and when the formula is less certain. The percentiles are those of treadmill tests of US adults in the FRIEND registry (Kaminsky et al. 2022); that table has no names such as good or poor. Rockport results outside 10 to 75 are an error. The runs are all-out efforts. It is an estimate, not a lab measurement or medical advice.",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "age": {
+          "description": "Age in whole years, from 10 to 100. Required for rockport, whose formula was made with ages 30 to 69 (a note says if it is outside; in college students it gave 16 to 23% too much). For the other two tests it is only used for the percentile, which exists for ages 20 to 89.",
+          "maximum": 100,
+          "minimum": 10,
+          "type": "integer"
+        },
+        "distance": {
+          "description": "Only for cooper: the distance covered in 12 minutes, from 1000 to 4800 m, with its unit: \"2400 m\", \"2.4 km\", \"1.5 miles\" or \"2600 yards\". A number from 1000 to 4800 without a unit is read as meters, with a note; smaller ones such as 1.5 are an error, because they could be km or miles. \"2,400 m\" is read as 2400 m, with a note. Not in laps. The other two tests have a fixed length: leave it empty there, a different distance is an error. At most 100 characters, as in every parameter.",
+          "type": "string"
+        },
+        "heart_rate": {
+          "description": "Only for rockport: heart rate in beats per minute right at the end of the walk, from 60 to 220. Not the resting or average heart rate. If the beats were counted for 15 seconds, multiply by 4. Below 100 there is a note, because it is low for a fast walk. A resting heart rate, or medicine that slows the heart, such as beta blockers, makes the result too high.",
+          "maximum": 220,
+          "minimum": 60,
+          "type": "integer"
+        },
+        "sex": {
+          "default": "unspecified",
+          "description": "male or female. Required for rockport, whose formula adds 6.315 for men. For the other two tests it is only used for the percentile. unspecified (default) gives no percentile.",
+          "enum": [
+            "unspecified",
+            "male",
+            "female"
+          ],
+          "type": "string"
+        },
+        "test": {
+          "default": "cooper",
+          "description": "Which test was done. cooper (default): the distance run in 12 minutes; needs distance; its study had only men aged 17 to 52. run_1_5_mile: the time for a 1.5-mile (2.4 km) run; needs time; too high if much of it was walked, with a note above 18 minutes. rockport: the time for a one-mile (1.609 km) walk as fast as possible, without jogging; needs time, heart_rate, weight, age and sex; results outside 10 to 75 are an error. Other distances, such as a 5 km race, are not supported.",
+          "enum": [
+            "cooper",
+            "run_1_5_mile",
+            "rockport"
+          ],
+          "type": "string"
+        },
+        "time": {
+          "description": "For run_1_5_mile (from 6:00 to 30:00) and rockport (from 8:00 to 30:00): minutes and seconds with a colon, such as \"12:30\", or \"12 min 30 s\" or \"750 s\". \"12.30\" is an error, because it could be 12:30 or 12.3 minutes (12:18); so is \"1230\", which could be 12:30 or 1230 seconds. \"12.5\" is read as 12:30 and \"12\" as 12:00, with a note. Leave it empty for cooper, which is always 12 minutes.",
+          "type": "string"
+        },
+        "weight": {
+          "description": "Only for rockport: body weight from 30 to 250 kg, always with its unit, such as \"70 kg\" or \"155 lb\". A number without a unit is an error. Kilograms are converted to the pounds that the formula needs. Not in stone.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "unit-calculator"
+version = "0.1.0"
+abi = 1
+summary = "Calculate with units: add, multiply and convert km, mi, kWh, psi and more, with a dimension check"

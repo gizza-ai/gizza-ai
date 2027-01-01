@@ -1,0 +1,2 @@
+/* The result is a list of lines, not one big number, and formulas can be long. */
+#tool-output:not(.error) { font-size: 15px; font-weight: 500; line-height: 1.55; overflow-wrap: anywhere; }

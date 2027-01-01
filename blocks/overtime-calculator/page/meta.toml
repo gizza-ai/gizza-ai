@@ -1,0 +1,116 @@
+slug          = "overtime-calculator"
+title         = "Overtime Calculator: US Federal, California and Custom Rules"
+description   = "Enter the hours of each day to get regular, overtime and double-time hours, pay, undertime and flex-time balance for one workweek."
+tags          = ["overtime calculator", "california overtime calculator", "double time calculator", "time and a half calculator", "overtime pay", "flsa", "undertime", "flex time balance", "work hours", "payroll", "time", "math"]
+h1            = "Overtime Calculator"
+hero_subtitle = "Enter the hours you worked each day of one week. See what is regular time, overtime and double time, what it pays, and how it compares with your schedule. Everything is calculated in your browser."
+wasm          = "gizza_ai_overtime_calculator_web"
+export        = "run"
+live          = false
+output_label  = "Result"
+format        = "text"
+wide          = true
+
+[[input]]
+name        = "hours"
+label       = "Hours worked on each day of one workweek"
+placeholder = "Mon 8, Tue 10, Wed 8:30, Thu 7.5, Fri 9"
+source      = "field"
+multiline   = true
+
+[[input]]
+name   = "rules"
+label  = "Rules"
+source = "field"
+[input.labels]
+us-federal = "US federal (over 40 a week)"
+california = "California (over 8 and 12 a day, over 40 a week, 7th day)"
+custom     = "Custom limits"
+
+[[input]]
+name        = "daily_overtime_after"
+label       = "Daily overtime after (hours, empty for none)"
+placeholder = "8"
+source      = "field"
+
+[[input]]
+name        = "daily_double_time_after"
+label       = "Daily double time after (hours, empty for none)"
+placeholder = "12"
+source      = "field"
+
+[[input]]
+name        = "weekly_overtime_after"
+label       = "Weekly overtime after (hours, empty for none)"
+placeholder = "40"
+source      = "field"
+
+[[input]]
+name        = "overtime_rate"
+label       = "Overtime rate (times the normal rate, empty for 1.5)"
+placeholder = "1.5"
+source      = "field"
+
+[[input]]
+name        = "double_time_rate"
+label       = "Double-time rate (times the normal rate, empty for 2)"
+placeholder = "2"
+source      = "field"
+
+[[input]]
+name        = "rate"
+label       = "Pay per hour (optional)"
+placeholder = "$25"
+source      = "field"
+
+[[input]]
+name        = "unpaid_break_minutes"
+label       = "Unpaid break to subtract from each day, in minutes (optional)"
+placeholder = "30"
+source      = "field"
+
+[[input]]
+name        = "scheduled"
+label       = "Scheduled hours, per day or for the week (optional)"
+placeholder = "Mon-Fri 8"
+source      = "field"
+
+[[input]]
+name        = "opening_balance"
+label       = "Flex-time balance before this week (optional)"
+placeholder = "-1:30"
+source      = "field"
+
+[[input]]
+name   = "workweek_start"
+label  = "First day of the workweek"
+source = "field"
+[input.labels]
+first-listed = "The first day I list"
+sunday       = "Sunday"
+monday       = "Monday"
+tuesday      = "Tuesday"
+wednesday    = "Wednesday"
+thursday     = "Thursday"
+friday       = "Friday"
+saturday     = "Saturday"
+
+[[example]]
+label  = "Federal, 46 hours at $12"
+params = { hours = "Mon-Thu 9, Fri 10", rules = "us-federal", daily_overtime_after = "", daily_double_time_after = "", weekly_overtime_after = "", overtime_rate = "", double_time_rate = "", rate = "$12", unpaid_break_minutes = "", scheduled = "", opening_balance = "", workweek_start = "first-listed" }
+
+[[example]]
+label  = "California, long days"
+params = { hours = "Mon 10, Tue 13, Wed 8, Thu 8, Fri 7:30", rules = "california", daily_overtime_after = "", daily_double_time_after = "", weekly_overtime_after = "", overtime_rate = "", double_time_rate = "", rate = "$20", unpaid_break_minutes = "", scheduled = "", opening_balance = "", workweek_start = "first-listed" }
+
+[[example]]
+label  = "California, seven days"
+params = { hours = "Sun-Fri 6, Sat 10", rules = "california", daily_overtime_after = "", daily_double_time_after = "", weekly_overtime_after = "", overtime_rate = "", double_time_rate = "", rate = "$20", unpaid_break_minutes = "", scheduled = "", opening_balance = "", workweek_start = "sunday" }
+
+[[example]]
+label  = "Flex-time balance"
+params = { hours = "Mon 9, Tue 6, Wed 8:30, Thu 8, Fri 8", rules = "us-federal", daily_overtime_after = "", daily_double_time_after = "", weekly_overtime_after = "", overtime_rate = "", double_time_rate = "", rate = "", unpaid_break_minutes = "", scheduled = "Mon-Fri 8", opening_balance = "-1:30", workweek_start = "first-listed" }
+
+[[example]]
+label  = "Custom: over 12 a day or 40 a week"
+params = { hours = "Mon-Wed 14, Thu 6", rules = "custom", daily_overtime_after = "12", daily_double_time_after = "", weekly_overtime_after = "40", overtime_rate = "", double_time_rate = "", rate = "", unpaid_break_minutes = "", scheduled = "", opening_balance = "", workweek_start = "first-listed" }

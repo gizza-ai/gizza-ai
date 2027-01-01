@@ -1,0 +1,61 @@
+{
+  "name": "gizza-ai/root-finder",
+  "version": "0.1.0",
+  "interface": "handler@v1",
+  "summary": "Solve an equation f(x) = 0 or left = right numerically, with bisection and Newton steps",
+  "role": "skill",
+  "tool": {
+    "description": "Find the real solutions of an equation with one unknown numerically: f(x) = 0 or left = right, with powers, roots, exponential, logarithmic and trigonometric functions. Returns equation (how the input was read: check it), variable, method, searched (the interval), roots in ascending order, rejected, zero_stretches, steps and notes (read them: they say how unclear input was read and what can be missing). Each root has x (14 significant digits; fewer if rounding errors hide them, more if another root or a pole next to it would look the same), residual (left - right there, normally about 1e-15), kind, iterations, and uncertainty (how far off x can be) if x is not sure to 12 digits or needs more than 14. kind is crosses (the sign of f changes), touches (a double root, same sign on both sides), edge (where the real values of f end, such as sqrt(x) at 0) or end (an end of the interval). rejected has places where the sign changes, or f goes to 0, without a root: pole (tan(x) at pi/2, 1/x at 0), jump or hole (no value there, such as 0/0). At most 100 roots and 20 rejected places are listed; a note says if there are more. zero_stretches are ranges (at most 10) where f is zero, or cannot be told from zero because of rounding errors. No root is a normal answer, not an error. A scan cannot prove that it found everything: roots outside the interval, and pairs of roots closer together than its steps, can be missed, so do not claim that the list is complete. For bisection and newton, x is the last value of the steps and full_precision the same root without the tolerance. Not symbolic: decimals, no exact forms such as sqrt(2), and no complex roots. For all roots of a polynomial, also complex ones, use polynomial-roots.",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "angle": {
+          "default": "radians",
+          "description": "Unit of angles in sin, cos, tan and so on, and of the results of asin, acos, atan and so on: radians (default) or degrees.",
+          "enum": [
+            "radians",
+            "degrees"
+          ],
+          "type": "string"
+        },
+        "equation": {
+          "description": "The equation to solve, such as \"cos(x) = x\" or \"x*e^x = 1\", or only f(x) for f(x) = 0, such as \"x^3 - 2x - 5\". Exactly one unknown: any letter, a Greek name such as theta, or a name such as x_1; write numbers for all other letters. At most 500 characters, 40 nested brackets, and 30 digits in a number. Write * between letters: \"xy\", \"x2\", \"xe^x\" and \"xsin(x)\" are errors, because they have more than one meaning; 2x, 2(x+1), x(x+1) and (x+1)(x-1) are products. e is 2.71828... and pi is 3.14159.... Functions: sqrt, cbrt, abs or |x|, exp, ln, log10, log2, log_3 (any base: log_0.5(x), log_(1/2)(x)), sin, cos, tan, sec, csc, cot, sinh, cosh, tanh, sech, csch, coth, and the inverse of each, such as asin or arcsin and asinh. \"log(x)\" is an error, because it could be ln or base 10. sin^2(x) is sin(x)^2; \"sin^-1(x)\" is an error: write asin(x) or 1/sin(x). -x^2 is -(x^2), 2^x^2 is 2^(x^2), and x^2/3 is (x^2)/3; \"x^1/2\", \"e^2x\" and \"1/2x\" are errors, so use brackets. 1e-12 is a power of ten; the largest is 1e100. Decimals need a point; \"1,500\" and \"0,5\" are errors. x^(1/3) is the real cube root, also for negative x; a decimal power such as x^0.2 has no value there. Not possible: inequalities, systems of equations, derivatives, integrals, factorials, complex numbers.",
+          "type": "string"
+        },
+        "from": {
+          "description": "Left end of the interval to search, such as \"0\", \"-2.5\", \"1e-3\" or \"-pi\"; from -1e15 to 1e15. Give both from and to, or neither. Without them, a scan searches from -1e9 to 1e9, most finely from -10 to 10, and stays closer to 0 if there would be more than 20 roots; searched in the answer says which interval it was. Bisection needs both, with different signs of f at the ends.",
+          "type": "string"
+        },
+        "method": {
+          "default": "scan",
+          "description": "scan (default) finds the roots in the interval: at least 20,000 points (fewer for a very long formula), then Brent's method at each sign change, and double roots too. bisection and newton find one root and show every step, for learning or for checking homework: bisection halves the interval from-to, newton starts at start.",
+          "enum": [
+            "scan",
+            "bisection",
+            "newton"
+          ],
+          "type": "string"
+        },
+        "start": {
+          "description": "First guess for Newton's method, such as \"2\"; required for newton and not used otherwise. Newton's method can miss, repeat or run away; the answer then has no root and says why. At most 100 steps.",
+          "type": "string"
+        },
+        "to": {
+          "description": "Right end of the interval, such as \"10\" or \"2*pi\"; from -1e15 to 1e15. A root exactly at an end is found too.",
+          "type": "string"
+        },
+        "tolerance": {
+          "default": 1e-10,
+          "description": "Only for bisection and newton: bisection stops when half the interval is smaller than this, newton when a step is smaller. From 1e-15 to 1, default 1e-10. A scan always gives full precision.",
+          "maximum": 1,
+          "minimum": 1e-15,
+          "type": "number"
+        }
+      },
+      "required": [
+        "equation"
+      ],
+      "type": "object"
+    }
+  }
+}

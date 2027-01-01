@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "root-finder"
+version = "0.1.0"
+abi = 1
+summary = "Solve an equation f(x) = 0 or left = right numerically, with bisection and Newton steps"

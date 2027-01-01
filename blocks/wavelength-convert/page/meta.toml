@@ -1,0 +1,77 @@
+slug          = "wavelength-convert"
+title         = "Wavelength, Frequency and Photon Energy Converter"
+description   = "Convert nm, THz, eV, J, kJ/mol and cm⁻¹ for light in vacuum or in a medium, and wavelength and frequency for sound in air or any material."
+tags          = ["wavelength to frequency", "frequency to wavelength", "photon energy calculator", "nm to ev", "ev to nm", "wavenumber", "electromagnetic spectrum", "refractive index", "sound wavelength", "spectroscopy", "physics", "chemistry"]
+h1            = "Wavelength, Frequency and Photon Energy Converter"
+hero_subtitle = "Enter one value with its unit and get all the others. Everything is calculated in your browser."
+wasm          = "gizza_ai_wavelength_convert_web"
+export        = "run"
+live          = false
+output_label  = "Result"
+format        = "text"
+wide          = true
+
+[[input]]
+name        = "value"
+label       = "Value with its unit (nm, µm, THz, Hz, eV, kJ/mol, cm^-1 …)"
+placeholder = "500 nm"
+source      = "field"
+
+[[input]]
+name   = "wave"
+label  = "Type of wave"
+source = "field"
+[input.labels]
+light = "Light (any electromagnetic wave)"
+sound = "Sound"
+
+[[input]]
+name        = "refractive_index"
+label       = "Refractive index of the medium (empty for vacuum)"
+placeholder = "1.333"
+source      = "field"
+
+[[input]]
+name    = "wavelength_in"
+label   = "The wavelength is measured in"
+source  = "field"
+default = "vacuum"
+[input.labels]
+vacuum = "Vacuum (usual for light)"
+medium = "The medium"
+
+[[input]]
+name        = "sound_speed"
+label       = "Speed of sound in the material, with its unit"
+placeholder = "1540 m/s"
+source      = "field"
+
+[[input]]
+name        = "air_temperature"
+label       = "Or: air temperature, with °C, °F or K"
+placeholder = "20 °C"
+source      = "field"
+
+[[example]]
+label  = "500 nm light"
+params = { value = "500 nm", wave = "light", refractive_index = "", wavelength_in = "vacuum", sound_speed = "", air_temperature = "" }
+
+[[example]]
+label  = "2.5 eV photon"
+params = { value = "2.5 eV", wave = "light", refractive_index = "", wavelength_in = "vacuum", sound_speed = "", air_temperature = "" }
+
+[[example]]
+label  = "Red laser in water"
+params = { value = "633 nm", wave = "light", refractive_index = "1.332", wavelength_in = "vacuum", sound_speed = "", air_temperature = "" }
+
+[[example]]
+label  = "FM radio, 100 MHz"
+params = { value = "100 MHz", wave = "light", refractive_index = "", wavelength_in = "vacuum", sound_speed = "", air_temperature = "" }
+
+[[example]]
+label  = "440 Hz sound at 20 °C"
+params = { value = "440 Hz", wave = "sound", refractive_index = "", wavelength_in = "vacuum", sound_speed = "", air_temperature = "20 °C" }
+
+[[example]]
+label  = "5 MHz ultrasound"
+params = { value = "5 MHz", wave = "sound", refractive_index = "", wavelength_in = "vacuum", sound_speed = "1540 m/s", air_temperature = "" }

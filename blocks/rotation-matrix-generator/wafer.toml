@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "rotation-matrix-generator"
+version = "0.1.0"
+abi = 1
+summary = "Make a 2D or 3D rotation matrix from an angle, an axis and an angle, or Euler angles"

@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "cron-expression-parser"
+version = "0.1.0"
+abi = 1
+summary = "Explain a cron expression in plain English, field by field, with warnings"

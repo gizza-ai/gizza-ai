@@ -1,0 +1,84 @@
+{
+  "name": "gizza-ai/overtime-calculator",
+  "version": "0.1.0",
+  "interface": "handler@v1",
+  "summary": "Calculate overtime, double time, pay and flex-time balance for one workweek under US federal, California or custom rules",
+  "role": "skill",
+  "tool": {
+    "description": "Calculate regular, overtime and double-time hours of one workweek from the hours worked each day, under US federal law (over 40 hours a week), California law (over 8 and 12 hours a day, over 40 a week, seventh consecutive day) or custom limits. With rate also the pay before tax; with scheduled also undertime and the flex-time balance. Each hour gets one rate: hours that are daily overtime do not count again towards the weekly limit. Returns total_hours, regular_hours, overtime_hours, double_time_hours, days with the split of each day, pay (regular_pay, overtime_pay, double_time_pay, total_pay) and schedule (over_schedule_hours, undertime_hours, difference_hours, flex_balance_hours, and flex_balance_without_overtime_hours for when the overtime is paid out). Hours are decimal: 7.3333 is 7:20. Calculate two weeks separately. Always tell the user the disclaimer: it is an estimate, not legal advice, and exempt employees get no overtime. Read notes: they say how unclear input was read. Not for start and end times or project hours: use timesheet-calculator to add those up first.",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "daily_double_time_after": {
+          "description": "Only for custom rules: double time starts after this many hours in a day, such as \"12\". At most 24, and more than daily_overtime_after.",
+          "type": "string"
+        },
+        "daily_overtime_after": {
+          "description": "Only for custom rules: overtime starts after this many hours in a day, such as \"8\" or \"7:30\". Above 0, at most 24. Leave it out for no daily limit. Hours over this limit do not count again towards weekly_overtime_after.",
+          "type": "string"
+        },
+        "double_time_rate": {
+          "description": "Only for custom rules: what a double-time hour is paid, as a multiple of the rate: \"2\" or \"200%\" (used if left out). From 1 to 10, and not below overtime_rate.",
+          "type": "string"
+        },
+        "hours": {
+          "description": "Hours worked on each day of ONE workweek, first day first: \"8, 8, 10, 8, 9\", or with the days: \"Mon-Thu 8, Fri 9:30, Sat 4\". Write 0 for a day off. Hours and minutes are 7:30 or 7h 30m, decimal hours 7.5 or 7.3h. \"7.30\" is refused, because it can be 7:30 or 7.3 hours (7:18). Decimals need a point: \"7,5\" is refused in a list with commas. A single value over 24, such as \"46\", or \"20 per week\" is the total of the week; that is enough for us-federal, but not for rules with a daily limit such as california. At most 7 days, 24 hours a day and 1000 characters. Calculate each week separately: hours may not be averaged over two weeks. Leave out unpaid meal breaks (or use unpaid_break_minutes) and paid leave, because sick days, holidays and vacation are not hours worked. No start and end times. Hours of a night shift belong to the workday in which they are worked, not always to the day the shift starts.",
+          "type": "string"
+        },
+        "opening_balance": {
+          "description": "Flex-time balance before this week, such as \"3:30\" or \"-2\", from -10000 to 10000 hours. Needs scheduled. The new balance is this plus hours worked minus hours scheduled.",
+          "type": "string"
+        },
+        "overtime_rate": {
+          "description": "Only for custom rules: what an overtime hour is paid, as a multiple of the rate: \"1.5\" or \"150%\" (used if left out). From 1 to 10. Not only the extra part: 0.5 is refused.",
+          "type": "string"
+        },
+        "rate": {
+          "description": "Pay per hour, such as \"25\" or \"$25.50\", above 0 and at most 10000. Leave it out for hours only. It must be the regular rate, which includes shift differentials and most bonuses. With two rates in one week use the weighted average: all straight-time pay divided by all hours. A salary must first be divided by the hours it is for. \"1,500\" is refused; write 1500. Regular, overtime and double-time pay are each rounded to the cent, and then added.",
+          "type": "string"
+        },
+        "rules": {
+          "description": "us-federal: 1.5 times the rate over 40 hours in the workweek, no daily limit. california: 1.5 times over 8 hours in a day, over 40 regular hours in the workweek and for the first 8 hours on the seventh consecutive day of the workweek; 2 times over 12 hours in a day and over 8 on that seventh day. custom: your own limits, for other states, countries or contracts; set at least one of daily_overtime_after, daily_double_time_after and weekly_overtime_after. No default. Not covered: alternative workweek schedules, the special rules for some occupations, and exempt employees, who get no overtime.",
+          "enum": [
+            "us-federal",
+            "california",
+            "custom"
+          ],
+          "type": "string"
+        },
+        "scheduled": {
+          "description": "Planned hours, without unpaid breaks, to get undertime and the flex-time balance. In the same form as hours, as in \"Mon-Fri 8\", or the total of the week, as in \"40\" or \"20 per week\". With values for each day the days are compared one by one; with a total only the whole week. If only one of hours and scheduled names the days, both need the same number of values.",
+          "type": "string"
+        },
+        "unpaid_break_minutes": {
+          "description": "Whole minutes of unpaid break to subtract from every day with work, 0 to 240. Only if hours includes the breaks. Under US federal rules breaks of 20 minutes or less are normally paid, and meal breaks of 30 minutes or more are unpaid only if the employee is free from all duties.",
+          "type": "string"
+        },
+        "weekly_overtime_after": {
+          "description": "Only for custom rules: overtime starts after this many regular hours in the week, such as \"40\" or \"37:30\". Above 0, at most 168.",
+          "type": "string"
+        },
+        "workweek_start": {
+          "default": "first-listed",
+          "description": "First day of the employer's fixed workweek. It matters for the seventh consecutive day in California, and it names the days if hours has no names. first-listed: the first day in hours. California uses Sunday if the employer has not set a workweek.",
+          "enum": [
+            "first-listed",
+            "sunday",
+            "monday",
+            "tuesday",
+            "wednesday",
+            "thursday",
+            "friday",
+            "saturday"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "hours",
+        "rules"
+      ],
+      "type": "object"
+    }
+  }
+}

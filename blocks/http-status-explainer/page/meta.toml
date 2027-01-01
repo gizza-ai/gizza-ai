@@ -1,0 +1,43 @@
+slug          = "http-status-explainer"
+title         = "HTTP Status Codes Explained: Meaning, Causes, Retry"
+description   = "Look up any HTTP status code: what it means, the usual causes, whether to try again and which headers matter. Includes nginx and Cloudflare codes."
+tags          = ["http status codes", "http", "http error codes", "404 not found", "502 bad gateway", "429 too many requests", "retry", "web server", "api"]
+h1            = "HTTP Status Code Explainer"
+hero_subtitle = "Enter a code such as 404 or a name such as Too Many Requests. You get its meaning, the usual causes and whether it helps to try again."
+wasm          = "gizza_ai_http_status_explainer_web"
+export        = "run"
+live          = false
+output_label  = "Explanation"
+format        = "text"
+wide          = true
+
+[[input]]
+name        = "query"
+label       = "Status code, name or status line (empty: list all codes)"
+placeholder = "404, too many requests, HTTP/1.1 503"
+source      = "field"
+multiline   = true
+
+[[example]]
+label  = "404"
+params = { query = "404" }
+
+[[example]]
+label  = "429"
+params = { query = "429 Too Many Requests" }
+
+[[example]]
+label  = "502, 503 and 504"
+params = { query = "502, 503, 504" }
+
+[[example]]
+label  = "301 or 302?"
+params = { query = "301, 302, 307, 308" }
+
+[[example]]
+label  = "Cloudflare codes"
+params = { query = "cloudflare" }
+
+[[example]]
+label  = "All codes"
+params = { query = "" }

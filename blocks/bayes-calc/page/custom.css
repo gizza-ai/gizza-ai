@@ -1,0 +1,7 @@
+.tool-widget [hidden] { display: none; }
+/* The result is a tree of lines, not one big number. */
+#tool-output:not(.error) {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 14px; font-weight: 500; line-height: 1.5;
+}
+@media (max-width: 600px) { #tool-output:not(.error) { font-size: 12px; } }
