@@ -661,6 +661,44 @@ impl<'a> Search<'a> {
         })
     }
 
+    /// Rounding errors hide the lowest point, as in (x - 1)^6 written out, but further out f rises
+    /// far above them on both sides, step by step, and with the same sign.
+    fn valley(&self, p: Point) -> bool {
+        let Some(e) = p.val.map(|v| v.scaled(0).e) else { return false };
+        let side = |way: f64| {
+            let mut last = 0.0;
+            let mut h = self.step_at(p.x);
+            while h <= 0.3 * p.x.abs().max(1.0) {
+                let v = self.f.at(p.x + way * h).val?.scaled(0);
+                let up = v.v.abs();
+                if up > CLEAR * v.e.max(e) {
+                    if up <= last {
+                        return None;
+                    }
+                    if up > 1e3 * v.e.max(e) {
+                        return Some(v.v.signum());
+                    }
+                    last = up;
+                }
+                h *= 2.0;
+            }
+            None
+        };
+        matches!((side(-1.0), side(1.0)), (Some(s), Some(t)) if s == t)
+    }
+
+    /// The nearest place on one side of x where f is above `level`, which has a scale because
+    /// (x - 1.3)^1000 is too small for an f64.
+    fn rise(&self, x: f64, way: f64, (level, scale): (f64, i64)) -> f64 {
+        let low = |h: f64| self.f.at(x + way * h).val.is_some_and(|v| v.scaled(scale).v.abs() <= level);
+        let most = 0.3 * x.abs().max(1.0);
+        let mut h = first_step(x).max(1e-16);
+        while h < most && low(h) {
+            h *= 2.0;
+        }
+        x + way * h
+    }
+
     fn close(&mut self, p: Point) {
         let v = p.val.map_or(0.0, |v| v.number());
         // Not e^x at -1000: that is close to zero everywhere.
@@ -701,14 +739,19 @@ impl<'a> Search<'a> {
         if near.sign() != Some(0) {
             return self.close(near);
         }
-        if self.noise(near) {
+        if self.noise(near) && !self.valley(near) {
             return;
         }
-        let (low, high) = self.around(x, a.x, b.x, 1.0);
+        let (mut low, mut high) = self.around(x, a.x, b.x, 1.0);
         if f.at(low).sign() == f.at(high).sign().map(|s| -s) {
             // It crosses zero; a pole next to it changes the sign back.
             let root = Root { x, off: (high - low) / 2.0, kind: Kind::Crosses, iterations };
             return self.settled(Settled::Root(root), a, b, depth);
+        }
+        // f may also stay just above zero, so go to where it is clearly larger than here.
+        if let Some(v) = near.val {
+            let level = (2.0 * v.v.abs() + CLEAR * v.e, v.s);
+            (low, high) = (low.min(self.rise(x, -1.0, level)), high.max(self.rise(x, 1.0, level)));
         }
         // The slope tells more about the place than the value does.
         let mut h = first_step(x);
@@ -718,7 +761,13 @@ impl<'a> Search<'a> {
             good = if turns { good + 1 } else { 0 };
             h *= 2.0;
         }
-        let off = h / 4.0;
+        // At (x - 1)^4 and flatter, written out, the slope is mostly rounding errors too.
+        let flat = high - low > 1e-5 * x.abs();
+        let off = if flat { (high - x).max(x - low) } else { h / 4.0 };
+        let same = |r: &Root| r.kind == Kind::Touches && r.off > 0.0 && (x - r.x).abs() <= off + r.off;
+        if flat && self.roots.last().is_some_and(same) {
+            return;
+        }
         let x = if low <= 0.0 && high >= 0.0 && x.abs() < 1e-9 * (high - low) { 0.0 } else if off > 16.0 * EPS * x.abs() { shortest(x - off, x + off) } else { x };
         self.roots.push(Root { x, off: if f.at(x).is_zero() { 0.0 } else { off }, kind: Kind::Touches, iterations });
     }

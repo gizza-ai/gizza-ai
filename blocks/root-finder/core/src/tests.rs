@@ -757,3 +757,46 @@ fn identities_have_no_odd_values() {
 fn everything(o: &Outcome) -> String {
     format!("{o:?} {}", o.report())
 }
+
+/// (x - r)^6 written out is hidden by rounding errors around r, and so is x^4/24 behind 1.
+#[test]
+fn flat_touching_roots_without_an_interval() {
+    for (equation, root) in [
+        ("x^6 - 6x^5 + 15x^4 - 20x^3 + 15x^2 - 6x + 1", 1.0),
+        ("x^6 + 15x^4 + 15x^2 + 1 = 6x^5 + 20x^3 + 6x", 1.0),
+        ("x^6 - 12x^5 + 60x^4 - 160x^3 + 240x^2 - 192x + 64", 2.0),
+        ("x^6 + 18x^5 + 135x^4 + 540x^3 + 1215x^2 + 1458x + 729", -3.0),
+        ("64x^6 - 192x^5 + 240x^4 - 160x^3 + 60x^2 - 12x + 1", 0.5),
+        ("cos(x) = 1 - x^2/2", 0.0),
+        ("cosh(x) = 1 + x^2/2", 0.0),
+        ("e^x = 1 + x + x^2/2 + x^3/6", 0.0),
+        ("81*x^4-9504*x^3+418176*x^2-8177664*x = -59969536", 88.0 / 3.0),
+    ] {
+        for (from, to) in [("", ""), ("-40", "40")] {
+            let o = scan_of(equation, from, to);
+            let found = o.roots.iter().any(|r| (r.x - root).abs() <= r.uncertainty.unwrap_or(1e-12 * root.abs()));
+            let stretch = o.zero_stretches.iter().any(|z| (z.from..=z.to).contains(&root));
+            assert!(found || stretch, "{equation} {from}: {:?} {:?}", o.roots, o.zero_stretches);
+        }
+    }
+    // Just above the rounding errors nobody can tell, so x needs an uncertainty.
+    for equation in [
+        "x^6 - 6x^5 + 15x^4 - 20x^3 + 15x^2 - 6x + 1 = -1e-13",
+        "x^4 - 4x^3 + 6x^2 - 4x + 1 = -1e-14",
+        "x^6 - 12x^5 + 60x^4 - 160x^3 + 240x^2 - 192x + 64 = -1e-11",
+        "x^6 - 6x^5 + 15x^4 - 20x^3 + 15x^2 - 6x + 1.0000000000001",
+    ] {
+        let o = scan_of(equation, "", "");
+        assert!(o.roots.len() <= 1 && o.roots.iter().all(|r| r.uncertainty.is_some()), "{equation}: {:?}", o.roots);
+    }
+    // Close to zero, but clearly not zero, and noise without a valley.
+    for equation in ["x^6 + 1e-9", "x^2 - 2x + 1.000001", "sin(x^x) + 2"] {
+        assert!(scan_of(equation, "", "").roots.is_empty(), "{equation}");
+    }
+}
+
+#[test]
+fn whole_roots_with_15_digits() {
+    assert_eq!(xs(&scan_of("x = 123456789012345", "0", "1e15")), [123456789012345.0]);
+    assert_eq!(xs(&scan_of("x - 999999999999999", "0", "1e15")), [999999999999999.0]);
+}
