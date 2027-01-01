@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "date-range-overlap"
+version = "0.1.0"
+abi = 1
+summary = "Check whether date or time ranges overlap, with the shared part, gaps and merged ranges"
