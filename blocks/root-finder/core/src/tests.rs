@@ -779,6 +779,16 @@ fn flat_touching_roots_without_an_interval() {
             assert!(found || stretch, "{equation} {from}: {:?} {:?}", o.roots, o.zero_stretches);
         }
     }
+    // Just above the rounding errors nobody can tell, so x needs an uncertainty.
+    for equation in [
+        "x^6 - 6x^5 + 15x^4 - 20x^3 + 15x^2 - 6x + 1 = -1e-13",
+        "x^4 - 4x^3 + 6x^2 - 4x + 1 = -1e-14",
+        "x^6 - 12x^5 + 60x^4 - 160x^3 + 240x^2 - 192x + 64 = -1e-11",
+        "x^6 - 6x^5 + 15x^4 - 20x^3 + 15x^2 - 6x + 1.0000000000001",
+    ] {
+        let o = scan_of(equation, "", "");
+        assert!(o.roots.len() <= 1 && o.roots.iter().all(|r| r.uncertainty.is_some()), "{equation}: {:?}", o.roots);
+    }
     // Close to zero, but clearly not zero, and noise without a valley.
     for equation in ["x^6 + 1e-9", "x^2 - 2x + 1.000001", "sin(x^x) + 2"] {
         assert!(scan_of(equation, "", "").roots.is_empty(), "{equation}");
