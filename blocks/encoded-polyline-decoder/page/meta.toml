@@ -1,0 +1,70 @@
+slug          = "encoded-polyline-decoder"
+title         = "Encoded Polyline Decoder and Encoder (Google, OSRM, Valhalla)"
+description   = "Decode an encoded polyline to latitude and longitude as lines, CSV, GeoJSON or GPX, or encode coordinates. Precision 5 and 6, with length and bounding box."
+tags          = ["encoded polyline decoder", "google polyline decoder", "polyline encoder", "polyline6", "decode polyline online", "polyline to gpx", "polyline to geojson", "osrm", "valhalla", "gps coordinates", "location", "geojson", "encoding"]
+h1            = "Encoded Polyline Decoder"
+hero_subtitle = "Paste an encoded polyline to get its coordinates, or coordinates to get a polyline. It runs in your browser."
+wasm          = "gizza_ai_encoded_polyline_decoder_web"
+export        = "run"
+live          = false
+output_label  = "Result"
+format        = "text"
+wide          = true
+
+[[input]]
+name        = "input"
+label       = "Encoded polyline, or coordinates to encode (one point per line, such as 38.5, -120.2)"
+placeholder = "_p~iF~ps|U_ulLnnqC_mqNvxq`@"
+source      = "field"
+multiline   = true
+
+[[input]]
+name   = "precision"
+label  = "Precision"
+source = "field"
+
+[input.labels]
+5 = "5 decimals (Google Maps)"
+6 = "6 decimals (OSRM, Valhalla polyline6)"
+
+[[input]]
+name   = "format"
+label  = "Write decoded points as"
+source = "field"
+
+[input.labels]
+lines   = "Lines: latitude, longitude"
+csv     = "CSV"
+geojson = "GeoJSON LineString"
+gpx     = "GPX track"
+
+[[input]]
+name   = "order"
+label  = "Order of coordinates you enter"
+source = "field"
+
+[input.labels]
+lat_lon = "Latitude, longitude"
+lon_lat = "Longitude, latitude"
+
+[[input]]
+name   = "escaped"
+label  = "Doubled backslashes in the polyline"
+source = "field"
+
+[input.labels]
+auto = "Detect"
+yes  = "Read \\\\ as \\"
+no   = "Keep as they are"
+
+[[example]]
+label  = "Decode Google's example"
+params = { input = "_p~iF~ps|U_ulLnnqC_mqNvxq`@", precision = "5", format = "lines", order = "lat_lon", escaped = "auto" }
+
+[[example]]
+label  = "polyline6 to GeoJSON"
+params = { input = "_izlhA~rlgdF_{geC~ywl@_kwzCn`{nI", precision = "6", format = "geojson", order = "lat_lon", escaped = "auto" }
+
+[[example]]
+label  = "Encode coordinates"
+params = { input = "38.5, -120.2\n40.7, -120.95\n43.252, -126.453", precision = "5", format = "lines", order = "lat_lon", escaped = "auto" }

@@ -1,0 +1,12 @@
+.tool-output:not(.error) { font-size: 15px; font-weight: 400; line-height: 1.5; white-space: normal; }
+.poly-text { margin: 0 0 12px; overflow-wrap: anywhere; }
+.poly-output { margin: 0; padding: 12px; max-height: 420px; overflow: auto; border: 1px solid #cbd5e1; border-radius: 8px;
+  background: #fff; color: #0f172a; font: 14px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space: pre; }
+.poly-wrap { white-space: pre-wrap; overflow-wrap: anywhere; }
+.poly-buttons { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.poly-button { padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 8px; background: #fff; color: #0f172a;
+  font: inherit; font-size: 14px; text-decoration: none; cursor: pointer; }
+.poly-button:hover { border-color: var(--tool-accent); }
+.poly-box { margin: 0; font-size: 14px; }
+.poly-notes { margin: 12px 0 0; padding-left: 20px; font-size: 14px; overflow-wrap: anywhere; }
+@media (max-width: 560px) { .tool-content code { overflow-wrap: anywhere; } }

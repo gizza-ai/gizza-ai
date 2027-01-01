@@ -1,0 +1,12 @@
+[package]
+name = "gizza-ai-encoded-polyline-decoder-core"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.82"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+# Coordinates in JSON must give the same number as in plain text, to the last digit.
+serde_json = { version = "1", features = ["float_roundtrip"] }
+gizza-ai-number-text = { path = "../../../number-text" }
+gizza-ai-haversine-distance-core = { path = "../../haversine-distance/core" }
