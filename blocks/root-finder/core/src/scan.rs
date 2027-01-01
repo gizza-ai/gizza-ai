@@ -661,6 +661,32 @@ impl<'a> Search<'a> {
         })
     }
 
+    /// Rounding errors hide the lowest point, as in (x - 1)^6 written out, but further out f rises
+    /// far above them on both sides, step by step, and with the same sign.
+    fn valley(&self, p: Point) -> bool {
+        let Some(e) = p.val.map(|v| v.scaled(0).e) else { return false };
+        let side = |way: f64| {
+            let mut last = 0.0;
+            let mut h = self.step_at(p.x);
+            while h <= 0.3 * p.x.abs().max(1.0) {
+                let v = self.f.at(p.x + way * h).val?.scaled(0);
+                let up = v.v.abs();
+                if up > CLEAR * v.e.max(e) {
+                    if up <= last {
+                        return None;
+                    }
+                    if up > 1e3 * v.e.max(e) {
+                        return Some(v.v.signum());
+                    }
+                    last = up;
+                }
+                h *= 2.0;
+            }
+            None
+        };
+        matches!((side(-1.0), side(1.0)), (Some(s), Some(t)) if s == t)
+    }
+
     fn close(&mut self, p: Point) {
         let v = p.val.map_or(0.0, |v| v.number());
         // Not e^x at -1000: that is close to zero everywhere.
@@ -701,7 +727,7 @@ impl<'a> Search<'a> {
         if near.sign() != Some(0) {
             return self.close(near);
         }
-        if self.noise(near) {
+        if self.noise(near) && !self.valley(near) {
             return;
         }
         let (low, high) = self.around(x, a.x, b.x, 1.0);
@@ -718,7 +744,8 @@ impl<'a> Search<'a> {
             good = if turns { good + 1 } else { 0 };
             h *= 2.0;
         }
-        let off = h / 4.0;
+        // At (x - 1)^4 and flatter, written out, the slope is mostly rounding errors too.
+        let off = if high - low > 1e-5 * x.abs() { (high - low) / 2.0 } else { h / 4.0 };
         let x = if low <= 0.0 && high >= 0.0 && x.abs() < 1e-9 * (high - low) { 0.0 } else if off > 16.0 * EPS * x.abs() { shortest(x - off, x + off) } else { x };
         self.roots.push(Root { x, off: if f.at(x).is_zero() { 0.0 } else { off }, kind: Kind::Touches, iterations });
     }

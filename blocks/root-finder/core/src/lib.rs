@@ -283,7 +283,9 @@ struct Shown {
 fn shown(f: &Fun, x: f64, off: f64, kind: Kind) -> Shown {
     let sure = if off > 0.0 && x != 0.0 { (-(off / x.abs()).log10()).ceil().clamp(1.0, DIGITS as f64) as usize } else { DIGITS };
     let close = sure == DIGITS && crowded(f, x, (round(x, DIGITS) - x).abs(), kind);
-    let short = if close { (DIGITS + 1..17).map(|n| round(x, n)).find(|r| !crowded(f, x, (r - x).abs(), kind)).unwrap_or(x) } else { round(x, sure) };
+    // x = 123456789012345 has one digit more, and all of them are right.
+    let whole = x.fract() == 0.0 && x.abs() < 1e15 && f.value(x, 0.0).is_ok_and(|v| v.v == 0.0);
+    let short = if close { (DIGITS + 1..17).map(|n| round(x, n)).find(|r| !crowded(f, x, (r - x).abs(), kind)).unwrap_or(x) } else if whole { x } else { round(x, sure) };
     let at = |x: f64| f.value(x, 0.0).ok().map(|v| v.number());
     let best = match (at(short), at(x)) {
         (Some(a), Some(b)) => if a.abs() <= b.abs() { a } else { b },
