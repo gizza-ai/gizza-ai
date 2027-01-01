@@ -1,0 +1,6 @@
+/* Units in capitals look wrong. */
+.tool-widget label { text-transform: none; }
+/* Monospace, so that the two columns line up. */
+#tool-output:not(.error) { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "DejaVu Sans Mono", monospace; font-size: 13px; font-weight: 500; line-height: 1.5; }
+@media (max-width: 600px) { #tool-output:not(.error) { font-size: 10.5px; padding: 10px 8px; } }
+@media (max-width: 600px) { .tool-content table { display: block; overflow-x: auto; } }

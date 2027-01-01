@@ -1,0 +1,66 @@
+slug          = "sitemap-generate"
+title         = "XML Sitemap Generator from a List of URLs"
+description   = "Turn a list of URLs into a valid sitemap.xml with lastmod, changefreq and priority. Long lists are split with an index. Wrong lines are reported."
+tags          = ["seo", "sitemap", "xml sitemap", "sitemap generator", "sitemap.xml", "sitemap index", "lastmod", "url list", "xml"]
+h1            = "XML Sitemap Generator"
+hero_subtitle = "Paste your page addresses and get a finished sitemap.xml. Every line is checked, and nothing leaves your browser."
+wasm          = "gizza_ai_sitemap_generate_web"
+export        = "run"
+live          = false
+output_label  = "Your sitemap"
+format        = "text"
+
+[[input]]
+name        = "url_list"
+label       = "Page addresses, one per line, each with optional date, frequency and priority"
+placeholder = "https://example.com/\nhttps://example.com/about 2026-01-31 monthly 0.8"
+source      = "field"
+multiline   = true
+
+[[input]]
+name        = "lastmod"
+label       = "Last change, for lines without a date"
+placeholder = "2026-01-31"
+source      = "field"
+
+[[input]]
+name   = "changefreq"
+label  = "Change frequency, for lines without one"
+source = "field"
+
+[input.labels]
+none = "leave out"
+
+[[input]]
+name        = "priority"
+label       = "Priority from 0.0 to 1.0, for lines without one"
+placeholder = "0.8"
+source      = "field"
+
+[[input]]
+name        = "sitemap_url"
+label       = "Address the sitemap will have (empty: sitemap.xml in the root of the site)"
+placeholder = "https://example.com/sitemap.xml"
+source      = "field"
+
+[[input]]
+name        = "max_urls"
+label       = "Addresses per file (1 to 50000)"
+placeholder = "50000"
+source      = "field"
+
+[[example]]
+label  = "Plain list"
+params = { url_list = "https://example.com/\nhttps://example.com/about\nhttps://example.com/contact", lastmod = "", changefreq = "none", priority = "", sitemap_url = "", max_urls = "50000" }
+
+[[example]]
+label  = "Dates per page"
+params = { url_list = "https://example.com/ 2026-01-31\nhttps://example.com/blog/ 2026-01-30T09:15:00+01:00\nhttps://example.com/about 2025-06-12", lastmod = "", changefreq = "none", priority = "", sitemap_url = "", max_urls = "50000" }
+
+[[example]]
+label  = "CSV with a header"
+params = { url_list = "url,lastmod,changefreq,priority\nhttps://example.com/,2026-01-31,daily,1.0\nhttps://example.com/shop?cat=2&page=1,2026-01-15,weekly,0.8\nhttps://example.com/about,,,0.3", lastmod = "", changefreq = "none", priority = "", sitemap_url = "", max_urls = "50000" }
+
+[[example]]
+label  = "Split with an index"
+params = { url_list = "https://example.com/\nhttps://example.com/a\nhttps://example.com/b\nhttps://example.com/c\nhttps://example.com/d", lastmod = "", changefreq = "none", priority = "", sitemap_url = "https://example.com/sitemap.xml", max_urls = "2" }

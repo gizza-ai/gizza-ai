@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "modular-arithmetic"
+version = "0.1.0"
+abi = 1
+summary = "GCD, LCM, Bezout coefficients, modular power, modular inverse and remainder, exactly"

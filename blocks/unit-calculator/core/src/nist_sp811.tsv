@@ -1,0 +1,116 @@
+1 au	m	1.495979e11	astronomical unit (au)
+1 atm	kPa	1.01325e2	atmosphere, standard (atm)
+1 barn	m^2	1.0e-28	barn (b)
+1 bbl	L	1.589873e2	barrel [for petroleum, 42 gallons (U.S.)] (bbl)
+1 Btu	J	1.055056e3	British thermal unitIT(BtuIT)^9
+1 Btu*ft/(h*ft^2*degF)	W/(m*K)	1.730735e0	British thermal unitIT foot per hour square foot degree Fahrenheit [BtuIT · ft/(h · ft^2 · °F)]
+1 Btu*in/(s*ft^2*degF)	W/(m*K)	5.192204e2	British thermal unitIT inch per second square foot degree Fahrenheit [BtuIT · in /(s · ft^2 · °F)]
+1 Btu/ft^3	J/m^3	3.725895e4	British thermal unitIT per cubic foot (BtuIT/ft^3)
+1 Btu/degF	J/K	1.899101e3	British thermal unitIT per degree Fahrenheit (BtuIT/°F)
+1 Btu/h	W	2.930711e-1	British thermal unitIT per hour (BtuIT/h)
+1 Btu/(h*ft^2*degF)	W/(m^2*K)	5.678263e0	British thermal unitIT per hour square foot degree Fahrenheit [BtuIT/(h · ft^2 · °F)]
+1 Btu/lb	J/kg	2.326e3	British thermal unitIT per pound (BtuIT/lb)
+1 Btu/(lb*degF)	J/(kg*K)	4.1868e3	British thermal unitIT per pound degree Fahrenheit [BtuIT/(lb · °F)]
+1 Btu/ft^2	J/m^2	1.135653e4	British thermal unitIT per square foot (BtuIT/ft^2)
+1 US bu	L	3.523907e1	bushel (U.S.) (bu)
+1 cal	J	4.184e0	calorieth (calth) ^10
+1 cal/(cm*s*degC)	W/(m*K)	4.184e2	calorieth per centimeter second degree Celsius [calth/(cm · s · °C)]
+1 cal/min	W	6.973333e-2	calorieth per minute (calth/min)
+1 cd/in^2	cd/m^2	1.550003e3	candela per square inch (cd/in^2)
+1 ct	g	2.0e-1	carat, metric
+1 cmHg	Pa	1.333224e3	centimeter of mercury, conventional (cmHg) ^12
+1 cmH2O	Pa	9.80665e1	centimeter of water, conventional (cmH2O)^12
+1 cP	Pa*s	1.0e-3	centipoise (cP)
+1 cSt	m^2/s	1.0e-6	centistokes (cSt)
+1 ft^3	m^3	2.831685e-2	cubic foot (ft^3)
+1 ft^3/min	L/s	4.719474e-1	cubic foot per minute (ft^3/min)
+1 cu in	m^3	1.638706e-5	cubic inch (in^3) ^13
+1 cubic mile	m^3	4.168182e9	cubic mile (mi^3)
+1 yd^3/min	m^3/s	1.274258e-2	cubic yard per minute (yd^3/min)
+1 US cup	mL	2.365882e2	cup (U.S.)
+1 Ci	Bq	3.7e10	curie (Ci)
+1 d	s	8.64e4	day (d)
+1 deg	rad	1.745329e-2	degree (angle) (°)
+1 dyn*cm	N*m	1.0e-7	dyne centimeter (dyn · cm)
+1 dyn/cm^2	Pa	1.0e-1	dyne per square centimeter (dyn/cm^2)
+1 erg/s	W	1.0e-7	erg per second (erg/s)
+1 US fl oz	mL	2.957353e1	fluid ounce (U.S.) (fl oz)
+1 fc	lx	1.076391e1	footcandle
+1 ftH2O	Pa	2.989067e3	foot of water, conventional (ftH2O) ^12
+1 ft/h	m/s	8.466667e-5	foot per hour (ft/h)
+1 ft*pdl	J	4.214011e-2	foot poundal
+1 ft-lb	J	1.355818e0	foot pound-force (ft · lbf)
+1 ft*lbf/min	W	2.259697e-2	foot pound-force per minute (ft · lbf/min)
+1 imp gal	L	4.54609e0	gallon [Canadian and U.K. (Imperial)] (gal)
+1 US gal	L	3.785412e0	gallon (U.S.) (gal)
+1 US gal/d	L/s	4.381264e-5	gallon (U.S.) per day (gal/d)
+1 US gal/(hp*h)	L/J	1.410089e-6	gallon (U.S.) per horsepower hour [gal/(hp · h)]
+1 US gpm	L/s	6.309020e-2	gallon (U.S.) per minute (gpm) (gal/min)
+1 G	T	1.0e-4	gauss (Gs, G)
+1 imp gill	L	1.420653e-1	gill [Canadian and U.K. (Imperial)] (gi)
+1 US gill	L	1.182941e-1	gill (U.S.) (gi)
+1 gon	rad	1.570796e-2	gon (also called grade) (gon)
+1 gr	mg	6.479891e1	grain (gr)
+1 gr/US gal	mg/L	1.711806e1	grain per gallon (U.S.) (gr/gal)
+1 ha	m^2	1.0e4	hectare (ha)
+1 hp	W	7.456999e2	horsepower (550 ft · lbf/s) (hp)
+1 PS	W	7.354988e2	horsepower (metric)
+1 long cwt	kg	5.080235e1	hundredweight (long, 112 lb)
+1 short cwt	kg	4.535924e1	hundredweight (short, 100 lb)
+1 in	cm	2.54e0	inch (in)
+1 inHg	Pa	3.386389e3	inch of mercury, conventional (inHg) ^12
+1 inH2O	Pa	2.490889e2	inch of water, conventional (inH2O) ^12
+1 in^4	m^4	4.162314e-7	inch to the fourth power (in^4) ^16
+1 kgf/cm^2	kPa	9.80665e1	kilogram-force per square centimeter (kgf/cm^2)
+1 kgf*s^2/m	kg	9.80665e0	kilogram-force second squared per meter (kgf · s^2/m)
+1 ksi	kPa	6.894757e3	kip per square inch (ksi) (kip/in^2)
+1 kn	m/s	5.144444e-1	knot (nautical mile per hour)
+1 ly	m	9.46073e15	light year (l.y.) ^18
+1 Mx	Wb	1.0e-8	maxwell (Mx)
+1 mil	mm	2.54e-2	mil (0.001 in)
+1 mi	km	1.609344e0	mile (mi)
+1 nmi	m	1.852e3	mile, nautical ^20
+1 US mpg	km/L	4.251437e-1	mile per gallon (U.S.) (mpg) (mi/gal)
+1 mph	km/h	1.609344e0	mile per hour (mi/h)
+1 mbar	kPa	1.0e-1	millibar (mbar)
+1 mmHg	Pa	1.333224e2	millimeter of mercury, conventional (mmHg) ^12
+1 oz	g	2.834952e1	ounce (avoirdupois) (oz)
+1 ozt	g	3.110348e1	ounce (troy or apothecary) (oz)
+1 imp fl oz	mL	2.841306e1	ounce [Canadian and U.K. fluid (Imperial)] (fl oz)
+1 ozf*in	mN*m	7.061552e0	ounce (avoirdupois)-force inch (ozf · in)
+1 oz/imp gal	g/L	6.236023e0	ounce (avoirdupois) per gallon [Canadian and U.K. (Imperial)] (oz/gal)
+1 oz/yd^2	kg/m^2	3.390575e-2	ounce (avoirdupois) per square yard (oz/yd^2)
+1 pc	m	3.085678e16	parsec (pc)
+1 US pk	L	8.809768e0	peck (U.S.) (pk)
+1 pica	m	4.233333e-3	pica (computer) (1/6 in)
+1 US pt	L	4.731765e-1	pint (U.S. liquid) (liq pt)
+1 point	m	3.527778e-4	point (computer) (1/72 in)
+1 lb	kg	4.535924e-1	pound (avoirdupois) (lb) ^22
+1 pdl/ft^2	Pa	1.488164e0	poundal per square foot
+1 lb*ft^2	kg*m^2	4.214011e-2	pound foot squared (lb · ft^2)
+1 lbf	N	4.448222e0	pound-force (lbf) ^23
+1 in-lb	N*m	1.129848e-1	pound-force inch (lbf · in)
+1 lbf/in	N/m	1.751268e2	pound-force per inch (lbf/in)
+1 psi	kPa	6.894757e0	pound-force per square inch (psi) (lbf/in^2)
+1 lbf*s/in^2	Pa*s	6.894757e3	pound-force second per square inch (lbf · s/in^2)
+1 lb/ft^3	kg/m^3	1.601846e1	pound per cubic foot (lb/ft^3)
+1 lb/US gal	kg/L	1.198264e-1	pound per gallon (U.S.) (lb/gal)
+1 lb/(hp*h)	kg/J	1.689659e-7	pound per horsepower hour [lb/(hp · h)]
+1 US qt	L	9.463529e-1	quart (U.S. liquid) (liq qt)
+1 rem	Sv	1.0e-2	rem (rem)
+1 slug	kg	1.459390e1	slug (slug)
+1 slug/(ft*s)	Pa*s	4.788026e1	slug per foot second [slug/(ft · s)]
+1 sq mi	km^2	2.589988e0	square mile (mi^2)
+1 St	m^2/s	1.0e-4	stokes (St)
+1 US tbsp	mL	1.478676e1	tablespoon
+1 US tsp	mL	4.928922e0	teaspoon
+1 therm	J	1.054804e8	therm (U.S.) ^24
+1 tonf	N	8.896443e3	ton-force (2000 lbf)
+1 long ton	kg	1.016047e3	ton, long (2240 lb)
+1 TR	W	3.516853e3	ton of refrigeration (12 000 BtuIT/h)
+1 ton of TNT	J	4.184e9	ton of TNT (energy equivalent) ^25
+1 short ton	kg	9.071847e2	ton, short (2000 lb)
+1 short ton/h	kg/s	2.519958e-1	ton, short, per hour
+1 torr	Pa	1.333224e2	torr (Torr)
+1 W/in^2	W/m^2	1.550003e3	watt per square inch (W/in^2)
+1 yd	m	9.144e-1	yard (yd)

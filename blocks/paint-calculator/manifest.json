@@ -1,0 +1,72 @@
+{
+  "name": "gizza-ai/paint-calculator",
+  "version": "0.1.0",
+  "interface": "handler@v1",
+  "summary": "Calculate how much paint a room or some walls need, in liters, US gallons and whole cans",
+  "role": "skill",
+  "tool": {
+    "description": "Calculate how much paint a room or some walls need, in US gallons, liters and whole cans. Takes the size of the room (length x width x height) or of single walls with units, the doors and windows to subtract, the number of coats (2 unless you set it), the coverage of the paint (350 sq ft per US gallon or 10 m2 per liter unless you set it) and optionally the ceiling. Returns summary, how size, doors and windows were read, the areas in sq ft and m2 (walls, openings, ceiling, area_to_paint for one coat), coats, coverage per US gallon and per liter, us_gallons and liters for all coats (not rounded), can_size and cans (rounded up at the end), paints (one entry, or two if the ceiling has a separate paint, each with area, amount, cans, other_can_sizes and, if can_size was not set, least_left_over) and notes: read them, they say how unclear input was read. It is an estimate: the texture and color of the wall change the coverage. For primer, call it with 1 coat and the coverage of the primer. It does not count trim or prices.",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "can_size": {
+          "description": "Size of the cans to count, with a unit: \"1 gal\", \"5 gal\", \"1 qt\", \"2.5 L\", \"1 imperial gal\". gal and qt are US units. Whole cans are rounded up once, at the end, for each kind of paint. Default: 1 gal if coverage is per US gallon or quart, else 2.5 L. The result also gives the count for other common sizes. A number without a unit is an error. From 0.1 L to 250 L; at most 200 characters.",
+          "type": "string"
+        },
+        "ceiling": {
+          "default": "none",
+          "description": "Whether to add the ceiling (length x width), only for surface room. none (default): walls only. same_paint: walls and ceiling share the cans. separate_paint: the cans are counted for each. The ceiling gets the same number of coats and the same coverage as the walls; if they differ, calculate it on its own with surface walls.",
+          "enum": [
+            "none",
+            "same_paint",
+            "separate_paint"
+          ],
+          "type": "string"
+        },
+        "coats": {
+          "default": 2,
+          "description": "Number of coats, a whole number from 1 to 10. Default 2. The coverage is per coat, so 2 coats need twice the paint.",
+          "maximum": 10,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "coverage": {
+          "description": "How much area the paint covers in one coat, from the can: \"400 sq ft/gal\" or \"12 m2/L\". gal is the US gallon (3.785 L); write \"imperial gal\" for the UK one (4.546 L). Default: 350 sq ft/gal, or 10 m2/L if every measurement in size is metric. Paint makers state about 350 to 450 sq ft/gal and 10 to 17 m2/L on smooth walls; rough, new or bare walls take more paint, so use less, such as 250 sq ft/gal. A number alone from 200 to 600 is read as sq ft/gal and from 5 to 20 as m2/L, with a note; other numbers alone and a range such as 350-400 are errors. From 1 to 30 m2/L (41 to 1,222 sq ft/gal); at most 200 characters.",
+          "type": "string"
+        },
+        "doors": {
+          "description": "Doors that are not painted, subtracted from the walls. A number alone is how many standard doors of 21 sq ft (1.95 m2, 3 x 7 ft) there are: \"2\". Or their sizes as width x height with units: \"3 ft x 7 ft; 2 x 80 cm x 200 cm\", or an area: \"40 sq ft\". At most 100 equal ones, 100 entries and 2000 characters. Default: none. A door larger than the largest wall, or doors and windows that cover all walls, are errors.",
+          "type": "string"
+        },
+        "extra_percent": {
+          "default": 0.0,
+          "description": "Extra paint for touch-ups, waste or a rough wall, as a percentage from 0 to 50. Default 0; 10 is common advice. 10 means 10%; a value between 0 and 1 or between 1 and 2 is an error, because 0.1 or 1.1 could also mean 10%.",
+          "maximum": 50,
+          "minimum": 0,
+          "type": "number"
+        },
+        "size": {
+          "description": "The measurements with units, with an x between them. For surface room: \"12 ft x 15 ft x 8 ft\" (length x width x height; a floor area is not enough). For surface walls: \"12 ft x 8 ft; 10 ft x 8 ft\" or \"400 sq ft\". Put a semicolon between several rooms or walls; \"2 x 12 ft x 8 ft\" is two equal walls. Units: ft or ', in or \", yd, m, cm, mm; areas in sq ft, sq yd or m2. 8 feet 6 inches is 8'6\", 8 ft 6 in or 8.5 ft, not 8.6 ft. If only some numbers have a unit, as in \"12 x 15 x 8 ft\", the others get the same one and a note says so; without any unit it is an error. \"1,500 sq ft\" is read as 1500 and \"2,5 m\" as 2.5, with a note; \"1,500 mm\", \"1,500 m2\", \"1.500 m2\" and ranges are errors. Each measurement from 1 cm to 1,000 m (for a room at least 50 cm), all walls together and all ceilings together up to 1,000,000 m2 each; at most 100 entries and 2000 characters.",
+          "type": "string"
+        },
+        "surface": {
+          "description": "What size describes. room: a rectangular room as length x width x height; all four walls are counted (perimeter x height). walls: single walls as length x height each, or areas you already know. For a room that is not rectangular use walls with the total length of all walls x height; for a ceiling alone use walls with its length x width.",
+          "enum": [
+            "room",
+            "walls"
+          ],
+          "type": "string"
+        },
+        "windows": {
+          "description": "Windows, subtracted from the walls. A number alone is how many standard windows of 15 sq ft (1.39 m2, 3 x 5 ft) there are: \"2\". Or their sizes as width x height with units: \"4 ft x 5 ft; 2 x 90 cm x 120 cm\", or an area: \"30 sq ft\". At most 100 equal ones, 100 entries and 2000 characters. Default: none. The same rules as for doors.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "surface",
+        "size"
+      ],
+      "type": "object"
+    }
+  }
+}

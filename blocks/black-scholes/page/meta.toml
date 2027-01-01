@@ -1,0 +1,95 @@
+slug          = "black-scholes"
+title         = "Black-Scholes Calculator: Price, Greeks, Implied Vol"
+description   = "Price European calls and puts with a dividend yield, see all Greeks with their units, or get the implied volatility from a market price."
+tags          = ["black-scholes calculator", "option pricing", "option greeks", "implied volatility", "european option", "black-scholes-merton", "call and put price", "delta gamma theta vega", "math"]
+h1            = "Black-Scholes Calculator"
+hero_subtitle = "Price European calls and puts with their Greeks, or find the volatility behind a market price. Your numbers stay in your browser."
+wasm          = "gizza_ai_black_scholes_web"
+export        = "run"
+live          = false
+output_label  = "Result"
+format        = "text"
+wide          = true
+
+[[input]]
+name        = "spot"
+label       = "Asset price now"
+placeholder = "42"
+source      = "field"
+
+[[input]]
+name        = "strike"
+label       = "Strike price"
+placeholder = "40"
+source      = "field"
+
+[[input]]
+name        = "time"
+label       = "Time to expiry"
+placeholder = "30 days"
+source      = "field"
+
+[[input]]
+name    = "time_unit"
+label   = "Time is in"
+source  = "field"
+default = "days"
+[input.labels]
+days   = "Days"
+weeks  = "Weeks"
+months = "Months"
+years  = "Years"
+
+[[input]]
+name        = "rate"
+label       = "Interest rate per year (%)"
+placeholder = "5"
+source      = "field"
+
+[[input]]
+name        = "volatility"
+label       = "Volatility per year (%)"
+placeholder = "20"
+source      = "field"
+
+[[input]]
+name        = "market_price"
+label       = "Or: market price per share, for implied volatility"
+placeholder = "2.50"
+source      = "field"
+
+[[input]]
+name    = "option_type"
+label   = "The market price is for a"
+source  = "field"
+default = "call"
+[input.labels]
+call = "Call"
+put  = "Put"
+
+[[input]]
+name        = "dividend_yield"
+label       = "Dividend yield per year (%), optional"
+placeholder = "0"
+source      = "field"
+
+[[input]]
+name    = "day_count"
+label   = "Days are"
+source  = "field"
+default = "calendar_365"
+[input.labels]
+calendar_365 = "Calendar days, 365 a year"
+trading_252  = "Trading days, 252 a year"
+
+[[example]]
+label  = "Price a call and a put"
+params = { spot = "42", strike = "40", time = "6", time_unit = "months", rate = "10", volatility = "20", market_price = "", option_type = "call", dividend_yield = "", day_count = "calendar_365" }
+
+[[example]]
+label  = "Implied volatility"
+params = { spot = "21", strike = "20", time = "3", time_unit = "months", rate = "10", volatility = "", market_price = "1.875", option_type = "call", dividend_yield = "", day_count = "calendar_365" }
+
+[[example]]
+label  = "Index option with dividends"
+params = { spot = "930", strike = "900", time = "2", time_unit = "months", rate = "8", volatility = "20", market_price = "", option_type = "call", dividend_yield = "3", day_count = "calendar_365" }

@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "empirical-formula"
+version = "0.1.0"
+abi = 1
+summary = "Find the empirical and molecular formula of a compound from percentages or masses"

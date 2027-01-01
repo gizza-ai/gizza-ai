@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "derivative-calculator"
+version = "0.1.0"
+abi = 1
+summary = "Differentiate a function symbolically, with steps, higher orders and the value at a point"

@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "vo2max-calc"
+version = "0.1.0"
+abi = 1
+summary = "Estimate VO2 max from a Cooper 12-minute run, a 1.5-mile run or a Rockport walk, with a fitness percentile"

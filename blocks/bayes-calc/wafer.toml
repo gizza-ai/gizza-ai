@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "bayes-calc"
+version = "0.1.0"
+abi = 1
+summary = "Compute posterior probabilities with Bayes' theorem, with natural frequencies and a tree"

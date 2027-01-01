@@ -1,0 +1,115 @@
+slug          = "dca-calc"
+title         = "DCA Calculator: Dollar-Cost Averaging vs Lump Sum"
+description   = "See what regular investing could grow to compared with a lump sum, or paste your purchase prices to get your shares and average cost per share."
+tags          = ["dca calculator", "dollar cost averaging", "dca vs lump sum", "average cost per share", "pound cost averaging", "regular investing", "investment calculator", "math"]
+h1            = "Dollar-Cost Averaging Calculator"
+hero_subtitle = "Compare regular investing with a lump sum at a return you assume, or get the average cost of shares you bought. Your numbers stay in your browser."
+wasm          = "gizza_ai_dca_calc_web"
+export        = "run"
+live          = false
+output_label  = "Result"
+format        = "text"
+wide          = true
+
+[[input]]
+name        = "amount"
+label       = "Amount to invest"
+placeholder = "500"
+source      = "field"
+
+[[input]]
+name    = "amount_is"
+label   = "This amount is"
+source  = "field"
+default = "per_purchase"
+[input.labels]
+per_purchase = "What I invest each time"
+total        = "The total, to be divided"
+
+[[input]]
+name    = "frequency"
+label   = "How often"
+source  = "field"
+default = "monthly"
+[input.labels]
+weekly          = "Every week"
+every_two_weeks = "Every two weeks"
+monthly         = "Every month"
+quarterly       = "Every quarter"
+annually        = "Every year"
+
+[[input]]
+name        = "duration"
+label       = "Duration"
+placeholder = "10"
+source      = "field"
+
+[[input]]
+name    = "duration_unit"
+label   = "Duration is in"
+source  = "field"
+default = "years"
+[input.labels]
+years     = "Years"
+months    = "Months"
+purchases = "Purchases"
+
+[[input]]
+name        = "annual_return"
+label       = "Assumed return per year (%)"
+placeholder = "7"
+source      = "field"
+
+[[input]]
+name    = "timing"
+label   = "You invest at the"
+source  = "field"
+default = "start"
+[input.labels]
+start = "Start of each period (first time today)"
+end   = "End of each period"
+
+[[input]]
+name    = "return_type"
+label   = "The yearly return is"
+source  = "field"
+default = "effective"
+[input.labels]
+effective = "The growth over a full year"
+nominal   = "Divided by the purchases per year"
+
+[[input]]
+name        = "cash_return"
+label       = "Interest on waiting money per year (%), optional"
+placeholder = "0"
+source      = "field"
+
+[[input]]
+name        = "prices"
+label       = "Or: prices you bought at, one per line"
+placeholder = "20\n16\n25\n20"
+source      = "field"
+multiline   = true
+
+[[input]]
+name        = "current_price"
+label       = "Price now, optional (only with prices)"
+placeholder = "22.50"
+source      = "field"
+
+[[input]]
+name   = "show_table"
+label  = "Show the table"
+source = "field"
+
+[[example]]
+label  = "$500 a month for 10 years"
+params = { amount = "$500", amount_is = "per_purchase", frequency = "monthly", duration = "10", duration_unit = "years", annual_return = "7", timing = "start", return_type = "effective", cash_return = "", prices = "", current_price = "", show_table = "true" }
+
+[[example]]
+label  = "$60,000 spread over 12 months"
+params = { amount = "$60000", amount_is = "total", frequency = "monthly", duration = "12", duration_unit = "months", annual_return = "7", timing = "start", return_type = "effective", cash_return = "2.35", prices = "", current_price = "", show_table = "true" }
+
+[[example]]
+label  = "Average cost from prices"
+params = { amount = "$200", amount_is = "per_purchase", frequency = "monthly", duration = "", duration_unit = "years", annual_return = "", timing = "start", return_type = "effective", cash_return = "", prices = "20\n16\n25\n20", current_price = "", show_table = "true" }

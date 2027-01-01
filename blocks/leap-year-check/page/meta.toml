@@ -1,0 +1,44 @@
+slug          = "leap-year-check"
+title         = "Leap Year Checker: Is It a Leap Year, and Why?"
+description   = "Check if a year is a leap year and see the rule that decides it. Works for one year, a list or a range, with the previous and next leap year and a count."
+tags          = ["leap year", "leap year calculator", "is it a leap year", "list of leap years", "next leap year", "february 29", "gregorian calendar", "julian calendar", "calendar", "date", "time"]
+h1            = "Leap Year Checker"
+hero_subtitle = "Enter a year, a list or a range to see which years are leap years and why. It runs in your browser."
+wasm          = "gizza_ai_leap_year_check_web"
+export        = "run"
+live          = false
+output_label  = "Result"
+format        = "text"
+wide          = true
+
+[[input]]
+name        = "years"
+label       = "Year, list or range"
+placeholder = "2024\nor 1900, 2000, 2100\nor 2000 to 2050"
+source      = "field"
+multiline   = true
+
+[[input]]
+name   = "calendar"
+label  = "Calendar"
+source = "field"
+
+[input.labels]
+gregorian = "Gregorian (in use today)"
+julian    = "Julian (every 4th year, no exceptions)"
+
+[[example]]
+label  = "2028"
+params = { years = "2028", calendar = "gregorian" }
+
+[[example]]
+label  = "Century years"
+params = { years = "1700, 1800, 1900, 2000, 2100", calendar = "gregorian" }
+
+[[example]]
+label  = "Leap years from 2000 to 2050"
+params = { years = "2000 to 2050", calendar = "gregorian" }
+
+[[example]]
+label  = "1900 in the Julian calendar"
+params = { years = "1900", calendar = "julian" }

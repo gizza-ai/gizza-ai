@@ -1,0 +1,77 @@
+slug          = "root-finder"
+title         = "Root Finder: Solve f(x) = 0 with Bisection or Newton's Method"
+description   = "Find the real roots of any equation: scan an interval with Brent's method, or see every step of bisection and Newton's method. Poles are not taken for roots."
+tags          = ["root finder", "equation solver", "newton's method", "newton-raphson", "bisection method", "numerical methods", "zeros of a function", "algebra", "calculus", "math"]
+h1            = "Root Finder"
+hero_subtitle = "Enter an equation such as cos(x) = x and get the real numbers that solve it."
+wasm          = "gizza_ai_root_finder_web"
+export        = "run"
+live          = false
+output_label  = "Result"
+format        = "text"
+wide          = true
+
+# The example link on the page uses all placeholders together, so they must fit each other.
+[[input]]
+name        = "equation"
+label       = "Equation, or f(x) for f(x) = 0"
+placeholder = "x^3 - 2x - 5 = 0"
+source      = "field"
+
+[[input]]
+name        = "from"
+label       = "From (optional, but bisection needs it)"
+placeholder = "2"
+source      = "field"
+
+[[input]]
+name        = "to"
+label       = "To"
+placeholder = "3"
+source      = "field"
+
+[[input]]
+name        = "method"
+label       = "Method"
+source      = "field"
+[input.labels]
+scan      = "Scan for all roots it can find (Brent)"
+bisection = "Bisection, with steps"
+newton    = "Newton's method, with steps"
+
+[[input]]
+name        = "start"
+label       = "Start (only for Newton's method)"
+placeholder = "2"
+source      = "field"
+
+[[input]]
+name        = "tolerance"
+label       = "Tolerance (only for bisection and Newton)"
+placeholder = "1e-10"
+source      = "field"
+
+[[input]]
+name        = "angle"
+label       = "Angles in"
+source      = "field"
+
+[[example]]
+label  = "cos(x) = x"
+params = { equation = "cos(x) = x", from = "", to = "", method = "scan", start = "", tolerance = "1e-10", angle = "radians" }
+
+[[example]]
+label  = "Several roots and poles"
+params = { equation = "tan(x) = x", from = "0", to = "10", method = "scan", start = "", tolerance = "1e-10", angle = "radians" }
+
+[[example]]
+label  = "Newton's method"
+params = { equation = "x^3 - 2x - 5 = 0", from = "", to = "", method = "newton", start = "2", tolerance = "1e-10", angle = "radians" }
+
+[[example]]
+label  = "Bisection"
+params = { equation = "x^3 + 4x^2 - 10 = 0", from = "1", to = "2", method = "bisection", start = "", tolerance = "0.0001", angle = "radians" }
+
+[[example]]
+label  = "Degrees"
+params = { equation = "sin(x) = 0.5", from = "0", to = "360", method = "scan", start = "", tolerance = "1e-10", angle = "degrees" }

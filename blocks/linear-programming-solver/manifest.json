@@ -1,0 +1,32 @@
+{
+  "name": "gizza-ai/linear-programming-solver",
+  "version": "0.1.0",
+  "interface": "handler@v1",
+  "summary": "Solve a linear program exactly: maximize or minimize under linear constraints",
+  "role": "skill",
+  "tool": {
+    "description": "Solve a linear program: maximize or minimize a linear objective under <=, >= and = constraints, up to 20 variables and 30 constraints. Uses the two-phase simplex method with exact fractions, so nothing is rounded on the way. Variables are >= 0 unless the problem says otherwise, and can be fractions; integer programming is not supported, and rounding the solution does not always give the best whole-number solution. Returns status (\"optimal\", \"infeasible\" or \"unbounded\"; the last two are normal results, not errors), goal, objective and constraints as they were read (check them), assumed_nonnegative (variables taken as >= 0 without being told), can_be_negative and notes. If optimal: optimum and solution (numbers rounded to 10 significant digits, with exact fractions such as \"11/5\", left out if longer than 40 characters), unique, another_solution if there are several, and for each constraint left_side, slack (distance between the two sides), binding (slack is 0) and shadow_price (change of the optimum per unit added to the right-hand side, for small changes; left out with a note if it might not be unique). If infeasible: conflict, constraints that cannot all hold together. If unbounded: feasible_point and direction, a change that can be repeated without limit and always improves the objective.",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "problem": {
+          "description": "The linear program as text: max or min with the objective, then the constraints, separated by semicolons or new lines: \"max 3x + 5y; x + 2y <= 14; 3x - y >= 0; x - y <= 2\". \"subject to\" or \"s.t.\" also works as a separator. At most 20 variables and 30 constraints (not counting x >= 0) and 20000 characters. Constraints use <=, >= or =, can have variables on both sides, and can be double, such as 0 <= x <= 5. < is read as <= and > as >=, with a note. Variables are >= 0 unless the problem says otherwise: add \"x free\" or \"x, y free\" for variables that can be negative. A negative lower limit such as x >= -5 also replaces x >= 0 for that variable. Names are letters with optional digits at the end, such as x, x1, x_2 or tables; letters after digits are an error, and so is xy if x and y are also variables. Write several words as oak_tables. Coefficients go before the variable: 2x, 2 x and 2*x are the same, x2 is a variable of its own, and 1/2x means (1/2)x. + - * / and round brackets work. Constraints can have labels, such as \"labor: 2x + y <= 10\". Write decimals with a point and no thousands separators; 1,500 is an error. A comma followed by a space also separates constraints, and \"x, y >= 0\" means both. Numbers have at most 20 significant digits and, unless 0, a size from 1e-30 to below 1e30. Not supported: whole-number (integer) or yes/no variables, powers, products of variables, absolute values, \"not equal\". Large problems with long numbers can be rejected because they take too long to solve exactly.",
+          "type": "string"
+        },
+        "variables": {
+          "default": "nonnegative",
+          "description": "What holds for variables whose sign the problem does not state: nonnegative (default, usual in textbooks) means >= 0; free means that they can be negative, as in some solvers. Limits in the problem, such as x >= 0, always hold.",
+          "enum": [
+            "nonnegative",
+            "free"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "problem"
+      ],
+      "type": "object"
+    }
+  }
+}

@@ -1,0 +1,18 @@
+.tool-widget label { text-transform: none; }
+#mixer-panel { margin: 0 0 14px; }
+.mixer-swatch {
+  border: 1px solid rgb(128 128 128 / 0.5);
+  background:
+    linear-gradient(var(--mixer-color), var(--mixer-color)),
+    repeating-conic-gradient(#ccc 0% 25%, #fff 0% 50%) 0 0 / 16px 16px;
+}
+#mixer-mix { height: 110px; border-radius: 10px; }
+#mixer-colors { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 10px 0; }
+#mixer-colors input { width: 40px; height: 40px; padding: 2px; cursor: pointer; }
+#mixer-steps { display: flex; margin: 10px 0 4px; }
+#mixer-steps button { flex: 1 1 0; min-width: 0; height: 48px; padding: 0; border-width: 1px 0; border-radius: 0; cursor: pointer; }
+#mixer-steps button:focus-visible { outline: 3px solid; outline-offset: 2px; position: relative; z-index: 1; }
+#mixer-status { margin: 0; font-size: 14px; }
+#mixer-steps[hidden], #mixer-add[hidden], #mixer-status:empty { display: none; }
+/* The lines are aligned with spaces. */
+#tool-output:not(.error) { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 15px; font-weight: 400; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }

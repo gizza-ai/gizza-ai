@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "slope-grade-converter"
+version = "0.1.0"
+abi = 1
+summary = "Convert a slope between percent grade, degrees, ratio, roof pitch and per mille"

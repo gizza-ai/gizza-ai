@@ -1,0 +1,34 @@
+{
+  "name": "gizza-ai/empirical-formula",
+  "version": "0.1.0",
+  "interface": "handler@v1",
+  "summary": "Find the empirical and molecular formula of a compound from percentages or masses",
+  "role": "skill",
+  "tool": {
+    "description": "Find the empirical formula of a compound from the percentages by mass or the masses of its elements, and the molecular formula if the molar mass is given. Mole ratios such as 1.5, 1.33 or 1.25 are multiplied to whole numbers, not rounded. Returns empirical_formula in Hill order (C, H, then alphabetical, so sodium chloride is ClNa) and also in the order entered (NaCl), molecular_formula, certain, other_possible_formulas, and for each element moles, ratio to the smallest, ratio_times_multiplier, atoms, and the percentage entered (scaled to a sum of 100) next to that of the formula. If certain is false, tell the user: other formulas are possible within the digits entered or the tolerance (other_possible_formulas names up to 5), or the molar mass does not fit or is too rough; notes say which. The molar mass settles most of these cases, so ask for it. Data that fit no formula with up to 250 atoms, or too many formulas, are an error that shows the ratios and, if there are any, the closest formulas. It gives numbers of atoms only: no names, structures, charges, or water of crystallization written separately. If certain is true, measured data can still give a wrong formula in rare cases, most often for hydrocarbons, so give the molar mass if it is known. It uses standard atomic weights: single isotopes, such as deuterium in heavy water, are an error that says how to convert their mass.",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "composition": {
+          "description": "Every element with its percentage by mass or its mass, such as \"C 40.0%, H 6.71%, O 53.28%\" or \"Fe 34.97 g, O 15.03 g\". The number may also come first (\"40.0% C\"), and English names work. Use % for all elements, or mass units for all: g, mg, µg or ug, ng, kg. Give all known digits, because they decide which formulas are possible; zeros at the end count too: 1.50 g is more exact than 1.5 g, and 4e1 g has only one digit. Percentages must add up to 100: from 0.5 off there is a note, from 1 off it is an error, because an element may be missing. If the remainder is one known element, write for example \"C 24.3%, H 4.1%, Cl rest\"; oxygen is never assumed. Numbers without a unit are read as percent if they add up to 100 (within 1), otherwise they are an error. Symbols need the right capitals: \"Co\" is cobalt; \"CO\" is an error, because it could be cobalt or carbon and oxygen. Use a dot for decimals: \"40,0\" is read as 40.0 with a note, and \"1,500\" is an error, because it could be 1500 or 1.5. An element with 0 is left out, with a note. Errors: formulas such as CO2, H2O or O2 (for combustion analysis, first calculate the masses of C, H and O), amounts in mol, atomic percent, ranges, negative numbers, an element entered twice, elements above uranium, single isotopes such as D, deuterium, T or C-13. Never replace deuterium by hydrogen with the same amount, because the formula would be wrong; the error says how to convert it. At most 20 elements and 2000 characters; masses from 1e-12 g to 1e12 g.",
+          "type": "string"
+        },
+        "molar_mass": {
+          "description": "Molar mass of the compound for the molecular formula: one number in g/mol from 1 to 1000000, such as \"180.16\", or in kg/mol, Da or kDa; \"about 240\" is possible. Send \"\" if it is unknown; then only the empirical formula is calculated. It must be within 5 % of a whole multiple of the empirical formula mass, otherwise there is no molecular formula and a note says why. A large multiple needs an accurate molar mass: for H2O with 18 kg/mol the closest multiple, 999, is returned, but certain is false. The number is taken as exact to half a unit of its last digit, but never better than 0.2 %; zeros at the end count as digits: 1000000 means 998000 to 1002000, but 1e6 means 500000 to 1500000, and 18 kg/mol 17500 to 18500. It also decides between empirical formulas if the composition allows several. No formulas or ranges. If a mass and an amount are given, divide them first: 40.57 g for 0.25 mol is 162.3.",
+          "type": "string"
+        },
+        "tolerance": {
+          "default": 0.4,
+          "description": "Largest error expected in the percentages, in percentage points, from 0.1 to 5. The default of 0.4 suits textbook problems and laboratory analyses. Formulas that differ by more are rejected, unless the numbers have so few digits that rounding explains it (up to 1.5 points). Among the formulas within the tolerance, simple ones are preferred, but a larger one wins if it agrees with clearly more of the digits or with the molar mass; if several are likely, certain is false. A larger tolerance prefers simpler formulas. Use 1 to 3 for school experiments, such as burning magnesium: 2.43 g Mg and 1.50 g O give MgO only with 2.",
+          "maximum": 5,
+          "minimum": 0.1,
+          "type": "number"
+        }
+      },
+      "required": [
+        "composition"
+      ],
+      "type": "object"
+    }
+  }
+}

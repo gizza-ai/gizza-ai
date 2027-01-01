@@ -1,0 +1,56 @@
+slug          = "derivative-calculator"
+title         = "Derivative Calculator with Steps, Partial and Higher Order"
+description   = "Differentiate any function step by step: power, product, quotient and chain rule, partial derivatives, up to order 10, and the exact value at a point."
+tags          = ["derivative", "differentiation", "calculus", "partial derivative", "second derivative", "chain rule", "product rule", "quotient rule", "algebra", "math"]
+h1            = "Derivative Calculator"
+hero_subtitle = "Enter a function and get its simplified derivative, with every rule that was used as a step."
+wasm          = "gizza_ai_derivative_calculator_web"
+export        = "run"
+live          = false
+output_label  = "Result"
+format        = "text"
+
+# The example link on the page uses all placeholders together, so they must fit each other.
+[[input]]
+name        = "expression"
+label       = "Function"
+placeholder = "x^3 * sin(2x)"
+source      = "field"
+
+[[input]]
+name        = "variable"
+label       = "Variable (optional)"
+placeholder = "x"
+source      = "field"
+
+[[input]]
+name        = "order"
+label       = "Order: 1 for the first derivative, up to 10"
+placeholder = "1"
+source      = "field"
+
+[[input]]
+name        = "at"
+label       = "Value at a point (optional)"
+placeholder = "pi/4"
+source      = "field"
+
+[[example]]
+label  = "Product and chain rule"
+params = { expression = "x^3 * sin(2x)", variable = "x", order = "1", at = "" }
+
+[[example]]
+label  = "Quotient rule"
+params = { expression = "x/(2x+3)^3", variable = "x", order = "1", at = "" }
+
+[[example]]
+label  = "Partial derivative"
+params = { expression = "x^2*y + sin(x*y)", variable = "y", order = "1", at = "x = 2, y = 0" }
+
+[[example]]
+label  = "Second derivative"
+params = { expression = "e^(-x^2/2)", variable = "x", order = "2", at = "1" }
+
+[[example]]
+label  = "x to the power x"
+params = { expression = "x^x", variable = "x", order = "1", at = "2" }
