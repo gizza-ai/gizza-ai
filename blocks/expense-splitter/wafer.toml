@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "expense-splitter"
+version = "0.1.0"
+abi = 1
+summary = "Split shared expenses equally in a group and see everyone's balance and the payments that settle them."

@@ -1,0 +1,23 @@
+{
+  "name": "gizza-ai/expense-splitter",
+  "version": "0.1.0",
+  "interface": "handler@v1",
+  "summary": "Split shared expenses equally in a group and see everyone's balance and the payments that settle them.",
+  "role": "skill",
+  "tool": {
+    "description": "Splits the shared costs of a group of up to 50 people in equal shares and computes who pays whom. Gives for each person what they paid, their share and their balance (paid minus share, plus repayments given, minus repayments received; above zero gets money back, below zero owes), the payments that settle everything, and the total. Example: expenses=\"Ann paid 90\\nBob paid 30\\nCy paid 0\" gives Cy pays Ann 40.00, Bob pays Ann 10.00. Example: expenses=\"Ann paid 60 for Bob and Cy\\nBob gave Ann 20\" gives Cy pays Ann 30.00, Bob pays Ann 10.00. The payments are the smallest possible number for up to 20 people with an open balance, and for more when many balances are equal; otherwise a note says that fewer may be possible. Show the notes: they say how unclear input was read, for example when the payer has no share. Not for unequal or percentage shares, items per person, tips or exchange rates.",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "expenses": {
+          "description": "One expense or repayment on each line, in one of three forms. \"Ann paid 90 for Ann, Bob, Cy\": equal shares for exactly these people, so name the payer too if they share. \"Ann paid 90\": shared by everyone who is named anywhere in the text; \"for everyone\" means the same. \"Bob gave Ann 20\": a repayment. \"Cy paid 0\" adds somebody who paid nothing. What was bought can follow in brackets at the end of a line, \"Ann paid 90 (dinner)\"; it is shown and not used, and is refused if it has people, numbers, currencies or words such as each or without. A bullet or a number (\"- \", \"1. \") in front of a line is skipped. Or a CSV with exactly the headings payer, amount, for and optionally note for what was bought (any order; separated by commas, semicolons or tabs), such as \"payer,amount,for\\nAnn,90,\\\"Ann, Bob, Cy\\\"\"; an empty cell under for means everyone; no repayments in a CSV. After \"for\" come only people, never what was bought. Each of them must pay, give or receive money in some line (\"Dee paid 0\" is enough), or have a capital letter and share a cost with somebody who does; anything else, such as \"for dinner\" or \"for tacos and ramen\", is refused. Names: at most 40 characters, letters first in each part (Person1, not Person 1), no pronouns such as I or me. Capitals do not matter, so ann and Ann are one person; Anne is another. Amounts: from 0 to 1,000,000,000 with at most two decimals, such as 90, 12.50, $90 or 90 EUR; 1,500 is read as 1500 and 1,50 as 1.50, with a note, but not both in one text; 1.500 and 1 500 are refused. One currency for all amounts, where $ and USD are the same; two different currencies are refused. JPY, KRW, VND and ISK are split in whole numbers. If a cost does not divide evenly, the people named first get a share that is one cent higher (0.01, or 1 in a currency without cents). At most 50 people, 300 lines and 30,000 characters. Any other line is an error with its line number.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "expenses"
+      ],
+      "type": "object"
+    }
+  }
+}

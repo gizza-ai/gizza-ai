@@ -1,0 +1,6 @@
+.tool-widget label, .tool-widget .tool-field-label { text-transform: none; }
+/* The payments stand out; the table keeps its columns and scrolls on a phone. */
+#tool-output:not(.error) { font-size: 14px; font-weight: 400; line-height: 1.5; overflow-wrap: anywhere; }
+#tool-output .es-answer { font-size: 18px; font-weight: 700; }
+#tool-output .es-table { display: block; overflow-x: auto; white-space: pre; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "DejaVu Sans Mono", monospace; font-size: 13px; }
+@media (max-width: 600px) { #tool-output .es-table { font-size: 12px; } }
