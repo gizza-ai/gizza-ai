@@ -122,12 +122,25 @@ fn value(field: &str, text: &str, example: &str, notes: &mut Vec<String>) -> Res
     if number.is_empty() {
         return Err(bad());
     }
+    if unclear_comma(number) {
+        return Err(format!("{field}: {}", two_readings(number)));
+    }
     let n = read(number).map_err(|_| bad())?;
     let v = n.to_f64().map_err(|e| format!("{field}: {e}"))?;
     if let Some(note) = n.note {
         notes.push(format!("{field}: {note}"));
     }
     Ok((v, tidy(unit)))
+}
+
+/// `2000,000`: two thousand with decimals, or a slip for two million.
+fn unclear_comma(number: &str) -> bool {
+    let digits = |s: &str| s.bytes().all(|b| b.is_ascii_digit());
+    number.trim().trim_start_matches(['-', '+']).split_once(',').is_some_and(|(whole, rest)| whole.len() > 3 && rest.len() == 3 && digits(whole) && digits(rest))
+}
+
+fn two_readings(number: &str) -> String {
+    format!("\"{number}\" can mean {} or {}. Write it without a separator for the thousands, and with a point for decimals.", number.replace(',', "."), number.replace(',', ""))
 }
 
 fn range(field: &str, v: f64, shown: &str, (min, max): (f64, f64), words: &str) -> Result<f64, String> {
@@ -204,6 +217,9 @@ pub fn wire(text: &str, notes: &mut Vec<String>) -> Result<Wire, String> {
     }
     if rest.contains("Mm") {
         return fail("has a capital M, which is mega. For millimetres write mm.");
+    }
+    if unclear_comma(number) {
+        return Err(format!("wire: {}", two_readings(number)));
     }
     let n = match read(number) {
         Ok(n) => n,

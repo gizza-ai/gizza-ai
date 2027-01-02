@@ -34,7 +34,7 @@ The result is 10.0.0.0/23 and 10.0.2.0/24: 512 + 256 = 768 addresses.
 - An arrow, as in `10.0.0.1 -> 10.0.0.9`, is not a range. Both addresses are entries, with a remark.
 - A line with only two addresses in ascending order, such as `1.0.1.0,1.0.3.255`, is refused, because it can be the start and end of a range or two addresses. Write `1.0.1.0-1.0.3.255`, or put each address on its own line.
 - List marks, quotes, and firewall or route text around one network are left out, such as `deny from 10.0.0.0/8` or `10.0.0.0/8 via 192.168.1.1`. The next hop behind `via`, `gw` or `ip route` is not merged.
-- Comments behind `#` or `//`, and lines that start with `#`, `;` or `//`, are skipped.
+- Comments behind `#` or `//`, and lines that start with `#`, `;`, `//` or `!` and a space (as in a router configuration), are skipped.
 - An address directly behind `!` or `-`, or behind a word such as `except`, is refused. Put it in the second field.
 - A line with several addresses and other text is refused, because it is unclear which ones you mean. The text may begin a list, such as `allow from`, `name:` or `name =` before the addresses.
 - An entry that cannot be read is listed with the reason, and the others are still merged.

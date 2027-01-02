@@ -81,6 +81,6 @@ Both combine temperature and humidity, but with different formulas, so they are 
 <details>
 <summary>Can the heat index be lower than the air temperature?</summary>
 
-Yes. In dry air sweat evaporates faster and cools you more. At 100 °F with 15% humidity the heat index is 95.9 °F.
+Yes. In dry air sweat evaporates faster and cools you more. At 100 °F with 15% humidity the heat index is 95.8 °F.
 
 </details>

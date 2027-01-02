@@ -106,7 +106,7 @@ fn bits_or_bytes_speed() {
     for speed in ["100 mbps", "100 mb/s", "100 megs"] {
         assert!(notes(&ok("50 GB", speed, "")).contains("1 byte is 8 bits: for megabytes per second (MB/s) the time is 8 min 20 s."), "{speed}");
     }
-    for speed in ["100 MB/s", "100 MBps", "100 mB/s", "100 MB per second", "100 megabytes/s", "100 Mbyte/s"] {
+    for speed in ["100 MB/s", "100 mB/s", "100 MB per second", "100 megabytes/s", "100 Mbyte/s"] {
         let o = ok("50 GB", speed, "");
         assert_eq!((o.seconds, notes(&o).contains("8 bits")), (500.0, false), "{speed}");
     }
@@ -245,4 +245,12 @@ fn hostile_text() {
         }
     }
     assert_eq!(ok("\u{feff}50 GB ", "100\u{a0}Mbit/s", "").seconds, 4000.0);
+}
+
+#[test]
+fn megabytes_without_a_slash_get_a_note() {
+    let o = ok("1 GB", "100 MBps", "");
+    assert_eq!(o.seconds, 10.0);
+    assert!(notes(&o).contains("because of the capital B"), "{}", notes(&o));
+    assert!(!notes(&ok("1 GB", "100 MB/s", "")).contains("capital B"));
 }

@@ -856,7 +856,16 @@ fn letter_as_point(shown: &str, before: &[char], mark: char, after: &[char], res
     Ok(Some(p))
 }
 
+/// `2000,000`: two thousand with decimals, or a slip for two million.
+fn unclear_comma(number: &str) -> bool {
+    let digits = |s: &str| s.bytes().all(|b| b.is_ascii_digit());
+    number.trim().trim_start_matches(['-', '+']).split_once(',').is_some_and(|(whole, rest)| whole.len() > 3 && rest.len() == 3 && digits(whole) && digits(rest))
+}
+
 fn with_unit(shown: &str, number: &str, rest: &[char], (power, name, length): (i32, &'static str, usize), gap: bool) -> Result<Parsed, String> {
+    if unclear_comma(number) {
+        return Err(format!("\"{shown}\" can mean {} or {} {name}. Write it without a separator for the thousands, and with a point for decimals.", number.replace(',', "."), number.replace(',', "")));
+    }
     let n = read(number).map_err(|e| if e.contains("exponent") { outside(shown) } else { format!("\"{shown}\": {e}") })?;
     let dec = |t: &str| Dec::parse(t).filter(|d| d.order().abs() < 40).ok_or_else(|| outside(shown));
     let value = dec(&n.plain)?;

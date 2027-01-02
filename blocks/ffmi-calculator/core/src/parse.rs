@@ -230,6 +230,14 @@ pub fn height(input: &str, notes: &mut Vec<String>) -> Result<(f64, String), Str
             note_comma("height", inches, notes);
             Ok((cm, what))
         }
+        // 1m80 and 1 m 80 cm
+        [m, cm] if m.unit == Some(Unit::M) && matches!(cm.unit, None | Some(Unit::Cm)) && m.value.fract() == 0.0 && cm.text.len() == 2 && cm.text.bytes().all(|b| b.is_ascii_digit()) => {
+            let total = m.value * 100.0 + cm.value;
+            if !HEIGHT.holds(total) {
+                return Err(outside(&format!("{} m {} cm", trimmed(m.value), trimmed(cm.value)), check.into()));
+            }
+            Ok((total, format!("{} cm", trimmed(total))))
+        }
         _ => Err(format!("height: \"{shown}\" has more than one number. Write one height, such as {HEIGHT_EXAMPLE}.")),
     }
 }
