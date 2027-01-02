@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "sleep-cycle-calc"
+version = "0.1.0"
+abi = 1
+summary = "Calculate bedtimes from a wake-up time, or wake-up times from a bedtime, for 3 to 6 whole sleep cycles."

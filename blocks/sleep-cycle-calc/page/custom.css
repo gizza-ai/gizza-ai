@@ -1,0 +1,7 @@
+/* AM and PM in the labels must keep their form, and so must "min". */
+.tool-widget label, .tool-widget .tool-field-label { text-transform: none; }
+.tool-widget .sleep-now { align-self: flex-start; margin-top: -4px; padding: 4px 0; border: 0; background: none; color: inherit; font: inherit; font-size: 14px; text-decoration: underline; cursor: pointer; }
+/* The answer stands out, the explanation below it reads as text. */
+#tool-output:not(.error) { font-size: 14px; font-weight: 400; line-height: 1.5; overflow-wrap: anywhere; }
+#tool-output .sleep-answer { font-size: 18px; font-weight: 700; }
+@media (max-width: 600px) { .tool-content table { display: block; overflow-x: auto; } }
