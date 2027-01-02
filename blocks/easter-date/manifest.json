@@ -1,0 +1,51 @@
+{
+  "name": "gizza-ai/easter-date",
+  "version": "0.1.0",
+  "interface": "handler@v1",
+  "summary": "Date of Western and Orthodox Easter for any year, with Ash Wednesday, Good Friday, Pentecost and more",
+  "role": "skill",
+  "tool": {
+    "description": "Date of Easter in the Western and the Orthodox church for one year, a list or a range from 1583 to 4099, with the days that move with it: Ash Wednesday, Palm Sunday, Good Friday, Easter Monday, Ascension, Pentecost, Whit Monday, Corpus Christi and the Orthodox Clean Monday. Returns text (the answer in sentences; for several years only a summary, the dates are in years), church, days, years and notes. days explains each key: name, days_from_easter, weekday (always the same) and kept_by (western, orthodox or both). years has one result per year: year, western and orthodox (each a date per day key, as YYYY-MM-DD in the Gregorian calendar), orthodox_in_julian_calendar (the same Orthodox days as Julian dates: do not mix them up) and orthodox_weeks_later (0 if both are on the same day). Each church counts from its own Easter. Read the notes. For many years, choose one day and one church to keep the result short. It does not say which days are public holidays: that differs by country. Not for Passover or the full moon.",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "church": {
+          "default": "both",
+          "description": "Which Easter to give. western: the Gregorian rules of the Catholic and Protestant churches. orthodox: the Julian reckoning of nearly all Orthodox churches (the Orthodox Church of Finland uses the Western date); its dates are given as Gregorian dates, and also in the Julian calendar. both: the two, and how many weeks later Orthodox Easter is.",
+          "enum": [
+            "both",
+            "western",
+            "orthodox"
+          ],
+          "type": "string"
+        },
+        "day": {
+          "default": "all",
+          "description": "all, or the one day that you need. Each is counted from the Easter of its own church: clean_monday (48 days before; the start of Orthodox Lent, not for western), ash_wednesday (46 before), palm_sunday (7 before), good_friday (2 before), easter_sunday, easter_monday (1 after), ascension (39 after), pentecost (49 after), whit_monday (50 after), corpus_christi (60 after). Ash Wednesday and Corpus Christi are Western days; for orthodox they are only counted, with a note. Ascension and Corpus Christi are given on the traditional Thursday; in some countries, the Catholic church celebrates on the Sunday after it.",
+          "enum": [
+            "all",
+            "clean_monday",
+            "ash_wednesday",
+            "palm_sunday",
+            "good_friday",
+            "easter_sunday",
+            "easter_monday",
+            "ascension",
+            "pentecost",
+            "whit_monday",
+            "corpus_christi"
+          ],
+          "type": "string"
+        },
+        "years": {
+          "description": "One year, a list, a range, or a mix, as text: \"2027\", \"2025, 2027, 2030\", \"2025 to 2030\", \"2025-2030\". Years from 1583 (the first full year of the Gregorian calendar) to 4099, with four digits; at most 500 different years and 20000 characters. A range includes its first and last year; if the later year comes first, it is turned around, with a note. Separate list entries with commas, semicolons, new lines, & or \"and\"; repeated years are listed once, with a note. Words that may stand before a year: Year, Easter, Easter Sunday, in, When is Easter in, Date of Easter in. Errors: 27 or '27 (no century), 2025-30, 2,027, a date (2027-03-28: enter only its year), two years with only a space or a slash between them, 2020s, next year (there is no clock). If one entry is wrong, the whole call fails and the error names it.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "years"
+      ],
+      "type": "object"
+    }
+  }
+}

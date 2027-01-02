@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "easter-date"
+version = "0.1.0"
+abi = 1
+summary = "Date of Western and Orthodox Easter for any year, with Ash Wednesday, Good Friday, Pentecost and more"
