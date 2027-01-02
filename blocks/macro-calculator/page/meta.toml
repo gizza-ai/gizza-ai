@@ -1,0 +1,76 @@
+slug          = "macro-calculator"
+title         = "Macro Calculator: Calories to Grams of Protein, Carbs and Fat"
+description   = "Split daily calories into grams of carbs, protein and fat by percentages or body weight, per day and per meal, or turn grams into calories."
+tags          = ["macro calculator", "macronutrient calculator", "macros", "protein calculator", "carb calculator", "calories to grams", "grams to calories", "nutrition", "fitness", "calculator", "math"]
+h1            = "Macro Calculator"
+hero_subtitle = "Turn a calorie target into grams of carbohydrate, protein and fat, from percentages or from your body weight. Or enter the grams to see the calories."
+wasm          = "gizza_ai_macro_calculator_web"
+export        = "run"
+live          = false
+output_label  = "Result"
+format        = "text"
+
+[[input]]
+name   = "mode"
+label  = "Calculate"
+source = "field"
+wide   = true
+[input.labels]
+percentages = "Grams from calories and percentages"
+body-weight = "Grams from calories and body weight"
+grams       = "Calories from grams"
+
+[[input]]
+name        = "calories"
+label       = "Calories per day (kcal, or write kJ)"
+placeholder = "2000"
+source      = "field"
+
+[[input]]
+name        = "weight"
+label       = "Body weight (80 kg or 176 lb)"
+placeholder = "80 kg"
+source      = "field"
+
+[[input]]
+name        = "carbs"
+label       = "Carbohydrate (% of calories)"
+placeholder = "40%"
+source      = "field"
+
+[[input]]
+name        = "protein"
+label       = "Protein (% of calories)"
+placeholder = "30%"
+source      = "field"
+
+[[input]]
+name        = "fat"
+label       = "Fat (% of calories)"
+placeholder = "30%"
+source      = "field"
+
+[[input]]
+name        = "alcohol"
+label       = "Alcohol (g, optional)"
+placeholder = "0"
+source      = "field"
+
+[[input]]
+name        = "meals"
+label       = "Meals per day (1 to 12)"
+placeholder = "3"
+default     = "3"
+source      = "field"
+
+[[example]]
+label  = "2000 kcal: 40% carbs, 30% protein, 30% fat"
+params = { mode = "percentages", calories = "2000", weight = "", carbs = "40%", protein = "30%", fat = "30%", alcohol = "", meals = "3" }
+
+[[example]]
+label  = "2500 kcal, 80 kg, 2 g/kg protein"
+params = { mode = "body-weight", calories = "2500", weight = "80 kg", carbs = "", protein = "2 g/kg", fat = "25%", alcohol = "", meals = "4" }
+
+[[example]]
+label  = "Calories of 200 g carbs, 150 g protein, 70 g fat"
+params = { mode = "grams", calories = "", weight = "", carbs = "200 g", protein = "150 g", fat = "70 g", alcohol = "", meals = "3" }

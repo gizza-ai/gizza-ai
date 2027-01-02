@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "macro-calculator"
+version = "0.1.0"
+abi = 1
+summary = "Turn calories into grams of carbohydrate, protein and fat by percentages or body weight, or grams into calories."
