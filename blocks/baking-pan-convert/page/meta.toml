@@ -1,0 +1,42 @@
+slug          = "baking-pan-convert"
+title         = "Baking Pan Converter: Scale a Recipe to Another Pan Size"
+description   = "Convert a recipe from one baking pan to another by area: round, square or rectangular, in inches or cm, and scale your whole ingredient list."
+tags          = ["baking pan converter", "cake pan conversion", "pan size calculator", "recipe scaling", "cake tin converter", "round to square pan", "9x13 pan", "baking", "cooking", "kitchen", "math"]
+h1            = "Baking Pan Converter"
+hero_subtitle = "Enter the pan in the recipe and the pan you have. You get both areas, the number to multiply by, and your ingredient list with the new amounts."
+wasm          = "gizza_ai_baking_pan_convert_web"
+export        = "run"
+live          = false
+output_label  = "Result"
+format        = "text"
+
+[[input]]
+name        = "from"
+label       = "Pan in the recipe"
+placeholder = "9x13 in"
+source      = "field"
+
+[[input]]
+name        = "to"
+label       = "Your pan"
+placeholder = "two 9 in rounds"
+source      = "field"
+
+[[input]]
+name        = "amounts"
+label       = "Ingredients to scale, one per line (optional)"
+placeholder = "1 1/2 cups flour"
+source      = "field"
+multiline   = true
+
+[[example]]
+label  = "9x13 in to two 9 in rounds"
+params = { from = "9x13 in", to = "two 9 in rounds", amounts = "" }
+
+[[example]]
+label  = "20 cm to 23 cm round, with a list"
+params = { from = "20 cm round", to = "23 cm round", amounts = "200 g flour\n150 g sugar\n3 eggs\n1/2 tsp salt" }
+
+[[example]]
+label  = "With depths"
+params = { from = "9 in round, 2 in deep", to = "8 in square, 3 in deep", amounts = "" }

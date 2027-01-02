@@ -1,0 +1,32 @@
+{
+  "name": "gizza-ai/baking-pan-convert",
+  "version": "0.1.0",
+  "interface": "handler@v1",
+  "summary": "Convert a recipe to another baking pan size or shape, and scale the ingredient amounts",
+  "role": "skill",
+  "tool": {
+    "description": "Convert a recipe from one baking pan to another: round, square or rectangular, in inches or cm, one or several pans, with an optional depth and an optional ingredient list to scale. The factor is the area of your pans divided by the area of the recipe pans, which keeps the batter as deep as before; if both pans have a depth it is the volume instead. Returns text, factor (5 digits), factor_by (area or volume), factor_fraction (nearest whole, half, third, quarter or eighth; null if there is none), use_as_is (true within 5% of 1: the recipe needs no change), area_factor, volume_factor (or null), recipe_pan and your_pan (count, shape, size and depth of one pan; area_sq_in, area_sq_cm, volume_cu_in and volume_ml of all pans together), amounts (input, output, scaled and note for each line that is not empty) and notes. Scaled amounts have 3 digits, or are whole from 100; eggs come out as fractions such as 2.17 and are not rounded. Read the notes: they say how unclear input was read. It does not calculate baking times, and does not cover bundt, loaf or muffin pans. To convert cups to grams use cooking-convert.",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "amounts": {
+          "description": "Optional: the ingredient list to scale, one ingredient per line with the amount first, such as \"1 1/2 cups flour\". Only a number at the start of a line is scaled: 2, 0.75, 1/2, 1 1/2, ½ or 1½; also after a dash, bullet or checkbox. These lines come back unchanged with the reason: no number at the start, a range (1-2 cups), two amounts in one line (1 lb 4 oz), a size, time or temperature, and 1,500 (write 1500). Numbers in brackets are not changed. Amounts up to 1000000. At most 200 lines and 20000 characters.",
+          "type": "string"
+        },
+        "from": {
+          "description": "The pan in the recipe: shape, size and unit, such as \"9x13 in\", \"9 in round\", \"8 in square\", \"23 cm round\" or \"two 9 in rounds\". A round pan is given by its diameter. Two sides without a shape are a rectangle or square. Number of pans of this size: one to twelve as a word in front, or 1 to 4 in digits. Depth, optional: \"9 in round, 2 in deep\" or \"9x13x2 in\". Units: in, cm, mm. Always write the unit: a size without one is read as inches with a note, and is an error from 20 up or if the other pan is in cm or mm. Side or diameter 1 to 40 in (2.54 to 101.6 cm), depth 0.5 to 6 in (1.27 to 15.24 cm), at most 100 characters. \"9x2 in round\" is read as 9 across and 2 deep, \"2 x 9 in round\" as two pans, both with a note. Errors: \"9 in\" without a shape, brackets, two sizes, an area, and bundt, loaf, muffin, pie, tart and oval pans. Use the size inside the rim.",
+          "type": "string"
+        },
+        "to": {
+          "description": "Your own pan, written in the same way as from, such as \"8x8 in\", \"two 8 in rounds\" or \"20 cm square, 5 cm deep\". It can have another unit than from if both units are written. If both pans have a depth, the recipe is scaled by volume, otherwise by area.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "from",
+        "to"
+      ],
+      "type": "object"
+    }
+  }
+}
