@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "mulch-calculator"
+version = "0.1.0"
+abi = 1
+summary = "Calculate how much mulch, soil, compost or gravel garden beds need, in cubic yards, cubic meters, liters and bags"
