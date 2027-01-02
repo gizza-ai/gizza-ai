@@ -177,8 +177,6 @@ fn ambiguous_input_is_rejected() {
         ("80 kg", "5,9", "15", "", "Write 5 ft 9 in, or 5 ft 10.80 in"),
         ("80 kg", "5.75 ft", "15", "", "5.75 feet is 5 ft 9.00 in"),
         ("80 kg", "5 11", "15", "", "more than one number"),
-        ("80 kg", "1 m 80", "15", "", "more than one number"),
-        ("80 kg", "1m80", "15", "", "more than one number"),
         ("80 kg", "180 cm", "0.15", "", "If you mean 15%, write 15%"),
         ("80 kg", "180 cm", "0.15%", "", "If you mean 15%, write 15%"),
         ("80 kg", "180 cm", "12-18%", "", "could be a range"),
@@ -268,5 +266,15 @@ fn stated_limits_are_accepted() {
     }
     for bf in ["2%", "70%"] {
         assert!(run("80 kg", "180 cm", bf, "").is_ok(), "{bf}");
+    }
+}
+
+#[test]
+fn metres_and_centimetres() {
+    for text in ["1m80", "1 m 80", "1 m 80 cm", "1M80"] {
+        assert_eq!(parse::height(text, &mut Vec::new()).unwrap(), (180.0, "180 cm".to_string()), "{text}");
+    }
+    for text in ["1m8", "1m800", "1.8m80", "1m80kg", "3m10"] {
+        assert!(parse::height(text, &mut Vec::new()).is_err(), "{text}");
     }
 }

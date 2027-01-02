@@ -72,8 +72,36 @@ fn split_size(text: &str) -> (&str, &str) {
     (number.trim(), rest.trim())
 }
 
+/// `6 disks of 4 TB` or `6 drives 4 TB`: the number and the size.
+fn in_words(text: &str) -> Option<(&str, &str)> {
+    let (count, rest) = text.split_once(char::is_whitespace)?;
+    let (word, size) = rest.trim_start().split_once(char::is_whitespace)?;
+    let known = ["disk", "disks", "drive", "drives", "hdd", "hdds", "ssd", "ssds"].iter().any(|w| word.eq_ignore_ascii_case(w));
+    let size = size.trim_start();
+    let size = size.get(..3).filter(|s| s.eq_ignore_ascii_case("of ")).map_or(size, |_| size[3..].trim_start());
+    (known && count.bytes().all(|b| b.is_ascii_digit()) && !size.contains(['x', 'X', '×', '*'])).then_some((count, size))
+}
+
+/// `2x4TB 2x8TB` and `4TB 4TB and 8TB`: every word is a complete disk.
+fn complete_words(text: &str) -> Option<Vec<&str>> {
+    let words: Vec<&str> = text.split_whitespace().filter(|w| !w.eq_ignore_ascii_case("and")).collect();
+    let complete = |w: &&str| {
+        let size = match w.split_once(['x', 'X', '×', '*']) {
+            Some((count, size)) if !count.is_empty() && count.bytes().all(|b| b.is_ascii_digit()) => size,
+            Some(_) => return false,
+            None => w,
+        };
+        let (number, name) = split_size(size);
+        !number.is_empty() && !number.contains(',') && unit(name).is_some()
+    };
+    (words.len() > 1 && words.iter().all(complete)).then_some(words)
+}
+
 fn item(text: &str) -> Result<Item<'_>, String> {
-    let parts: Vec<&str> = text.split(['x', 'X', '×', '*']).map(str::trim).collect();
+    let parts: Vec<&str> = match in_words(text) {
+        Some((count, size)) => vec![count, size],
+        None => text.split(['x', 'X', '×', '*']).map(str::trim).collect(),
+    };
     if parts.iter().any(|p| p.starts_with(['-', '−', '–'])) {
         return Err(format!("disks: {} is negative. {FORMS}", quote(text)));
     }
@@ -147,7 +175,10 @@ fn split_items(text: &str) -> Result<Vec<&str>, String> {
             if part.is_empty() {
                 return Err(format!("disks: there is a separator without a disk next to it in {}. {FORMS}", quote(line)));
             }
-            items.push(part);
+            match complete_words(part) {
+                Some(words) => items.extend(words),
+                None => items.push(part),
+            }
         }
     }
     Ok(items)

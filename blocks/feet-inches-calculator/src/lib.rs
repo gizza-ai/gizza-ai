@@ -3,18 +3,31 @@
 #![cfg_attr(not(target_arch = "wasm32"), allow(dead_code, unused_imports))]
 use gizza_ai_block_utils::{run_skill, Input, Param, SkillError, ToolDescriptor};
 use gizza_ai_feet_inches_calculator_core as core;
-use serde::{Deserialize, Serialize};
+use serde::{de::Error, Deserialize, Deserializer, Serialize};
 use wafer_sdk::*;
 
 // The schema says additionalProperties: false; without this serde would ignore them.
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
 struct Args {
+    #[serde(deserialize_with = "text")]
     a: String,
     operation: Option<String>,
-    b: Option<String>,
-    c: Option<String>,
+    #[serde(default, deserialize_with = "text")]
+    b: String,
+    #[serde(default, deserialize_with = "text")]
+    c: String,
     round_to: Option<String>,
+}
+
+/// Agents often send 2 instead of "2" for a plain factor.
+fn text<'de, D: Deserializer<'de>>(d: D) -> Result<String, D::Error> {
+    match serde_json::Value::deserialize(d)? {
+        serde_json::Value::String(text) => Ok(text),
+        serde_json::Value::Number(n) => Ok(n.to_string()),
+        serde_json::Value::Null => Ok(String::new()),
+        _ => Err(D::Error::custom("a, b and c must be text, such as \"5' 3 1/2\\\"\", or a plain number for a factor")),
+    }
 }
 
 #[derive(Serialize)]
@@ -86,9 +99,9 @@ struct Resp {
 fn run(args: Args) -> Result<Resp, SkillError> {
     let o = core::calculate(&core::Input {
         a: &args.a,
-        operation: args.operation.as_deref().unwrap_or("add"),
-        b: args.b.as_deref().unwrap_or(""),
-        c: args.c.as_deref().unwrap_or(""),
+        operation: &args.operation.as_deref().unwrap_or("add").trim().to_ascii_lowercase(),
+        b: &args.b,
+        c: &args.c,
         round_to: args.round_to.as_deref().unwrap_or("1/16"),
     })
     .map_err(SkillError::InvalidArgs)?;
@@ -242,6 +255,15 @@ mod tests {
         let r = call(json!({ "a": "5-3-1/2", "b": "2' 9 3/4\"" })).unwrap();
         assert_eq!((&r["result"], &r["inputs"][0]["read_as"]), (&json!("8' 1 1/4\""), &json!("5 ft 3 1/2 in")));
         assert!(r["notes"][0].as_str().unwrap().contains("read as feet"));
+    }
+
+    #[test]
+    fn numbers_and_capitals_from_agents() {
+        for b in [json!(2), json!("2"), json!(2.0)] {
+            assert_eq!(call(json!({ "a": "5 ft", "b": b, "operation": "Multiply" })).unwrap()["result"], "10' 0\"");
+        }
+        assert!(call(json!({ "a": 5 })).unwrap_err().contains("without a unit"));
+        assert!(call(json!({ "a": ["5 ft"] })).unwrap_err().contains("must be text"));
     }
 
     #[test]

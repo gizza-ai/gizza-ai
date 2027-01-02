@@ -286,7 +286,7 @@ fn notes_on_choices() {
 #[test]
 fn refused_text() {
     for disks in [
-        "", " ", "abc", "disks", "6 disks of 4 TB", "4 TB and 8 TB", "about 6x4TB", "6x4TB (WD)", "6x4TB RAID", "4 TB 4 TB", "4 4 8 TB",
+        "", " ", "abc", "disks", "4 TB and 8 TB", "about 6x4TB", "6x4TB (WD)", "6x4TB RAID", "4 TB 4 TB", "4 4 8 TB",
         "1 920 GB", "4 TB 6", "6 4TB", "4TB x 6TB", "2x6x4TB", "x4TB", "6x", "6xTB", "1.5x4TB", "-6x4TB", "6x-4TB", "-4 TB", "0x4TB", "6x0TB",
         "1001x4TB", "600x4TB, 600x4TB", "99999999999999999999999x4TB", "2x501TB", "2x99999999999999999999999TB", "2x0.5MB", "4 TB,, 8 TB",
         "+4 TB", "4 TB + ", "size\n4 TB\n4 TB", "disk,size\n1,4 TB\n2,4 TB", "4 PB", "2x4e3GB", "4 TB\t4 TB", "ééé", "6×４TB", "4,4,8", "4/8 TB", "2x1/2TB", "4_0 TB", "2x1O TB",
@@ -320,4 +320,17 @@ fn large_input() {
     let report = text("all", &many.join(","), None);
     assert!(report.contains("1 disk of 107 GB and 792 other disks"), "{report}");
     assert_eq!(one("50", "999x4TB", Some(333)).best_case, 333);
+}
+
+#[test]
+fn lists_in_words() {
+    for (text, disks, smallest) in [
+        ("6 disks of 4TB", 6, 4 * TB), ("6 drives 4 TB", 6, 4 * TB), ("4 HDDs of 8 TB", 4, 8 * TB), ("4TB 4TB 4TB 4TB", 4, 4 * TB), ("2x4TB 2x8TB", 4, 4 * TB),
+        ("2x4TB and 2x8TB", 4, 4 * TB), ("2 disks of 4TB, 2 disks of 8TB", 4, 4 * TB),
+    ] {
+        assert_eq!(read(text), (disks, smallest), "{text}");
+    }
+    for text in ["6 disks", "six disks of 4TB", "6 cables of 4TB", "4 TB 4 TB", "6x4TB 8", "2 disks of 3x4TB", "4TB and"] {
+        error("5", text, None);
+    }
 }

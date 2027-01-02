@@ -293,3 +293,10 @@ fn odd_text_does_not_panic() {
         }
     }
 }
+
+#[test]
+fn a_nearly_flat_triangle_is_not_called_open() {
+    assert!(err("a=100000, b=100000.0000001, c=200000").contains("so flat that"));
+    assert!(err("a=1, b=2, c=3").contains("do not close"));
+    assert!(err("a=1, b=2, c=4").contains("do not close"));
+}

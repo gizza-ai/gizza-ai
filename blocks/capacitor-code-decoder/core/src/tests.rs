@@ -561,3 +561,10 @@ fn small_m_behind_a_code() {
     assert!(c.notes.iter().any(|n| n.contains("430 mF")));
     assert!(one("2A104m").notes.iter().all(|n| !n.contains("millifarads")));
 }
+
+#[test]
+fn a_comma_that_can_be_a_slip() {
+    assert!(err("2000,000 pF").contains("2000000 pF"));
+    assert_eq!(pf("1234,5 pF"), 1234.5);
+    assert_eq!(pf("4,7 nF"), 4700.0);
+}

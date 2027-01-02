@@ -507,3 +507,11 @@ fn a_capital_m_in_mm_is_mega() {
     assert!(parse::length("30 M", &mut Vec::new()).is_ok());
     assert!(parse::length("30 MM", &mut Vec::new()).is_ok());
 }
+
+#[test]
+fn a_comma_that_can_be_a_slip() {
+    let e = parse::length("2000,000 ft", &mut Vec::new()).unwrap_err();
+    assert!(e.contains("2000.000") && e.contains("2000000"), "{e}");
+    assert!(wire("2000,000 kcmil").unwrap_err().contains("2000000"));
+    assert!(parse::length("1234,5 ft", &mut Vec::new()).is_ok() && parse::length("1,500 ft", &mut Vec::new()).is_ok());
+}

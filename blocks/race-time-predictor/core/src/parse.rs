@@ -146,7 +146,8 @@ pub fn distance(field: &str, text: &str, notes: &mut Vec<String>) -> Result<Dist
     let other = number.alternative.as_ref().and_then(|a| a.parse::<f64>().ok()).filter(|a| !in_range(value * size) && in_range(a * size));
     let used = other.unwrap_or(value);
     let metres = used * size;
-    if !in_range(metres) {
+    // in_range leaves room for the rounding of miles.
+    if !in_range(metres) || (size == 1.0 && metres > MAX_M) {
         let hint = if unit_name == "m" { " Here m is metres; write mi for miles." } else { "" };
         return Err(format!("{field}: \"{s}\" is outside the limits. It must be from 800 m to 100 km (62.1 mi).{hint}"));
     }
@@ -165,7 +166,7 @@ fn bare(field: &str, s: &str, digits: &str, value: f64, notes: &mut Vec<String>)
             return Ok(named(metres, String::new()));
         }
     }
-    if in_range(value) {
+    if in_range(value) && value <= MAX_M {
         notes.push(format!("{field}: \"{s}\" has no unit and was read as {} m.", plain(value, 7)));
         return Ok(named(value, format!("{} m", plain(value, 7))));
     }
@@ -269,6 +270,8 @@ pub fn time(text: &str, distance: &Distance, notes: &mut Vec<String>) -> Result<
         notes.push(note);
     } else if seconds != readings[0] {
         notes.push(format!("time: \"{s}\" was read as {}, because {} is not possible for {}.", words(seconds), words(readings[0]), crate::lower(&distance.label)));
+    } else if s.contains(',') {
+        notes.push(format!("time: \"{s}\" was read as {}.", words(seconds)));
     }
     let seconds = (seconds * 1000.0).round() / 1000.0;
     Ok(Time { seconds, shown: shown(seconds), words: words(seconds) })

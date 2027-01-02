@@ -53,7 +53,7 @@ These have two meanings, so they are refused, and the message shows how to write
 - The results are decimals with up to 12 digits. There is no antiderivative: for x² you get a number, not x³/3.
 - Peaks, corners and poles that show in the formula are found. Something very narrow that does not show there can still be missed. Enter its place under Break points.
 - A value with **±** is only known to that error. A **WARNING** says what is not sure.
-- A computer keeps about 16 digits. Close to a pole few of them are left: 1/(1 − x)² from 0 to 0.9999999999 is shown with an error of some 10,000 in 10,000,000,000.
+- A computer keeps about 16 digits. Close to a pole few of them are left: 1/(1 − x)² from 0 to 0.9999999999 is shown with an error of some tens of thousands in 10,000,000,000.
 - A function that repeats itself, such as sin(x), can have any number of waves. Otherwise some thousands are possible. Far more, such as sin(x²) from 0 to 1000 or sin(1000000/x) near 0, are refused.
 - A function has at most 500 characters and 40 nested brackets. Limits go from −1e15 to 1e15, or to infinity. There can be 50 break points.
 - Data have at most 10,000 points and 300,000 characters. The area goes from the first to the last x and not beyond.

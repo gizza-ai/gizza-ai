@@ -184,6 +184,8 @@ pub fn calculate(input: &Input) -> Result<Answer, String> {
     }
     if entries.iter().any(|e| matches!(e.amount, Amount::Gas(_)) && species[e.species].is_water()) && conditions.below_boiling() {
         notes.push(format!("Water is not a gas at {}, so a gas volume of it is only a calculation. Set the real gas temperature and pressure.", conditions.text));
+    } else if conditions.below_boiling() && species.iter().any(|s| s.is_gas() && s.is_water()) {
+        notes.push(format!("No gas volume is given for water, because it is not a gas at {}. For steam set the real gas temperature and pressure.", conditions.text));
     }
     let percent_yield = match &actual {
         Some(e) => {

@@ -87,12 +87,21 @@ fn split(name: &str, text: &str, example: &str) -> Result<Parts, String> {
     if !written.contains(|c: char| c.is_ascii_digit()) {
         return Err(format!("{name}: \"{shown}\" does not start with a number. Enter only the value, {example}."));
     }
+    if unclear_comma(&written) {
+        return Err(format!("{name}: \"{written}\" can mean {} or {}. Write it without a separator for the thousands, and with a point for decimals.", written.replace(',', "."), written.replace(',', "")));
+    }
     let number = read(&written).map_err(|_| format!("{name}: \"{shown}\" could not be read as one value. Enter one number with its unit, {example}."))?;
     let value = number.to_f64().map_err(|_| format!("{name}: \"{shown}\" is too large or too small. Enter for example {}.", example.trim_start_matches("such as ")))?;
     if value < 0.0 {
         return Err(format!("{name}: \"{shown}\" is negative. Enter a value above zero, {example}."));
     }
     Ok(Parts { value, written, unit, note: number.note })
+}
+
+/// `2000,000`: two thousand with decimals, or a slip for two million.
+fn unclear_comma(number: &str) -> bool {
+    let digits = |s: &str| s.bytes().all(|b| b.is_ascii_digit());
+    number.trim().trim_start_matches(['-', '+']).split_once(',').is_some_and(|(whole, rest)| whole.len() > 3 && rest.len() == 3 && digits(whole) && digits(rest))
 }
 
 /// `4k7` is 4.7k, `R47` is 0.47 Ω, `2n2` is 2.2 nF: the letter stands for the point.

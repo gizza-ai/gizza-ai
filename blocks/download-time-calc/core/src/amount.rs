@@ -317,6 +317,9 @@ pub fn speed(text: &str) -> Result<Reading, String> {
             return Err(format!("\"{shown}\" can be bits or bytes, and that is a factor of 8. Write \"{front} {prefix}B/{per}\" for bytes or \"{front} {prefix}bit/{per}\" for bits."));
         }
         notes.push(factor_8(&shown, u, "as internet speeds are sold", &value, true));
+    } else if u.bytes && u.prefix > 0 && matches!(u.style, Style::Letters { .. }) && rest.ends_with("Bps") {
+        // Written without a slash it is often meant as Mbps.
+        notes.push(factor_8(&shown, u, "because of the capital B", &value, true));
     } else if found.per.is_none() {
         notes.push(Note::plain(format!("\"{shown}\" was read as {}.", u.name(true))));
     }

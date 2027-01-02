@@ -404,3 +404,10 @@ fn strange_text_does_not_panic() {
         }
     }
 }
+
+#[test]
+fn a_comma_that_can_be_a_slip() {
+    let e = fails(input("monostable", "2000,000 ohm", "", "100n"));
+    assert!(e.contains("2000.000") && e.contains("2000000"), "{e}");
+    assert_eq!(solve(input("monostable", "1234,5", "", "100n")).parts.r1, 1234.5);
+}

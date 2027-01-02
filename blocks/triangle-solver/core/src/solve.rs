@@ -91,7 +91,12 @@ fn three_sides(s: [f64; 3]) -> Result<Solved, String> {
     let [l, m, n] = order;
     let (x, y, z) = (s[l], s[m], s[n]);
     let gap = z - (x - y);
-    if gap <= FLAT * x {
+    // 0.1 + 0.2 is a rounding error above 0.3
+    let rounding = 4.0 * f64::EPSILON * x;
+    if gap > rounding && gap <= FLAT * x {
+        return Err("These sides only just close: the triangle is so flat that its angles cannot be calculated. Check the sides, or give an angle.".into());
+    }
+    if gap <= rounding {
         return Err(format!(
             "These sides do not close: {} + {} = {} + {} = {} is not more than {} = {}. The two shorter sides together must be longer than the longest.",
             SIDES[m.min(n)], SIDES[m.max(n)], full(s[m.min(n)]), full(s[m.max(n)]), full(y + z), SIDES[l], full(x)

@@ -475,3 +475,11 @@ fn errors_name_the_cause() {
         run(equation, text);
     }
 }
+
+#[test]
+fn steam_without_a_volume_gets_a_note() {
+    let has = |a: &Answer| a.notes.iter().any(|n| n.contains("No gas volume is given for water"));
+    assert!(has(&full("H2(g) + O2(g) -> H2O(g)", "10 L H2", "", "25 °C", "")));
+    assert!(!has(&full("H2(g) + O2(g) -> H2O(g)", "10 L H2", "", "150 °C", "")));
+    assert!(!has(&full("H2 + O2 -> H2O(l)", "10 L H2", "", "25 °C", "")));
+}

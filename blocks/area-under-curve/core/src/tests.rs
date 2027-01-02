@@ -404,3 +404,23 @@ fn numbers_as_text() {
     }
     assert_eq!((show::error(0.00012).as_str(), show::error(3e-15).as_str(), show::error(0.96).as_str()), ("0.0002", "3e-15", "1"));
 }
+
+/// Growing waves. The sign follows from the antiderivative: e^x (c + (sin(5x) - 5cos(5x))/26) for
+/// e^x (c + sin(5x)) stays on one side of 0 only if c is above 1/sqrt(26) = 0.196.
+#[test]
+fn growing_waves() {
+    for g in [
+        "e^(0.5x) cos(3x)", "e^(0.5x) cos(2x)", "1.5^x cos(3x)", "e^x sin(5x)", "e^(2x) sin(5x)", "e^x sin(10x)", "e^(0.5x) sin(5x)", "cosh(x) cos(4x)",
+        "e^x sin(x)", "2^x sin(5x)", "e^(0.01x) sin(x)", "e^(20x) sin(x)", "x^5 sin(x)", "sqrt(x) sin(x)", "e^x (0.15+sin(5x))", "e^(0.1x) (sin(x)+sin(1.3x))",
+    ] {
+        match f(g, "0", "inf") {
+            Ok(r) => assert!(r.contains("has no value") && r.contains("f keeps swinging"), "{g}: {r}"),
+            Err(e) => assert!(g == "e^(20x) sin(x)" && e.contains("not clear"), "{g}: {e}"),
+        }
+    }
+    for (g, a, b, sign) in [("sqrt(x) sin(x)+0.1", "0", "inf", "+"), ("sqrt(x) sin(x)-0.1", "0", "inf", "-"), ("e^x (0.3+sin(5x))", "0", "inf", "+"), ("e^x (sin(5x)-0.3)", "0", "inf", "-"), ("e^(-x) (0.3+sin(5x))", "-inf", "0", "+")] {
+        let r = f(g, a, b).unwrap();
+        assert!(r.contains(&format!("is {sign}infinity")), "{g}: {r}");
+    }
+    assert!(f("e^(-x) sin(5x)", "-inf", "0").unwrap().contains("has no value"));
+}

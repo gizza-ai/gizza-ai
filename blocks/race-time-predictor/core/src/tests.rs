@@ -319,3 +319,12 @@ fn whole_domain() {
         }
     }
 }
+
+#[test]
+fn limit_in_metres_and_note_for_a_comma() {
+    assert!(ok("100000", "10:00:00", "").notes.iter().any(|n| n.contains("has no unit")));
+    for distance in ["100001", "100001 m", "100.1 km"] {
+        assert!(predict(distance, "10:00:00", "", EXPONENT).is_err(), "{distance}");
+    }
+    assert!(ok("10 km", "45,5 min", "").notes.iter().any(|n| n.contains("\"45,5 min\" was read as 45 min 30 s")), "{:?}", ok("10 km", "45,5 min", "").notes);
+}
