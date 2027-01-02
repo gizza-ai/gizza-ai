@@ -417,6 +417,7 @@ pub fn period(text: &str, month: &Q, year: &Q, notes: &mut Vec<String>) -> Resul
     let name = match lower.as_str() {
         "" => "month",
         "1 day" => "day",
+        "hour" | "hourly" => "1 hour",
         "1 week" => "week",
         "1 month" => "month",
         "1 year" => "year",
@@ -437,6 +438,7 @@ pub fn period(text: &str, month: &Q, year: &Q, notes: &mut Vec<String>) -> Resul
     if lower.contains("month") || lower.contains("year") || lower.contains("quarter") {
         return Err(format!("period: \"{shown}\" has no fixed length. Write it in days, such as 90 days, or use month or year alone."));
     }
+    let text = if name == "1 hour" { name } else { text };
     let seconds = parts(text, notes).map_err(|e| format!("period: {e} {advice}"))?;
     if seconds < Q::one() || seconds > whole(MAX_PERIOD_DAYS * 86400) {
         return Err(format!("period: \"{shown}\" is out of range. Use 1 second to {MAX_PERIOD_DAYS} days."));

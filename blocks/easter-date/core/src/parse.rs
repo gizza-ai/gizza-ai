@@ -89,6 +89,7 @@ fn year(text: &str, entry: &str, in_range: bool) -> Result<i64, String> {
         return Err(late(&entry));
     }
     match s.parse::<i64>() {
+        Ok(y) if s.len() > 4 && s.starts_with('0') => Err(format!("{entry} starts with a zero. Write the year with four digits, such as {}.", if (1000..10_000).contains(&y) { y } else { 2027 })),
         Ok(y) if s.len() < 3 || s.len() > 4 => Err(format!("{entry}: {y} is not a year with four digits. Write a year such as 2027.")),
         Ok(y) if y < FIRST_YEAR => Err(early(&entry)),
         Ok(y) if y > LAST_YEAR => Err(late(&entry)),
@@ -157,6 +158,9 @@ fn entry(text: &str) -> Result<(i64, i64), String> {
         }
         let parts: Vec<&str> = range.split(sep).map(str::trim).collect();
         if let [a, b] = parts[..] {
+            if a.is_empty() && is_digits(b) && sep != "-" {
+                return Err(format!("{}: the first year is missing. Write both, such as 2025 to 2030.", quote(text)));
+            }
             if a.is_empty() && is_digits(b) {
                 return Err(format!("{}: a year cannot be negative. Enter a year from {FIRST_YEAR} to {LAST_YEAR}.", quote(text)));
             }

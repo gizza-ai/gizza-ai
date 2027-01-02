@@ -165,7 +165,7 @@ impl Span {
         Some(format!(
             "{}{}:{:02}:{:02}:{:02}{}",
             if self.seconds < 0 { "-" } else { "" },
-            grouped(whole / DAY * ONE),
+            whole / DAY,
             whole / 3600 % 24,
             whole / 60 % 60,
             whole % 60,

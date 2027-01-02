@@ -174,6 +174,12 @@ pub fn read(text: &str, name: &str, pairs: bool, notes: &mut Vec<String>) -> Res
             let (count, size, unit, used) = one(rest, size_first, name)?;
             let count = count.map(|c| count_of(&c, name)).transpose()?;
             let milli = number(&size, MAX_PLATE, notes).map_err(|e| format!("{name}: {e}"))?;
+            if let (None, Some(u), Some(n)) = (size_first, unit, count) {
+                if i64::from(n) * 1000 > i64::from(milli) {
+                    let (size, u) = (thousandths(milli), u.name());
+                    notes.push(format!("{n}x{size} {u} was read as {n} times {size} {u}. For {size} of {n} {u} write {size}x{n} {u}."));
+                }
+            }
             units.extend(unit);
             items.push(Item { count, milli });
             rest = &rest[used..];

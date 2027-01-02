@@ -442,7 +442,8 @@ impl Parser {
         } else if !unit.is_empty() && !self.is_times(end) && unit != "%" && raw.replace(',', ".").parse::<f64>().is_ok_and(|n| n <= number::MAX_ABV) {
             format!("It is not clear what {raw} is. If it is the strength, write {raw}%.")
         } else {
-            format!("It is not clear what {raw} is. Write its unit, such as {raw} ml.")
+            let small = raw.replace(',', ".").parse::<f64>().is_ok_and(|n| n < 10.0);
+            format!("It is not clear what {raw} is. Write its unit, such as {raw} {}.", if small { "L" } else { "ml" })
         };
         what + &self.or_name(raw)
     }

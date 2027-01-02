@@ -37,7 +37,7 @@ Write `to` for a range, and put spaces around `-` to subtract a duration. In the
 - `9am-5pm` and `0900 - 1730` are ranges, with or without spaces. If the second time is earlier, as in `5:30 PM - 9:00 AM`, it can be the time until the next morning (15:30) or the time since 9:00 AM (8:30), so you are asked to write the start first, with `to`.
 - `22:30 + 3 h` starts with a clock time, because the first value is 12:00 or later and the others have units. `22:30 + 3:45` is a sum of durations.
 
-You can also choose the kind yourself. In the Durations mode every `-` subtracts. In the Between mode every line needs a start and an end, and an earlier end is on the next day; a line such as `-0:30` takes off a break. In the Clock mode the first value, or the one with AM or PM, is a clock time and the rest are durations.
+You can also choose the kind yourself. In the Durations mode every `-` subtracts. In the Between mode every line needs a start and an end, and an earlier end is on the next day (if both times are from 1:00 to 12:59, you are asked which half of the day is meant); a line such as `-0:30` takes off a break. In the Clock mode the first value, or the one with AM or PM, is a clock time and the rest are durations.
 
 ## Limits
 
