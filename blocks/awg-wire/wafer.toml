@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "awg-wire"
+version = "0.1.0"
+abi = 1
+summary = "Look up an AWG wire gauge: diameter, area, resistance and voltage drop, or the gauge for a diameter or area"

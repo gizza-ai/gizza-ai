@@ -1,0 +1,42 @@
+{
+  "name": "gizza-ai/stoichiometry-calculator",
+  "version": "0.1.0",
+  "interface": "handler@v1",
+  "summary": "Limiting reagent, amounts used and formed, and percent yield of a reaction",
+  "role": "skill",
+  "tool": {
+    "description": "Stoichiometry of a chemical reaction: balances the equation, then calculates from the amounts of one or more reactants the limiting reagent, the moles and grams of every reactant used and left over, the theoretical yield of every product and, with actual_yield, the percent yield. Or, from a wanted amount of one product, what is needed to make it. Amounts can be masses, moles, solution volume with molarity, or gas volumes at a stated temperature and pressure. Returns balanced_equation, limiting_reagents (more than one if they run out together, empty if calculated from a product), and for each substance coefficient, molar mass, start, used, left or formed in mol, g and, for gases, L. Values have 6 significant digits, or more if there are more before the decimal point; the percent yield has two decimals, or three significant digits below 1. notes says how unclear input was read and what was assumed; pass it on. It assumes that the reaction runs to completion: no equilibrium, side reactions, titration curves or non-ideal gases, and it does not predict products.",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "actual_yield": {
+          "description": "Optional: the amount of one product really obtained, for the percent yield, e.g. \"80 g H2O\". Same forms as in amounts. The formula may be left out if the reaction has only one product. Not a percentage. Needs amounts of reactants. A yield above 100 % is shown with a warning.",
+          "type": "string"
+        },
+        "amounts": {
+          "description": "The amounts you have, one substance per line or separated by semicolons, with a formula from the equation and a unit each, e.g. \"10 g H2; 100 g O2\". Forms: a mass (g, mg, µg, kg, t, lb), an amount (mol, mmol, µmol, kmol), a solution as volume and molarity (\"0.5 L of 2 M HCl\", with M, mM or mol/L), a gas volume (\"5 L H2\", or \"5 L HCl gas\" where the formula could also be a solution), or \"excess O2\". A reactant without an amount is assumed to be enough, with a note. To find what is needed for a wanted amount of product, enter only that one product, e.g. \"16 g Mg(OH)2\". Products and reactants together are an error, and so are a number without a unit, a mass of solution, percentages, densities, fractions, names instead of formulas, other extra words, a substance listed twice, \"1,500 g\", which could be 1500 or 1.5, and \"1 500 g\", which could be two numbers: write 1500. \"12,5 g\" is read as 12.5 and \"2 x 10-3 mol\" as 0.002, with a note. Values above 0, from 1e-15 to 1e15 in g, mol, L or mol/L; at most 2000 characters.",
+          "type": "string"
+        },
+        "equation": {
+          "description": "One chemical equation with all reactants and products, formulas only, e.g. \"H2 + O2 -> H2O\". Arrow: ->, =, → or <=>. It does not have to be balanced: it is balanced first, and entered coefficients that do not balance are replaced, with a note. Capital and small letters matter: Co is cobalt, CO is carbon monoxide. Hydrates: CuSO4·5H2O. Ions: SO4^2-, Fe^3+; electrons: e^-. States (s), (l), (g), (aq) are optional; with (g) the gas volume is calculated too. Elements above uranium have no molar mass here and give an error; for Tc, Pm, Po, At, Rn, Fr, Ra and Ac a mass number is used, with a note. The same substance in the same state on both sides is an error. At most 2000 characters and 30 substances.",
+          "type": "string"
+        },
+        "gas_pressure": {
+          "default": "1 atm",
+          "description": "Absolute pressure of gas volumes, with unit atm, bar, mbar, hPa, kPa, MPa, Pa, torr, mmHg or psi, e.g. \"750 torr\". Write MPa and mbar with these capitals. Default 1 atm. With 0 °C that is 22.414 L/mol, with 1 bar 22.711 L/mol, and at 25 °C and 1 atm 24.465 L/mol. From 0.000001 to 1000 atm. Gases are treated as ideal. Only used for gas volumes.",
+          "type": "string"
+        },
+        "gas_temperature": {
+          "default": "0 °C",
+          "description": "Temperature of gas volumes, with unit °C, K or °F, e.g. \"25 °C\". Default 0 °C. From 1 K to 10000 K. Only used for gas volumes.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "equation",
+        "amounts"
+      ],
+      "type": "object"
+    }
+  }
+}

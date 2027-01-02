@@ -1,0 +1,57 @@
+slug          = "color-mixer"
+title         = "Color Mixer: Mix Two or More Colors by Percentage"
+description   = "Mix 2 to 16 colors by percentage or ratio in OKLab, OKLCH, sRGB, Lab, LCH, HSL or HWB. Get the hex, RGB, HSL and OKLCH codes, CSS color-mix() and steps."
+tags          = ["color", "css", "color mixer", "color blender", "mix colors", "color-mix", "oklch", "hex", "web design"]
+h1            = "Color Mixer"
+hero_subtitle = "Mix two or more colors in the percentages you choose, and copy the result as hex, RGB, HSL, OKLCH or CSS color-mix(). It runs in your browser."
+wasm          = "gizza_ai_color_mixer_web"
+export        = "run"
+live          = false
+output_label  = "Mix"
+format        = "text"
+wide          = true
+
+[[input]]
+name        = "colors"
+label       = "Colors, one per line, each with an optional share"
+placeholder = "#3498db 30%\n#e74c3c 70%"
+default     = "#3498db 50%\n#e74c3c 50%"
+multiline   = true
+source      = "field"
+
+[[input]]
+name   = "space"
+label  = "Mix in"
+source = "field"
+
+[input.labels]
+oklab         = "OKLab (default in CSS)"
+oklch         = "OKLCH (vivid, by hue)"
+srgb          = "sRGB (average of the RGB values)"
+"srgb-linear" = "Linear sRGB (light)"
+lab           = "CIE Lab"
+lch           = "CIE LCH (by hue)"
+hsl           = "HSL (by hue)"
+hwb           = "HWB (by hue)"
+
+[[input]]
+name        = "steps"
+label       = "Steps between two colors (2 to 32, 0 for none)"
+placeholder = "0"
+source      = "field"
+
+[[example]]
+label  = "Blue 30%, red 70%"
+params = { colors = "#3498db 30%\n#e74c3c 70%", space = "oklab", steps = "0" }
+
+[[example]]
+label  = "Ratio 2:1"
+params = { colors = "gold 2\ncrimson 1", space = "oklab", steps = "0" }
+
+[[example]]
+label  = "Three colors"
+params = { colors = "teal\ngold\nwhite 50%", space = "oklab", steps = "0" }
+
+[[example]]
+label  = "7 steps in OKLCH"
+params = { colors = "#3498db\n#e74c3c", space = "oklch", steps = "7" }

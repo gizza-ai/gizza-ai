@@ -1,0 +1,51 @@
+slug          = "correlation-calculator"
+title         = "Correlation Calculator: Pearson, Spearman, Kendall with p-Value"
+description   = "Calculate Pearson's r, Spearman's rho and Kendall's tau between two columns, with p-values, a confidence interval and a scatter plot."
+tags          = ["correlation calculator", "pearson correlation", "spearman", "kendall tau", "p-value", "scatter plot", "confidence interval", "statistics", "math"]
+h1            = "Correlation Calculator"
+hero_subtitle = "Paste two columns of numbers and get Pearson's r, Spearman's rho and Kendall's tau with p-values and a scatter plot."
+wasm          = "gizza_ai_correlation_calculator_web"
+export        = "run"
+live          = false
+output_label  = "Result"
+format        = "text"
+wide          = true
+
+[[input]]
+name        = "data"
+label       = "Two columns, one x,y pair per line (paste from a spreadsheet)"
+placeholder = "1, 2\n2, 1\n3, 4\n4, 3"
+source      = "field"
+multiline   = true
+
+[[input]]
+name        = "x"
+label       = "Or two lists: x values"
+placeholder = "1, 2, 3, 4"
+source      = "field"
+multiline   = true
+
+[[input]]
+name        = "y"
+label       = "and y values, in the same order"
+placeholder = "2, 1, 4, 3"
+source      = "field"
+multiline   = true
+
+[[input]]
+name        = "confidence"
+label       = "Confidence level of the interval for r, in percent"
+placeholder = "95"
+source      = "field"
+
+[[example]]
+label  = "Hours studied and score"
+params = { data = "Hours, Score\n1, 52\n2, 50\n3, 61\n4, 58\n5, 70\n6, 74\n7, 69\n8, 81", x = "", y = "", confidence = "95" }
+
+[[example]]
+label  = "One outlier makes r"
+params = { data = "", x = "1, 2, 3, 2, 1, 3, 20", y = "3, 1, 2, 2, 1, 3, 21", confidence = "95" }
+
+[[example]]
+label  = "A curve: r is 0"
+params = { data = "", x = "-3, -2, -1, 0, 1, 2, 3", y = "9, 4, 1, 0, 1, 4, 9", confidence = "95" }

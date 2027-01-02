@@ -1,0 +1,34 @@
+slug          = "a1c-glucose"
+title         = "A1C to Average Glucose Converter (%, mmol/mol, mg/dL, mmol/L)"
+description   = "Convert A1C (HbA1c) in % or mmol/mol to estimated average glucose in mg/dL and mmol/L, and back, with the published ADAG study equation."
+tags          = ["a1c calculator", "hba1c", "a1c to glucose", "estimated average glucose", "eag", "mmol/mol to percent", "mg/dl to mmol/l", "ifcc", "ngsp", "blood sugar", "diabetes", "chemistry"]
+h1            = "A1C to Average Glucose Converter"
+hero_subtitle = "Enter an A1C or an average glucose with its unit and get the other one. Everything is calculated in your browser."
+wasm          = "gizza_ai_a1c_glucose_web"
+export        = "run"
+live          = false
+output_label  = "Result"
+format        = "text"
+wide          = true
+
+[[input]]
+name        = "value"
+label       = "A1C or average glucose, with its unit (%, mmol/mol, mg/dL, mmol/L)"
+placeholder = "7%"
+source      = "field"
+
+[[example]]
+label  = "A1C 7%"
+params = { value = "7%" }
+
+[[example]]
+label  = "A1C 48 mmol/mol"
+params = { value = "48 mmol/mol" }
+
+[[example]]
+label  = "Average 154 mg/dL"
+params = { value = "154 mg/dL" }
+
+[[example]]
+label  = "Average 8.6 mmol/L"
+params = { value = "8.6 mmol/L" }

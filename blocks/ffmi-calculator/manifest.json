@@ -1,0 +1,42 @@
+{
+  "name": "gizza-ai/ffmi-calculator",
+  "version": "0.1.0",
+  "interface": "handler@v1",
+  "summary": "Calculate fat-free mass index (FFMI) and lean body mass from weight, height and body fat, or estimate lean mass without body fat",
+  "role": "skill",
+  "tool": {
+    "description": "Fat-free mass index (FFMI) and lean body mass of an adult. With body_fat: lean mass = weight × (1 − body fat), FFMI = lean mass in kg ÷ height in m squared, normalized FFMI = FFMI + 6.3 × (1.8 − height in m), with the factor 6.3 of Kouri et al. 1995 (many websites use 6.1), and the FFMI for 3 points less and more body fat. Without body_fat: the lean mass estimated from weight, height and sex (both sexes if none is given) by the formulas of Boer (1984), James (1976) and Hume (1966), and no FFMI, because such an estimate does not see how muscular someone is. James has no value above a BMI of 42.97 for men and 36.15 for women, where that formula turns down, and no formula has a value where it would leave less than 2% body fat. Returns summary, method (body_fat or estimate), the results in kg and lb, weight_kg, height_cm, bmi, sex and notes. The often quoted FFMI limit of 25 is from one sample of 157 male athletes; the tool gives no limit for women and does not judge steroid use. Not for children, diagnosis or drug doses. It does not measure body fat: body-fat-calc estimates that from a tape measure.",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "body_fat": {
+          "description": "Body-fat percentage, such as \"15%\" or 15, from 2 to 70. Not a fraction: 0.15 is an error. With it the tool calculates lean mass, FFMI and normalized FFMI, as good as this figure is: at 80 kg and 180 cm, 3 points of body fat move the FFMI by about 0.7. Leave it out to get estimates of the lean mass from weight, height and sex instead, without FFMI. At most 100 characters.",
+          "type": "string"
+        },
+        "height": {
+          "description": "Height of an adult with its unit: \"180 cm\", \"1.80 m\", \"71 in\" or \"5 ft 11 in\" (also 5'11\"). A number without a unit is an error, and so are feet with decimals such as \"5.11 ft\", because it could mean 5 ft 11 in. From 120 to 230 cm (4 ft 0 in to 7 ft 6 in). At most 100 characters.",
+          "type": "string"
+        },
+        "sex": {
+          "default": "unspecified",
+          "description": "male or female. Used for the estimates without body_fat, because the three formulas differ by sex; if it is left out, you get the estimates for both. With body_fat it changes no number, only the note about the often quoted limit of 25, which comes from male athletes.",
+          "enum": [
+            "unspecified",
+            "male",
+            "female"
+          ],
+          "type": "string"
+        },
+        "weight": {
+          "description": "Body weight of an adult with its unit, kg or lb: \"80 kg\" or \"176 lb\". A number without a unit is an error. From 30 to 350 kg (67 to 771 lb). Not in stone (1 stone is 14 lb). A weight and height with a BMI under 10 or over 100 are an error. \"80,5 kg\" is read as 80.5, with a note. At most 100 characters.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "weight",
+        "height"
+      ],
+      "type": "object"
+    }
+  }
+}

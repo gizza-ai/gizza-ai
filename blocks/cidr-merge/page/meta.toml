@@ -1,0 +1,55 @@
+slug          = "cidr-merge"
+title         = "CIDR Merge: Combine IPs and Ranges into the Fewest CIDR Blocks"
+description   = "Merge a list of IP addresses, CIDR blocks and ranges into the smallest exact CIDR list, IPv4 and IPv6. Subtract networks and find duplicates and overlaps."
+tags          = ["cidr merge", "cidr aggregator", "merge ip ranges", "ip list to cidr", "route summarization", "subtract cidr", "cidr", "subnet", "ip blocklist", "ipv4", "ipv6", "network"]
+h1            = "CIDR Merge"
+hero_subtitle = "Turn a list of IP addresses, blocks and ranges into the fewest CIDR blocks that cover exactly the same addresses. It runs in your browser."
+wasm          = "gizza_ai_cidr_merge_web"
+export        = "run"
+live          = false
+output_label  = "Result"
+format        = "text"
+wide          = true
+
+[[input]]
+name        = "networks"
+label       = "IP addresses, blocks and ranges, one per line"
+placeholder = "192.168.0.0/24\n192.168.1.0/24\n10.0.0.5-10.0.0.20\n172.16.0.0 255.240.0.0\n2001:db8::/33"
+source      = "field"
+multiline   = true
+
+[[input]]
+name        = "subtract"
+label       = "Take out of the result (optional)"
+placeholder = "192.168.1.64/26\n10.0.0.9"
+source      = "field"
+multiline   = true
+
+[[input]]
+name   = "format"
+label  = "List the result as"
+source = "field"
+
+[input.labels]
+cidr = "CIDR blocks (10.0.0.0/23)"
+range = "Ranges (first-last address)"
+netmask = "Address and netmask"
+addresses = "Every single address (at most 65,536)"
+
+[[input]]
+name    = "show_supernet"
+label   = "Also show one loose block around everything, with its extra addresses"
+source  = "field"
+default = "false"
+
+[[example]]
+label  = "Blocks that join"
+params = { networks = "10.0.0.0/24\n10.0.1.0/24\n10.0.2.0/24\n10.0.1.128/25", subtract = "", format = "cidr", show_supernet = "false" }
+
+[[example]]
+label  = "Everything except private networks"
+params = { networks = "0.0.0.0/0", subtract = "10.0.0.0/8\n172.16.0.0/12\n192.168.0.0/16", format = "cidr", show_supernet = "false" }
+
+[[example]]
+label  = "Range to single addresses"
+params = { networks = "192.168.1.250-192.168.2.5\n2001:db8::/126", subtract = "192.168.1.255\n192.168.2.0", format = "addresses", show_supernet = "false" }

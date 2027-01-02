@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "punycode-codec"
+version = "0.1.0"
+abi = 1
+summary = "Convert internationalized domain names to and from Punycode (xn-- form)"

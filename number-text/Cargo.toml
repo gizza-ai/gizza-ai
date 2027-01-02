@@ -1,0 +1,11 @@
+[workspace]
+resolver = "2"
+members = ["."]
+
+[package]
+name = "gizza-ai-number-text"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.82"
+description = "Reads numbers as people write them, says how unclear ones were read, and writes numbers for people."
+license = "MIT"

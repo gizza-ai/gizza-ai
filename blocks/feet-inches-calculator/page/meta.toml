@@ -1,0 +1,67 @@
+slug          = "feet-inches-calculator"
+title         = "Feet and Inches Calculator with Fractions and Metric"
+description   = "Add, subtract, multiply and divide feet, inches and fractions as read from a tape measure. Get feet-inches, decimal feet, mm, sq ft and cu yd."
+tags          = ["feet and inches calculator", "inch fraction calculator", "tape measure", "feet to metric", "mm to feet and inches", "square feet", "cubic yards", "construction", "carpentry", "length", "math"]
+h1            = "Feet and Inches Calculator"
+hero_subtitle = "Write lengths the way you read them from the tape, with fractions. The sum is done with exact fractions and rounded only at the end, to the fraction you choose. Metric is included."
+wasm          = "gizza_ai_feet_inches_calculator_web"
+export        = "run"
+live          = false
+output_label  = "Result"
+format        = "text"
+
+[[input]]
+name        = "a"
+label       = "a: first length"
+placeholder = "5' 3 1/2\""
+source      = "field"
+wide        = true
+
+[[input]]
+name        = "operation"
+label       = "Operation"
+source      = "field"
+
+[input.labels]
+add      = "Add (a + b + c)"
+subtract = "Subtract (a − b − c)"
+multiply = "Multiply (length, area or volume)"
+divide   = "Divide (a ÷ b)"
+convert  = "Convert a only"
+
+[[input]]
+name        = "b"
+label       = "b: second length, or a number to multiply or divide by"
+placeholder = "2' 9 3/4\""
+source      = "field"
+
+[[input]]
+name        = "c"
+label       = "c: third value (optional)"
+placeholder = "4\""
+source      = "field"
+
+[[input]]
+name        = "round_to"
+label       = "Round to the nearest"
+source      = "field"
+
+[input.labels]
+"1/2"  = "1/2 inch"
+"1/4"  = "1/4 inch"
+"1/8"  = "1/8 inch"
+"1/16" = "1/16 inch"
+"1/32" = "1/32 inch"
+"1/64" = "1/64 inch"
+
+[[example]]
+label  = "Add two lengths"
+params = { a = "5' 3 1/2\"", operation = "add", b = "2' 9 3/4\"", c = "", round_to = "1/16" }
+
+[[example]]
+label  = "1000 mm in feet and inches"
+params = { a = "1000 mm", operation = "convert", b = "", c = "", round_to = "1/16" }
+
+[[example]]
+label  = "Concrete slab in cubic yards"
+params = { a = "10'", operation = "multiply", b = "12'", c = "4\"", round_to = "1/16" }

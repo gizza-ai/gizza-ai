@@ -1,0 +1,115 @@
+slug          = "tvm-calculator"
+title         = "TVM Calculator: Solve for N, I/Y, PV, PMT or FV"
+description   = "Time value of money calculator. Give four of periods, interest rate, present value, payment and future value, and get the fifth, with the equation and the interest."
+tags          = ["tvm calculator", "time value of money", "financial calculator", "present value", "future value", "loan payment", "interest rate", "annuity", "investment calculator", "math"]
+h1            = "Time Value of Money (TVM) Calculator"
+hero_subtitle = "The five keys of a financial calculator: choose what you want to know and fill in the other four."
+wasm          = "gizza_ai_tvm_calculator_web"
+export        = "run"
+live          = false
+output_label  = "Result"
+format        = "text"
+wide          = true
+
+[[input]]
+name   = "solve_for"
+label  = "Calculate"
+source = "field"
+placeholder = "payment"
+[input.labels]
+payment       = "PMT: the payment"
+future_value  = "FV: the future value"
+present_value = "PV: the present value"
+rate          = "I/Y: the interest rate"
+periods       = "N: the number of payments"
+
+[[input]]
+name   = "mode"
+label  = "Mode (who pays what)"
+source = "field"
+[input.labels]
+signed  = "Signed: I write minus for money that I pay"
+loan    = "Loan: receive PV, pay PMT, owe FV at the end"
+savings = "Savings: pay in PV and PMT, receive FV"
+payout  = "Payout: pay in PV, receive PMT and FV"
+
+[[input]]
+name        = "periods"
+label       = "N: number of payments, or a time such as 30 years"
+placeholder = "360"
+source      = "field"
+
+[[input]]
+name        = "rate"
+label       = "I/Y: interest rate in % per year"
+placeholder = "6"
+source      = "field"
+
+[[input]]
+name        = "present_value"
+label       = "PV: present value, at the start"
+placeholder = "200000"
+source      = "field"
+
+[[input]]
+name        = "payment"
+label       = "PMT: payment every period"
+placeholder = "-1199.10"
+source      = "field"
+
+[[input]]
+name        = "future_value"
+label       = "FV: future value, at the end (empty is 0)"
+placeholder = "0"
+source      = "field"
+
+[[input]]
+name   = "payments_per_year"
+label  = "Payments per year"
+source = "field"
+[input.labels]
+"1"   = "1 (yearly)"
+"2"   = "2 (every half year)"
+"4"   = "4 (quarterly)"
+"6"   = "6 (every two months)"
+"12"  = "12 (monthly)"
+"24"  = "24 (twice a month)"
+"26"  = "26 (every two weeks)"
+"52"  = "52 (weekly)"
+"365" = "365 (daily)"
+
+[[input]]
+name   = "timing"
+label  = "Payments are made"
+source = "field"
+[input.labels]
+end   = "At the end of each period"
+begin = "At the beginning of each period"
+
+[[input]]
+name   = "compounds_per_year"
+label  = "Interest is added"
+source = "field"
+[input.labels]
+same  = "As often as payments are made"
+"1"   = "1 time a year (effective rate)"
+"2"   = "2 times a year (Canadian mortgage)"
+"4"   = "4 times a year"
+"6"   = "6 times a year"
+"12"  = "12 times a year"
+"24"  = "24 times a year"
+"26"  = "26 times a year"
+"52"  = "52 times a year"
+"365" = "365 times a year"
+
+[[example]]
+label  = "Payment of a loan"
+params = { solve_for = "payment", mode = "loan", periods = "30 years", rate = "6%", present_value = "200000", payment = "", future_value = "0", payments_per_year = "12", timing = "end", compounds_per_year = "same" }
+
+[[example]]
+label  = "Rate of a loan"
+params = { solve_for = "rate", mode = "loan", periods = "60", rate = "", present_value = "20000", payment = "400", future_value = "0", payments_per_year = "12", timing = "end", compounds_per_year = "same" }
+
+[[example]]
+label  = "How long to save 100,000"
+params = { solve_for = "periods", mode = "savings", periods = "", rate = "7%", present_value = "0", payment = "500", future_value = "100000", payments_per_year = "12", timing = "end", compounds_per_year = "same" }

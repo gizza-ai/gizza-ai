@@ -1,0 +1,2 @@
+#tool-output:not(.error) { font-size: 15px; font-weight: 500; line-height: 1.5; overflow-wrap: anywhere; }
+@media (max-width: 600px) { .tool-content table { display: block; overflow-x: auto; } }

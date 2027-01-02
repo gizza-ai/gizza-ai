@@ -1,0 +1,40 @@
+{
+  "name": "gizza-ai/line-equation-calculator",
+  "version": "0.1.0",
+  "interface": "handler@v1",
+  "summary": "Find the equation of a line from two points, a point and a slope, or another equation",
+  "role": "skill",
+  "tool": {
+    "description": "Find the equation of a straight line, in exact fractions. Enter one of: point and point2; point and slope; slope and intercept; point and intercept; or equation. More values than needed are checked, and an error says which one does not fit. Returns equation (\"y = (1/3)x + 5/3\", or \"x = 4\" for a vertical line), read_as (check it), slope_intercept, point_slope (from the first point, or else from the y-intercept), standard (Ax + By = C with whole numbers without a common factor, A not negative), slope as a fraction, angle_degrees (from -90 to 90) and inclination_degrees (counterclockwise from the x-axis, 0 to 180), both rounded to 10 significant digits, y_intercept and x_intercept (one number each), steps, and notes: read them, they say how unclear input was read. Fields ending in _decimal are rounded to 10 significant digits if needed, but a long whole part is kept; equation_decimal is null if there is no fraction, and has ≈ if it is rounded. Values are text. A vertical line has null for slope, slope_intercept, point_slope and y_intercept; a horizontal line has null for x_intercept. Two points also give distance (exact, such as \"√10\"; null if it cannot be simplified quickly), distance_decimal and midpoint. With through, parallel and perpendicular have equation, standard and slope. To fit a line to more than two points use least-squares-regression.",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "equation": {
+          "description": "Instead of the other fields: a linear equation in x and y in any form, such as \"y = 2x + 1\", \"3x - 2y = 6\", \"y - 2 = 1/3(x - 1)\", \"x/3 + y/4 = 1\", \"f(x) = 2x\" or \"x = 4\". \"1/2x\" is read as (1/2)x, with a note; \"x/2y\", \"1/2/3x\" and \"2 x 3\" are errors, so use * and parentheses. \"y(x)\" is read as y, a function of x, with a note. Without an = sign, \"2x + 3\" is read as y = 2x + 3, with a note. Without y, as in \"3x + 2 = 8\", it is a vertical line. No powers, inequalities, division by x or y, or other letters such as m and b. At most 20 nested parentheses. For where two lines meet, use linear-system-solver.",
+          "type": "string"
+        },
+        "intercept": {
+          "description": "The y-intercept b in y = mx + b, one number, such as \"5/3\". Give it with slope or point. Not the point: for (0, 5) enter 5; \"(0,5)\" is an error. \"0,5\" is read as 0.5, with a note. Not the x-intercept: enter that as a point.",
+          "type": "string"
+        },
+        "point": {
+          "description": "A point of the line, such as \"(1, 2)\", \"(-3/4, 0.5)\" or \"1, 2\". Give it with point2, slope or intercept. For an x-intercept of 3, enter the point \"(3, 0)\". Coordinates are whole numbers, fractions, mixed numbers such as 1 1/2, decimals with a point, or a calculation such as (5-2)/7, and are exact: 0.333 is 333/1000, so write 1/3. With decimal commas, separate x and y with a semicolon: \"(1,5; 2,5)\"; \"1,5, 2,5\" and \"1 1/2\" are errors. \"1,500\" is the point (1, 500) and \"1,234.5\" is (1, 234.5), with a note. Two points in parentheses, \"(1, 2) (4, 3)\", work too. In every field, a numerator and a denominator have at most 20 digits, and the text at most 500 characters. No roots, pi or variables: write decimals.",
+          "type": "string"
+        },
+        "point2": {
+          "description": "A second, different point of the line, written like point. With two points, the result also has the distance between them and the midpoint. Two points with the same x give a vertical line.",
+          "type": "string"
+        },
+        "slope": {
+          "description": "Slope, rise divided by run, such as \"1/3\", \"-2\" or \"0.5\"; also a calculation such as \"(3-2)/(4-1)\". Give it with point or intercept. \"undefined\" or \"vertical\" with a point gives a vertical line, 0 a horizontal one; \"none\" is an error because it could mean both. Not an angle or a percentage. \"1,500\" is an error because it could be 1500 or 1.5; \"1,5\" is read as 1.5, with a note, but \"(1,5)\" is an error because it could be a point.",
+          "type": "string"
+        },
+        "through": {
+          "description": "Optional: another point, written like point. The result then also has the parallel and the perpendicular to the line through this point.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  }
+}

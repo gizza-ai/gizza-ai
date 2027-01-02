@@ -1,0 +1,17 @@
+.tool-output:not(.error) { font-size: 15px; font-weight: 400; line-height: 1.5; white-space: normal; }
+.tool-output.error { white-space: pre-wrap; overflow-wrap: anywhere; }
+.smap-file { margin: 0; padding: 12px; max-height: 420px; overflow: auto; border: 1px solid #cbd5e1; border-radius: 8px;
+  background: #fff; color: #0f172a; font: 14px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space: pre; }
+.smap-summary, .smap-cut { margin: 0 0 8px; font-size: 14px; }
+.smap-cut { margin: 8px 0 0; }
+.smap-pick { display: block; width: 100%; margin: 0 0 8px; padding: 8px; border: 1px solid #cbd5e1; border-radius: 8px;
+  background: #fff; color: #0f172a; font: inherit; font-size: 14px; }
+.smap-buttons { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.smap-button { padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 8px; background: #fff; color: #0f172a;
+  font: inherit; font-size: 14px; text-decoration: none; cursor: pointer; }
+.smap-button:hover { border-color: var(--tool-accent); }
+.smap-list-buttons { margin: -8px 0 14px; }
+.smap-status { margin: -6px 0 14px; font-size: 14px; overflow-wrap: anywhere; }
+.smap-status:empty { display: none; }
+.smap-notes { margin: 12px 0 0; padding-left: 20px; font-size: 14px; overflow-wrap: anywhere; }
+@media (max-width: 560px) { .tool-content table code { overflow-wrap: anywhere; } }

@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "555-timer-calc"
+version = "0.1.0"
+abi = 1
+summary = "Calculate 555 timer frequency, duty cycle and pulse width from R and C, or the resistors for a wanted result"

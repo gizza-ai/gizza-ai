@@ -1,0 +1,8 @@
+.tool-widget label { text-transform: none; }
+.auc-plot { margin: 0 0 12px; overflow-x: auto; }
+/* Keep the labels readable on a phone; the box around the picture scrolls. */
+.auc-plot img { display: block; width: 100%; min-width: 520px; max-width: 720px; height: auto; margin: 0 auto; border-radius: 8px; }
+.auc-plot a { display: inline-block; margin-top: 6px; font-size: 14px; }
+#tool-output:not(.error) { font-size: 15px; font-weight: 500; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+@media (max-width: 560px) { .auc-plot::before { content: "Swipe the plot sideways to see all of it."; display: inline-block; position: sticky; left: 0; margin-bottom: 4px; font-size: 13px; } }
+@media (max-width: 600px) { .tool-content table { display: block; overflow-x: auto; } }

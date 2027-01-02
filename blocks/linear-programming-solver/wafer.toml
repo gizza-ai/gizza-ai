@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "linear-programming-solver"
+version = "0.1.0"
+abi = 1
+summary = "Solve a linear program exactly: maximize or minimize under linear constraints"

@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "primer-melting-temp"
+version = "0.1.0"
+abi = 1
+summary = "Calculate the melting temperature (Tm) of a DNA primer by nearest neighbor, GC formula and Wallace rule"

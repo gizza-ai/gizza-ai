@@ -1,0 +1,31 @@
+{
+  "name": "gizza-ai/download-time-calc",
+  "version": "0.1.0",
+  "interface": "handler@v1",
+  "summary": "Work out how long a download, upload or backup takes, or the speed or size from the other two.",
+  "role": "skill",
+  "tool": {
+    "description": "Calculate how long a download, upload, copy or backup takes from the size and the speed, the speed needed to move a size in a given time, or the amount moved in a time. Give two of size, speed and time, each as text with its unit; the third is calculated exactly (size = speed × time, 1 byte = 8 bits). With all three, the time is calculated and fits and check say if it fits in the time given. With only a size, the result is a list of times from 10 Mbit/s to 10 Gbit/s. Example: size=\"50 GB\", speed=\"100 Mbit/s\" gives 1 h 6 min 40 s. Example: size=\"2 TB\", time=\"8 h\" gives the speed needed. The result has answer, size and speed in bits and bytes, the calculation, plain numbers (seconds, size_bytes, speed_bits_per_second) and notes. Show the notes: they say which reading was used if an input had two meanings, with the answer for the other one. The result is the time at full speed; real transfers usually take longer. It does not measure a connection, and does not cover data prices or compression.",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "size": {
+          "default": "",
+          "description": "File size or amount of data with its unit, such as \"50 GB\", \"700 MB\", \"50 GiB\" or \"400 Mbit\", from 1 bit to 1000 EB. Leave it out to calculate it. With only a size, the result is a list of times at common line speeds. kB, MB, GB, TB, PB, EB are powers of 1000; KiB, MiB, GiB, TiB, PiB, EiB are powers of 1024. Windows writes GB for GiB, so give a size read in Windows as GiB. A capital B is bytes; \"50 gb\" and \"50 gigs\" are read as bytes, \"50 Gb\" as gigabits, each with a note. A number without a unit is an error. One value, at most 60 characters, no other words.",
+          "type": "string"
+        },
+        "speed": {
+          "default": "",
+          "description": "Transfer speed with its unit, such as \"100 Mbit/s\", \"100 Mbps\", \"10 MB/s\", \"50 MiB/s\" or \"2 TB/day\" (/s, /min, /h or /day), from 1 bit/s to 1 Ebit/s. Leave it out to calculate it. Internet plans are sold in Mbit/s (bits), file copies show MB/s (bytes), a factor of 8. \"100 mbps\", \"100 mb/s\" and \"100 megs\" are read as megabits per second, with a note. Errors: a number without a unit, all capitals (\"100 MBPS\"), and a plan with two speeds (\"100/20\" is down and up: give the one that is needed). One value, at most 60 characters, no other words.",
+          "type": "string"
+        },
+        "time": {
+          "default": "",
+          "description": "Time available or taken, such as \"1 h 30 min\", \"90 min\", \"45 s\", \"2 days\", \"1h30\" or \"1:30:00\", from 1 ms to 36,500 days. Leave it out to calculate it; with size and speed as well, the result says if the transfer fits in this time. \"1:30\" is read as 1 h 30 min, with a note; write \"1:30 min\" or \"1 min 30 s\" for minutes and seconds. \"1.30 h\" is decimal hours (1 h 18 min). Weeks are fine; months and years are an error, as is a number without a unit. One value, at most 60 characters.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  }
+}

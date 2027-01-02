@@ -1,0 +1,36 @@
+{
+  "name": "gizza-ai/area-under-curve",
+  "version": "0.1.0",
+  "interface": "handler@v1",
+  "summary": "Integrate a function or x,y data numerically and shade the area under the curve",
+  "role": "skill",
+  "tool": {
+    "description": "Calculate the area under a curve numerically: the definite integral of f(x) between two limits (also infinite ones), or the area under x,y data. Give either function, from and to, or data. Returns text and an SVG plot with the area shaded (blue above the x-axis, orange below). For a function: the signed integral, the total unsigned area with its parts above and below the x-axis, an error estimate, and how the input was read. \"Area\" in a question often means the total area and \"integral\" the signed value; they differ if the function goes below the x-axis, so choose the right one. Method: adaptive Gauss-Kronrod quadrature with extrapolation at poles and infinite limits; up to 12 digits. If the integral does not converge, such as 1/x from -1 to 1, the text says that it diverges and where: this is the answer, so do not replace it by a number. If it cannot be decided, or f has no real value in the interval, there is an error. A result with ± is known only to that error, and WARNING means that it is not sure. For data: trapezoid rule, and Simpson's rule from 3 points on (for uneven spacing with parabolas through three points each; with an even number of points the last interval gets its own parabola, as in SciPy). Read the notes at the end: they say how unclear input was read. Not possible: antiderivatives (no formula such as x^3/3 as the result), multiple integrals, and areas beyond the data. For the area between two curves enter their difference as the function.",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "breaks": {
+          "description": "Optional places between the limits where f has a narrow peak, a corner or a jump, such as \"0.5; 2\" or \"1, 2, pi\" (at most 50). They are not needed for most functions: poles, corners and peaks that can be seen in the formula are found without them. Something very narrow that the formula does not show can be missed, so enter its place. Only with a function. A decimal comma (\"0,5\") is an error.",
+          "type": "string"
+        },
+        "data": {
+          "description": "Points to use instead of a function: one x,y pair per line, such as \"0,0\\n1,1\\n2,4\", separated by a comma, semicolon, tab or space; or \"(0,0), (1,1), (2,4)\"; or two rows, first x and then y, with at least 3 values each. At most 10,000 points and 300,000 characters. A heading is left out with a note. Points in any order are sorted by x; several y values at one x are a vertical step and need sorted data. Decimal commas are fine if x and y are separated by a semicolon or tab; there \"1,500\" is an error unless other numbers show what the comma means, and alone on a line it is x = 1, y = 500. Fractions such as 1/2 are calculated, and 1e3 is 1000. A unit (\"5 m\") is left out with a note if the same one is behind every value of the column. Anything else behind the digits is an error: write 2000, not 2k or 2_000. More than two columns are an error. The area covers the first to the last x; nothing is extrapolated.",
+          "type": "string"
+        },
+        "from": {
+          "description": "Lower limit: a number or a constant such as \"0\", \"-2.5\", \"pi/2\" or \"sqrt(2)\", from -1e15 to 1e15, or \"-inf\". Required with a function; leave it out with data. If from is larger than to, the sign of the integral is reversed.",
+          "type": "string"
+        },
+        "function": {
+          "description": "The function f(x) to integrate, such as \"x^3 - x\", \"e^(-x^2)\" or \"1/sqrt(x)\". Needs from and to. Leave it out if you give data. One variable: any letter or a Greek name such as theta; write numbers for all other letters. At most 500 characters and 40 nested brackets. Write * between letters: \"xy\", \"x2\", \"xe^x\" and \"xsin(x)\" are errors, because they have more than one meaning; 2x, 2(x+1), x(x+1) and \"x sin(x)\" with a space are products. e is 2.71828... and pi is 3.14159.... Functions: sqrt, cbrt, abs or |x|, exp, ln, log10, log2, log_3 (any base), sin, cos, tan, sec, csc, cot, asin, acos, atan, sinh, cosh, tanh, sech, csch, coth, asinh, acosh, atanh. ANGLES ARE IN RADIANS; for degrees write sin(x*pi/180). \"log(x)\" is an error, because it could be ln or base 10. -x^2 is -(x^2) and x^3/2 is (x^3)/2; \"x^1/2\", \"e^-x^2/2\", \"e^2x\" and \"1/2x\" are errors, so use brackets. Decimals need a point. x^(1/3) is the real cube root, also for negative x; a decimal power such as x^0.2 has no value there. Any number of waves is fine if f repeats itself, such as sin(x) from 0 to 1e9; otherwise some thousands are possible, and far more, such as sin(x^2) from 0 to 1000 or sin(1000000/x) near 0, are an error. The result has up to 12 digits; ± gives the error if it is known less well, and a WARNING says what is not sure. On a command line write each value with its name: function=x^2 from=0 to=3. Not possible: piecewise functions, factorials, several variables.",
+          "type": "string"
+        },
+        "to": {
+          "description": "Upper limit, such as \"3\", \"2*pi\" or \"inf\" (also \"infinity\"). Required with a function; leave it out with data.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  }
+}

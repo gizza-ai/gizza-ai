@@ -1,0 +1,66 @@
+slug          = "vector-calc"
+title         = "Vector Calculator: Dot, Cross, Angle and Projection"
+description   = "Calculate the dot and cross product, magnitude, angle, unit vector, projection and distance of vectors, with exact results and steps."
+tags          = ["vector calculator", "dot product calculator", "cross product calculator", "vector magnitude", "angle between vectors", "unit vector", "vector projection", "scalar triple product", "linear algebra", "algebra", "math", "physics"]
+h1            = "Vector Calculator"
+hero_subtitle = "Enter two vectors to get their products, lengths, angle and projection, exact and as decimals. Choose one operation to see the steps."
+wasm          = "gizza_ai_vector_calc_web"
+export        = "run"
+live          = false
+output_label  = "Result"
+format        = "text"
+
+[[input]]
+name        = "a"
+label       = "Vector a"
+placeholder = "1, 2, 3"
+source      = "field"
+
+[[input]]
+name        = "b"
+label       = "Vector b"
+placeholder = "4, 5, 6"
+source      = "field"
+
+[[input]]
+name    = "operation"
+label   = "Operation"
+source  = "field"
+default = "all"
+[input.labels]
+all        = "Everything (without steps)"
+add        = "Add: a + b"
+subtract   = "Subtract: a - b"
+scale      = "Scale: scalar × a"
+dot        = "Dot product: a · b"
+cross      = "Cross product: a × b"
+magnitude  = "Magnitude (length)"
+unit       = "Unit vector"
+angle      = "Angle between a and b"
+projection = "Projection of a on b"
+distance   = "Distance |a - b|"
+triple     = "Scalar triple product: a · (b × c)"
+
+[[input]]
+name        = "c"
+label       = "Vector c (for the triple product)"
+placeholder = "1, 1, 5"
+source      = "field"
+
+[[input]]
+name        = "scalar"
+label       = "Scalar (for scaling a)"
+placeholder = "2.5"
+source      = "field"
+
+[[example]]
+label  = "Cross product of two 3D vectors"
+params = { a = "1, 2, 3", b = "4, 5, 6", operation = "cross", c = "", scalar = "" }
+
+[[example]]
+label  = "Angle, in i, j, k notation"
+params = { a = "2i - 3j + k", b = "i + 4j - 2k", operation = "angle", c = "", scalar = "" }
+
+[[example]]
+label  = "Triple product"
+params = { a = "1, 0, 0", b = "0, 1, 0", operation = "triple", c = "1, 1, 5", scalar = "" }

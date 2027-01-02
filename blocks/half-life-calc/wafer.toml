@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "half-life-calc"
+version = "0.1.0"
+abi = 1
+summary = "Calculate exponential decay: remaining amount, start amount, elapsed time or half-life"

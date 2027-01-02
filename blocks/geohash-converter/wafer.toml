@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "geohash-converter"
+version = "0.1.0"
+abi = 1
+summary = "Convert latitude and longitude to a geohash and back, with the cell's bounds, neighbors, parent and children"

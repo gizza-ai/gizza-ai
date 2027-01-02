@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "correlation-calculator"
+version = "0.1.0"
+abi = 1
+summary = "Pearson, Spearman and Kendall correlation of two columns, with p-values and a scatter plot"

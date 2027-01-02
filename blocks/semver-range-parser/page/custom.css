@@ -1,0 +1,5 @@
+/* The result is a list of lines, not one big number. */
+#tool-output:not(.error) { font-size: 15px; font-weight: 500; line-height: 1.55; overflow-wrap: anywhere; }
+.tool-content table { display: block; overflow-x: auto; }
+/* Some code fonts draw >= and ~> as one sign, which nobody can type. */
+#tool-output, .tool-content code { font-variant-ligatures: none; }

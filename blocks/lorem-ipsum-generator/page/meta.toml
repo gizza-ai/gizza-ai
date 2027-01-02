@@ -1,0 +1,71 @@
+slug          = "lorem-ipsum-generator"
+title         = "Lorem Ipsum Generator: Words, Sentences, Paragraphs, Characters"
+description   = "Make lorem ipsum placeholder text by paragraphs, sentences, words or an exact number of characters, as plain text or HTML. A seed gives the same text again."
+tags          = ["text", "lorem ipsum", "placeholder text", "dummy text", "filler text", "lipsum", "blind text", "web design"]
+h1            = "Lorem Ipsum Generator"
+hero_subtitle = "Get placeholder text in the size you need, with the exact word, sentence and character counts. It starts with the standard passage, or not, as you like. It runs in your browser."
+wasm          = "gizza_ai_lorem_ipsum_generator_web"
+export        = "run"
+live          = false
+output_label  = "Placeholder text"
+format        = "text"
+
+[[input]]
+name        = "count"
+label       = "How many (digits only, such as 1500)"
+placeholder = "3"
+default     = "3"
+source      = "field"
+
+[[input]]
+name   = "unit"
+label  = "Of what"
+source = "field"
+
+[input.labels]
+paragraphs = "Paragraphs (up to 200)"
+sentences  = "Sentences (up to 1000)"
+words      = "Words (up to 10000)"
+characters = "Characters (2 to 100000)"
+
+[[input]]
+name   = "start"
+label  = "Begin with"
+source = "field"
+
+[input.labels]
+passage = "Standard passage, then random"
+opening = "Opening only, then random"
+random  = "Random text"
+
+[[input]]
+name   = "format"
+label  = "Format"
+source = "field"
+
+[input.labels]
+plain    = "Plain text"
+html     = "HTML, each paragraph in <p>"
+markdown = "Markdown (same as plain text)"
+
+[[input]]
+name        = "seed"
+label       = "Seed (0 to 4294967295; the same seed gives the same text)"
+placeholder = "1"
+source      = "field"
+
+[[example]]
+label  = "The standard passage"
+params = { count = "1", unit = "paragraphs", start = "passage", format = "plain", seed = "1" }
+
+[[example]]
+label  = "5 HTML paragraphs"
+params = { count = "5", unit = "paragraphs", start = "opening", format = "html", seed = "1" }
+
+[[example]]
+label  = "100 words"
+params = { count = "100", unit = "words", start = "passage", format = "plain", seed = "1" }
+
+[[example]]
+label  = "160 characters"
+params = { count = "160", unit = "characters", start = "random", format = "plain", seed = "1" }

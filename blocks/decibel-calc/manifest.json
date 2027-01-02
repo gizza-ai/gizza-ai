@@ -1,0 +1,47 @@
+{
+  "name": "gizza-ai/decibel-calc",
+  "version": "0.1.0",
+  "interface": "handler@v1",
+  "summary": "Convert decibels to power or voltage ratios, dBm, dBW, dBV, dBu and dB SPL to watts, volts and pascals, and combine levels",
+  "role": "skill",
+  "tool": {
+    "description": "Decibel calculator. Converts a ratio to dB and back (10 × log10 for power, 20 × log10 for voltage, current and sound pressure), absolute levels to values and back (dBm and dBW to watts, dBV and dBu to volts, dB SPL to pascals), and dBm to volts in a stated impedance. Combines the levels of separate sources (80 dB + 85 dB is 86.19 dB, ten equal sources add 10 dB) and adds gains in a chain (-10 dBm + 20 dB - 3 dB is 7 dBm). The answer has the value, the same value in related units, the formula with numbers, and whether power or field was used. When the input has two meanings, answers contains both, each with its reading: report both or ask. Not for loudness in phon or sone, A-weighting of spectra, or antenna link budgets.",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "combine": {
+          "default": "auto",
+          "description": "How several decibel values combine. levels: levels of separate, unrelated (incoherent) sources, whose powers add, so 80 dB + 80 dB is 83.01 dB; a level can only be subtracted from a higher one. gains: amplifiers, cables and filters in a chain, whose decibels add, so 20 dB - 3 dB is 17 dB; for two absolute levels such as 30 dBm - 27 dBm it gives their difference, 3 dB. auto: both results for plain dB and for the difference of two absolute levels; levels for a sum such as 30 dBm + 27 dBm; gains for one absolute level with plain dB. Not used for a single value. Default auto.",
+          "enum": [
+            "auto",
+            "levels",
+            "gains"
+          ],
+          "type": "string"
+        },
+        "expression": {
+          "description": "What to calculate, always with units. Ratio to dB: \"ratio 2 power\", \"ratio 0.5 voltage\", \"10 W / 2 W\", \"5 V / 1 V\". dB to ratio: \"3 dB power\", \"6 dB voltage\". Levels and values: \"30 dBm in W\", \"2 V in dBu\", \"94 dB SPL in Pa\", \"0 dBm in V at 50 ohm\". Separate sources: \"80 dB + 85 dB\" (86.19 dB), \"90 dB - 85 dB\", \"10 x 80 dB\" (ten equal sources). Gains in a chain: \"-10 dBm + 20 dB - 3 dB\", \"2 V + 6 dB\"; write a loss with a minus sign. Free-field distance rule for a point source, an idealisation: \"100 dB SPL at 1 m to 8 m\". Units: dB, dBm (1 mW), dBW (1 W), dBV (1 V), dBu (0.7746 V; not the dBµV/m that broadcasters also call dBu), dBmV, dBuV, dB SPL (20 µPa, in air), and W, V, Pa, A with prefixes (A only for ratios and gains). Case matters: mW is milli, MW mega; \"mw\" and \"dBv\" are errors. Volts are RMS; Vpp is an error. Explained but not converted: dBFS, dBA, dBi, dBc. Errors: a number without a unit (\"5\", \"gain 20\"), a percentage, a ratio, power or voltage of 0 or below. 1,500 is 1500 and 3,5 is 3.5, both with a note; separate several levels with + or ; and not with a bare comma. \"80 dB SPL + 85 dB\" is an error because the plain dB could be a second sound or a gain (plain dB above 20 added to dB SPL). Limits: 2000 characters, 100 terms, 1 to 1,000,000,000 equal sources, decibels from -3000 to 3000, other values from 1e-300 to 1e300.",
+          "type": "string"
+        },
+        "impedance": {
+          "description": "Impedance in ohm that links power and voltage, such as \"50\" (radio), \"75\" (video, cable TV) or \"600\" (older audio lines), from 0.001 to 1,000,000,000, taken as purely resistive. Needed for dBm, dBW or W to V, dBV or dBu and back: it is never assumed, and without it that conversion is an error. It can also be in the expression: \"at 50 ohm\". Default empty.",
+          "type": "string"
+        },
+        "kind": {
+          "default": "auto",
+          "description": "What a ratio or plain dB refers to. power: 10 × log10 (power, intensity). field: 20 × log10 (voltage, current, sound pressure). auto: taken from the words or units in the expression; if they do not tell, as in \"ratio 2\" or \"3 dB\", both results are given. Units such as dBm or V already decide it, and a kind that contradicts them is an error. A voltage gain in dB equals the power gain only at equal impedances. Default auto.",
+          "enum": [
+            "auto",
+            "power",
+            "field"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "expression"
+      ],
+      "type": "object"
+    }
+  }
+}

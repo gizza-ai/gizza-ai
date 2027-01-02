@@ -1,0 +1,49 @@
+{
+  "name": "gizza-ai/bayes-calc",
+  "version": "0.1.0",
+  "interface": "handler@v1",
+  "summary": "Compute posterior probabilities with Bayes' theorem, with natural frequencies and a tree",
+  "role": "skill",
+  "tool": {
+    "description": "Compute posterior probabilities with Bayes' theorem. Three forms: (1) a test: prior, sensitivity, and specificity or false_positive_rate give the probability of the condition after a positive and after a negative result, or after several results; (2) prior and likelihood_ratio; (3) hypotheses, a list with priors and likelihoods. Every form returns form (test, odds or hypotheses), answer (text), read_as (how the input was read), tree (a text tree; for a test and for hypotheses with whole numbers of 10,000 people or cases, or more if a group would be below 5) and notes: read them, they name assumptions, unclear input and swapped values. Probabilities are numbers from 0 to 1. A test also returns posterior_if_positive (positive predictive value) and posterior_if_negative (probability of the condition in spite of a negative result; 1 minus the negative predictive value), each null if that result cannot occur; probability_of_positive; likelihood_ratio_positive and likelihood_ratio_negative (null if they divide by 0); natural_frequencies; and with results posterior_after_results and steps. Odds also returns prior_odds, posterior, posterior_odds (odds are null at 100%) and steps. Hypotheses also returns most_probable, probability_of_evidence and the posterior of each hypothesis. It is arithmetic, not medical advice. For normal, binomial and other distributions use probability-calc.",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "false_positive_rate": {
+          "description": "Instead of specificity: the share of people WITHOUT the condition who test positive anyway, such as \"9.6%\". It is 100% minus the specificity. It is not the share of positive results that are wrong. Written like prior, but not as odds.",
+          "type": "string"
+        },
+        "hypotheses": {
+          "description": "For 2 to 50 hypotheses of which exactly one is true: one per line (or separated by semicolons) as name, prior, likelihood, such as \"Machine A, 20%, 5%\\nMachine B, 30%, 3%\\nMachine C, 50%, 1%\". The likelihood is the probability of the evidence if that hypothesis is true; likelihoods need not add up to 100%, priors must. Values are written like prior; likelihoods not as odds, and they can be as small as 1e-100. Use percent signs for all values of a column or for none. \"1\" is read as 100%, with a note, only if another value of the column is a plain number between 0 and 1. With decimal commas, separate name, prior and likelihood with semicolons. Names must differ and have at most 60 characters. At most 10000 characters in all. Leave the other fields empty.",
+          "type": "string"
+        },
+        "likelihood_ratio": {
+          "description": "Instead of sensitivity and specificity: how many times more probable the evidence is if the condition or hypothesis is true than if it is false, such as \"8.3\" or \"0.8/0.096\". After a negative result, use the negative likelihood ratio. Up to 20 ratios separated by semicolons, such as \"8.3; 18; 3.5\", are multiplied as if the pieces of evidence were independent. Each is 0, or from 0.000000001 to 1000000000. \"1,500\" and percentages are errors; \"1,5\" is read as 1.5, with a note. At most 500 characters. In every text field, \"none\" counts as empty.",
+          "type": "string"
+        },
+        "normalize": {
+          "default": false,
+          "description": "Only for hypotheses. If the priors do not add up to 100%: false (default) gives an error, true divides them by their sum, with a note. Rounding of up to 0.1 percentage points, such as 3 x 33.3%, is always scaled, with a note.",
+          "type": "boolean"
+        },
+        "prior": {
+          "description": "Probability before the evidence: the prevalence or base rate of the condition, or the pre-test probability. Needed with sensitivity or likelihood_ratio, not with hypotheses. Write \"1%\", \"0.01\", \"1 in 100\", \"1/100\", \"5 per 1,000\", or odds with the word odds: \"odds 1:4\" (20%), \"4:1 against\" (20%). A number without a percent sign must be below 1: \"5\" and \"80\" are errors, and so is \"1\", which can mean 1% or 100%. \"1:4\" without the word odds, \"1,234%\", \"1 in 1.000\", \"5-10%\" and \"<1%\" are errors too. \"2,5%\" is read as 2.5%, with a note. 0%, 100%, or from 0.0000001% to 99.9999999%. At most 100 characters.",
+          "type": "string"
+        },
+        "results": {
+          "description": "Optional, with sensitivity: the results of a repeated test in order, such as \"++-\" or \"positive, negative\". Up to 20. They are combined as if they were independent for people with and for people without the condition. That is an assumption: repeating the same test often repeats the same error. Without it, the result shows one positive and one negative test.",
+          "type": "string"
+        },
+        "sensitivity": {
+          "description": "Sensitivity or true positive rate: the share of people WITH the condition who test positive, such as \"80%\" or \"0.8\". 100% minus the false negative rate. Written like prior, but not as odds.",
+          "type": "string"
+        },
+        "specificity": {
+          "description": "Specificity or true negative rate: the share of people WITHOUT the condition who test negative, such as \"90%\". It is 100% minus the false positive rate; do not swap them. Enter specificity or false_positive_rate; if both are given, they must add up to 100%. Written like prior, but not as odds.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  }
+}

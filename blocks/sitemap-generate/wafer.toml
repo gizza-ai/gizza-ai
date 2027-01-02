@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "sitemap-generate"
+version = "0.1.0"
+abi = 1
+summary = "Build an XML sitemap from a list of URLs, split with an index when it is long"

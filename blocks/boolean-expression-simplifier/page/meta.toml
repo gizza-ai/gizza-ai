@@ -1,0 +1,61 @@
+slug          = "boolean-expression-simplifier"
+title         = "Boolean Expression Simplifier with Don't-Cares"
+description   = "Simplify a boolean expression or a list of minterms to its minimal sum of products and product of sums, with prime implicants and a Karnaugh map."
+tags          = ["boolean expression simplifier", "boolean algebra", "quine-mccluskey", "karnaugh map", "sum of products", "product of sums", "minterms", "prime implicants", "logic gates"]
+h1            = "Boolean Expression Simplifier"
+hero_subtitle = "Enter an expression or row numbers to get the shortest sum of products and product of sums. The calculation runs in your browser."
+wasm          = "gizza_ai_boolean_expression_simplifier_web"
+export        = "run"
+live          = false
+output_label  = "Simplest forms"
+format        = "text"
+wide          = true
+
+[[input]]
+name        = "expression"
+label       = "Boolean expression or row numbers"
+placeholder = "A & !B | A & C"
+source      = "field"
+
+[[input]]
+name        = "variables"
+label       = "Variables, highest bit first (optional)"
+placeholder = "A, B, C, D"
+source      = "field"
+
+[[input]]
+name        = "dont_cares"
+label       = "Don't-care rows (optional)"
+placeholder = "9, 14"
+source      = "field"
+
+[[input]]
+name   = "single_letters"
+label  = "Read AB as A AND B (single_letters)"
+source = "field"
+
+[[input]]
+name   = "notation"
+label  = "Write the result as"
+source = "field"
+
+[input.labels]
+algebra = "AB' + C"
+words   = "(A AND NOT B) OR C"
+code    = "(A && !B) || C"
+
+[[example]]
+label  = "Minterms with don't-cares"
+params = { expression = "m(4,8,10,11,12,15) + d(9,14)", variables = "A, B, C, D", dont_cares = "", single_letters = "false", notation = "algebra" }
+
+[[example]]
+label  = "AB + A'C + BC"
+params = { expression = "AB + A'C + BC", variables = "", dont_cares = "", single_letters = "true", notation = "algebra" }
+
+[[example]]
+label  = "Condition in code"
+params = { expression = "(a && b) || (a && !b) || (!a && b && c)", variables = "", dont_cares = "", single_letters = "false", notation = "code" }
+
+[[example]]
+label  = "Maxterms"
+params = { expression = "M(0,1,2,3,4,5,7,15)", variables = "A, B, C, D", dont_cares = "", single_letters = "false", notation = "algebra" }

@@ -1,0 +1,55 @@
+slug          = "date-range-overlap"
+title         = "Date Range Overlap Calculator: Compare Dates and Times"
+description   = "Check if two or more date or time ranges overlap. See the shared days or hours, the gap between them, every clash in a list, and the merged ranges."
+tags          = ["date range overlap", "overlapping dates", "date overlap calculator", "booking conflict", "merge date ranges", "gap between dates", "interval overlap", "date", "time"]
+h1            = "Date Range Overlap Calculator"
+hero_subtitle = "Enter two or more date or time ranges to see which ones overlap, for how long, and where the gaps are. It runs in your browser."
+wasm          = "gizza_ai_date_range_overlap_web"
+export        = "run"
+live          = false
+output_label  = "Result"
+format        = "text"
+wide          = true
+
+[[input]]
+name        = "ranges"
+label       = "Ranges, one per line: name (optional), start, end"
+placeholder = "Anna, 2026-01-05, 2026-01-10\nBen, 2026-01-08, 2026-01-15"
+source      = "field"
+multiline   = true
+
+[[input]]
+name   = "end"
+label  = "Does the end of a range count?"
+source = "field"
+
+[input.labels]
+auto     = "End days count, end times do not"
+included = "End days and end times count"
+excluded = "Neither counts (hotel nights, check-out days)"
+
+[[input]]
+name   = "date_order"
+label  = "Dates such as 03/04/2026"
+source = "field"
+
+[input.labels]
+auto        = "Ask if unclear"
+day_first   = "Day first (3 April)"
+month_first = "Month first (March 4)"
+
+[[example]]
+label  = "Two holidays"
+params = { ranges = "Anna, 2026-01-05, 2026-01-10\nBen, 2026-01-08, 2026-01-15", end = "auto", date_order = "auto" }
+
+[[example]]
+label  = "Hotel stays, same changeover day"
+params = { ranges = "Smith, 2026-07-04, 2026-07-11\nJones, 2026-07-11, 2026-07-18", end = "excluded", date_order = "auto" }
+
+[[example]]
+label  = "Calls in two time zones"
+params = { ranges = "London, 2026-06-01T14:00+01:00, 2026-06-01T15:30+01:00\nNew York, 2026-06-01T10:00-04:00, 2026-06-01T11:00-04:00", end = "auto", date_order = "auto" }
+
+[[example]]
+label  = "Find clashes in a list"
+params = { ranges = "Design, 2026-03-02, 2026-03-20\nBuild, 2026-03-16, 2026-04-17\nTest, 2026-04-13, 2026-04-30\nLaunch, 2026-05-04, 2026-05-08", end = "auto", date_order = "auto" }

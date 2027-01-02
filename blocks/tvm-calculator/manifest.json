@@ -1,0 +1,103 @@
+{
+  "name": "gizza-ai/tvm-calculator",
+  "version": "0.1.0",
+  "interface": "handler@v1",
+  "summary": "Solve a time-value-of-money problem: give four of periods, rate, present value, payment and future value, and get the fifth",
+  "role": "skill",
+  "tool": {
+    "description": "Solves the time-value-of-money equation like a financial calculator (the N, I/Y, PV, PMT and FV keys of an HP-12C or BA II Plus; Excel's PMT, FV, PV, NPER and RATE): give four and get the fifth. Loan payment: {\"solve_for\": \"payment\", \"mode\": \"loan\", \"periods\": \"30 years\", \"rate\": \"6%\", \"present_value\": \"200000\"} gives -1199.10 a month. Savings: {\"solve_for\": \"future_value\", \"mode\": \"savings\", \"periods\": \"120\", \"rate\": \"5%\", \"present_value\": \"10000\", \"payment\": \"200\"} gives 47526.55. Rate of a loan: {\"solve_for\": \"rate\", \"mode\": \"loan\", \"periods\": \"60\", \"present_value\": \"20000\", \"payment\": \"400\"} gives 7.4201% a year. Yearly payments need payments_per_year 1. In the result, money that you pay is negative and money that you receive is positive, in every mode. Returns summary; solved_for, answer and answer_unit; all five values; rate_percent_per_period and effective_annual_rate_percent; total_of_payments, total_you_pay, total_you_receive and interest (received minus paid: negative is interest you pay); whole_payments if N is not a whole number, with the size of the last payment, which total_of_payments then uses; other_rate_percent_per_year if two rates fit; the equation, also with the numbers; and notes: read them, they say how unclear input was read. If no rate or N fits, the error says why. Payments are equal and regular. Not for uneven cash flows (use npv-irr-calculator), a payment table (amortization-schedule), fees or a legal APR. Not financial advice.",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "compounds_per_year": {
+          "default": "same",
+          "description": "How often a year interest is added: same (default) as payments_per_year, or 1, 2, 4, 6, 12, 24, 26, 52 or 365. For example 2 for a Canadian mortgage, and 1 if the rate is an effective yearly rate.",
+          "enum": [
+            "same",
+            "1",
+            "2",
+            "4",
+            "6",
+            "12",
+            "24",
+            "26",
+            "52",
+            "365"
+          ],
+          "type": "string"
+        },
+        "future_value": {
+          "description": "FV, the amount at the end, after the last period: a savings goal, or what is still owed on a loan. Same forms as present_value. Empty counts as 0.",
+          "type": "string"
+        },
+        "mode": {
+          "default": "signed",
+          "description": "Who pays what. signed (default): you write the signs, as on an HP-12C and in Excel: money you receive is positive, money you pay is negative. The other modes take amounts without a sign and set it: a minus sign is an error on money you receive, and is not used, with a note, on money you pay. loan: you receive present_value, pay payment, and still owe future_value at the end (a balance or balloon). savings: you pay in present_value and payment, and receive future_value. payout: you pay in present_value, and receive payment and what is left, future_value (a pension or withdrawals). Results always have the signs: a loan payment comes out negative.",
+          "enum": [
+            "signed",
+            "loan",
+            "savings",
+            "payout"
+          ],
+          "type": "string"
+        },
+        "payment": {
+          "description": "PMT, the amount paid every period, always the same, such as -400, or 400 in mode loan, savings or payout. Same forms as present_value. \"500 a month\" works if payments_per_year is 12. Empty counts as 0.",
+          "type": "string"
+        },
+        "payments_per_year": {
+          "default": "12",
+          "description": "Payments per year: 1, 2, 4, 6, 12 (default), 24, 26, 52 or 365. Set 1 for yearly payments or yearly periods. Without payments it sets how long a period is.",
+          "enum": [
+            "1",
+            "2",
+            "4",
+            "6",
+            "12",
+            "24",
+            "26",
+            "52",
+            "365"
+          ],
+          "type": "string"
+        },
+        "periods": {
+          "description": "N, the number of payments (not years), such as 360, or a time such as \"30 years\", \"30y\", \"360 months\" or \"2 years 6 months\", which is converted with payments_per_year. Above 0, at most 100,000 payments. A bare number up to 50 is read as payments, with a note. Weeks and days only work with weekly (or two-weekly) and daily payments. A fraction such as 24.5 is used in the equation as it is, as Excel does. Required unless it is calculated.",
+          "type": "string"
+        },
+        "present_value": {
+          "description": "PV, the amount at the start, such as 200000, \"200,000\", \"200k\" or \"1.5 million\". The sign depends on mode. \"1.199,10\" and \"1,199.10\" both work; \"1,500\" is 1500. \"1.500\", \"2000,000\" and \"5m\" are errors, because they can mean two things. \"200,00\" is read as 200, with a note. At most 10^12. A currency sign is optional and nothing is converted. Empty counts as 0.",
+          "type": "string"
+        },
+        "rate": {
+          "description": "I/Y, the nominal rate per year in percent, such as 6 or \"6.25%\". It is divided over the payments of a year: do not divide by 12 yourself. Without a % sign a number between 0 and 1 is an error (0.05 could be 0.05% or 5%), and so is one above 100. \"0.5% per month\" works if payments_per_year is 12. \"6% monthly\" is an error, because it could be 6% a month or 6% a year compounded monthly. For an effective rate (APY, AER, EU or UK APR) set compounds_per_year to 1. A comma is the decimal mark, with a note: \"6,125\" is 6.125%. Above -100% and at most 10,000%; 0 and negative rates work. Required unless it is calculated.",
+          "type": "string"
+        },
+        "solve_for": {
+          "description": "What to calculate: payment (PMT), future_value (FV), present_value (PV), rate (I/Y) or periods (N). Leave that parameter out and give the other four. An amount that you leave out counts as 0, with a note: a loan that is paid off has future_value 0. A value given for what is calculated is not used, with a note.",
+          "enum": [
+            "payment",
+            "future_value",
+            "present_value",
+            "rate",
+            "periods"
+          ],
+          "type": "string"
+        },
+        "timing": {
+          "default": "end",
+          "description": "When payments are made: end (default) of each period, as with most loans, or begin, as with rent, leases and deposits that start today.",
+          "enum": [
+            "end",
+            "begin"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "solve_for"
+      ],
+      "type": "object"
+    }
+  }
+}

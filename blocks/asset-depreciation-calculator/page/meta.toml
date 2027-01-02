@@ -1,0 +1,104 @@
+slug          = "asset-depreciation-calculator"
+title         = "Depreciation Calculator: Straight Line, Declining Balance, MACRS"
+description   = "Get a year-by-year depreciation schedule for an asset: straight line, double-declining balance, sum of the years' digits, units of production or MACRS."
+tags          = ["depreciation calculator", "depreciation schedule", "straight line depreciation", "double declining balance", "macrs", "sum of years digits", "units of production", "accounting", "math"]
+h1            = "Asset Depreciation Calculator"
+hero_subtitle = "Enter the cost, salvage value and useful life. Get the depreciation, accumulated depreciation and book value of every year."
+wasm          = "gizza_ai_asset_depreciation_calculator_web"
+export        = "run"
+live          = false
+output_label  = "Depreciation schedule"
+format        = "text"
+wide          = true
+
+[[input]]
+name        = "cost"
+label       = "Cost of the asset"
+placeholder = "30000"
+source      = "field"
+
+[[input]]
+name        = "salvage_value"
+label       = "Salvage value, or a percentage of the cost (empty is 0)"
+placeholder = "7500"
+source      = "field"
+
+[[input]]
+name   = "method"
+label  = "Method"
+source = "field"
+[input.labels]
+straight_line       = "Straight line"
+declining_balance   = "Declining balance (double, 150% or other)"
+sum_of_years_digits = "Sum of the years' digits"
+units_of_production = "Units of production"
+macrs               = "MACRS (US tax, half-year convention)"
+excel_db            = "Excel's DB function"
+
+[[input]]
+name        = "useful_life"
+label       = "Useful life in years (empty is 10)"
+placeholder = "10"
+source      = "field"
+
+[[input]]
+name        = "factor"
+label       = "Factor (empty is 2, double-declining)"
+placeholder = "2"
+source      = "field"
+
+[[input]]
+name   = "switch_to_straight_line"
+label  = "Switch to straight line when that gives more"
+source = "field"
+
+[[input]]
+name        = "recovery_period"
+label       = "Recovery period: 3, 5 (cars, computers), 7 (office furniture), 10, 15 or 20 years"
+placeholder = "7"
+source      = "field"
+
+[[input]]
+name        = "total_units"
+label       = "Total units in the asset's life"
+placeholder = "100000"
+source      = "field"
+
+[[input]]
+name        = "units_per_year"
+label       = "Units per year (one line per year, or one number for every year)"
+placeholder = "20000; 35000; 30000"
+source      = "field"
+multiline   = true
+
+[[input]]
+name        = "first_year_months"
+label       = "Months in use in the first year (empty is 12)"
+placeholder = "12"
+source      = "field"
+
+[[input]]
+name        = "start_year"
+label       = "First calendar year (optional)"
+placeholder = "2026"
+source      = "field"
+
+[[example]]
+label  = "Straight line"
+params = { cost = "30000", salvage_value = "7500", method = "straight_line", useful_life = "10", factor = "", switch_to_straight_line = "false", recovery_period = "", total_units = "", units_per_year = "", first_year_months = "", start_year = "" }
+
+[[example]]
+label  = "Double-declining balance"
+params = { cost = "2400", salvage_value = "300", method = "declining_balance", useful_life = "10", factor = "2", switch_to_straight_line = "false", recovery_period = "", total_units = "", units_per_year = "", first_year_months = "", start_year = "" }
+
+[[example]]
+label  = "Sum of the years' digits, from July"
+params = { cost = "30000", salvage_value = "7500", method = "sum_of_years_digits", useful_life = "10", factor = "", switch_to_straight_line = "false", recovery_period = "", total_units = "", units_per_year = "", first_year_months = "6", start_year = "2026" }
+
+[[example]]
+label  = "Delivery van by mileage"
+params = { cost = "25000", salvage_value = "5000", method = "units_of_production", useful_life = "", factor = "", switch_to_straight_line = "false", recovery_period = "", total_units = "100000", units_per_year = "20000\n35000\n30000\n15000", first_year_months = "", start_year = "" }
+
+[[example]]
+label  = "MACRS, 7-year property"
+params = { cost = "10000", salvage_value = "", method = "macrs", useful_life = "", factor = "", switch_to_straight_line = "false", recovery_period = "7", total_units = "", units_per_year = "", first_year_months = "", start_year = "2026" }

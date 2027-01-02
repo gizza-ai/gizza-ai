@@ -1,0 +1,66 @@
+slug          = "ratio-calc"
+title         = "Ratio Calculator: Simplify, Solve Proportions, Split"
+description   = "Simplify ratios with two or more terms, solve proportions such as 3:4 = 9:x, and split an amount by a ratio. Exact results, with steps."
+tags          = ["ratio calculator", "proportion calculator", "simplify ratios", "split by ratio", "solve for x", "cross multiplication", "equivalent ratios", "ratio to percentage", "algebra", "math"]
+h1            = "Ratio Calculator"
+hero_subtitle = "Simplify a ratio, solve a proportion for x, or split an amount so that the shares add up. Exact, with steps, in your browser."
+wasm          = "gizza_ai_ratio_calc_web"
+export        = "run"
+live          = false
+output_label  = "Result"
+format        = "text"
+wide          = true
+
+[[input]]
+name        = "ratio"
+label       = "Ratio or proportion, such as 1920:1080 or 3:4 = 9:x"
+placeholder = "2:3"
+source      = "field"
+
+[[input]]
+name        = "split"
+label       = "Amount to split by the ratio (optional)"
+placeholder = "120"
+source      = "field"
+
+[[input]]
+name        = "decimals"
+label       = "Decimals of the shares, 0 to 10, such as 2 for money (optional)"
+placeholder = "2"
+source      = "field"
+
+[[input]]
+name        = "scale_to"
+label       = "Scale one term to this value (optional)"
+placeholder = "10"
+source      = "field"
+
+[[input]]
+name        = "scale_term"
+label       = "Which term to scale (1 is the first)"
+placeholder = "1"
+source      = "field"
+
+[[example]]
+label  = "Simplify 1920:1080"
+params = { ratio = "1920:1080", split = "", decimals = "", scale_to = "", scale_term = "1" }
+
+[[example]]
+label  = "Solve 3:4 = 9:x"
+params = { ratio = "3:4 = 9:x", split = "", decimals = "", scale_to = "", scale_term = "1" }
+
+[[example]]
+label  = "Split 120 in 2:3"
+params = { ratio = "2:3", split = "120", decimals = "", scale_to = "", scale_term = "1" }
+
+[[example]]
+label  = "Split $100 three ways"
+params = { ratio = "1:1:1", split = "$100", decimals = "2", scale_to = "", scale_term = "1" }
+
+[[example]]
+label  = "Scale a 1:2:3 mix"
+params = { ratio = "1:2:3", split = "", decimals = "", scale_to = "7", scale_term = "2" }
+
+[[example]]
+label  = "Ratio of fractions"
+params = { ratio = "3/4:1/2", split = "", decimals = "", scale_to = "", scale_term = "1" }

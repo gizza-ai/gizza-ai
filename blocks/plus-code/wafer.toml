@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "plus-code"
+version = "0.1.0"
+abi = 1
+summary = "Convert latitude and longitude to a Google Plus Code (Open Location Code) and back, including short codes such as 9G8F+6W"

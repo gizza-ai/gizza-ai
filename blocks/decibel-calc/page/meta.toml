@@ -1,0 +1,54 @@
+slug          = "decibel-calc"
+title         = "Decibel Calculator: dB to Ratio, dBm to Watts, dBu to Volts"
+description   = "Convert dB to a power or voltage ratio, dBm to watts and volts, dBu and dBV to volts, dB SPL to pascals. Add sound levels or gains, with the formula."
+tags          = ["decibel calculator", "db to ratio", "ratio to db", "dbm to watts", "dbm to volts", "dbu to volts", "dbv to dbu", "db spl to pascal", "add decibels", "electronics", "physics"]
+h1            = "Decibel Calculator"
+hero_subtitle = "Ratios, dBm, dBW, dBV, dBu and dB SPL to values and back. Combine sound levels or add up gains."
+wasm          = "gizza_ai_decibel_calc_web"
+export        = "run"
+live          = false
+output_label  = "Result"
+format        = "text"
+
+[[input]]
+name        = "expression"
+label       = "Value or expression with units"
+placeholder = "30 dBm in W"
+source      = "field"
+wide        = true
+
+[[input]]
+name        = "kind"
+label       = "Kind of ratio"
+source      = "field"
+[input.labels]
+auto  = "From the input, or both"
+power = "Power (10 × log10)"
+field = "Voltage, current, pressure (20 × log10)"
+
+[[input]]
+name        = "combine"
+label       = "Combine several dB values"
+source      = "field"
+[input.labels]
+auto   = "From the input, or both"
+levels = "As levels of separate sources"
+gains  = "As gains in a chain"
+
+[[input]]
+name        = "impedance"
+label       = "Impedance in ohm (only for power to volts and back)"
+placeholder = "50"
+source      = "field"
+
+[[example]]
+label  = "0 dBm in V at 50 ohm"
+params = { expression = "0 dBm in V", kind = "auto", combine = "auto", impedance = "50" }
+
+[[example]]
+label  = "80 dB + 85 dB"
+params = { expression = "80 dB + 85 dB", kind = "auto", combine = "levels", impedance = "" }
+
+[[example]]
+label  = "Ratio 2 in dB"
+params = { expression = "ratio 2", kind = "auto", combine = "auto", impedance = "" }

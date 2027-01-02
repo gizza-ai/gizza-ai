@@ -1,0 +1,54 @@
+slug          = "semver-range-parser"
+title         = "Semver Range Checker for npm and Cargo Versions"
+description   = "See what a semver range such as ^1.2.3, ~0.2 or 1.x || 2.x means in npm or Cargo, and test a list of versions. Each version that fails gets a reason."
+tags          = ["semver", "semver range", "semantic versioning", "npm", "cargo", "package.json", "version checker", "developer"]
+h1            = "Semver Range Checker"
+hero_subtitle = "Enter a version range from package.json or Cargo.toml. See what it means, and which of your versions satisfy it."
+wasm          = "gizza_ai_semver_range_parser_web"
+export        = "run"
+live          = false
+output_label  = "Result"
+format        = "text"
+wide          = true
+
+[[input]]
+name        = "range"
+label       = "Version range"
+placeholder = "^1.2.3"
+source      = "field"
+
+[[input]]
+name        = "versions"
+label       = "Versions to test (optional, up to 2,000)"
+placeholder = "1.2.2, 1.2.3, 1.9.0, 2.0.0"
+source      = "field"
+multiline   = true
+
+[[input]]
+name   = "dialect"
+label  = "Dialect"
+source = "field"
+[input.labels]
+npm   = "npm (package.json)"
+cargo = "Cargo (Cargo.toml)"
+
+[[input]]
+name   = "include_prerelease"
+label  = "Include prereleases (npm only)"
+source = "field"
+
+[[example]]
+label  = "Caret"
+params = { range = "^1.2.3", versions = "1.2.2\n1.2.3\n1.9.0\n2.0.0-beta.1\n2.0.0", dialect = "npm", include_prerelease = "false" }
+
+[[example]]
+label  = "Two alternatives"
+params = { range = ">=1.2.0 <2.0.0 || 3.x", versions = "1.1.9, 1.5.0, 2.4.0, 3.1.0, 4.0.0", dialect = "npm", include_prerelease = "false" }
+
+[[example]]
+label  = "Prereleases"
+params = { range = ">1.2.3-alpha.3", versions = "1.2.3-alpha.7\n1.2.3\n3.4.5-alpha.9\n3.4.5", dialect = "npm", include_prerelease = "false" }
+
+[[example]]
+label  = "Cargo.toml"
+params = { range = "1.2.3", versions = "1.2.3\n1.3.0\n2.0.0", dialect = "cargo", include_prerelease = "false" }

@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "ratio-calc"
+version = "0.1.0"
+abi = 1
+summary = "Simplify ratios, solve proportions, and split or scale amounts by a ratio, exactly"

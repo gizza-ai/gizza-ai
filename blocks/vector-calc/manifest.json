@@ -1,0 +1,57 @@
+{
+  "name": "gizza-ai/vector-calc",
+  "version": "0.1.0",
+  "interface": "handler@v1",
+  "summary": "Calculate dot and cross product, magnitude, angle, unit vector, projection and more, with exact results.",
+  "role": "skill",
+  "tool": {
+    "description": "Calculate with vectors of 2 to 10 real numbers: add, subtract, scale, dot product, cross product (3D, or the z-component in 2D), magnitude, unit vector, angle between two vectors, scalar and vector projection of a on b, distance, and scalar triple product. Results are exact (fractions and square roots such as √14) with decimals rounded to 10 digits after a ≈ sign; long exact forms are left out. Single operations show their steps. Example: a=\"1, 2, 3\", b=\"4, 5, 6\", operation=\"cross\" gives a × b = (-3, 6, -3). Without an operation it calculates everything that the inputs allow. Each entry of results has a name, text to show, value (a number or a list, null if not defined) and exact. inputs shows the vectors as they were read; show the notes, they say what was assumed. For matrices use matrix-multiply; for ranking many vectors by similarity use vector-similarity. No complex vectors and no vector calculus.",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "a": {
+          "description": "Vector a, 2 to 10 real numbers. Accepted forms: \"1, 2, 3\" (or \"1,2,3\"), \"1 2 3\", \"1,5; 2,5\" and \"2i - 3j + k\", with or without one pair of brackets ( ), [ ], < > or { }. Each number is whole, a decimal, a fraction such as 1/3, or 1.6e-19; at most 30 digits, size 0 or from 1e-50 to 1e50. No roots, π, names or complex numbers. Decimal commas need semicolons between the numbers: \"1,5; 2,5\" is (1.5, 2.5), \"1,5\" is (1, 5), and \"1,5, 2,5\" is an error. Write large numbers without separators (1000). At most 1000 characters.",
+          "type": "string"
+        },
+        "b": {
+          "default": "",
+          "description": "Vector b, in the same forms as a. Needed for add, subtract, dot, cross, angle, projection, distance and triple. It must have as many numbers as a. Exceptions: for cross and triple, a vector of 2 numbers next to one of 3 gets a 0 as its third number, with a note; and a vector written with only i and j gets 0k.",
+          "type": "string"
+        },
+        "c": {
+          "default": "",
+          "description": "Vector c, in the same forms as a. Only for triple (3 numbers), and optional for all, magnitude and unit.",
+          "type": "string"
+        },
+        "operation": {
+          "default": "all",
+          "description": "What to calculate. all: everything that the given inputs allow, without steps. add: a + b. subtract: a - b. scale: scalar × a. dot: a · b. cross: a × b in this order, for 3 numbers; for 2 numbers only the z-component. magnitude: the length of each given vector. unit: the unit vector of each given vector. angle: between a and b, in degrees and radians. projection: of a on b (vector, scalar, and the part perpendicular to b). distance: |a - b|. triple: the scalar triple product a · (b × c). Angle, unit vector and projection on b are an error for the zero vector.",
+          "enum": [
+            "all",
+            "add",
+            "subtract",
+            "scale",
+            "dot",
+            "cross",
+            "magnitude",
+            "unit",
+            "angle",
+            "projection",
+            "distance",
+            "triple"
+          ],
+          "type": "string"
+        },
+        "scalar": {
+          "default": "",
+          "description": "The number to multiply a by, for scale (and optional for all), such as \"3\", \"-2.5\", \"2,5\" or \"1/2\".",
+          "type": "string"
+        }
+      },
+      "required": [
+        "a"
+      ],
+      "type": "object"
+    }
+  }
+}

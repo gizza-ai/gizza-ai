@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "a1c-glucose"
+version = "0.1.0"
+abi = 1
+summary = "Convert between A1C (HbA1c) in % or mmol/mol and estimated average glucose in mg/dL and mmol/L"

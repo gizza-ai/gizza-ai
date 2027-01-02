@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "encoded-polyline-decoder"
+version = "0.1.0"
+abi = 1
+summary = "Decode an encoded polyline to coordinates, CSV, GeoJSON or GPX, or encode coordinates"

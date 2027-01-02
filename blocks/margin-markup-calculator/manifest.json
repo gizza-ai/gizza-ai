@@ -1,0 +1,71 @@
+{
+  "name": "gizza-ai/margin-markup-calculator",
+  "version": "0.1.0",
+  "interface": "handler@v1",
+  "summary": "Work out cost, selling price, profit, margin and markup from any two of them, and convert margin to markup",
+  "role": "skill",
+  "tool": {
+    "description": "Work out cost, selling price, profit, margin and markup from any two of them, or convert a margin to a markup and back (give only that one). Margin = (price - cost) / price; markup = (price - cost) / cost. Optional: tax_rate for the price with and without VAT or sales tax, and discount for the margin that is left after it. Cost 75 at a 40% margin is a price of 125; at a 40% markup it is 105. Use the word that the user used, and mention the other reading if they may have mixed them up. Exact decimal arithmetic, rounded only when shown. Returns summary, cost, price (always without tax), profit, margin_percent, markup_percent (null if it would be a division by 0), tax, price_with_tax, after_discount (with zero_profit_discount_percent, the discount that leaves no profit, if the sale is not at a loss), formulas with the numbers filled in (≈ means rounded), inputs, which shows how each field was read, and notes; check those two. Numbers are text without currency and thousands separators. Not for break-even quantities, overheads, net margin or the tax rules of a country.",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "cost": {
+          "default": "",
+          "description": "What the item costs you, without tax that you can reclaim. Fill in two of cost, price, profit, margin and markup, or only margin or only markup to convert it. Further values are checked against the result; a difference beyond their rounding is an error. Amounts: \"75\", \"$1,200.50\", \"1.200,50 €\", \"USD 75\". A currency sign is accepted and not shown in the result; two different currencies are an error, and nothing is converted. \"1,500\" is 1500, \"12,50\" is 12.5, both with a note; the text \"1.500\" is an error, because it can be 1500 or 1.5 (write \"1500\" or \"1.5\"). \"1.2k\" and \"60 cents\" are errors. At most 60 characters, 1,000,000,000,000 and 15 decimals; JSON numbers are read with 15 digits. Cost cannot be negative.",
+          "type": "string"
+        },
+        "decimals": {
+          "default": "auto",
+          "description": "Decimals of calculated amounts. auto: 2, or up to 4 if an entered amount has more, and more for small amounts so that two digits stay. Entered amounts keep all their decimals. Halves are rounded away from zero. Percentages have up to 2 decimals, or more for small ones and for those near 100%.",
+          "enum": [
+            "auto",
+            "0",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6"
+          ],
+          "type": "string"
+        },
+        "discount": {
+          "default": "",
+          "description": "Optional discount in percent off the price, such as \"20\" or \"20%\", from 0% to 100%; numbers below 1 need the percent sign. Gives the price, profit, margin and markup after it. For a discount in money, enter the lower price as price.",
+          "type": "string"
+        },
+        "margin": {
+          "default": "",
+          "description": "Profit as a percentage of the selling price without tax, also called gross margin, GP or profit margin: (price - cost) / price. \"40\", \"40%\", \"12,5%\" or \"33 1/3%\". Numbers below 1 need the percent sign: 0.4 is an error, because it can be 40% or 0.4%. 100% or more is impossible with a cost above zero; exactly 100% is accepted with price or profit and gives a cost of 0. At least -1,000,000%. Not a net margin after overheads.",
+          "type": "string"
+        },
+        "markup": {
+          "default": "",
+          "description": "Profit as a percentage of the cost: (price - cost) / cost. Written like margin, from -100% to 1,000,000%. It is not a factor: 2.5 times the cost is a markup of 150%, and \"2.5\" is read as 2.5%, with a note. \"1,500%\" is an error; write \"1500%\" or \"1.5%\".",
+          "type": "string"
+        },
+        "price": {
+          "default": "",
+          "description": "The selling price, written like cost. It is read as the price without tax, unless price_includes_tax is true. Before the discount, if there is one. Cannot be negative.",
+          "type": "string"
+        },
+        "price_includes_tax": {
+          "default": false,
+          "description": "true if the entered price includes the tax of tax_rate; the margin is then worked out on the price without it. Needs tax_rate. Not used, with a note, if price is empty.",
+          "type": "boolean"
+        },
+        "profit": {
+          "default": "",
+          "description": "Price without tax minus cost, as an amount of money, written like cost. A loss is negative: \"-20\" or \"(20)\".",
+          "type": "string"
+        },
+        "tax_rate": {
+          "default": "",
+          "description": "Optional VAT, GST or sales tax rate in percent, added to the price without tax: \"20\", \"20%\" or \"8.875%\". From 0% to 1000%; numbers below 1 need the percent sign. Any rate can be used; the tool does not know the rules or rates of a country. It does not change margin and markup.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "feels-like-temperature"
+version = "0.1.0"
+abi = 1
+summary = "Heat index, humidex, wind chill and dew point from temperature, humidity and wind, with the official US and Canadian formulas"

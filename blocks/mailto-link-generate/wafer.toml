@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "mailto-link-generate"
+version = "0.1.0"
+abi = 1
+summary = "Build a mailto: link with recipients, cc, bcc, subject and body, correctly encoded"

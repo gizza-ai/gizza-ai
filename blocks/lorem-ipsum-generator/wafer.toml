@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "lorem-ipsum-generator"
+version = "0.1.0"
+abi = 1
+summary = "Generate lorem ipsum placeholder text by paragraphs, sentences, words or characters"

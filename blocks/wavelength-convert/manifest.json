@@ -1,0 +1,52 @@
+{
+  "name": "gizza-ai/wavelength-convert",
+  "version": "0.1.0",
+  "interface": "handler@v1",
+  "summary": "Convert wavelength, frequency, photon energy and wavenumber of light, and wavelength and frequency of sound",
+  "role": "skill",
+  "tool": {
+    "description": "Convert between wavelength, frequency, photon energy (eV, J, kJ/mol) and wavenumber of light and other electromagnetic waves, or between wavelength and frequency of sound. Pass value with its unit, such as \"500 nm\", and wave: light or sound. Every other quantity comes back at once. Light: frequency_hz, vacuum_wavelength_m and _nm, photon_energy_ev, photon_energy_j, photon_energy_kj_per_mol, wavenumber_per_cm, region (such as visible light (green), named after ISO 21348:2007, which has overlapping ranges), and in_medium with the wavelength and speed there if you pass refractive_index. Sound: frequency_hz, wavelength_m, speed_m_per_s and speed_from; always tell the user which speed was used. Results have 12 significant digits and use the exact SI values of c, h, e and the Avogadro constant; do not quote more digits than the input justifies. Read notes: they say how unclear input was read. Not for the de Broglie wavelength of electrons or other particles, and not for the energy of a whole laser pulse.",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "air_temperature": {
+          "description": "Only for sound in air; not used for light, with a note. The temperature with its unit, \"20 °C\", \"68 °F\" or \"293.15 K\", from -60 to 100 °C. The speed is then 343.2 m/s x sqrt(T / 293.15 K), for dry air (ISO 9613-1). Humid air is up to about 0.6% faster at 30 °C. If sound_speed and air_temperature are both left out, dry air at 20 °C is used, with a note.",
+          "type": "string"
+        },
+        "refractive_index": {
+          "description": "Only for light in a medium: its refractive index n at this wavelength, as a number from 0.9 to 100, such as \"1.333\" for water or \"1.52\" for window glass. Adds the wavelength and speed in the medium; frequency and photon energy stay the same. Leave it out for vacuum. For air (n about 1.0003) the difference matters only from the fourth digit. Not the velocity factor of a cable: enter 1 divided by it. Not used for sound, with a note.",
+          "type": "string"
+        },
+        "sound_speed": {
+          "description": "Only for sound; not used for light, with a note. The speed of sound in the material, with its unit: \"1540 m/s\". Units: m/s, km/s, km/h, ft/s, mph. From 10 to 50000 m/s. Use it for everything except air. Not together with air_temperature.",
+          "type": "string"
+        },
+        "value": {
+          "description": "One number above 0 with its unit: \"500 nm\", \"600 THz\", \"2.5 eV\", \"20000 cm^-1\". The unit is required and decides what is converted. Wavelength: fm, pm, Å, nm, µm (or um), mm, cm, m, km, in, ft. Frequency: Hz to EHz. For light also photon energy (meV, eV, keV, MeV, GeV; J for one photon; kJ/mol or kcal/mol for one mole of photons) and wavenumber 1/λ (cm^-1, m^-1; not 2π/λ). Capital and small letters matter: mHz is millihertz and MHz megahertz; \"mhz\", \"mev\", \"MM\", \"NM\" and \"M\" are errors. Powers of ten: 6e14 or 6 x 10^14, from -99 to 99. \"1,500 nm\" is read as 1500 and \"1.550 nm\" as 1.55, with a note. No ranges or lists. The frequency must be from 1e-6 to 1e30 Hz for light and from 1e-6 to 1e13 Hz for sound.",
+          "type": "string"
+        },
+        "wave": {
+          "description": "light: every electromagnetic wave, from radio to gamma rays. sound: only wavelength and frequency, because sound has no photon energy. No default, because 440 Hz can be either.",
+          "enum": [
+            "light",
+            "sound"
+          ],
+          "type": "string"
+        },
+        "wavelength_in": {
+          "description": "Where the wavelength in value is measured, for light with a refractive_index: vacuum or medium. Then required, with no default. Light is usually named by its wavelength in vacuum: \"500 nm light in water\" is 500 nm in vacuum. Not used for a frequency, an energy, a wavenumber (always 1 divided by the wavelength in vacuum) or sound.",
+          "enum": [
+            "vacuum",
+            "medium"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "value",
+        "wave"
+      ],
+      "type": "object"
+    }
+  }
+}

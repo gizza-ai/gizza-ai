@@ -1,0 +1,32 @@
+{
+  "name": "gizza-ai/cron-expression-parser",
+  "version": "0.1.0",
+  "interface": "handler@v1",
+  "summary": "Explain a cron expression in plain English, field by field, with warnings",
+  "role": "skill",
+  "tool": {
+    "description": "Explain what a cron expression means: a plain-English description, every field with the values it matches, and warnings about common mistakes. Use it to read or check a crontab line; use cron-next-runs to list the next run times. Returns description, expression (the fields that were read, with shortcuts expanded), fields (field, written, allowed, every_value, values in ascending order with Sunday as 0, and names for months and weekdays), runs_on (every day, day of month, day of week, either day field, or both day fields), never_runs (true for impossible dates such as February 30), warnings and notes. Read the warnings: they say how unclear input was read and where the schedule differs from what it seems to say, for example that */7 in day of month is not every 7 days, that */90 minutes is not every 90 minutes, that a set day of month and day of week run on either match, or that months without a 31st are skipped. The rules are those of Linux cron (crontab(5), cronie); other schedulers can differ. Times are in the time zone of the server that runs the job; no time zone is converted.",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "clock": {
+          "default": "24h",
+          "description": "How to write times in the description: 24h (default, 17:30) or 12h (5:30 PM).",
+          "enum": [
+            "24h",
+            "12h"
+          ],
+          "type": "string"
+        },
+        "expression": {
+          "description": "The cron expression. 5 fields separated by spaces: minute (0-59), hour (0-23), day of month (1-31), month (1-12 or JAN-DEC), day of week (0-7 or SUN-SAT, 0 and 7 are Sunday), such as \"0 9 * * MON-FRI\". 6 fields are read with seconds first, with a warning. Also @hourly, @daily, @midnight, @weekly, @monthly, @yearly and @annually. Fields take *, values, lists (1,15), ranges (9-17) and steps (*/15, 10-50/5), without spaces inside a field. \"5/15\" is read as 5-59/15 with a warning, because Linux cron refuses it. \"FRI-SUN\" is read as 5-7; other backwards ranges such as 22-6 are an error that shows the fix. If day of month and day of week are both set, a day that matches either one counts; if one of them starts with *, such as */2, both must match, as in Linux cron. A command after 5 fields is ignored with a warning. Not read, with an error that says why: Quartz and AWS EventBridge syntax (?, L, W, #, a year field, cron(...)), Jenkins H, ~, @reboot, @every and CRON_TZ=. One expression, at most 1000 characters.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "expression"
+      ],
+      "type": "object"
+    }
+  }
+}
