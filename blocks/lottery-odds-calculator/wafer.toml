@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "lottery-odds-calculator"
+version = "0.1.0"
+abi = 1
+summary = "Calculate the odds of the jackpot and every smaller prize tier of a lottery from its format"

@@ -1,0 +1,14 @@
+#tool-output:not(.error) { font-size: 15px; font-weight: 400; line-height: 1.5; overflow-wrap: anywhere; }
+#tool-output .lo-answer { font-size: 18px; font-weight: 700; }
+#tool-output .lo-text { margin-top: 12px; }
+#tool-output .lo-title { margin: 14px 0 4px; font-size: 14px; font-weight: 600; }
+#tool-output .lo-scroll { overflow-x: auto; }
+#tool-output table { border-collapse: collapse; width: 100%; font-size: 14px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+#tool-output th, #tool-output td { padding: 4px 6px; text-align: right; border-bottom: 1px solid #cbd5e1; }
+#tool-output th:first-child, #tool-output td:first-child { text-align: left; }
+#tool-output .lo-pays { font-weight: 600; }
+@media (max-width: 600px) {
+  #tool-output table { font-size: 11.5px; }
+  #tool-output th, #tool-output td { padding: 4px 3px; }
+  .tool-content table { display: block; overflow-x: auto; }
+}
