@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "area-under-curve"
+version = "0.1.0"
+abi = 1
+summary = "Integrate a function or x,y data numerically and shade the area under the curve"
