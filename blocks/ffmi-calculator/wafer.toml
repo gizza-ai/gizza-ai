@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "ffmi-calculator"
+version = "0.1.0"
+abi = 1
+summary = "Calculate fat-free mass index (FFMI) and lean body mass from weight, height and body fat, or estimate lean mass without body fat"
