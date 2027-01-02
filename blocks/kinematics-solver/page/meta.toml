@@ -1,0 +1,53 @@
+slug          = "kinematics-solver"
+title         = "Kinematics Solver: SUVAT Equations of Motion Calculator"
+description   = "Solve the SUVAT equations of motion: enter any three of displacement, initial velocity, final velocity, acceleration and time to get the other two, with steps."
+tags          = ["kinematics solver", "suvat calculator", "equations of motion", "constant acceleration", "kinematics", "displacement", "velocity", "free fall", "braking distance", "physics"]
+h1            = "Kinematics Solver (SUVAT)"
+hero_subtitle = "Fill in any three of the five values to get the other two, with the equations used."
+wasm          = "gizza_ai_kinematics_solver_web"
+export        = "run"
+live          = false
+output_label  = "Result"
+format        = "text"
+
+[[input]]
+name        = "displacement"
+label       = "Displacement s (m, km, ft, mi)"
+placeholder = "none"
+source      = "field"
+
+[[input]]
+name        = "initial_velocity"
+label       = "Initial velocity u (m/s, km/h, mph, ft/s)"
+placeholder = "0 m/s"
+source      = "field"
+
+[[input]]
+name        = "final_velocity"
+label       = "Final velocity v (m/s, km/h, mph, ft/s)"
+placeholder = "none"
+source      = "field"
+
+[[input]]
+name        = "acceleration"
+label       = "Acceleration a (m/s², ft/s², g), negative for braking"
+placeholder = "9.81 m/s²"
+source      = "field"
+
+[[input]]
+name        = "time"
+label       = "Time t (s, min, h)"
+placeholder = "3 s"
+source      = "field"
+
+[[example]]
+label  = "Fall for 3 seconds"
+params = { displacement = "", initial_velocity = "0 m/s", final_velocity = "", acceleration = "9.81 m/s²", time = "3 s" }
+
+[[example]]
+label  = "Ball thrown up: two answers"
+params = { displacement = "10 m", initial_velocity = "15 m/s", final_velocity = "", acceleration = "-9.81 m/s²", time = "" }
+
+[[example]]
+label  = "0 to 100 km/h in 8 s"
+params = { displacement = "", initial_velocity = "0 km/h", final_velocity = "100 km/h", acceleration = "", time = "8 s" }
