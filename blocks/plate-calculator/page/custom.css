@@ -1,0 +1,14 @@
+/* The plates stand out in the text, and above it one side of the bar is drawn. */
+#tool-output:not(.error) { font-size: 15px; font-weight: 400; line-height: 1.5; }
+#plates-drawing { display: flex; flex-wrap: wrap; gap: 8px 32px; }
+#plates-drawing .plates-bar { margin: 4px 0 10px; }
+#plates-drawing .plates-caption { display: block; font-size: 13px; margin-bottom: 4px; }
+#plates-drawing .plates-sleeve { display: flex; width: fit-content; max-width: 100%; box-sizing: border-box; align-items: center; gap: 2px; min-height: 100px; padding: 0 18px 0 28px; background: linear-gradient(#9aa0a6, #9aa0a6) center / 100% 10px no-repeat; }
+#plates-drawing .plates-plate { display: flex; align-items: center; justify-content: center; flex: 0 1 36px; min-width: 0; box-sizing: border-box; border: 1px solid #333; border-radius: 4px; font-size: 12px; font-weight: 700; color: #fff; }
+#plates-drawing .plates-red { background: #c62828; }
+#plates-drawing .plates-blue { background: #1555b0; }
+#plates-drawing .plates-yellow { background: #f6c915; color: #111; }
+#plates-drawing .plates-green { background: #1f7a33; }
+#plates-drawing .plates-white { background: #fff; color: #111; }
+#plates-drawing .plates-grey { background: #4a4f55; }
+@media (max-width: 600px) { .tool-content table { display: block; overflow-x: auto; } }
