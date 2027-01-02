@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "bowling-score-calculator"
+version = "0.1.0"
+abi = 1
+summary = "Score ten-pin bowling games frame by frame from the rolls, with the highest score still possible for an unfinished game."

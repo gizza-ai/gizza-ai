@@ -1,0 +1,6 @@
+.tool-widget label, .tool-widget .tool-field-label { text-transform: none; }
+/* The score stands out; the table keeps its columns. */
+#tool-output:not(.error) { font-size: 14px; font-weight: 400; line-height: 1.5; overflow-wrap: anywhere; }
+#tool-output .bs-answer { font-size: 18px; font-weight: 700; }
+#tool-output .bs-table { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "DejaVu Sans Mono", monospace; font-size: 13px; }
+@media (max-width: 600px) { #tool-output .bs-table { font-size: 12px; } }
