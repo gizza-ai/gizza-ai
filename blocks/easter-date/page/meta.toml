@@ -1,0 +1,59 @@
+slug          = "easter-date"
+title         = "Easter Date Calculator: Western and Orthodox"
+description   = "Find the date of Easter for any year from 1583 to 4099, Western and Orthodox, with Ash Wednesday, Good Friday, Ascension, Pentecost and Corpus Christi."
+tags          = ["easter", "easter date", "when is easter", "orthodox easter", "good friday", "ash wednesday", "pentecost", "ascension", "movable feasts", "computus", "calendar", "date"]
+h1            = "Easter Date Calculator"
+hero_subtitle = "Enter a year, a list or a range to see Western and Orthodox Easter and the days that move with them. It runs in your browser."
+wasm          = "gizza_ai_easter_date_web"
+export        = "run"
+live          = false
+output_label  = "Result"
+format        = "text"
+wide          = true
+
+[[input]]
+name        = "years"
+label       = "Year, list or range (1583 to 4099)"
+placeholder = "2027, 2030 to 2035"
+source      = "field"
+multiline   = true
+
+[[input]]
+name   = "church"
+label  = "Church"
+source = "field"
+
+[input.labels]
+both     = "Western and Orthodox"
+western  = "Western (Catholic, Protestant)"
+orthodox = "Orthodox"
+
+[[input]]
+name   = "day"
+label  = "Day"
+source = "field"
+
+[input.labels]
+all            = "All days"
+clean_monday   = "Clean Monday (Orthodox)"
+ash_wednesday  = "Ash Wednesday"
+palm_sunday    = "Palm Sunday"
+good_friday    = "Good Friday"
+easter_sunday  = "Easter Sunday"
+easter_monday  = "Easter Monday"
+ascension      = "Ascension"
+pentecost      = "Pentecost"
+whit_monday    = "Whit Monday"
+corpus_christi = "Corpus Christi"
+
+[[example]]
+label  = "2027"
+params = { years = "2027", church = "both", day = "all" }
+
+[[example]]
+label  = "Easter from 2025 to 2035"
+params = { years = "2025 to 2035", church = "both", day = "easter_sunday" }
+
+[[example]]
+label  = "Good Friday from 2027 to 2032"
+params = { years = "2027 to 2032", church = "western", day = "good_friday" }

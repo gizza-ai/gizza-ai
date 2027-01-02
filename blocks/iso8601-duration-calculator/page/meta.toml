@@ -1,0 +1,31 @@
+slug          = "iso8601-duration-calculator"
+title         = "ISO 8601 Duration Calculator: Read, Convert and Add"
+description   = "Turn ISO 8601 durations like PT36H or P1DT12H into words, seconds and d:hh:mm:ss, write 90 min or 1:30:00 as an ISO 8601 duration, and add up a list."
+tags          = ["iso 8601 duration", "duration converter", "duration parser", "pt1h30m", "duration to seconds", "seconds to iso 8601", "time", "datetime", "developer"]
+h1            = "ISO 8601 Duration Calculator"
+hero_subtitle = "Paste durations like PT36H to see what they mean and how many seconds they are, or write 1h 30m to get PT1H30M. One per line, with the sum."
+wasm          = "gizza_ai_iso8601_duration_calculator_web"
+export        = "run"
+live          = true
+output_label  = "Result"
+format        = "text"
+
+[[input]]
+name        = "durations"
+label       = "Durations, one per line"
+placeholder = "P1DT12H"
+source      = "field"
+multiline   = true
+wide        = true
+
+[[example]]
+label  = "PT36H"
+params = { durations = "PT36H" }
+
+[[example]]
+label  = "90 min to ISO 8601"
+params = { durations = "90 min" }
+
+[[example]]
+label  = "Add up three"
+params = { durations = "PT1H30M\n45 min\n0:20:30" }

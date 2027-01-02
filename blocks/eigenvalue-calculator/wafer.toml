@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "eigenvalue-calculator"
+version = "0.1.0"
+abi = 1
+summary = "Find the eigenvalues and eigenvectors of a square matrix, real or complex"

@@ -1,0 +1,36 @@
+{
+  "name": "gizza-ai/plate-calculator",
+  "version": "0.1.0",
+  "interface": "handler@v1",
+  "summary": "Find the barbell plates per side for a target weight in kg or lb, or add up a loaded bar",
+  "role": "skill",
+  "tool": {
+    "description": "Work out which plates go on each side of a barbell for a target weight, or add up the plates on a loaded bar. Give target (\"100 kg\") or loaded (\"25, 15 kg\" on one side), and optionally bar, collars and the plates at hand with the number of pairs. Each side gets (target - bar - 2 collars) / 2, with the fewest plates of all combinations, and of equally few the heaviest first. Returns text, target, target_possible (false if it cannot be loaded exactly; null with loaded), load (the answer, or null), nearest_below and nearest_above (only if target_possible is false; nearest_above is null when all plates are used), bar, collar_each, plates_at_hand (pairs null: any number) and notes. load and the nearest weights have each_side (weight and count, heaviest first), each_side_weight, plate_unit, total_kg, total_lb and difference (total minus target, in the unit of the target). Weights that are not exact in a unit are rounded to 2 decimals; 1 lb is 0.45359237 kg. Read the notes: they say how a number without a unit was read. Not covered: training plans and one-rep max.",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "bar": {
+          "description": "Weight of the empty bar, such as \"20 kg\", \"15 kg\", \"45 lb\" or \"35 lb\"; 0 to 100 kg or 220 lb (0 for a machine). Default: 20 kg, or 45 lb if the other fields are in lb. If the target and the plates have different units, the bar is required. It can have another unit than the target; the plates then have the unit of the bar unless plates says otherwise. A bare number up to 25 is taken as kg and above 25 as lb; if that does not fit the unit of the other fields it is an error.",
+          "type": "string"
+        },
+        "collars": {
+          "description": "Weight of ONE collar, such as \"2.5 kg\"; two are counted. Default: none. Competition collars are 2.5 kg each; light spring clips are usually left out. More than 2.5 kg needs \"each\" (\"3 kg each\"), because it may be the weight of the pair. At most 10 kg or 22 lb each.",
+          "type": "string"
+        },
+        "loaded": {
+          "description": "Instead of target: the plates on ONE side of the bar, to get the total. \"25, 20, 2.5 kg\", \"25 + 20 + 2.5 kg\" or \"2x20, 1x10 kg\" (number first, then the size). Do not write the plates of both sides. One unit for the whole list; a list without a unit takes that of the other fields, or else lb if it has a 35, 45, 55 or 100, or else kg, with a note, and is an error if it has a size that does not fit that unit (45 in kg, 20 in lb). At most 15 entries, 500 characters, 100 plates of a size, and 1000 kg or 2200 lb in total. Plates of 0.1 to 100 kg or 0.1 to 220 lb. Unclear: \"2,5\" (write 2.5, or \"2, 5\" for two plates), \"20x2\" (write 2x20), 45/25 and fractions are errors.",
+          "type": "string"
+        },
+        "plates": {
+          "description": "The plates to choose from, for target. Sizes alone mean any number of each: \"25, 20, 10, 5, 2.5 kg\". With the number of PAIRS in front of every size: \"2x20, 1x10, 2x5 kg\" (2x20 is two pairs, four plates). Default: 25, 20, 15, 10, 5, 2.5, 1.25 kg for a bar in kg, or 45, 35, 25, 10, 5, 2.5 lb for a bar in lb, any number of each. Each size once, one unit for the list, at most 15 sizes, 500 characters and 100 pairs of a size; sizes of 0.1 to 100 kg or 0.1 to 220 lb with at most 3 decimals. A list without a unit, \"2,5\", \"20x2\", 45/25 and fractions are treated as in loaded. Leave it empty with loaded.",
+          "type": "string"
+        },
+        "target": {
+          "description": "The total weight to load, with the bar and collars: one number with kg or lb, such as \"100 kg\" or \"225 lb\". At most 1000 kg or 2200 lb and 3 decimals. Give target or loaded, not both; leave the other out, or write none. Always write the unit if you know it: a bare number takes the unit of the bar, or else of the other fields, or else kg, with a note, and it is an error where it looks like lb on a kg bar (135, 185 or more than 200). \"one plate\" to \"ten plates\" is gym talk for that many 20 kg plates per side on a 20 kg bar, or 45 lb plates on a 45 lb bar: \"two plates\" is 100 kg, or 225 lb if the bar or another field is in lb, with a note. A decimal comma (102,5) is accepted with a note; 1.000, 1 000, ranges and \"100 kg (220 lb)\" are errors. A target below the empty bar is an error.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  }
+}

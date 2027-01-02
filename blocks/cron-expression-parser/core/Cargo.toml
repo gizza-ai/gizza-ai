@@ -1,0 +1,10 @@
+[package]
+name = "gizza-ai-cron-expression-parser-core"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.82"
+
+[dependencies]
+
+[dev-dependencies]
+gizza-ai-cron-next-runs-core = { path = "../../cron-next-runs/core" }

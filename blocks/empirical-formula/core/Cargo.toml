@@ -1,0 +1,9 @@
+[package]
+name = "gizza-ai-empirical-formula-core"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.82"
+
+[dependencies]
+# One table of atomic weights for all chemistry tools.
+gizza-ai-molecular-weight-calculator-core = { path = "../../molecular-weight-calculator/core" }

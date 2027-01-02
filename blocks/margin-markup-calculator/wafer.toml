@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "margin-markup-calculator"
+version = "0.1.0"
+abi = 1
+summary = "Work out cost, selling price, profit, margin and markup from any two of them, and convert margin to markup"

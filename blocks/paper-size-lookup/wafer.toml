@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "paper-size-lookup"
+version = "0.1.0"
+abi = 1
+summary = "Look up ISO A, B, C, DL and US paper sizes in mm, inches, points and pixels, or find the name of a size"

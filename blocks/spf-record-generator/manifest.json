@@ -1,0 +1,81 @@
+{
+  "name": "gizza-ai/spf-record-generator",
+  "version": "0.1.0",
+  "interface": "handler@v1",
+  "summary": "Build an SPF TXT record from the servers and mail providers of a domain, or add senders to an existing one",
+  "role": "skill",
+  "tool": {
+    "description": "Build the one SPF TXT record of a domain by RFC 7208, or add senders to the record it has (existing_record). Example: {\"domain\": \"example.com\", \"google_workspace\": true, \"ip_addresses\": \"192.0.2.10\"} gives v=spf1 ip4:192.0.2.10 include:_spf.google.com ~all. Give at least one sender, a redirect or an existing record, or set mode to no_mail. Returns summary; name, type, value and zone_line of the record (TTL 3600, split into quoted strings of at most 255 characters); where_to_publish; length; lookups (count of the terms that need a DNS lookup, limit 10, and complete: false if an include or redirect can add more, so the count is then a minimum); warnings and notes: read them; and terms (each explained). Every record passes the rules of spf-record-validator. A record with more than 10 lookups or more than 30 terms (not counting v=spf1 and the ending) is an error. Warnings start at 8 lookups, at 3 terms with a or mx (empty answers for IPv6 senders), and at more than 450 characters for name and value together. A domain may have only one SPF record: always ask for the current one and merge it. It does not query DNS: it does not see the current record, does not check whether names exist, and does not replace includes by addresses. It does not build DKIM or DMARC records.",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "domain": {
+          "description": "The domain of the email addresses, such as example.com for jane@example.com. Give it if you know it: it goes into name and zone_line, and the tool can then find terms that name the domain itself. Without it the name is @, or the one in front of existing_record. One domain only. The record counts for this exact name: a subdomain that sends mail needs its own. Capital letters and a dot at the end are fine; a web address or an email address is reduced to its domain, with a note. International names are changed to their xn-- form, with a note. At most 253 characters.",
+          "type": "string"
+        },
+        "ending": {
+          "default": "auto",
+          "description": "What receivers hear about all other servers. auto (default): keeps the ending of existing_record, otherwise ~all; none if there is a redirect. softfail (~all): suspicious, but usually delivered; the safe start. fail (-all): may be refused; use it when DMARC reports have shown for some weeks that all your own mail passes. neutral (?all): no protection. allow_everyone (+all): every server in the world may send as the domain; almost never right. pass and +all are refused.",
+          "enum": [
+            "auto",
+            "softfail",
+            "fail",
+            "neutral",
+            "allow_everyone"
+          ],
+          "type": "string"
+        },
+        "existing_record": {
+          "description": "The SPF record that the domain has now, to add senders to it: the text from v=spf1 on, or a line from a zone file or dig. Not a domain name, because DNS is not queried. Its terms keep their order and their signs, new senders are added behind them, and doubles are removed, so the result replaces the old record. Several records of the same domain, one per line, are merged into one. ptr, exists, mx:domain and exp= can only come from here. Errors: a record that is not valid, a term after all, include= with an equals sign, +all without another ending. At most 10,000 characters.",
+          "type": "string"
+        },
+        "google_workspace": {
+          "default": false,
+          "description": "true if the domain sends with Google Workspace. Adds include:_spf.google.com, the name as of January 2027; check the provider's current documentation. Default false.",
+          "type": "boolean"
+        },
+        "hosts": {
+          "description": "Names of your own servers whose addresses send mail, such as mail.example.com. Adds a:mail.example.com. Not for mail providers, which belong into includes. Separate them with commas, spaces or line breaks. Each costs 1 DNS lookup. At most 5000 characters.",
+          "type": "string"
+        },
+        "includes": {
+          "description": "Domains that other mail providers name for SPF in their documentation, such as _spf.example.net; include: in front is optional. Do not guess them from the name of the provider: if the domain has no SPF record, the check fails with permerror. Separate them with commas, spaces or line breaks. Each costs 1 DNS lookup plus those inside its own record. Macros such as %{i} are passed on untested, with a note. At most 5000 characters.",
+          "type": "string"
+        },
+        "ip_addresses": {
+          "description": "IPv4 and IPv6 addresses or networks that send mail, such as 192.0.2.10, 198.51.100.0/24, 2001:db8::/32. Separate them with commas, spaces or line breaks. They need no DNS lookup. An address without a prefix length is one single address. If the address is inside a network, as in 192.0.2.5/24, the whole network 192.0.2.0/24 is written, with a note. ip4: and ip6: in front are optional and corrected if they do not fit. Errors: ranges with a hyphen, network masks, incomplete addresses, ports, IPv4 addresses in IPv6 form, and /0. Private addresses give a warning. At most 5000 characters.",
+          "type": "string"
+        },
+        "microsoft_365": {
+          "default": false,
+          "description": "true if the domain sends with Microsoft 365 (Exchange Online). Adds include:spf.protection.outlook.com, the name as of January 2027; check the provider's current documentation. The clouds for US government and China have other names, which belong into includes. Default false.",
+          "type": "boolean"
+        },
+        "mode": {
+          "default": "sends_mail",
+          "description": "sends_mail (default): the record lists the senders. no_mail: for a domain that never sends mail; the record is v=spf1 -all. All senders, redirect and existing_record must then be empty or false, and ending auto or fail.",
+          "enum": [
+            "sends_mail",
+            "no_mail"
+          ],
+          "type": "string"
+        },
+        "redirect": {
+          "description": "Rarely needed: the domain whose SPF record decides if no sender here matches, such as _spf.example.net. It takes the place of the ending, so leave ending on auto: together with any other ending it is an error, because receivers ignore a redirect next to all. For a mail provider use includes.",
+          "type": "string"
+        },
+        "use_a": {
+          "default": false,
+          "description": "true if the server behind the domain itself (its A and AAAA records, often the website) sends mail. Adds a. Default false. Costs 1 DNS lookup.",
+          "type": "boolean"
+        },
+        "use_mx": {
+          "default": false,
+          "description": "true if the servers that receive mail for the domain (its MX records) also send it. Adds mx. Default false. Not needed for Google Workspace or Microsoft 365, which have their own include. Costs 1 DNS lookup.",
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    }
+  }
+}

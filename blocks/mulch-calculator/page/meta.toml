@@ -1,0 +1,54 @@
+slug          = "mulch-calculator"
+title         = "Mulch Calculator: Cubic Yards, Liters and Bags"
+description   = "Work out how much mulch, soil, compost or gravel your beds need, in cubic yards, cubic meters, liters and bags. Rectangles, circles and triangles."
+tags          = ["mulch calculator", "soil calculator", "topsoil calculator", "compost calculator", "gravel calculator", "cubic yards", "how many bags of mulch", "garden bed", "raised bed", "landscaping", "coverage", "volume", "math", "calculator"]
+h1            = "Mulch Calculator"
+hero_subtitle = "Enter your beds and the depth. You get the volume of mulch, soil, compost or gravel, the number of bags, and the cost if you add a price."
+wasm          = "gizza_ai_mulch_calculator_web"
+export        = "run"
+live          = false
+output_label  = "Result"
+format        = "text"
+
+[[input]]
+name        = "bed"
+label       = "Beds, with units (one per line)"
+placeholder = "10 ft x 20 ft"
+source      = "field"
+multiline   = true
+
+[[input]]
+name        = "depth"
+label       = "Depth, with its unit"
+placeholder = "3 in"
+source      = "field"
+
+[[input]]
+name        = "bag_size"
+label       = "Bag size, in cu ft or L"
+placeholder = "2 cu ft"
+source      = "field"
+
+[[input]]
+name        = "price"
+label       = "Price (optional): per bag, cu yd or m3"
+placeholder = "$4.50 per bag"
+source      = "field"
+
+[[input]]
+name        = "density"
+label       = "Density (optional), for the weight"
+placeholder = "50 lb/cu ft"
+source      = "field"
+
+[[example]]
+label  = "10 × 20 ft bed, 3 in deep"
+params = { bed = "10 ft x 20 ft", depth = "3 in", bag_size = "2 cu ft", price = "$4.50 per bag", density = "" }
+
+[[example]]
+label  = "Two beds: a rectangle and a circle"
+params = { bed = "4 ft x 12 ft; circle 6 ft diameter", depth = "3 in", bag_size = "2 cu ft", price = "$35 per cu yd", density = "" }
+
+[[example]]
+label  = "5 × 2 m, 7.5 cm deep, 50 L bags"
+params = { bed = "5 m x 2 m", depth = "7.5 cm", bag_size = "50 L", price = "", density = "" }

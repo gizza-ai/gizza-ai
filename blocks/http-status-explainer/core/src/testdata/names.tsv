@@ -1,0 +1,206 @@
+RFC 2616 section 6.1.1	100	Continue
+RFC 2616 section 6.1.1	101	Switching Protocols
+RFC 2616 section 6.1.1	200	OK
+RFC 2616 section 6.1.1	201	Created
+RFC 2616 section 6.1.1	202	Accepted
+RFC 2616 section 6.1.1	203	Non-Authoritative Information
+RFC 2616 section 6.1.1	204	No Content
+RFC 2616 section 6.1.1	205	Reset Content
+RFC 2616 section 6.1.1	206	Partial Content
+RFC 2616 section 6.1.1	300	Multiple Choices
+RFC 2616 section 6.1.1	301	Moved Permanently
+RFC 2616 section 6.1.1	302	Found
+RFC 2616 section 6.1.1	303	See Other
+RFC 2616 section 6.1.1	304	Not Modified
+RFC 2616 section 6.1.1	305	Use Proxy
+RFC 2616 section 6.1.1	307	Temporary Redirect
+RFC 2616 section 6.1.1	400	Bad Request
+RFC 2616 section 6.1.1	401	Unauthorized
+RFC 2616 section 6.1.1	402	Payment Required
+RFC 2616 section 6.1.1	403	Forbidden
+RFC 2616 section 6.1.1	404	Not Found
+RFC 2616 section 6.1.1	405	Method Not Allowed
+RFC 2616 section 6.1.1	406	Not Acceptable
+RFC 2616 section 6.1.1	407	Proxy Authentication Required
+RFC 2616 section 6.1.1	408	Request Time-out
+RFC 2616 section 6.1.1	409	Conflict
+RFC 2616 section 6.1.1	410	Gone
+RFC 2616 section 6.1.1	411	Length Required
+RFC 2616 section 6.1.1	412	Precondition Failed
+RFC 2616 section 6.1.1	413	Request Entity Too Large
+RFC 2616 section 6.1.1	414	Request-URI Too Large
+RFC 2616 section 6.1.1	415	Unsupported Media Type
+RFC 2616 section 6.1.1	416	Requested range not satisfiable
+RFC 2616 section 6.1.1	417	Expectation Failed
+RFC 2616 section 6.1.1	500	Internal Server Error
+RFC 2616 section 6.1.1	501	Not Implemented
+RFC 2616 section 6.1.1	502	Bad Gateway
+RFC 2616 section 6.1.1	503	Service Unavailable
+RFC 2616 section 6.1.1	504	Gateway Time-out
+RFC 2616 section 6.1.1	505	HTTP Version not supported
+RFC 7231 section 6.1	100	Continue
+RFC 7231 section 6.1	101	Switching Protocols
+RFC 7231 section 6.1	200	OK
+RFC 7231 section 6.1	201	Created
+RFC 7231 section 6.1	202	Accepted
+RFC 7231 section 6.1	203	Non-Authoritative Information
+RFC 7231 section 6.1	204	No Content
+RFC 7231 section 6.1	205	Reset Content
+RFC 7231 section 6.1	206	Partial Content
+RFC 7231 section 6.1	300	Multiple Choices
+RFC 7231 section 6.1	301	Moved Permanently
+RFC 7231 section 6.1	302	Found
+RFC 7231 section 6.1	303	See Other
+RFC 7231 section 6.1	304	Not Modified
+RFC 7231 section 6.1	305	Use Proxy
+RFC 7231 section 6.1	307	Temporary Redirect
+RFC 7231 section 6.1	400	Bad Request
+RFC 7231 section 6.1	401	Unauthorized
+RFC 7231 section 6.1	402	Payment Required
+RFC 7231 section 6.1	403	Forbidden
+RFC 7231 section 6.1	404	Not Found
+RFC 7231 section 6.1	405	Method Not Allowed
+RFC 7231 section 6.1	406	Not Acceptable
+RFC 7231 section 6.1	407	Proxy Authentication Required
+RFC 7231 section 6.1	408	Request Timeout
+RFC 7231 section 6.1	409	Conflict
+RFC 7231 section 6.1	410	Gone
+RFC 7231 section 6.1	411	Length Required
+RFC 7231 section 6.1	412	Precondition Failed
+RFC 7231 section 6.1	413	Payload Too Large
+RFC 7231 section 6.1	414	URI Too Long
+RFC 7231 section 6.1	415	Unsupported Media Type
+RFC 7231 section 6.1	416	Range Not Satisfiable
+RFC 7231 section 6.1	417	Expectation Failed
+RFC 7231 section 6.1	426	Upgrade Required
+RFC 7231 section 6.1	500	Internal Server Error
+RFC 7231 section 6.1	501	Not Implemented
+RFC 7231 section 6.1	502	Bad Gateway
+RFC 7231 section 6.1	503	Service Unavailable
+RFC 7231 section 6.1	504	Gateway Timeout
+RFC 7231 section 6.1	505	HTTP Version Not Supported
+Node.js 20.19 http.STATUS_CODES	100	Continue
+Node.js 20.19 http.STATUS_CODES	101	Switching Protocols
+Node.js 20.19 http.STATUS_CODES	102	Processing
+Node.js 20.19 http.STATUS_CODES	103	Early Hints
+Node.js 20.19 http.STATUS_CODES	200	OK
+Node.js 20.19 http.STATUS_CODES	201	Created
+Node.js 20.19 http.STATUS_CODES	202	Accepted
+Node.js 20.19 http.STATUS_CODES	203	Non-Authoritative Information
+Node.js 20.19 http.STATUS_CODES	204	No Content
+Node.js 20.19 http.STATUS_CODES	205	Reset Content
+Node.js 20.19 http.STATUS_CODES	206	Partial Content
+Node.js 20.19 http.STATUS_CODES	207	Multi-Status
+Node.js 20.19 http.STATUS_CODES	208	Already Reported
+Node.js 20.19 http.STATUS_CODES	226	IM Used
+Node.js 20.19 http.STATUS_CODES	300	Multiple Choices
+Node.js 20.19 http.STATUS_CODES	301	Moved Permanently
+Node.js 20.19 http.STATUS_CODES	302	Found
+Node.js 20.19 http.STATUS_CODES	303	See Other
+Node.js 20.19 http.STATUS_CODES	304	Not Modified
+Node.js 20.19 http.STATUS_CODES	305	Use Proxy
+Node.js 20.19 http.STATUS_CODES	307	Temporary Redirect
+Node.js 20.19 http.STATUS_CODES	308	Permanent Redirect
+Node.js 20.19 http.STATUS_CODES	400	Bad Request
+Node.js 20.19 http.STATUS_CODES	401	Unauthorized
+Node.js 20.19 http.STATUS_CODES	402	Payment Required
+Node.js 20.19 http.STATUS_CODES	403	Forbidden
+Node.js 20.19 http.STATUS_CODES	404	Not Found
+Node.js 20.19 http.STATUS_CODES	405	Method Not Allowed
+Node.js 20.19 http.STATUS_CODES	406	Not Acceptable
+Node.js 20.19 http.STATUS_CODES	407	Proxy Authentication Required
+Node.js 20.19 http.STATUS_CODES	408	Request Timeout
+Node.js 20.19 http.STATUS_CODES	409	Conflict
+Node.js 20.19 http.STATUS_CODES	410	Gone
+Node.js 20.19 http.STATUS_CODES	411	Length Required
+Node.js 20.19 http.STATUS_CODES	412	Precondition Failed
+Node.js 20.19 http.STATUS_CODES	413	Payload Too Large
+Node.js 20.19 http.STATUS_CODES	414	URI Too Long
+Node.js 20.19 http.STATUS_CODES	415	Unsupported Media Type
+Node.js 20.19 http.STATUS_CODES	416	Range Not Satisfiable
+Node.js 20.19 http.STATUS_CODES	417	Expectation Failed
+Node.js 20.19 http.STATUS_CODES	418	I'm a Teapot
+Node.js 20.19 http.STATUS_CODES	421	Misdirected Request
+Node.js 20.19 http.STATUS_CODES	422	Unprocessable Entity
+Node.js 20.19 http.STATUS_CODES	423	Locked
+Node.js 20.19 http.STATUS_CODES	424	Failed Dependency
+Node.js 20.19 http.STATUS_CODES	425	Too Early
+Node.js 20.19 http.STATUS_CODES	426	Upgrade Required
+Node.js 20.19 http.STATUS_CODES	428	Precondition Required
+Node.js 20.19 http.STATUS_CODES	429	Too Many Requests
+Node.js 20.19 http.STATUS_CODES	431	Request Header Fields Too Large
+Node.js 20.19 http.STATUS_CODES	451	Unavailable For Legal Reasons
+Node.js 20.19 http.STATUS_CODES	500	Internal Server Error
+Node.js 20.19 http.STATUS_CODES	501	Not Implemented
+Node.js 20.19 http.STATUS_CODES	502	Bad Gateway
+Node.js 20.19 http.STATUS_CODES	503	Service Unavailable
+Node.js 20.19 http.STATUS_CODES	504	Gateway Timeout
+Node.js 20.19 http.STATUS_CODES	505	HTTP Version Not Supported
+Node.js 20.19 http.STATUS_CODES	506	Variant Also Negotiates
+Node.js 20.19 http.STATUS_CODES	507	Insufficient Storage
+Node.js 20.19 http.STATUS_CODES	508	Loop Detected
+Node.js 20.19 http.STATUS_CODES	509	Bandwidth Limit Exceeded
+Node.js 20.19 http.STATUS_CODES	510	Not Extended
+Node.js 20.19 http.STATUS_CODES	511	Network Authentication Required
+Python 3.13 http.HTTPStatus	100	CONTINUE
+Python 3.13 http.HTTPStatus	101	SWITCHING_PROTOCOLS
+Python 3.13 http.HTTPStatus	102	PROCESSING
+Python 3.13 http.HTTPStatus	103	EARLY_HINTS
+Python 3.13 http.HTTPStatus	200	OK
+Python 3.13 http.HTTPStatus	201	CREATED
+Python 3.13 http.HTTPStatus	202	ACCEPTED
+Python 3.13 http.HTTPStatus	203	NON_AUTHORITATIVE_INFORMATION
+Python 3.13 http.HTTPStatus	204	NO_CONTENT
+Python 3.13 http.HTTPStatus	205	RESET_CONTENT
+Python 3.13 http.HTTPStatus	206	PARTIAL_CONTENT
+Python 3.13 http.HTTPStatus	207	MULTI_STATUS
+Python 3.13 http.HTTPStatus	208	ALREADY_REPORTED
+Python 3.13 http.HTTPStatus	226	IM_USED
+Python 3.13 http.HTTPStatus	300	MULTIPLE_CHOICES
+Python 3.13 http.HTTPStatus	301	MOVED_PERMANENTLY
+Python 3.13 http.HTTPStatus	302	FOUND
+Python 3.13 http.HTTPStatus	303	SEE_OTHER
+Python 3.13 http.HTTPStatus	304	NOT_MODIFIED
+Python 3.13 http.HTTPStatus	305	USE_PROXY
+Python 3.13 http.HTTPStatus	307	TEMPORARY_REDIRECT
+Python 3.13 http.HTTPStatus	308	PERMANENT_REDIRECT
+Python 3.13 http.HTTPStatus	400	BAD_REQUEST
+Python 3.13 http.HTTPStatus	401	UNAUTHORIZED
+Python 3.13 http.HTTPStatus	402	PAYMENT_REQUIRED
+Python 3.13 http.HTTPStatus	403	FORBIDDEN
+Python 3.13 http.HTTPStatus	404	NOT_FOUND
+Python 3.13 http.HTTPStatus	405	METHOD_NOT_ALLOWED
+Python 3.13 http.HTTPStatus	406	NOT_ACCEPTABLE
+Python 3.13 http.HTTPStatus	407	PROXY_AUTHENTICATION_REQUIRED
+Python 3.13 http.HTTPStatus	408	REQUEST_TIMEOUT
+Python 3.13 http.HTTPStatus	409	CONFLICT
+Python 3.13 http.HTTPStatus	410	GONE
+Python 3.13 http.HTTPStatus	411	LENGTH_REQUIRED
+Python 3.13 http.HTTPStatus	412	PRECONDITION_FAILED
+Python 3.13 http.HTTPStatus	413	CONTENT_TOO_LARGE
+Python 3.13 http.HTTPStatus	414	URI_TOO_LONG
+Python 3.13 http.HTTPStatus	415	UNSUPPORTED_MEDIA_TYPE
+Python 3.13 http.HTTPStatus	416	RANGE_NOT_SATISFIABLE
+Python 3.13 http.HTTPStatus	417	EXPECTATION_FAILED
+Python 3.13 http.HTTPStatus	418	IM_A_TEAPOT
+Python 3.13 http.HTTPStatus	421	MISDIRECTED_REQUEST
+Python 3.13 http.HTTPStatus	422	UNPROCESSABLE_CONTENT
+Python 3.13 http.HTTPStatus	423	LOCKED
+Python 3.13 http.HTTPStatus	424	FAILED_DEPENDENCY
+Python 3.13 http.HTTPStatus	425	TOO_EARLY
+Python 3.13 http.HTTPStatus	426	UPGRADE_REQUIRED
+Python 3.13 http.HTTPStatus	428	PRECONDITION_REQUIRED
+Python 3.13 http.HTTPStatus	429	TOO_MANY_REQUESTS
+Python 3.13 http.HTTPStatus	431	REQUEST_HEADER_FIELDS_TOO_LARGE
+Python 3.13 http.HTTPStatus	451	UNAVAILABLE_FOR_LEGAL_REASONS
+Python 3.13 http.HTTPStatus	500	INTERNAL_SERVER_ERROR
+Python 3.13 http.HTTPStatus	501	NOT_IMPLEMENTED
+Python 3.13 http.HTTPStatus	502	BAD_GATEWAY
+Python 3.13 http.HTTPStatus	503	SERVICE_UNAVAILABLE
+Python 3.13 http.HTTPStatus	504	GATEWAY_TIMEOUT
+Python 3.13 http.HTTPStatus	505	HTTP_VERSION_NOT_SUPPORTED
+Python 3.13 http.HTTPStatus	506	VARIANT_ALSO_NEGOTIATES
+Python 3.13 http.HTTPStatus	507	INSUFFICIENT_STORAGE
+Python 3.13 http.HTTPStatus	508	LOOP_DETECTED
+Python 3.13 http.HTTPStatus	510	NOT_EXTENDED
+Python 3.13 http.HTTPStatus	511	NETWORK_AUTHENTICATION_REQUIRED

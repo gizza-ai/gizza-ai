@@ -1,0 +1,2 @@
+/* The result is a report with long domain names, not one big number. */
+#tool-output:not(.error) { font-size: 15px; font-weight: 500; line-height: 1.55; overflow-wrap: anywhere; }

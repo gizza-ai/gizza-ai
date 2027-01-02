@@ -1,0 +1,12 @@
+.tri-drawings { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 0 0 12px; }
+.tri-drawings[hidden] { display: none; }
+.tri-drawings figure { flex: 0 1 320px; margin: 0; text-align: center; }
+.tri-drawings svg { display: block; width: 100%; height: auto; }
+.tri-drawings polygon { fill: currentColor; fill-opacity: 0.08; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
+.tri-drawings text { fill: currentColor; font-size: 15px; font-style: italic; }
+.tri-drawings .tri-corner { font-weight: 700; font-style: normal; }
+.tri-drawings figcaption { font-size: 14px; }
+#tool-output:not(.error) { font-size: 15px; font-weight: 500; line-height: 1.5; }
+/* Capitals would be wrong: a is a side and A is an angle. */
+.tool-widget label { text-transform: none; }
+@media (max-width: 600px) { .tool-content table { display: block; overflow-x: auto; } }

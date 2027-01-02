@@ -1,0 +1,7 @@
+.tool-widget label, .tool-widget .tool-field-label { text-transform: none; }
+/* Room for a calculation on one line. */
+.tool-widget { max-width: 560px; }
+/* The index stands out; the list below keeps its columns. */
+#tool-output:not(.error) { font-size: 14px; font-weight: 400; line-height: 1.5; overflow-wrap: anywhere; }
+#tool-output .golf-answer { font-size: 20px; font-weight: 700; }
+@media (max-width: 600px) { #tool-output:not(.error) { font-size: 11px; } .tool-content table { display: block; overflow-x: auto; } }

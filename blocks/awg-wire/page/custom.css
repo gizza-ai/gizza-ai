@@ -1,0 +1,5 @@
+#tool-output:not(.error) { font-size: 15px; font-weight: 500; line-height: 1.5; }
+@media (max-width: 600px) { .tool-content table { display: block; overflow-x: auto; } }
+.tool-content table:nth-of-type(2) td:first-child { white-space: nowrap; }
+/* Units in capitals would be wrong: mm is not MM. */
+.tool-widget label { text-transform: none; }

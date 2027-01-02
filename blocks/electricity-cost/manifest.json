@@ -1,0 +1,50 @@
+{
+  "name": "gizza-ai/electricity-cost",
+  "version": "0.1.0",
+  "interface": "handler@v1",
+  "summary": "Work out what appliances cost to run per day, month and year from watts, hours and price per kWh",
+  "role": "skill",
+  "tool": {
+    "description": "Work out what one or more electrical appliances cost to run per day, month and year: watts x hours / 1000 = kWh, times the price of one kWh. Counts quantity, days of use and the duty cycle of appliances such as fridges, and accepts kWh per year from an energy label. Returns summary, per_day, per_month and per_year (each kwh and cost), currency, price_per_kwh, appliances (cost_per_hour, cost_per_day_of_use, cost_per_month, cost_per_year, kwh_per_year and share_percent of each) and notes: read them, they say how unclear input was read and what looks wrong. A year is 365 days and a month a twelfth of that, 30.42 days; Amounts have the decimals of the currency, or more if needed for 3 significant digits, such as 0.012. per_day is the average over the year, so with fewer days_of_use look at cost_per_day_of_use. It knows no tariffs and no typical wattages: get the price from the user, and say which values you assumed. Fixed charges and solar power are not included. For charging an electric car use ev-charging-cost.",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "days_of_use": {
+          "description": "Optional. The days on which it is used, such as \"5/week\", \"20/month\", \"120/year\", \"weekdays\" or \"daily\". Empty means every day, 365 a year. At most 7 per week, 31 per month (30 or more is every day) or 365 per year. A plain number up to 31 is an error, because it could be per week, month or year; 32 to 365 is days per year.",
+          "type": "string"
+        },
+        "duty_cycle": {
+          "description": "Optional. Part of the time in use during which it really draws the power, such as \"33%\" or \"1/3\", from 0.1% to 100%. Empty means 100%. Set it for anything that switches itself on and off: the US Department of Energy counts a fridge as running a third of the time, so use hours_per_day 24 and duty_cycle 1/3. Do not set it for a measured average power; it is not used with kWh/year. 1 or less without a percent sign is an error, because 0.33 could be 0.33% or 33%.",
+          "type": "string"
+        },
+        "hours_per_day": {
+          "description": "Always needed with a power in watts; pass \"\" only if power is a label value such as 300 kWh/year, or if power is \"\" too because all appliances are in more_appliances. Time in use on a day when it is used, such as 3, \"3 h\", \"45 min\", \"1 h 30 min\" or \"24/7\"; a plain number is hours, and 10 or more but below 24 gets a note, because it could be minutes. From 1 second to 24 hours. For several uses add up the time. \"1:30\" is 1 h 30 min and \"1.30\" is 1.3 hours, both with a note.",
+          "type": "string"
+        },
+        "more_appliances": {
+          "description": "Optional. Other appliances, one per line or separated by ; and added to the first one, as \"name: power, hours per day, quantity, days, duty cycle\", such as \"Fridge: 150 W, 24 h, 33%\\nLamps: 10 W, 5 h, x6, 5/week\\nFreezer: 200 kWh/year\". Only power and hours are needed, or kWh/year alone. Write the duty cycle with a percent sign: a fraction such as 1/3 gets a note, and 3/7, 20/30 or 73/365 is an error, because it could be days per week, month or year. Every number needs its unit (W, kW, h, min, x, %, /week, /month, /year) and commas between the values; the order is free. quantity, days_of_use and duty_cycle do not apply to these lines. At most 200 lines, 20000 bytes and 60 characters per name.",
+          "type": "string"
+        },
+        "power": {
+          "description": "Power of one appliance while it runs, such as 1500, \"1500 W\" or \"1.5 kW\"; a plain number is watts, but below 10 it needs a unit, because 2 could be 2 W or 2 kW, and 10 to 22 gets a note. From 0.01 W to 100 kW. Also possible: the value of an energy label, such as \"300 kWh/year\" (best for fridges and freezers; also /month, /week or /day), up to 1000000 kWh per year; it already counts the time, so then pass \"\" as hours_per_day; or \"9 kWh/1000 h\" from the label of a lamp or screen, which is 9 W and does need the hours; or volts and amps, such as \"120 V 1.5 A\" (90 to 280 V). kWh without a period, kW/h, mW, VA, hp and BTU are errors. A name may stand in front, such as \"Heater: 1500 W\". For several appliances put the first one here and the others in more_appliances, or put all of them there and pass \"\" for both power and hours_per_day; the two may be empty but not left out (on the command line: power= hours_per_day=). In all numbers a decimal comma as in \"1,5\" is read as 1.5 with a note; \"1,500 W\" is 1500 with a note, and \"1.500 W\" is an error. No sums, ranges or exponents. At most 100 characters per field.",
+          "type": "string"
+        },
+        "price": {
+          "description": "Price of one kWh from the user's bill, such as 0.17, \"$0.17\", \"€0.30/kWh\", \"28p\" or \"17 ct\"; ask for it, as the tool knows no tariffs. Whole currency units unless p, ct, cents or öre is written: a plain 5 or more, or 5 or more in $, €, £, AUD, CAD, CHF, NZD or SGD, is an error, because 30 is probably cents. 1 to 5 in these is used, with a note. Other currencies need their sign or code, such as \"JPY 31\" or \"₹8\"; nothing is converted. Three decimals such as \"1.875 kr\" are fine, but a plain or $ \"1.875\" is an error, because it could be 1875 pesos: write 1.8750; so is \"JPY 1,500\". In currencies with small units, such as VND or IDR, \"1,901\" is 1901. Capitals do not matter. From 0 to 1000000. Leave out fixed daily or monthly charges. With different day and night rates calculate each part on its own.",
+          "type": "string"
+        },
+        "quantity": {
+          "default": "1",
+          "description": "How many of the appliance in power, a whole number from 1 to 10000. Default 1.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "power",
+        "hours_per_day",
+        "price"
+      ],
+      "type": "object"
+    }
+  }
+}

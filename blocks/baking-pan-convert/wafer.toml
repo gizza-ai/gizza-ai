@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "baking-pan-convert"
+version = "0.1.0"
+abi = 1
+summary = "Convert a recipe to another baking pan size or shape, and scale the ingredient amounts"

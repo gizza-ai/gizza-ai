@@ -1,0 +1,38 @@
+{
+  "name": "gizza-ai/derivative-calculator",
+  "version": "0.1.0",
+  "interface": "handler@v1",
+  "summary": "Differentiate a function symbolically, with steps, higher orders and the value at a point",
+  "role": "skill",
+  "tool": {
+    "description": "Find the derivative of a function with one or more variables, exactly and simplified, with the rules as steps. Returns derivative (can be entered again), notation (f'(x), f^(4)(x), or ∂f/∂x if there are other variables), read_as (how the expression was understood: check it), variable, order, steps (one line for each rule, each a correct derivative by itself, at most 40; the result of a step is left out if the line is longer than 400 characters), notes (read them: they say how unclear input was read), all_orders for an order above 1, and with at: point, exact, decimal (up to 12 significant digits, fewer if digits cancel), function (the value of the function itself) and problem. problem says why there is no derivative at the point; exact and decimal are then null. Calculations are with real numbers: x^(1/3) is the real cube root also for negative x, the derivative of abs(x) is abs(x)/x, and acot has values from 0 to pi. Simplified forms are not unique, so another program may write the same derivative differently. Not possible: integrals, limits, implicit differentiation, piecewise functions, and unknown functions such as f(g(x)).",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "at": {
+          "description": "Optional: the point where to calculate the derivative, such as \"2\", \"pi/6\" or, for several variables, \"x = 1, y = 2\". Values are numbers, also sqrt(2) or 1e-3, with a decimal point; \"1,5\" is an error. Variables without a value stay letters.",
+          "type": "string"
+        },
+        "expression": {
+          "description": "The function to differentiate, such as \"x^3 * sin(x)\", \"(2x+1)/(x^2+3)\", \"e^(-x^2/2)\" or \"f(x) = x^x\"; only the function, without d/dx. At most 500 characters, 40 nested brackets, and 30 digits in a number. Write * between letters: \"xy\", \"x2\", \"ex\" and \"xsin(x)\" are errors, because they have more than one meaning; 2x, 2(x+1), x(x+1) and (x+1)(x-1) are products. e is 2.71828... and pi is 3.14159...; every other letter is a variable, and x and X are different. Longer names: Greek names such as theta, or an underscore, such as v_max or x_1. Functions: sqrt, cbrt, abs or |x|, exp, ln, log10, log2, log_3 (any base), sin, cos, tan, sec, csc, cot, sinh, cosh, tanh, sech, csch, coth, and the inverse of each, such as asin or arcsin and asinh. \"log(x)\" is an error, because it could be ln or base 10. sin^2(x) is sin(x)^2; \"sin^-1(x)\" is an error: write asin(x) or 1/sin(x). -x^2 is -(x^2), 2^x^2 is 2^(x^2), and x^2/3 is (x^2)/3; \"x^1/2\", \"e^2x\" and \"1/2x\" are errors, so use brackets. Angles are in radians. Decimals need a point; \"1,500\" is an error. No equations, integrals, factorials, or piecewise functions.",
+          "type": "string"
+        },
+        "order": {
+          "default": 1,
+          "description": "1 for the first derivative, 2 for the second, up to 10. Results can have at most 5000 characters; if a high order is longer, the error says which order still fits.",
+          "maximum": 10,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "variable": {
+          "description": "The variable to differentiate with respect to, such as \"x\"; the other letters are constants. Optional if the expression has only one variable or contains x (then x is used, and a note says so). One variable only: for a mixed derivative, enter the result again with the second variable. A name given here, such as x2, can also be used in the expression.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "expression"
+      ],
+      "type": "object"
+    }
+  }
+}

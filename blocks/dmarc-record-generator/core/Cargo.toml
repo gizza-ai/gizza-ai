@@ -1,0 +1,16 @@
+[package]
+name = "gizza-ai-dmarc-record-generator-core"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.82"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+# xn-- form of international domain names.
+idna = "1"
+# Public Suffix List: which domain belongs to one owner (not github.io or co.uk).
+psl = "2"
+
+[dev-dependencies]
+# Every record must pass the validator of this repository.
+gizza-ai-dmarc-record-validator-core = { path = "../../dmarc-record-validator/core" }

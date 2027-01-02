@@ -1,0 +1,41 @@
+slug          = "download-time-calc"
+title         = "Download Time Calculator: Time, Speed or File Size"
+description   = "Work out how long a download, upload or backup takes, or the speed or size you need. Keeps Mbit/s and MB/s, and GB and GiB, clearly apart."
+tags          = ["download time calculator", "upload time calculator", "file transfer time", "transfer speed", "bandwidth calculator", "mbps to mb/s", "bits and bytes", "gb vs gib", "backup time", "internet speed", "network", "calculator"]
+h1            = "Download Time Calculator"
+hero_subtitle = "Fill in two of the three: size, speed and time. The third is calculated exactly, with bits and bytes kept apart."
+wasm          = "gizza_ai_download_time_calc_web"
+export        = "run"
+live          = false
+output_label  = "Result"
+format        = "text"
+
+[[input]]
+name        = "size"
+label       = "Size, such as 50 GB or 50 GiB"
+placeholder = "50 GB"
+source      = "field"
+
+[[input]]
+name        = "speed"
+label       = "Speed, such as 100 Mbit/s (internet plan) or 10 MB/s (file copy)"
+placeholder = "100 Mbit/s"
+source      = "field"
+
+[[input]]
+name        = "time"
+label       = "Time, such as 1 h 30 min (leave empty to calculate it)"
+placeholder = "1 h 30 min"
+source      = "field"
+
+[[example]]
+label  = "50 GB at 100 Mbit/s"
+params = { size = "50 GB", speed = "100 Mbit/s", time = "" }
+
+[[example]]
+label  = "Speed for a 2 TB backup in 8 hours"
+params = { size = "2 TB", speed = "", time = "8 h" }
+
+[[example]]
+label  = "Amount in 1 hour at 20 Mbit/s"
+params = { size = "", speed = "20 Mbit/s", time = "1 h" }

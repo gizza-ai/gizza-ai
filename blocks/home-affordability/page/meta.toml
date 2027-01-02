@@ -1,0 +1,92 @@
+slug          = "home-affordability"
+title         = "Home Affordability Calculator: How Much House Can I Afford?"
+description   = "Estimate the highest home price that fits your income, debts, down payment and mortgage rate under the 28/36 rule, with property tax, insurance and PMI."
+tags          = ["home affordability calculator", "how much house can i afford", "28/36 rule", "debt to income", "dti", "mortgage affordability", "maximum home price", "front-end ratio", "back-end ratio", "home loan", "math"]
+h1            = "Home Affordability Calculator"
+hero_subtitle = "Estimate the highest home price that fits your income, debts and down payment, and see which limit sets it. Your numbers stay in your browser."
+wasm          = "gizza_ai_home_affordability_web"
+export        = "run"
+live          = false
+output_label  = "Result"
+format        = "text"
+
+[[input]]
+name        = "income"
+label       = "Income before tax, such as $90,000/year or $7,500/month"
+placeholder = "$90,000/year"
+source      = "field"
+
+[[input]]
+name        = "monthly_debts"
+label       = "Payments on other debts per month (car, student loans, cards)"
+placeholder = "$400"
+source      = "field"
+
+[[input]]
+name        = "down_payment"
+label       = "Down payment, such as $60,000 or 20% of the price"
+placeholder = "$60,000"
+source      = "field"
+
+[[input]]
+name        = "interest_rate"
+label       = "Mortgage interest rate per year"
+placeholder = "6.5%"
+source      = "field"
+
+[[input]]
+name        = "loan_term"
+label       = "Loan term in years"
+placeholder = "30"
+default     = "30"
+source      = "field"
+
+[[input]]
+name        = "property_tax"
+label       = "Property tax, such as 1.1% of the price per year or $4,800/year"
+placeholder = "1.1%"
+source      = "field"
+
+[[input]]
+name        = "home_insurance"
+label       = "Home insurance, such as 0.5% of the price per year or $1,800/year"
+placeholder = "0.5%"
+source      = "field"
+
+[[input]]
+name        = "hoa_fees"
+label       = "HOA or condo fees per month"
+placeholder = "$150"
+source      = "field"
+
+[[input]]
+name        = "pmi_rate"
+label       = "Mortgage insurance (PMI), percentage of the loan per year"
+placeholder = "0.5%"
+source      = "field"
+
+[[input]]
+name        = "front_end_limit"
+label       = "Front-end limit: housing, as a part of income"
+placeholder = "28%"
+default     = "28%"
+source      = "field"
+
+[[input]]
+name        = "back_end_limit"
+label       = "Back-end limit: housing plus debts, as a part of income"
+placeholder = "36%"
+default     = "36%"
+source      = "field"
+
+[[example]]
+label  = "$90,000 a year, $60,000 down"
+params = { income = "$90,000/year", monthly_debts = "$400", down_payment = "$60,000", interest_rate = "6.5%", loan_term = "30", property_tax = "1.1%", home_insurance = "0.5%", hoa_fees = "", pmi_rate = "0.5%", front_end_limit = "28%", back_end_limit = "36%" }
+
+[[example]]
+label  = "FHA limits (31/43), 3.5% down"
+params = { income = "$6,000/month", monthly_debts = "$350", down_payment = "3.5%", interest_rate = "6.5%", loan_term = "30", property_tax = "1.1%", home_insurance = "0.5%", hoa_fees = "", pmi_rate = "0.55%", front_end_limit = "31%", back_end_limit = "43%" }
+
+[[example]]
+label  = "Two incomes, high debts"
+params = { income = "$60,000/year + $3,000/month", monthly_debts = "$650 + $450 + $200", down_payment = "20%", interest_rate = "6.5%", loan_term = "30", property_tax = "1.1%", home_insurance = "0.5%", hoa_fees = "$250", pmi_rate = "", front_end_limit = "28%", back_end_limit = "36%" }

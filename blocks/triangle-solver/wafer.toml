@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "triangle-solver"
+version = "0.1.0"
+abi = 1
+summary = "Solve a triangle from three sides or angles, or a right triangle from two: sides, angles, area, heights and steps"

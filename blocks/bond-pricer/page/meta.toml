@@ -1,0 +1,97 @@
+slug          = "bond-pricer"
+title         = "Bond Price Calculator: Yield to Maturity, Duration, Convexity"
+description   = "Price a fixed-coupon bond from its yield, or find the yield to maturity from its price. With accrued interest, duration, convexity and every cash flow."
+tags          = ["bond calculator", "bond price calculator", "yield to maturity", "accrued interest", "duration", "convexity", "fixed income", "investment calculator", "math"]
+h1            = "Bond Price and Yield Calculator"
+hero_subtitle = "Enter a yield to get the price, or a price to get the yield to maturity. The results follow Excel's PRICE, YIELD and DURATION."
+wasm          = "gizza_ai_bond_pricer_web"
+export        = "run"
+live          = false
+output_label  = "Result"
+format        = "text"
+wide          = true
+
+[[input]]
+name        = "maturity"
+label       = "Maturity date, or time to maturity"
+placeholder = "10 years"
+source      = "field"
+
+[[input]]
+name        = "coupon_rate"
+label       = "Coupon rate in % per year (0 for a zero-coupon bond)"
+placeholder = "5.75"
+source      = "field"
+
+[[input]]
+name        = "yield_rate"
+label       = "Yield in % per year, to get the price"
+placeholder = "6.5"
+source      = "field"
+
+[[input]]
+name        = "price"
+label       = "Price, to get the yield (leave the yield empty)"
+placeholder = "94.63"
+source      = "field"
+
+[[input]]
+name   = "price_type"
+label  = "The price is"
+source = "field"
+[input.labels]
+clean_per_100 = "Clean (quoted), per 100 of face value"
+dirty_per_100 = "Dirty (with accrued interest), per 100"
+clean_amount  = "Clean, an amount for the whole face amount"
+dirty_amount  = "Dirty, an amount for the whole face amount"
+
+[[input]]
+name        = "settlement"
+label       = "Settlement date (needed with a maturity date)"
+placeholder = "2026-02-15"
+source      = "field"
+
+[[input]]
+name   = "coupons_per_year"
+label  = "Coupons per year"
+source = "field"
+[input.labels]
+"1"  = "1 (yearly)"
+"2"  = "2 (every 6 months)"
+"4"  = "4 (quarterly)"
+"12" = "12 (monthly)"
+
+[[input]]
+name   = "day_count"
+label  = "Day count"
+source = "field"
+[input.labels]
+30_360_us     = "30/360 US (corporate and municipal bonds)"
+actual_actual = "Actual/actual (US Treasuries, most government bonds)"
+actual_360    = "Actual/360"
+actual_365    = "Actual/365"
+30e_360       = "30E/360 (European)"
+
+[[input]]
+name        = "face_amount"
+label       = "Face amount (empty is 1,000)"
+placeholder = "1000"
+source      = "field"
+
+[[input]]
+name        = "redemption"
+label       = "Redemption per 100 of face value (empty is 100)"
+placeholder = "100"
+source      = "field"
+
+[[example]]
+label  = "Price from a yield (Excel's PRICE example)"
+params = { maturity = "2017-11-15", coupon_rate = "5.75", yield_rate = "6.5", price = "", price_type = "clean_per_100", settlement = "2008-02-15", coupons_per_year = "2", day_count = "30_360_us", face_amount = "1000", redemption = "100" }
+
+[[example]]
+label  = "Yield from a price"
+params = { maturity = "2016-11-15", coupon_rate = "5.75", yield_rate = "", price = "95.04287", price_type = "clean_per_100", settlement = "2008-02-15", coupons_per_year = "2", day_count = "30_360_us", face_amount = "1000", redemption = "100" }
+
+[[example]]
+label  = "Zero-coupon bond, 5 years"
+params = { maturity = "5 years", coupon_rate = "0", yield_rate = "4", price = "", price_type = "clean_per_100", settlement = "", coupons_per_year = "2", day_count = "30_360_us", face_amount = "1000", redemption = "100" }

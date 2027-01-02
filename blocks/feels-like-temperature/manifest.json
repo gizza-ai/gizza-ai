@@ -1,0 +1,38 @@
+{
+  "name": "gizza-ai/feels-like-temperature",
+  "version": "0.1.0",
+  "interface": "handler@v1",
+  "summary": "Heat index, humidex, wind chill and dew point from temperature, humidity and wind, with the official US and Canadian formulas",
+  "role": "skill",
+  "tool": {
+    "description": "Calculate heat index, humidex, wind chill and dew point from the air temperature with relative humidity or dew point, and/or wind speed, with the formulas of the US National Weather Service (NWS) and Environment Canada. Give at least one of humidity, dew_point and wind: with the temperature alone, summary only says what is missing. Each index has status defined, not_defined (outside its published range, with the reason and no number) or missing_input. Ranges: heat index above 40 °F (4.4 °C) air temperature and up to 137 °F, the top of the NWS chart; wind chill at -50 to 10 °C (-58 to 50 °F) with wind above 3 mph (4.8 km/h) and below 110 mph, and for a temperature in °C at 0 °C or below also with lighter wind; humidex at 20 °C (68 °F) or above and if at least 1 above the air temperature, up to 58, the top of the Canadian table; the humidex has no unit, value is meant to be compared with °C, and on_fahrenheit_scale is the same converted; dew point at -40 to 50 °C, over liquid water, also below freezing. Results have one decimal; the heat index formula itself is accurate to about 1.3 °F. category is the agency's own name for the level: NWS for heat index, Environment Canada for humidex and wind chill. Name the index when you report it: the 'feels like' of weather apps is often another mix, so it can differ. Not for WBGT, UTCI or health advice.",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "dew_point": {
+          "default": "",
+          "description": "Dew point with its unit, instead of humidity: \"15 °C\" or \"59 F\". It cannot be above the air temperature. To calculate the relative humidity and heat index from it, both must be from -40 to 50 °C (-40 to 122 °F). One of humidity and dew_point is enough; both only if they agree.",
+          "type": "string"
+        },
+        "humidity": {
+          "default": "",
+          "description": "Relative humidity in percent, 0 to 100: \"70%\" or \"70\". A number above 0 and up to 1 needs the percent sign, because 0.7 can mean 0.7% or 70%. Needed for heat index, humidex and dew point, unless dew_point is given. If both are given, they may differ by at most 4 percentage points of humidity (rounding), and the humidity is used; otherwise it is an error.",
+          "type": "string"
+        },
+        "temperature": {
+          "description": "Air temperature in the shade with its unit: \"90 F\", \"32.5 °C\" or \"300 K\". A number without a unit is an error, because 30 can be either. One value, no range, from -130 to 140 °F (-90 to 60 °C), at most 60 characters. The unit also decides which unit comes first in the text, and which of the two published wind chill formulas is used: °F the US one, °C and K the metric one (they differ by less than 0.1 °C).",
+          "type": "string"
+        },
+        "wind": {
+          "default": "",
+          "description": "Wind speed with its unit, for wind chill: \"15 mph\", \"30 km/h\", \"8 m/s\", \"16 knots\" or \"20 ft/s\", measured at 10 m (33 ft) as in weather reports. Only 0 needs no unit. At most 500 km/h (310 mph). Leave it empty if you do not need wind chill. It does not change heat index or humidex.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "temperature"
+      ],
+      "type": "object"
+    }
+  }
+}

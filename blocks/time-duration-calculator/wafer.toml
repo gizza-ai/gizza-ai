@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "time-duration-calculator"
+version = "0.1.0"
+abi = 1
+summary = "Add, subtract, multiply and divide durations, and get the time between clock times or a clock time plus a duration."

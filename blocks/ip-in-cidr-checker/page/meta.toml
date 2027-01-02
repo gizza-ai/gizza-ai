@@ -1,0 +1,44 @@
+slug          = "ip-in-cidr-checker"
+title         = "IP in CIDR Checker: Is an IP Address in a Range or Subnet?"
+description   = "Check whether IP addresses are inside CIDR blocks, ranges or subnets, one or thousands, IPv4 and IPv6. See every match and the most specific one."
+tags          = ["ip in cidr", "ip range checker", "is ip in subnet", "cidr", "subnet", "ip allowlist", "ipv4", "ipv6", "network", "longest prefix match"]
+h1            = "IP in CIDR Checker"
+hero_subtitle = "Test a list of IP addresses against a list of networks, and see which network each one is in. It runs in your browser."
+wasm          = "gizza_ai_ip_in_cidr_checker_web"
+export        = "run"
+live          = false
+output_label  = "Result"
+format        = "text"
+wide          = true
+
+[[input]]
+name        = "addresses"
+label       = "IP addresses, one per line"
+placeholder = "192.168.1.130\n8.8.8.8\n2001:db8::1"
+source      = "field"
+multiline   = true
+
+[[input]]
+name        = "networks"
+label       = "Networks, one per line, with an optional label"
+placeholder = "192.168.1.0/24 office\n10.0.0.5-10.0.0.20 printers\n172.16.0.0 255.240.0.0\n2001:db8::/32"
+source      = "field"
+multiline   = true
+
+[[input]]
+name    = "match_mapped"
+label   = "Test ::ffff:192.0.2.1 against IPv4 networks too"
+default = "true"
+source  = "field"
+
+[[example]]
+label  = "One address, two subnets"
+params = { addresses = "192.168.1.130", networks = "192.168.1.0/25\n192.168.1.128/26", match_mapped = "true" }
+
+[[example]]
+label  = "List with labels"
+params = { addresses = "10.1.2.3\n10.0.0.12\n172.32.0.1\n2001:db8::1", networks = "10.0.0.0/8 company\n10.1.2.0/24 lab\n10.0.0.5-10.0.0.20 printers\n172.16.0.0 255.240.0.0\n2001:db8::/32 docs", match_mapped = "true" }
+
+[[example]]
+label  = "Private or not"
+params = { addresses = "192.168.0.10\n172.20.1.1\n100.64.0.1\nfd00::1\n8.8.8.8", networks = "10.0.0.0/8 RFC 1918\n172.16.0.0/12 RFC 1918\n192.168.0.0/16 RFC 1918\n100.64.0.0/10 carrier NAT\nfc00::/7 unique local", match_mapped = "true" }

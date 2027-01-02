@@ -1,0 +1,52 @@
+{
+  "name": "gizza-ai/betting-odds-parser",
+  "version": "0.1.0",
+  "interface": "handler@v1",
+  "summary": "Convert betting odds between decimal, fractional, American, Hong Kong, Indonesian and Malay, with implied probability",
+  "role": "skill",
+  "tool": {
+    "description": "Reads betting odds in any common form and gives all the others. Example: {\"odds\": \"5/2\"} is 3.5 decimal, +250 American and 28.57% implied probability. A market with its margin removed: {\"odds\": \"-110; -110\", \"mode\": \"market\"}. A parlay: {\"odds\": \"2.10; 5/4; -120\", \"mode\": \"parlay\", \"stake\": \"10\"}. Returns summary; values, each with input, read_as (the form it was read as), decimal, fractional (exact, lowest terms), customary_fraction (the nearest fraction bookmakers print; only equal if customary_is_exact), american (not rounded; american_rounded and its probability if it is not whole), hong_kong, indonesian, malay, implied_probability_percent, and with a stake profit and total_return; for market also fair per value, and market with total_implied_probability_percent, overround_percent, hold_percent (1 - 1/total) and method; for parlay also parlay; and notes: read them, they say how unclear input was read. Numbers are calculated as exact fractions and rounded only for output (6 decimals, more for small values). Implied probabilities of single values include the bookmaker's margin. Fair odds use proportional scaling, which is one of several methods. No live odds, no advice on bets, no each-way or Asian handicap settlement, no tax. For the size of a bet use kelly-criterion.",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "mode": {
+          "default": "convert",
+          "description": "convert (default): every value on its own. market: the values are all the outcomes of one market, of which exactly one wins (2 to 50); adds the sum of the implied probabilities, the overround, and fair probabilities and odds by proportional scaling. parlay: one bet on all the values together, also called accumulator (2 to 50 legs, combined decimal odds up to 10^12); multiplies the decimal odds.",
+          "enum": [
+            "convert",
+            "market",
+            "parlay"
+          ],
+          "type": "string"
+        },
+        "odds": {
+          "description": "One value or a list, such as \"5/2\", \"3.50\", \"+250\", \"-120\", \"evens\", \"40%\", \"5 to 2\" or \"1 in 5\". Separate values with semicolons or new lines (commas and spaces work if they are clear), or send a JSON array, where every comma separates. A name can go before a colon: \"Home: 2.10; Draw: 3.40; Away: 3.60\". It can be a number or end in one: \"1: 2.10; X: 3.40; 2: 3.60\" and \"Team 1:2.10\" work, but \"Team 1:2\" and \"1: 2\" are errors, because 1:2 is also a fraction; write \"Team 1: 2.00\". At most 200 values (50 for market and parlay) and 20000 characters; numbers up to 15 digits. Possible are odds from 1/10000 to 1000000/1. Always write the sign of American odds: a plain 150 is an error, because it could be American or decimal. A plain 2.5 is read as decimal odds, with a note. 5:2 and 5-2 are read as 5/2 (profit first), with a note; a time such as 12:30 is an error. Write fractions with whole numbers: 1/2.10 is an error, only 2.5/1 is read as 2.5 to 1, with a note. \"4/1 on\" is 1/4; \"1/4 on\" is an error. Values from 0 to 1 without a sign need odds_format. \"2.10/3.40\" and \"2,10\" are errors, because they could be one value or two; a comma is fine if it is clearly a decimal comma, as in \"2,10; 3,40\". A form can also go before one value: \"Malay: -0.5\".",
+          "type": "string"
+        },
+        "odds_format": {
+          "default": "auto",
+          "description": "The form of plain numbers in odds. auto (default) reads numbers with a sign from 100 up as American, -1 to 0 as Malay and plain numbers above 1 as decimal; it asks for the form when two are likely. Set it if you know it: always for hong_kong and indonesian, for positive malay odds, and for american odds without a sign. hong_kong is the profit per 1 staked; indonesian is 1 and up or -1 and down; malay is from -1 to 1; probability takes 40 or 0.40. A number with a sign from 100 up, such as +250, is American and an error with every form except auto and american. Fractions, percentages and evens are always read as they are written, except that with probability a fraction such as 1/4 is a probability.",
+          "enum": [
+            "auto",
+            "decimal",
+            "fractional",
+            "american",
+            "hong_kong",
+            "indonesian",
+            "malay",
+            "probability"
+          ],
+          "type": "string"
+        },
+        "stake": {
+          "description": "Optional amount for profit and total_return, such as \"100\", \"$25.50\" or \"EUR 100\" (a common symbol or an ISO 4217 code). Above 0, at most 1000000000, at most 2 decimals and 40 characters. In convert and market it is the stake of each bet, in parlay of the whole bet. Profit is rounded to cents. \"1,500\" is read as 1500, with a note; \"1.500\" is an error, because it could be 1500 or 1.50. The total return can be at most 10^12.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "odds"
+      ],
+      "type": "object"
+    }
+  }
+}

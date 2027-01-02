@@ -1,0 +1,45 @@
+slug          = "odds-ratio-calculator"
+title         = "Odds Ratio Calculator: Relative Risk and NNT with 95% CI"
+description   = "Enter a 2×2 table and get the odds ratio, relative risk, risk difference and NNT with confidence intervals, plus Fisher's exact and chi-square p-values."
+tags          = ["odds ratio calculator", "relative risk", "risk ratio", "risk difference", "number needed to treat", "2x2 table", "confidence interval", "fisher exact test", "statistics", "math"]
+h1            = "Odds Ratio Calculator"
+hero_subtitle = "Enter the events in two groups and get the odds ratio, relative risk, risk difference and number needed to treat, each with a confidence interval."
+wasm          = "gizza_ai_odds_ratio_calculator_web"
+export        = "run"
+live          = false
+output_label  = "Result"
+format        = "text"
+wide          = true
+
+[[input]]
+name        = "table"
+label       = "Two groups, one per line: events/total (the control group second)"
+placeholder = "Treated: 20/100\nControl: 10/100"
+source      = "field"
+multiline   = true
+
+[[input]]
+name   = "groups_in"
+label  = "The groups are in"
+source = "field"
+[input.labels]
+rows    = "Rows: one line per group"
+columns = "Columns: one column per group"
+
+[[input]]
+name        = "confidence"
+label       = "Confidence level in percent"
+placeholder = "95"
+source      = "field"
+
+[[example]]
+label  = "20 of 100 against 10 of 100"
+params = { table = "Treated: 20/100\nControl: 10/100", groups_in = "rows", confidence = "95" }
+
+[[example]]
+label  = "Table with totals"
+params = { table = "Group, Died, Survived, Total\nDrug, 15, 185, 200\nPlacebo, 34, 166, 200\nTotal, 49, 351, 400", groups_in = "rows", confidence = "95" }
+
+[[example]]
+label  = "A zero in the table"
+params = { table = "Exposed: 5/15\nUnexposed: 0/15", groups_in = "rows", confidence = "95" }

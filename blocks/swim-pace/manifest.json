@@ -1,0 +1,63 @@
+{
+  "name": "gizza-ai/swim-pace",
+  "version": "0.1.0",
+  "interface": "handler@v1",
+  "summary": "Swim pace per 100 m and 100 yd, finish time, splits and critical swim speed",
+  "role": "skill",
+  "tool": {
+    "description": "Calculate swim pace per 100 m and per 100 yd, finish time or distance from the other two, with even splits per length or per 100, and critical swim speed (CSS) from a 400 and a 200 time trial. Give two of distance, time and pace, only a pace to convert it, or time_400 and time_200 for CSS: pace per 100 = (T400 - T200) / 2, speed = 200 / (T400 - T200). With the two trials and only a distance or only a time, the CSS pace is used. If distance, time and pace are all given they must agree to 1%. Returns solved_for (pace, time, distance, conversion or css), pace_per_100m and pace_per_100yd (m:ss, to 0.1 s), pace_seconds_per_100m and pace_seconds_per_100yd, time_per_length, speed_mps, speed_kmh, speed_mph, time, time_seconds, distance_m, distance_yd, pool, lengths, css (the same pace and speed fields, trial_unit, and the pace of each trial per 100), split_every, split_time, splits (distance and elapsed time), same_pace_times (common race distances) and notes. If solved_for is css, the pace fields are the CSS pace. Read the notes if there are any: they say how unclear input was read and if the trials do not fit. Times are shown to 0.1 s below 1 hour and in whole seconds above, or to 0.01 s if decimals were entered; all calculations use exact values with 1 yd = 0.9144 m. Metres and yards are converted by distance only: the same effort is usually faster in a shorter pool because of the extra turns, and that is not included. same_pace_times assume an even pace and are not race predictions. CSS is an estimate of threshold pace, not a medical or laboratory measurement.",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "distance": {
+          "description": "The distance of one swim, with its unit: \"400 m\", \"1650 yd\", \"3.8 km\", \"2.4 mi\", or \"64 lengths\" if pool is given. Leave it out to calculate it from time and pace. A number without a unit is in the unit of the pool, with a note, and an error without a pool. \"mile\" without a number is an error: write \"1650 yd\" (the mile in a yard pool), \"1500 m\" (the metric mile) or \"1 mi\" (1760 yd). \"laps\" is an error, because a lap can be one length or two. m means metres and mi miles; \"400M\" is read as metres, but below 50 a capital M is an error. \"1,500 m\" is 1500 m, with a note. Sets such as \"10 x 100 m\" are not accepted. From 10 m to 200 km, at most 100 characters.",
+          "type": "string"
+        },
+        "pace": {
+          "description": "The pace, as a time per distance (\"1:40/100m\", \"1:30 per 100 yd\", \"0:25/length\" with a pool) or as a speed (\"1.2 m/s\", \"3.5 km/h\", \"2 mph\"). Leave it out to calculate it from distance and time. Give only the pace to convert between per 100 m, per 100 yd and speed. \"1:40\" without a unit is per 100 of the unit of the pool or the distance, with a note, and an error if there is neither or they differ. Write 1 min 5 s as \"1:05\", not 1.05: \"1.05 min\" is an error because it could be 1:05 or 1:03. Ranges are not accepted. The speed must be from 0.1 to 4 m/s, also when it is calculated; a note says so if it is faster than the best sprinters (about 2.6 m/s). At most 100 characters.",
+          "type": "string"
+        },
+        "pool": {
+          "default": "none",
+          "description": "The pool: 25yd, 25m, 50m or none (default). With a pool the result also has the time per length and the number of lengths, a note if the distance is not a whole number of lengths, and splits in the unit of the pool. It also sets the unit of the 400 and 200 trials: yards for 25yd, otherwise metres. It does not change the pace: metres and yards are converted by distance only, without a correction for more or fewer turns.",
+          "enum": [
+            "none",
+            "25yd",
+            "25m",
+            "50m"
+          ],
+          "type": "string"
+        },
+        "splits": {
+          "default": "auto",
+          "description": "How often to list the elapsed time, at an even pace, in the unit of the pool or else of the distance. auto (default): up to 200 m or yd every length (every 50 without a pool), otherwise every 100, or every 500, 1000 or 5000 if that is over 50 splits. length: every length, only with a pool. 50, 100, 200, 400, 500, 1000: every so many metres or yards. none: no splits. At most 500 splits; more is an error. The last split is the full distance and can be shorter. Needs a distance or a time.",
+          "enum": [
+            "auto",
+            "none",
+            "length",
+            "50",
+            "100",
+            "200",
+            "400",
+            "500",
+            "1000"
+          ],
+          "type": "string"
+        },
+        "time": {
+          "description": "The time, as minutes:seconds (\"6:40\", \"1:05.3\"), hours:minutes:seconds (\"1:05:00\") or with units (\"58.5 s\", \"25 min\", \"1h 5min\"). Leave it out to calculate it from distance and pace. \"1:05\" is 1 min 5 s, unless that is faster than 4 m/s and 1 h 5 min is possible, as for 3.8 km: then it is 1 h 5 min, with a note. Without a distance, a two-part time below 10:00 is an error (write 0:01:05 or 1:05:00). A number without a unit is an error, and so are \"1.05\" and \"1.05.32\". Above 0, at most 240 hours and 100 characters.",
+          "type": "string"
+        },
+        "time_200": {
+          "description": "For critical swim speed (CSS): the time of an all-out 200 m, or 200 yd if pool is 25yd, such as \"3:10\", swum after a full recovery from the 400. Needs time_400 too. At most 100 characters.",
+          "type": "string"
+        },
+        "time_400": {
+          "description": "For critical swim speed (CSS): the time of an all-out 400 m, or 400 yd if pool is 25yd, such as \"6:40\". Needs time_200 too. It should be more than twice the 200 time; otherwise the result has a warning that the trials do not fit, and a time at or below the 200 time is an error. A note also says so if it is more than 2.5 times the 200 time. Always minutes:seconds, never hours:minutes. At most 100 characters.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "name": "gizza-ai/dca-calc",
+  "version": "0.1.0",
+  "interface": "handler@v1",
+  "summary": "Project dollar-cost averaging, compare it with a lump sum, or get the average cost per share",
+  "role": "skill",
+  "tool": {
+    "description": "Dollar-cost averaging (DCA) calculator with two independent parts. (1) Projection: pass amount, duration (default 10 years) and annual_return (default 7) to get the value of investing a fixed amount regularly at an assumed constant return, compared with investing the same total at once on the first day. (2) At real prices: pass amount and prices to get shares bought, average cost per share (total ÷ shares, the harmonic mean), average price, value and the comparison with buying everything at the first price. Both can be used in one call. Returns summary, projection (regular_value, lump_sum_value, lump_sum_advantage: negative if regular investing gives more, by_year), at_prices (shares, average_cost, average_price, regular_value, lump_sum_value, lump_sum_advantage, by_purchase), assumptions and notes: read the notes, they say how unclear input was read. With a constant positive return the lump sum always wins; that follows from the assumption and is not evidence about real markets, so say this to the user. No market data, taxes, fees or inflation; fractions of a share are assumed. Results above 10^12 are an error. Not financial advice. For a starting balance plus deposits use compound-interest-calculator, for the yearly return of dated purchases xirr-calculator.",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "amount": {
+          "description": "Money invested at each purchase, such as \"500\", or the total if amount_is is total. Above 0. A currency sign or ISO code is optional (\"$1,234.50\", \"1.234,50 €\", \"EUR 100\") and must be the same as in prices; \"5k\" is 5000 and \"1.2M\" is 1.2 million, with a note. \"1,500\" is read as 1500 and \"12,5\" as 12.5, with a note. The text \"1.500\" is an error, because it could be 1500 or 1.5: write 1500, or 1.50. No spaces inside the number, no ranges, no percentages, no \"per month\". At most 12 digits before the decimal point, 6 decimals and 100 characters.",
+          "type": "string"
+        },
+        "amount_is": {
+          "default": "per_purchase",
+          "description": "per_purchase (default): amount is invested every time, so 1000 monthly for a year is 12000 in total. total: amount is all the money, such as a windfall, and is divided equally over the purchases.",
+          "enum": [
+            "per_purchase",
+            "total"
+          ],
+          "type": "string"
+        },
+        "annual_return": {
+          "description": "Assumed return per year in percent, the same every year, after fees: \"7\". -99 to 1000. For the projection. Default 7, with a note, unless prices are given; with prices it needs duration too. It decides the result, so tell the user which value was used. The % sign is optional, but a number between 0 and 1 without it is an error, because 0.07 could be 0.07% or 7%: write \"7\", or \"0.5%\" for half a percent. \"6,5\" is read as 6.5, with a note.",
+          "type": "string"
+        },
+        "cash_return": {
+          "description": "Optional. Interest per year in percent, 0 to 100, on money that waits to be invested, such as \"3\" for a savings account. Default 0. Only useful if you have the whole total today; the interest is invested with each purchase and counted as gain. Same format as annual_return. Only for the projection.",
+          "type": "string"
+        },
+        "current_price": {
+          "description": "Optional, only with prices: the price now, to value the shares. If it is left out, the last price in the list is used. 0 is possible. Same format as prices.",
+          "type": "string"
+        },
+        "duration": {
+          "description": "How long you invest, such as \"10\" (years, unless duration_unit says otherwise), \"1.5\" or \"18 months\". For the projection. Default 10 years, with a note, unless prices are given; with prices it needs annual_return too. Must give a whole number of purchases, otherwise an error names the nearest ones. At most 100 years. Not a calendar year.",
+          "type": "string"
+        },
+        "duration_unit": {
+          "default": "years",
+          "description": "Unit of duration: years (default), months or purchases (the number of times you invest).",
+          "enum": [
+            "years",
+            "months",
+            "purchases"
+          ],
+          "type": "string"
+        },
+        "frequency": {
+          "default": "monthly",
+          "description": "How often you invest in the projection: weekly (52 a year), every_two_weeks (26 a year), monthly (default), quarterly or annually. Not used for prices.",
+          "enum": [
+            "weekly",
+            "every_two_weeks",
+            "monthly",
+            "quarterly",
+            "annually"
+          ],
+          "type": "string"
+        },
+        "prices": {
+          "description": "Optional. Prices per share or coin at which you bought, in the order of the purchases, such as \"20, 16, 25, 20\", one per line or a JSON array. The amount is invested once at each price. Gives the shares bought, average cost, value and the comparison with investing everything at the first price. Without duration and annual_return only this part is calculated. Only prices: no dates, shares or other columns; a header line without digits is skipped. Separate prices by line breaks, a comma AND a space, semicolons or tabs, not by spaces alone. \"1,500\" is read as 1500 and \"10.125\" as a decimal number, with a note, unless another price shows the decimal mark; unclear lists such as \"20,16\" or \"100,105,110\" are an error. Prices must be above 0, with at most 12 digits before the decimal point and 12 decimals. At most 1000 prices and 50000 characters. This tool has no market data.",
+          "type": "string"
+        },
+        "return_type": {
+          "default": "effective",
+          "description": "How the yearly return becomes a return per period. effective (default): 7 means 7% growth over a full year, as fund returns are quoted; a month is 1.07^(1/12) - 1. nominal: 7 is divided by the number of purchases per year, as in a spreadsheet FV(7%/12; ...) and many other calculators; monthly that is 7.23% over a year. It also applies to cash_return and the lump sum.",
+          "enum": [
+            "effective",
+            "nominal"
+          ],
+          "type": "string"
+        },
+        "show_table": {
+          "default": true,
+          "description": "Include the rows: values at the end of each year (projection of more than a year) and every purchase (at most 100 prices). Default true.",
+          "type": "boolean"
+        },
+        "timing": {
+          "default": "start",
+          "description": "start (default): purchases at the start of each period, the first one today, and the value is one period after the last one (FV type 1). end: at the end of each period, the last one on the final day (FV type 0, the spreadsheet default). The lump sum is always invested on the first day.",
+          "enum": [
+            "start",
+            "end"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "amount"
+      ],
+      "type": "object"
+    }
+  }
+}

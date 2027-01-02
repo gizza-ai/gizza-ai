@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "stair-calculator"
+version = "0.1.0"
+abi = 1
+summary = "Calculate a straight staircase from the floor-to-floor height: risers, treads, going, run, stringer length, angle and the height of each step"

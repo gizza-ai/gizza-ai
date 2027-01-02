@@ -1,0 +1,87 @@
+slug          = "swim-pace"
+title         = "Swim Pace Calculator: Pace per 100 m and 100 yd, Splits and CSS"
+description   = "Calculate swim pace per 100 m or 100 yd, finish time and even splits for 25 yd, 25 m and 50 m pools, or critical swim speed (CSS) from a 400 and a 200."
+tags          = ["swim pace calculator", "swimming pace", "pace per 100m", "pace per 100 yards", "critical swim speed", "css calculator", "swim splits", "triathlon swim", "swimming", "math"]
+h1            = "Swim Pace Calculator"
+hero_subtitle = "Fill in two of pace, distance and time, or the times of a 400 and a 200 for your critical swim speed. The calculation runs in your browser."
+wasm          = "gizza_ai_swim_pace_web"
+export        = "run"
+live          = false
+output_label  = "Result"
+format        = "text"
+wide          = true
+
+# Pace comes first: the CLI example on the page is made from the first placeholder,
+# and a pace works alone. The URL example uses all of them, which must agree.
+[[input]]
+name        = "pace"
+label       = "Pace or speed, such as 1:40/100m, 1:30/100yd or 1.2 m/s"
+placeholder = "1:40/100m"
+source      = "field"
+
+[[input]]
+name        = "distance"
+label       = "Distance, such as 400 m, 1650 yd or 2.4 mi"
+placeholder = "400 m"
+source      = "field"
+
+[[input]]
+name        = "time"
+label       = "Time, such as 6:40, 1:05.3 or 1:05:00"
+placeholder = "6:40"
+source      = "field"
+
+[[input]]
+name   = "pool"
+label  = "Pool"
+source = "field"
+
+[input.labels]
+none   = "Not set, or open water"
+"25yd" = "25 yd"
+"25m"  = "25 m"
+"50m"  = "50 m"
+
+[[input]]
+name   = "splits"
+label  = "Splits, in the unit of the pool or the distance"
+source = "field"
+
+[input.labels]
+auto   = "Automatic"
+none   = "No splits"
+length = "Every length"
+"50"   = "Every 50"
+"100"  = "Every 100"
+"200"  = "Every 200"
+"400"  = "Every 400"
+"500"  = "Every 500"
+"1000" = "Every 1000"
+
+[[input]]
+name        = "time_400"
+label       = "For CSS: your time for 400 m (400 yd in a 25 yd pool)"
+placeholder = "6:40"
+source      = "field"
+
+[[input]]
+name        = "time_200"
+label       = "For CSS: your time for 200 m (200 yd in a 25 yd pool)"
+placeholder = "3:10"
+source      = "field"
+
+[[example]]
+label  = "400 m in 6:40"
+params = { pace = "", distance = "400 m", time = "6:40", pool = "25m", splits = "auto", time_400 = "", time_200 = "" }
+
+[[example]]
+label  = "1650 yd at 1:30"
+params = { pace = "1:30/100yd", distance = "1650 yd", time = "", pool = "25yd", splits = "auto", time_400 = "", time_200 = "" }
+
+[[example]]
+label  = "Critical swim speed"
+params = { pace = "", distance = "", time = "", pool = "25m", splits = "auto", time_400 = "6:40", time_200 = "3:10" }
+
+[[example]]
+label  = "Convert 1:30 per 100 yd"
+params = { pace = "1:30/100yd", distance = "", time = "", pool = "none", splits = "auto", time_400 = "", time_200 = "" }

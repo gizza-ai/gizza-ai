@@ -1,0 +1,52 @@
+slug          = "triangle-solver"
+title         = "Triangle Solver: Sides, Angles, Area and Steps"
+description   = "Solve a triangle from three sides or angles (SSS, SAS, ASA, AAS, SSA) or a right triangle from two. Shows both solutions, area, heights and steps."
+tags          = ["triangle solver", "triangle calculator", "law of cosines", "law of sines", "heron's formula", "right triangle", "ssa", "trigonometry", "geometry", "math", "angles", "area"]
+h1            = "Triangle Solver"
+hero_subtitle = "Enter three known sides and angles, or two for a right triangle. You get the rest, with a drawing and the steps, calculated in your browser."
+wasm          = "gizza_ai_triangle_solver_web"
+export        = "run"
+live          = false
+output_label  = "Result"
+format        = "text"
+
+# The page prints a link with this placeholder and right_triangle=true, so it has to be valid
+# with and without the checkbox.
+[[input]]
+name        = "known"
+label       = "Known parts (small a, b, c: sides; capital A, B, C: the angles opposite them)"
+placeholder = "a=3, b=4, C=90°"
+source      = "field"
+wide        = true
+
+[[input]]
+name        = "right_triangle"
+label       = "Right triangle (C = 90°, c is the hypotenuse): two parts are enough"
+source      = "field"
+
+[[input]]
+name        = "angle_unit"
+label       = "Angles without a unit are in"
+source      = "field"
+
+[input.labels]
+degrees = "Degrees"
+radians = "Radians"
+
+[[input]]
+name        = "decimals"
+label       = "Decimals (0 to 10)"
+placeholder = "4"
+source      = "field"
+
+[[example]]
+label  = "Three sides: 13, 14, 15"
+params = { known = "a=13, b=14, c=15", right_triangle = "false", angle_unit = "degrees", decimals = "4" }
+
+[[example]]
+label  = "Two solutions (SSA)"
+params = { known = "A=30°, a=6, b=10", right_triangle = "false", angle_unit = "degrees", decimals = "4" }
+
+[[example]]
+label  = "Right triangle from two parts"
+params = { known = "a=3 m, c=5 m", right_triangle = "true", angle_unit = "degrees", decimals = "4" }

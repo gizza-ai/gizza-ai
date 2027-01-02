@@ -1,0 +1,77 @@
+slug          = "stair-calculator"
+title         = "Stair Calculator: Risers, Treads, Run and Stringer Length"
+description   = "Calculate a straight staircase from the floor-to-floor height: number of steps, exact riser height, going, run, stringer length, angle and step heights."
+tags          = ["stair calculator", "staircase calculator", "stair stringer calculator", "riser height", "tread depth", "rise and run", "stair angle", "stringer length", "blondel formula", "construction", "carpentry", "geometry", "calculator"]
+h1            = "Stair Calculator"
+hero_subtitle = "Enter the height from floor to floor to get equal risers, the run, the stringer length, the angle and the height of every step, in mm or feet and inches."
+wasm          = "gizza_ai_stair_calculator_web"
+export        = "run"
+live          = false
+output_label  = "Staircase"
+format        = "text"
+wide          = true
+
+[[input]]
+name        = "rise"
+label       = "Total rise, finished floor to finished floor, such as 2700 mm or 9 ft"
+placeholder = "2700 mm"
+source      = "field"
+
+[[input]]
+name        = "max_riser"
+label       = "Maximum riser height, such as 180 mm or 7 3/4 in (see your local code)"
+placeholder = "180 mm"
+source      = "field"
+
+[[input]]
+name        = "risers"
+label       = "Or set the number of risers (optional)"
+placeholder = "15"
+source      = "field"
+
+[[input]]
+name        = "going"
+label       = "Going: tread depth without nosing"
+placeholder = "250 mm"
+source      = "field"
+
+[[input]]
+name        = "run"
+label       = "Available run (optional; gives the going if that is empty)"
+placeholder = "3500 mm"
+source      = "field"
+
+[[input]]
+name        = "min_going"
+label       = "Minimum going to check (optional)"
+placeholder = "220 mm"
+source      = "field"
+
+[[input]]
+name   = "top_step"
+label  = "Top of the stairs"
+source = "field"
+[input.labels]
+upper_floor = "The upper floor is the last step"
+level_tread = "A top tread is level with the floor"
+
+[[input]]
+name   = "units"
+label  = "Units of the result"
+source = "field"
+[input.labels]
+auto     = "Same as the total rise"
+metric   = "Metric (mm)"
+imperial = "Imperial (in)"
+
+[[example]]
+label  = "2700 mm, riser up to 180 mm"
+params = { rise = "2700 mm", max_riser = "180 mm", risers = "", going = "250 mm", run = "", min_going = "", top_step = "upper_floor", units = "auto" }
+
+[[example]]
+label  = "9 ft, riser up to 7 3/4 in"
+params = { rise = "9 ft", max_riser = "7 3/4 in", risers = "", going = "10 in", run = "", min_going = "", top_step = "upper_floor", units = "auto" }
+
+[[example]]
+label  = "Fit a run of 3.6 m"
+params = { rise = "2.65 m", max_riser = "185 mm", risers = "", going = "", run = "3.6 m", min_going = "220 mm", top_step = "upper_floor", units = "auto" }

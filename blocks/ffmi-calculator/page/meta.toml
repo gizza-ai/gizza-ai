@@ -1,0 +1,51 @@
+slug          = "ffmi-calculator"
+title         = "FFMI Calculator: Fat-Free Mass Index and Lean Mass"
+description   = "Calculate your FFMI, normalized FFMI and lean body mass from weight, height and body fat, or estimate lean mass with the Boer, James and Hume formulas."
+tags          = ["ffmi calculator", "fat-free mass index", "normalized ffmi", "lean body mass", "lean mass calculator", "boer formula", "body composition", "fitness", "health", "math"]
+h1            = "FFMI and Lean Body Mass Calculator"
+hero_subtitle = "Enter weight, height and body fat. Without a body-fat figure you get an estimate of the lean mass."
+wasm          = "gizza_ai_ffmi_calculator_web"
+export        = "run"
+live          = false
+output_label  = "Result"
+format        = "text"
+
+[[input]]
+name        = "weight"
+label       = "Weight with unit, such as 80 kg or 176 lb"
+placeholder = "80 kg"
+source      = "field"
+
+[[input]]
+name        = "height"
+label       = "Height with unit, such as 180 cm or 5 ft 11 in"
+placeholder = "180 cm"
+source      = "field"
+
+[[input]]
+name        = "body_fat"
+label       = "Body fat in % (needed for the FFMI)"
+placeholder = "15"
+source      = "field"
+
+[[input]]
+name   = "sex"
+label  = "Sex (for the estimate without body fat)"
+source = "field"
+
+[input.labels]
+unspecified = "Not given"
+male        = "Male"
+female      = "Female"
+
+[[example]]
+label  = "80 kg, 180 cm, 15%"
+params = { weight = "80 kg", height = "180 cm", body_fat = "15", sex = "unspecified" }
+
+[[example]]
+label  = "135 lb, 5 ft 4 in, 24%"
+params = { weight = "135 lb", height = "5 ft 4 in", body_fat = "24", sex = "female" }
+
+[[example]]
+label  = "Man, no body-fat figure"
+params = { weight = "80 kg", height = "180 cm", body_fat = "", sex = "male" }

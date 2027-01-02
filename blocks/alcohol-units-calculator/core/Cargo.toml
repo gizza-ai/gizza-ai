@@ -1,0 +1,12 @@
+[package]
+name = "gizza-ai-alcohol-units-calculator-core"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.82"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+gizza-ai-number-text = { path = "../../../number-text" }
+
+[dev-dependencies]
+serde_json = "1"

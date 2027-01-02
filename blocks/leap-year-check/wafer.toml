@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "leap-year-check"
+version = "0.1.0"
+abi = 1
+summary = "Check if a year is a leap year and why, for one year, a list or a range"

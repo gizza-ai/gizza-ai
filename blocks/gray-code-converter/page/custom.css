@@ -1,0 +1,7 @@
+/* Rows of the result must stay on one line, or its columns no longer line up. */
+#tool-output:not(.error) {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.9rem; font-weight: 400; line-height: 1.5; white-space: pre; overflow: auto; max-height: 40rem;
+}
+/* On a phone, the first sentence fits without scrolling. */
+@media (max-width: 600px) { #tool-output:not(.error) { font-size: 0.75rem; } .tool-content table { display: block; overflow-x: auto; } }

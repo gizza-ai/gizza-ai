@@ -1,0 +1,53 @@
+{
+  "name": "gizza-ai/uptime-calculator",
+  "version": "0.1.0",
+  "interface": "handler@v1",
+  "summary": "Convert an availability such as 99.9% to allowed downtime and back, and combine services in series or parallel.",
+  "role": "skill",
+  "tool": {
+    "description": "Convert an availability (uptime or SLA percentage) to the allowed downtime per day, week, month and year, convert a downtime back to a percentage, or combine the availability of components in series or in parallel. Example: value=\"99.9%\" gives 43 min 12 s in a month of 30 days and 8 h 45 min 36 s in a year of 365 days. Example: mode=\"downtime-to-availability\", value=\"4h\", period=\"month\" gives 99.444444%. Example: mode=\"series\", value=\"99.9%; 99.95%\" gives 99.85005%. Example: mode=\"parallel\", value=\"2 x 99%\" gives 99.99%. The lengths of a month (30 days) and a year (365 days) are conventions: say which were used, and set month_days or year_days if a contract uses others. availability_percent is exact up to 12 decimals, otherwise rounded down; times are rounded down to milliseconds or 4 digits if they have more decimals. Show the notes: they say how an ambiguous input was read. It does not cover the service credits of a provider, MTBF and MTTR, or measuring uptime.",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "mode": {
+          "default": "availability-to-downtime",
+          "description": "What to calculate. availability-to-downtime (the default): the downtime that one availability allows. downtime-to-availability: the percentage that follows from a downtime in the period. series: several components that must all work (the product of the availabilities). parallel: redundant components of which one is enough (1 minus the product of the unavailabilities). Series and parallel assume independent failures. For a system with both, calculate the parallel part first and use its result in series.",
+          "enum": [
+            "availability-to-downtime",
+            "downtime-to-availability",
+            "series",
+            "parallel"
+          ],
+          "type": "string"
+        },
+        "month_days": {
+          "default": 30.0,
+          "description": "Days in a month, from 28 to 31, with at most 6 decimals. The default is 30; use 30.4375 for the average month (365.25 / 12).",
+          "maximum": 31,
+          "minimum": 28,
+          "type": "number"
+        },
+        "period": {
+          "default": "month",
+          "description": "The period of the main answer, and for downtime-to-availability the period in which the downtime happened: day, week, month (the default), year, or a length such as \"90 days\" or \"12 hours\" (1 second to 3660 days). \"3m\", \"3 months\" and \"quarter\" are errors: write the days. The downtime per day, week, month and year is always in the result too.",
+          "type": "string"
+        },
+        "value": {
+          "description": "For availability-to-downtime, one availability: \"99.9%\", \"99,9 %\", \"0.999\", \"three nines\", \"4 nines\" or \"four and a half nines\" (99.995%; one to twelve nines). Without a % sign, a number of 1 or less is a fraction (0.999 = 99.9%, 1 = 100%) and a number above 1 a percentage; a note says which. From 0% to 100%, with at most 12 decimals. For series and parallel, two or more of these, separated by a semicolon, a line break, or a comma with a space: \"99.9%; 99.95%\". Equal ones: \"2 x 99%\" (with the % sign). A comma between two digits is a decimal mark (\"99,95\" is one number), unless the number also has a point (\"99.9,99.95\" is two). At most 100 components in series and 20 in parallel; no names. For downtime-to-availability, one downtime: \"43m12s\", \"4h\", \"90 min\", \"1 day 2 hours\", \"1:30\" (hours and minutes, with a note) or \"0:43:12\" (hours, minutes, seconds). Units: w, d, h, m or min, s, ms; a number without a unit is an error, except 0; the largest unit first, each once; at most 6 decimals, in the last part only. Add up separate outages first. At most 5000 characters.",
+          "type": "string"
+        },
+        "year_days": {
+          "default": 365.0,
+          "description": "Days in a year, from 365 to 366, with at most 6 decimals. The default is 365; use 365.25 for the average year or 366 for a leap year.",
+          "maximum": 366,
+          "minimum": 365,
+          "type": "number"
+        }
+      },
+      "required": [
+        "value"
+      ],
+      "type": "object"
+    }
+  }
+}

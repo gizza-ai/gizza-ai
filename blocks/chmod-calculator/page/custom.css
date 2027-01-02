@@ -1,0 +1,14 @@
+.chmod-grid { margin: 12px 0; padding: 0; border: 0; min-width: 0; }
+.chmod-grid legend { padding: 0; margin: 0 0 6px; font-size: 14px; font-weight: 600; }
+.chmod-row { display: grid; grid-template-columns: minmax(56px, 1fr) repeat(3, minmax(0, 2fr)); gap: 4px 8px; align-items: center; }
+.chmod-row + .chmod-row { border-top: 1px solid #e2e8f0; }
+.chmod-who { font-size: 14px; font-weight: 600; }
+.chmod-box { display: flex; align-items: center; gap: 6px; margin: 0; padding: 10px 0; font-size: 14px; font-weight: 400; cursor: pointer; }
+.chmod-box input { width: 18px; height: 18px; margin: 0; flex: none; }
+#tool-output:not(.error) { font-size: 15px; font-weight: 500; line-height: 1.5; }
+.tool-content table { display: block; overflow-x: auto; }
+@media (max-width: 480px) {
+  .chmod-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .chmod-who { grid-column: 1 / -1; padding-top: 8px; }
+  .chmod-box { font-size: 13px; }
+}

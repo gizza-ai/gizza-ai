@@ -1,0 +1,6 @@
+/* Monospace, so that the columns line up. */
+#tool-output:not(.error) { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "DejaVu Sans Mono", monospace; font-size: 13px; font-weight: 500; line-height: 1.5; }
+@media (max-width: 600px) { .tool-content table { display: block; overflow-x: auto; } }
+@media (max-width: 600px) { #tool-output:not(.error) { font-size: min(13px, 2.4vw); padding: 10px 8px; } }
+.tool-widget label { text-transform: none; }
+.tool-widget [hidden] { display: none; }

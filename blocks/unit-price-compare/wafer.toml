@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "unit-price-compare"
+version = "0.1.0"
+abi = 1
+summary = "Compare the unit prices of different package sizes and find the cheapest offer"

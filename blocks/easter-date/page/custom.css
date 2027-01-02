@@ -1,0 +1,6 @@
+/* The answer stands out; the tables keep their columns and scroll on a phone. */
+.tool-widget .this-year { align-self: flex-start; margin: -4px 0 10px; padding: 4px 0; border: 0; background: none; color: inherit; font: inherit; font-size: 14px; text-decoration: underline; cursor: pointer; }
+#tool-output:not(.error) { font-size: 14px; font-weight: 400; line-height: 1.5; }
+#tool-output .easter-answer { font-size: 17px; font-weight: 700; }
+#tool-output .easter-table { display: block; overflow-x: auto; white-space: pre; word-break: normal; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+@media (max-width: 600px) { .tool-content table { display: block; overflow-x: auto; } }

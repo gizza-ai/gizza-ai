@@ -1,0 +1,78 @@
+slug          = "margin-markup-calculator"
+title         = "Margin and Markup Calculator: Price, Cost and Profit"
+description   = "Enter any two of cost, selling price, profit, margin and markup to get the rest. Convert margin to markup, add VAT or sales tax, and test a discount."
+tags          = ["margin calculator", "markup calculator", "margin vs markup", "markup to margin", "gross margin", "gross profit", "selling price calculator", "profit margin", "pricing", "retail", "percentage", "math"]
+h1            = "Margin and Markup Calculator"
+hero_subtitle = "Fill in any two values to get the others. Margin is a share of the price, markup is a share of the cost. Fill in only one of those two to convert it."
+wasm          = "gizza_ai_margin_markup_calculator_web"
+export        = "run"
+live          = false
+output_label  = "Result"
+format        = "text"
+
+[[input]]
+name        = "margin"
+label       = "Margin (% of the price)"
+placeholder = "40%"
+source      = "field"
+
+[[input]]
+name        = "markup"
+label       = "Markup (% of the cost)"
+placeholder = "66.67%"
+source      = "field"
+
+[[input]]
+name        = "cost"
+label       = "Cost"
+placeholder = "75"
+source      = "field"
+
+[[input]]
+name        = "price"
+label       = "Selling price"
+placeholder = "125"
+source      = "field"
+
+[[input]]
+name        = "profit"
+label       = "Profit (amount)"
+placeholder = "50"
+source      = "field"
+
+[[input]]
+name        = "tax_rate"
+label       = "VAT or sales tax (optional)"
+placeholder = "0%"
+source      = "field"
+
+[[input]]
+name        = "price_includes_tax"
+label       = "The selling price includes this tax"
+source      = "field"
+
+[[input]]
+name        = "discount"
+label       = "Discount off the price (optional)"
+placeholder = "20%"
+source      = "field"
+
+[[input]]
+name        = "decimals"
+label       = "Decimals of amounts"
+source      = "field"
+
+[input.labels]
+auto = "Automatic"
+
+[[example]]
+label  = "Price for a 40% margin"
+params = { cost = "75", price = "", profit = "", margin = "40%", markup = "", tax_rate = "", price_includes_tax = "false", discount = "", decimals = "auto" }
+
+[[example]]
+label  = "50% markup as a margin"
+params = { cost = "", price = "", profit = "", margin = "", markup = "50%", tax_rate = "", price_includes_tax = "false", discount = "", decimals = "auto" }
+
+[[example]]
+label  = "Margin left after 20% off"
+params = { cost = "60", price = "100", profit = "", margin = "", markup = "", tax_rate = "", price_includes_tax = "false", discount = "20%", decimals = "auto" }

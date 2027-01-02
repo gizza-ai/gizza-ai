@@ -1,0 +1,124 @@
+slug          = "kolmogorov-smirnov-test"
+title         = "Kolmogorov-Smirnov Test Calculator: One and Two Samples"
+description   = "Run a two-sample or one-sample KS test on pasted numbers. Get D, where it occurs and the exact p-value, or test for normality with the Lilliefors test."
+tags          = ["kolmogorov smirnov test", "ks test", "two sample ks test", "lilliefors test", "normality test", "goodness of fit", "p value", "statistics"]
+h1            = "Kolmogorov-Smirnov Test Calculator"
+hero_subtitle = "Compare two samples, or one sample with a normal, uniform or exponential distribution. It runs in your browser."
+wasm          = "gizza_ai_kolmogorov_smirnov_test_web"
+export        = "run"
+live          = false
+output_label  = "Result"
+format        = "text"
+wide          = true
+
+[[input]]
+name        = "data"
+label       = "Data (sample 1)"
+placeholder = "4.17, 5.58, 5.18, 6.11, 4.5, 4.61, 5.17, 4.53, 5.33, 5.14"
+source      = "field"
+multiline   = true
+
+[[input]]
+name   = "compare_to"
+label  = "Compare it with"
+source = "field"
+
+[input.labels]
+sample           = "A second sample"
+estimated_normal = "A normal distribution, estimated from the data (is it normal?)"
+normal           = "A normal distribution with known mean and standard deviation"
+uniform          = "A uniform distribution"
+exponential      = "An exponential distribution"
+
+[[input]]
+name        = "data2"
+label       = "Sample 2"
+placeholder = "6.31, 5.12, 5.54, 5.5, 5.37, 5.29, 4.92, 6.15, 5.8, 5.26"
+source      = "field"
+multiline   = true
+
+[[input]]
+name        = "mean"
+label       = "Mean, known without this data"
+placeholder = "such as 100"
+source      = "field"
+
+[[input]]
+name        = "sd"
+label       = "Standard deviation, known without this data"
+placeholder = "such as 15"
+source      = "field"
+
+[[input]]
+name        = "min"
+label       = "Lower end"
+placeholder = "such as 0"
+source      = "field"
+
+[[input]]
+name        = "max"
+label       = "Upper end"
+placeholder = "such as 1"
+source      = "field"
+
+[[input]]
+name        = "rate"
+label       = "Rate (1 / mean); enter the rate or the mean"
+placeholder = "such as 0.5"
+source      = "field"
+
+[[input]]
+name   = "alternative"
+label  = "Look for"
+source = "field"
+
+[input.labels]
+two_sided    = "Any difference (two-sided)"
+data_smaller = "Smaller values in the data (SciPy and R: greater)"
+data_larger  = "Larger values in the data (SciPy and R: less)"
+
+[[input]]
+name   = "method"
+label  = "P-value"
+source = "field"
+
+[input.labels]
+exact      = "Exact"
+asymptotic = "Asymptotic (for large samples)"
+
+[[input]]
+name        = "alpha"
+label       = "Significance level (alpha)"
+placeholder = "0.05"
+source      = "field"
+
+[[input]]
+name   = "comma"
+label  = "A comma between digits, as in 1,500"
+source = "field"
+
+[input.labels]
+auto      = "Ask if unclear"
+separator = "Separates two numbers"
+thousands = "Separates thousands (1500)"
+decimal   = "Is a decimal comma (1.5)"
+
+[[example]]
+label  = "Two samples"
+params = { compare_to = "sample", data = "4.17, 5.58, 5.18, 6.11, 4.5, 4.61, 5.17, 4.53, 5.33, 5.14", data2 = "6.31, 5.12, 5.54, 5.5, 5.37, 5.29, 4.92, 6.15, 5.8, 5.26", mean = "", sd = "", min = "", max = "", rate = "", alternative = "two_sided", method = "exact", alpha = "0.05", comma = "auto" }
+
+[[example]]
+label  = "Is my data normal?"
+params = { compare_to = "estimated_normal", data = "4.17, 5.58, 5.18, 6.11, 4.5, 4.61, 5.17, 4.53, 5.33, 5.14, 4.81, 4.17, 4.41, 3.59, 5.87, 3.83, 6.03, 4.89, 4.32, 4.69, 6.31, 5.12, 5.54, 5.5, 5.37, 5.29, 4.92, 6.15, 5.8, 5.26", data2 = "", mean = "", sd = "", min = "", max = "", rate = "", alternative = "two_sided", method = "exact", alpha = "0.05", comma = "auto" }
+
+[[example]]
+label  = "Known normal distribution"
+params = { compare_to = "normal", data = "12.1, 9.8, 14.3, 11.0, 10.4, 13.7, 8.9, 12.6", data2 = "", mean = "10", sd = "2", min = "", max = "", rate = "", alternative = "two_sided", method = "exact", alpha = "0.05", comma = "auto" }
+
+[[example]]
+label  = "Waiting times, exponential"
+params = { compare_to = "exponential", data = "0.3, 1.9, 0.8, 4.2, 2.7, 0.1, 1.2, 6.5, 3.3, 0.6", data2 = "", mean = "", sd = "", min = "", max = "", rate = "0.5", alternative = "two_sided", method = "exact", alpha = "0.05", comma = "auto" }
+
+[[example]]
+label  = "Random numbers, uniform"
+params = { compare_to = "uniform", data = "0.05, 0.11, 0.2, 0.22, 0.31, 0.37, 0.58, 0.6, 0.64, 0.99", data2 = "", mean = "", sd = "", min = "0", max = "1", rate = "", alternative = "two_sided", method = "exact", alpha = "0.05", comma = "auto" }

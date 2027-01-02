@@ -1,0 +1,6 @@
+/* Monospace without wrapping, so that the columns of the tables line up; wide tables scroll. */
+#tool-output:not(.error) { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "DejaVu Sans Mono", monospace; font-size: 13px; font-weight: 500; line-height: 1.5; }
+.odds-block { margin: 0 0 1.2em; white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; }
+.odds-block:last-child { margin-bottom: 0; }
+.odds-table { white-space: pre; overflow-x: auto; overflow-wrap: normal; }
+@media (max-width: 600px) { #tool-output:not(.error) { font-size: 11px; padding: 10px 8px; } .tool-content table { display: block; overflow-x: auto; } }

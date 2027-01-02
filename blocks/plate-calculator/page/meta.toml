@@ -1,0 +1,57 @@
+slug          = "plate-calculator"
+title         = "Plate Calculator: Barbell Plates per Side in kg and lb"
+description   = "Find which plates to put on each side of the barbell for any weight in kg or lb, with your own bar, collars and plates, or add up a bar that is already loaded."
+tags          = ["plate calculator", "barbell plate calculator", "plates per side", "barbell loading", "bar loading calculator", "weight plates", "powerlifting", "weightlifting", "gym", "math"]
+h1            = "Barbell Plate Calculator"
+hero_subtitle = "Enter a weight to see the plates for each side, with the fewest plates. If your plates cannot make it, you get the nearest weights below and above."
+wasm          = "gizza_ai_plate_calculator_web"
+export        = "run"
+live          = false
+output_label  = "Result"
+format        = "text"
+
+[[input]]
+name        = "target"
+label       = "Target weight with the bar, in kg or lb"
+placeholder = "100 kg"
+source      = "field"
+
+[[input]]
+name        = "loaded"
+label       = "Or add up the plates on ONE side, such as 25, 15 kg"
+placeholder = "none"
+source      = "field"
+
+[[input]]
+name        = "bar"
+label       = "Bar (optional; standard is 20 kg or 45 lb)"
+placeholder = "20 kg"
+source      = "field"
+
+[[input]]
+name        = "collars"
+label       = "Weight of one collar (optional; two are counted)"
+placeholder = "2.5 kg"
+source      = "field"
+
+[[input]]
+name        = "plates"
+label       = "Plates you have (optional); 2x20 is two pairs of 20"
+placeholder = "25, 20, 10, 5, 2.5 kg"
+source      = "field"
+
+[[example]]
+label  = "100 kg"
+params = { target = "100 kg", loaded = "", bar = "20 kg", collars = "", plates = "" }
+
+[[example]]
+label  = "225 lb"
+params = { target = "225 lb", loaded = "", bar = "45 lb", collars = "", plates = "" }
+
+[[example]]
+label  = "95 kg with a few plates at home"
+params = { target = "95 kg", loaded = "", bar = "20 kg", collars = "", plates = "1x20, 2x10, 1x5, 1x1.25 kg" }
+
+[[example]]
+label  = "Add up 45 + 25 + 10 lb per side"
+params = { target = "", loaded = "45, 25, 10 lb", bar = "45 lb", collars = "", plates = "" }

@@ -1,0 +1,118 @@
+{
+  "name": "gizza-ai/datamatrix-generator",
+  "version": "0.1.0",
+  "interface": "handler@v1",
+  "summary": "Make a Data Matrix (ECC 200) barcode as SVG or PNG from text, bytes or GS1 data",
+  "role": "skill",
+  "tool": {
+    "description": "Make one Data Matrix ECC 200 barcode (ISO/IEC 16022), the small square or rectangular 2D code on electronics, parts, medicine and industrial labels, as an SVG or PNG image. Encodes text, hex bytes or GS1 element strings such as (01)09521234543213(10)ABC123 as GS1 DataMatrix. Picks the smallest symbol or uses a fixed size from 10x10 to 144x144 or 8x18 to 16x48. Returns the image and says the symbol size, what was written and in which charset, the encodation schemes used, and the capacity left. Not for QR codes, 1D barcodes, rectangular extension (DMRE) sizes or structured append.",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "charset": {
+          "default": "auto",
+          "description": "Only for text with characters outside ASCII. auto (default): Latin-1 without ECI if all characters exist there (é, ü, ß), otherwise UTF-8 with ECI 26. latin1: Latin-1 or an error. utf8_eci: UTF-8 with ECI 26, which states the charset, but some scanners do not support ECI. utf8: UTF-8 without ECI; scanners that follow the standard read it as Latin-1. The result says which was written.",
+          "enum": [
+            "auto",
+            "latin1",
+            "utf8_eci",
+            "utf8"
+          ],
+          "type": "string"
+        },
+        "dark_color": {
+          "default": "#000000",
+          "description": "Colour of the modules as #rgb or #rrggbb, default #000000. Keep it much darker than the background.",
+          "type": "string"
+        },
+        "data": {
+          "description": "What to encode, exactly as given: spaces and line breaks count, and several lines go into one symbol. Example: SN-2024-00042. For GS1 write (01)09521234543213(17)261231(10)ABC123 and set input_type gs1. At most 3116 digits, 2335 letters and digits (letters of one case) or 1556 bytes; mixed text holds less.",
+          "type": "string"
+        },
+        "format": {
+          "default": "svg",
+          "description": "Image format: svg (default, sharp at any print size) or png.",
+          "enum": [
+            "svg",
+            "png"
+          ],
+          "type": "string"
+        },
+        "input_type": {
+          "default": "auto",
+          "description": "How to read data. auto (default): as text, but data that looks like GS1, such as (01)..., is refused until you choose. text: as text, brackets and backslashes included. gs1: GS1 DataMatrix; brackets are not encoded, FNC1 is put at the start and where a separator is needed; Application Identifiers, lengths, characters, check digits and dates are checked, but not which identifiers must be used together; write a bracket inside a value as \\( or \\). hex: bytes such as 48 65 6C or 48656C, also for control characters.",
+          "enum": [
+            "auto",
+            "text",
+            "gs1",
+            "hex"
+          ],
+          "type": "string"
+        },
+        "light_color": {
+          "default": "#ffffff",
+          "description": "Colour of the background as #rgb or #rrggbb, or transparent. Default #ffffff.",
+          "type": "string"
+        },
+        "module_size": {
+          "default": 10,
+          "description": "Width of one module (the smallest square) in pixels, 1 to 40, default 10. Use at least 4 to 5 printer dots per module.",
+          "maximum": 40,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "quiet_zone": {
+          "default": 2,
+          "description": "Empty margin on all sides in modules, 0 to 10, default 2. The standard requires at least 1.",
+          "maximum": 10,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "size": {
+          "default": "square",
+          "description": "Symbol size. square (default): the smallest square that fits. rectangle: the smallest rectangle that fits, up to 16x48 (98 digits, 72 letters or 47 bytes). smallest: the one of both with the smaller area. Or a fixed size as rows x columns, such as 16x16 or 8x18; if the data does not fit, the error names the size needed. Some scanners expect another form of 144x144 than the one in ISO/IEC 16022 that is used here.",
+          "enum": [
+            "square",
+            "rectangle",
+            "smallest",
+            "10x10",
+            "12x12",
+            "14x14",
+            "16x16",
+            "18x18",
+            "20x20",
+            "22x22",
+            "24x24",
+            "26x26",
+            "32x32",
+            "36x36",
+            "40x40",
+            "44x44",
+            "48x48",
+            "52x52",
+            "64x64",
+            "72x72",
+            "80x80",
+            "88x88",
+            "96x96",
+            "104x104",
+            "120x120",
+            "132x132",
+            "144x144",
+            "8x18",
+            "8x32",
+            "12x26",
+            "12x36",
+            "16x36",
+            "16x48"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "data"
+      ],
+      "type": "object"
+    }
+  }
+}

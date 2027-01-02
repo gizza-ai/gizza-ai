@@ -1,0 +1,59 @@
+slug          = "area-under-curve"
+title         = "Area Under a Curve Calculator: Integral with Shaded Plot"
+description   = "Calculate the area under a curve from a function or from x,y data: signed integral, total area, error estimate and a plot with the area shaded."
+tags          = ["area under curve", "integral calculator", "definite integral", "numerical integration", "trapezoidal rule", "simpson's rule", "auc", "calculus", "algebra", "math"]
+h1            = "Area Under a Curve"
+hero_subtitle = "Enter a function with its limits, or paste x,y data, and get the area with a shaded plot."
+wasm          = "gizza_ai_area_under_curve_web"
+export        = "run"
+live          = false
+output_label  = "Result"
+format        = "text"
+wide          = true
+
+[[input]]
+name        = "function"
+label       = "Function f(x), angles in radians"
+placeholder = "x^3 - x"
+source      = "field"
+
+[[input]]
+name        = "from"
+label       = "From (a number, pi/2 or -inf)"
+placeholder = "-1"
+source      = "field"
+
+[[input]]
+name        = "to"
+label       = "To (a number, 2*pi or inf)"
+placeholder = "2"
+source      = "field"
+
+[[input]]
+name        = "breaks"
+label       = "Break points (optional): narrow peaks or jumps"
+placeholder = "0.5; 1"
+source      = "field"
+
+[[input]]
+name        = "data"
+label       = "Or x,y data instead of a function, one point per line"
+placeholder = "0, 0\n1, 1\n2, 4"
+source      = "field"
+multiline   = true
+
+[[example]]
+label  = "x³ − x: area and integral differ"
+params = { function = "x^3 - x", from = "-1", to = "2", breaks = "", data = "" }
+
+[[example]]
+label  = "Bell curve to infinity"
+params = { function = "e^(-x^2)", from = "-inf", to = "inf", breaks = "", data = "" }
+
+[[example]]
+label  = "1/x diverges"
+params = { function = "1/x", from = "-1", to = "1", breaks = "", data = "" }
+
+[[example]]
+label  = "Data points"
+params = { function = "", from = "", to = "", breaks = "", data = "0, 0\n1, 1\n2, 4\n3, 9\n4, 16" }

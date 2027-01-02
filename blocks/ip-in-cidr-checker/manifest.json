@@ -1,0 +1,33 @@
+{
+  "name": "gizza-ai/ip-in-cidr-checker",
+  "version": "0.1.0",
+  "interface": "handler@v1",
+  "summary": "Test whether IP addresses fall inside CIDR blocks or ranges, and which one",
+  "role": "skill",
+  "tool": {
+    "description": "Test one or many IP addresses against one or many networks (CIDR blocks, start-end ranges, address with netmask), IPv4 and IPv6, for example to check an allowlist, a firewall rule or a log. Returns text (a summary), inside_count, outside_count, invalid_address_count, invalid_network_count and addresses, with one entry per address in the order given: line, input, address, version, inside (true, false, or null if it could not be read), most_specific (the smallest matching network, which for CIDR blocks is the one with the longest prefix; the first in the list if several have the same size), match_count, matches (every matching network, smallest first, each with line, network and label), error and notes. Also networks (line, input, network, label, version, prefix, null for a range that is not one block, first, last, matched_addresses, error, notes), unmatched (the addresses in no listed network), overlaps (pairs of networks with relation same, inside or partial: network lies inside other), overlap_count and notes. The network address and the broadcast address count as inside. 0.0.0.0/0 holds every IPv4 address but no IPv6 address; ::/0 holds every IPv6 address. If there are more than 25000 matches in total (fewer with long labels), only the most specific ones are listed per address, and a note says how many; match_count stays exact. At most 500 overlaps are listed. Read the notes: they say how unclear input was read, and if invalid_network_count is above 0, inside false covers only the networks that were read. Not included: DNS names, location or owner of an address, merging networks. To list the addresses of a network use ip-range-expand, for the properties of one network cidr-calculator, to find addresses in text extract-ip-addresses.",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "addresses": {
+          "description": "The IP addresses to test, IPv4 and IPv6 mixed, one per line, such as \"192.168.1.130\" or \"2001:db8::1\". Commas, semicolons and spaces between addresses also work. At most 5000 addresses and 500000 bytes. A port (1.2.3.4:80, [::1]:443), square brackets, a zone (%eth0), a prefix length after a host address (10.0.0.5/24) and text after the address are left out, with a note. Lines that start with #, ; or // are skipped. Refused, with a reason: numbers with a leading zero (010.1.1.1, which some programs read as octal), short forms (10.1), plain integers, DNS names, ranges and whole networks (10.0.0.0/24). One wrong entry does not stop the others.",
+          "type": "string"
+        },
+        "match_mapped": {
+          "default": true,
+          "description": "Whether an IPv4-mapped IPv6 address such as ::ffff:192.0.2.1, which is the same host as 192.0.2.1, is also tested against the IPv4 networks. true (default): against the IPv4 and the IPv6 networks, with a note. false: only against the IPv6 networks. An IPv4 address never matches an IPv6 network, whatever the setting.",
+          "type": "boolean"
+        },
+        "networks": {
+          "description": "The networks to test against, IPv4 and IPv6 mixed, one per line, each with an optional label after it, such as \"10.0.0.0/8 office\". Forms: CIDR block (192.168.1.0/24, 2001:db8::/32), start-end range (10.0.0.5-10.0.0.20, or 10.0.0.5-20 for the last number only) and IPv4 address with netmask (10.0.0.0 255.0.0.0 or 10.0.0.0/255.0.0.0); a wildcard mask such as 0.0.0.255 works too. At most 2000 networks and 500000 bytes; a label is cut to 100 characters. An address with host bits set (192.168.1.130/26) stands for the network that contains it (192.168.1.128/26), with a note. An address without prefix length is that single address (/32 or /128), with a note. Lines that start with #, ; or // are skipped. Refused, with a reason: a prefix length above 32 (IPv4) or 128 (IPv6), a netmask that is not contiguous, a range whose end is before its start, short forms (10/8), wildcards (10.0.0.*) and two addresses on one line without a hyphen. A refused network is not tested; the others are.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "addresses",
+        "networks"
+      ],
+      "type": "object"
+    }
+  }
+}

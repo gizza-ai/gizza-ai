@@ -1,0 +1,58 @@
+slug          = "uptime-calculator"
+title         = "Uptime Calculator: SLA Percentage to Allowed Downtime"
+description   = "Convert an availability such as 99.9% to allowed downtime per day, week, month and year, or back, and combine services in series or parallel."
+tags          = ["uptime calculator", "sla calculator", "downtime", "availability", "five nines", "high availability", "percentage", "calculator", "devops", "developer"]
+h1            = "Uptime Calculator"
+hero_subtitle = "See how much downtime 99.9% really allows, turn a downtime into a percentage, or combine services in series or in parallel."
+wasm          = "gizza_ai_uptime_calculator_web"
+export        = "run"
+live          = false
+output_label  = "Result"
+format        = "text"
+
+[[input]]
+name        = "value"
+label       = "Availability, such as 99.9% or three nines"
+placeholder = "99.9%"
+source      = "field"
+multiline   = true
+
+[[input]]
+name   = "mode"
+label  = "Calculate"
+source = "field"
+[input.labels]
+availability-to-downtime = "Allowed downtime from an availability"
+downtime-to-availability = "Availability from a downtime"
+series                   = "Services in series (all must work)"
+parallel                 = "Services in parallel (one is enough)"
+
+[[input]]
+name        = "period"
+label       = "Period: day, week, month, year, or a length such as 90 days"
+placeholder = "month"
+source      = "field"
+
+[[input]]
+name        = "month_days"
+label       = "Days in a month (28 to 31)"
+placeholder = "30"
+source      = "field"
+
+[[input]]
+name        = "year_days"
+label       = "Days in a year (365 to 366)"
+placeholder = "365"
+source      = "field"
+
+[[example]]
+label  = "99.9% in a month"
+params = { value = "99.9%", mode = "availability-to-downtime", period = "month", month_days = "30", year_days = "365" }
+
+[[example]]
+label  = "4 hours down in a month"
+params = { value = "4h", mode = "downtime-to-availability", period = "month", month_days = "30", year_days = "365" }
+
+[[example]]
+label  = "99.9% and 99.95% in series"
+params = { value = "99.9%; 99.95%", mode = "series", period = "month", month_days = "30", year_days = "365" }

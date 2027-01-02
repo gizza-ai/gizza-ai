@@ -1,0 +1,243 @@
+7:54 AM-1:47am|auto|?17:53:00,6:07:00
+7:54 AM-1:47am|between|=17:53:00
+6:32pm–8:48pm|auto|=2:16:00
+1:37am–11:17pm|auto|=21:40:00
+3:55pm–2:42 AM|auto|?10:47:00,13:13:00
+3:55pm–2:42 AM|between|=10:47:00
+6:33am-4:19 AM|auto|?21:46:00,2:14:00
+6:33am-4:19 AM|between|=21:46:00
+8:21pm – 1:15pm|auto|?16:54:00,7:06:00
+8:21pm – 1:15pm|between|=16:54:00
+8:01 PM -1:28pm|auto|?17:27:00,6:33:00
+8:01 PM -1:28pm|between|=17:27:00
+9:11 PM - 1:39 AM|auto|?4:28:00,19:32:00
+9:11 PM - 1:39 AM|between|=4:28:00
+5:54pm- 2:35pm|auto|?20:41:00,3:19:00
+5:54pm- 2:35pm|between|=20:41:00
+1:26 AM-11:42pm|auto|=22:16:00
+1:24pm–10:17 AM|auto|?20:53:00,3:07:00
+1:24pm–10:17 AM|between|=20:53:00
+6:14 AM – 3:54pm|auto|=9:40:00
+5:17am–1:20 PM|auto|=8:03:00
+8:46am -6:10am|auto|?21:24:00,2:36:00
+8:46am -6:10am|between|=21:24:00
+9:12pm – 7:52pm|auto|?22:40:00,1:20:00
+9:12pm – 7:52pm|between|=22:40:00
+7:26 AM-4:34 PM|auto|=9:08:00
+7:09 AM–12:08am|auto|?16:59:00,7:01:00
+7:09 AM–12:08am|between|=16:59:00
+9:53pm – 1:02pm|auto|?15:09:00,8:51:00
+9:53pm – 1:02pm|between|=15:09:00
+3:26am–5:47pm|auto|=14:21:00
+9:47pm -3:20 PM|auto|?17:33:00,6:27:00
+9:47pm -3:20 PM|between|=17:33:00
+6:05am- 9:59 PM|auto|=15:54:00
+1:02 AM-1:52pm|auto|=12:50:00
+3:20pm-8:15 PM|auto|=4:55:00
+7:23 AM- 2:15 PM|auto|=6:52:00
+3:09 AM -3:24pm|auto|=12:15:00
+11:47 PM -12:54 AM|auto|?1:07:00,22:53:00
+11:47 PM -12:54 AM|between|=1:07:00
+6:35 AM -5:11am|auto|?22:36:00,1:24:00
+6:35 AM -5:11am|between|=22:36:00
+5:22am–8:52 AM|auto|=3:30:00
+9:32 PM–3:07am|auto|?5:35:00,18:25:00
+9:32 PM–3:07am|between|=5:35:00
+4:33 AM - 10:41 AM|auto|=6:08:00
+10:59 AM -6:57pm|auto|=7:58:00
+5:57 AM–12:41 AM|auto|?18:44:00,5:16:00
+5:57 AM–12:41 AM|between|=18:44:00
+8:04am–2:50pm|auto|=6:46:00
+7:59am-8:33 PM|auto|=12:34:00
+6:53pm-7:54am|auto|?13:01:00,10:59:00
+6:53pm-7:54am|between|=13:01:00
+8:00am – 1:13 AM|auto|?17:13:00,6:47:00
+8:00am – 1:13 AM|between|=17:13:00
+6:57pm–6:38pm|auto|?23:41:00,0:19:00
+6:57pm–6:38pm|between|=23:41:00
+8:55 AM- 2:22 AM|auto|?17:27:00,6:33:00
+8:55 AM- 2:22 AM|between|=17:27:00
+7:20 AM- 3:00pm|auto|=7:40:00
+8:50 PM - 11:00 PM|auto|=2:10:00
+9:52 AM-9:26 AM|auto|?23:34:00,0:26:00
+9:52 AM-9:26 AM|between|=23:34:00
+12:50pm- 11:02pm|auto|=10:12:00
+4:32am–5:48pm|auto|=13:16:00
+3:28am – 11:36am|auto|=8:08:00
+9:46pm -3:34 PM|auto|?17:48:00,6:12:00
+9:46pm -3:34 PM|between|=17:48:00
+9:39 PM- 7:17 AM|auto|?9:38:00,14:22:00
+9:39 PM- 7:17 AM|between|=9:38:00
+7:23am- 9:48pm|auto|=14:25:00
+4:57 PM - 1:03pm|auto|?20:06:00,3:54:00
+4:57 PM - 1:03pm|between|=20:06:00
+3:46 PM–3:13 PM|auto|?23:27:00,0:33:00
+3:46 PM–3:13 PM|between|=23:27:00
+3:30pm-4:46 AM|auto|?13:16:00,10:44:00
+3:30pm-4:46 AM|between|=13:16:00
+1923 - 2051|auto|=1:28:00
+0704–2046|auto|=13:42:00
+0957 -2227|auto|=12:30:00
+1814 -0455|auto|?10:41:00,13:19:00
+1814 -0455|between|=10:41:00
+0401- 1437|auto|=10:36:00
+0155 - 0818|auto|=6:23:00
+1840 – 1639|auto|?21:59:00,2:01:00
+1840 – 1639|between|=21:59:00
+0246 -2228|auto|=19:42:00
+0813- 1917|auto|=11:04:00
+2347 – 2230|auto|?22:43:00,1:17:00
+2347 – 2230|between|=22:43:00
+0135 -1617|auto|=14:42:00
+0312 - 1056|auto|=7:44:00
+0927-1118|auto|=1:51:00
+0602 - 1424|auto|=8:22:00
+0508–0827|auto|=3:19:00
+1344–0649|auto|?17:05:00,6:55:00
+1344–0649|between|=17:05:00
+0732-1154|auto|=4:22:00
+1059–1345|auto|=2:46:00
+1234–2337|auto|=11:03:00
+0459 – 0723|auto|=2:24:00
+0221–0506|auto|=2:45:00
+1430 -0816|auto|?17:46:00,6:14:00
+1430 -0816|between|=17:46:00
+0325 - 0747|auto|=4:22:00
+1127 – 1634|auto|=5:07:00
+2018–0313|auto|?6:55:00,17:05:00
+2018–0313|between|=6:55:00
+1721 -1106|auto|?17:45:00,6:15:00
+1721 -1106|between|=17:45:00
+2306 -1957|auto|?20:51:00,3:09:00
+2306 -1957|between|=20:51:00
+0234–1754|auto|=15:20:00
+0935 -1752|auto|=8:17:00
+1054 - 2026|auto|=9:32:00
+0155–1236|auto|=10:41:00
+0548 -1409|auto|=8:21:00
+1444- 1510|auto|=0:26:00
+1650-1942|auto|=2:52:00
+1521-0413|auto|?12:52:00,11:08:00
+1521-0413|between|=12:52:00
+2353–0855|auto|?9:02:00,14:58:00
+2353–0855|between|=9:02:00
+1755- 0151|auto|?7:56:00,16:04:00
+1755- 0151|between|=7:56:00
+0721 - 0857|auto|=1:36:00
+1317–1345|auto|=0:28:00
+2138 – 0945|auto|?12:07:00,11:53:00
+2138 – 0945|between|=12:07:00
+2011–1720|auto|?21:09:00,2:51:00
+2011–1720|between|=21:09:00
+2113–0949|auto|?12:36:00,11:24:00
+2113–0949|between|=12:36:00
+1858-1904|auto|=0:06:00
+1618 - 0434|auto|?12:16:00,11:44:00
+1618 - 0434|between|=12:16:00
+0202 -1933|auto|=17:31:00
+1352 -0133|auto|?11:41:00,12:19:00
+1352 -0133|between|=11:41:00
+0232 -1600|auto|=13:28:00
+0819 – 1307|auto|=4:48:00
+0005 - 1831|auto|=18:26:00
+1002 – 2109|auto|=11:07:00
+24 h 47 min + 8:17pm - 48 min|auto|@20:16+1
+2 h 20 min + 6:37 AM - 48 min|clock|@08:09+0
+38:50 + 1:54 PM - 74 min|auto|@03:30+2
+20 hours and 18 minutes + 12:10 AM - 88 min|clock|@19:00+0
+16 hours and 40 minutes + 12:00pm - 85 min|auto|@03:15+1
+21 hours and 20 minutes + 8:25am - 22 min|clock|@05:23+1
+2 h 57 min + 2:55 PM - 40 min|auto|@17:12+0
+15 hours and 6 minutes + 11:07pm - 29 min|auto|@13:44+1
+39:28 + 10:36pm - 64 min|auto|@13:00+2
+11:02 + 9:50pm - 83 min|auto|@07:29+1
+16 hours and 45 minutes + 5:27am - 30 min|auto|@21:42+0
+18 h 14 min + 3:36 PM - 3 min|clock|@09:47+1
+22:53 + 5:08 AM - 48 min|clock|@03:13+1
+2:15 + 9:40 PM - 50 min|clock|@23:05+0
+33 hours and 36 minutes + 7:42 PM - 56 min|clock|@04:22+2
+2:31 + 3:02 AM - 21 min|auto|@05:12+0
+5:56 + 6:58pm - 19 min|auto|@00:35+1
+16 h 46 min + 10:50pm - 86 min|auto|@14:10+1
+39 hours and 28 minutes + 11:49pm - 74 min|clock|@14:03+2
+1:32 + 1:54am - 47 min|auto|@02:39+0
+29 h 31 min + 9:24pm - 40 min|auto|@02:15+2
+16:46 + 5:16pm - 50 min|auto|@09:12+1
+26:04 + 8:27pm - 59 min|clock|@21:32+1
+39:12 + 2:04am - 42 min|clock|@16:34+1
+16 hours and 12 minutes + 5:33 PM - 41 min|clock|@09:04+1
+18 hours and 46 minutes + 5:17 PM - 52 min|auto|@11:11+1
+31:50 + 3:07pm - 33 min|clock|@22:24+1
+14 h 3 min + 6:27am - 81 min|clock|@19:09+0
+2:29 + 4:46am - 88 min|auto|@05:47+0
+15 h 49 min + 4:12 PM - 39 min|auto|@07:22+1
+11 h 34 min + 9:31 PM - 65 min|clock|@08:00+1
+23:08 + 2:49pm - 30 min|auto|@13:27+1
+30 hours and 54 minutes + 2:04 AM - 54 min|auto|@08:04+1
+36:58 + 5:38am - 72 min|auto|@17:24+1
+9 h 1 min + 3:29 AM - 22 min|clock|@12:08+0
+17:36 + 12:55am - 50 min|clock|@17:41+0
+4:02 + 7:26 AM - 49 min|auto|@10:39+0
+38 h 59 min + 7:01am - 29 min|auto|@21:31+1
+19 hours and 14 minutes + 11:45pm - 47 min|clock|@18:12+1
+25 h 36 min + 5:21 PM - 35 min|auto|@18:22+1
+24 h 44 min + 1:03 PM - 79 min|clock|@12:28+1
+36 h 45 min + 5:37 AM - 85 min|auto|@16:57+1
+11 hours and 37 minutes + 2:02 PM - 1 min|clock|@01:38+1
+25 h 21 min + 1:55pm - 75 min|auto|@14:01+1
+25 h 38 min + 2:54 AM - 62 min|clock|@03:30+1
+13:04 + 10:37 PM - 77 min|auto|@10:24+1
+13 h 6 min + 2:42 AM - 39 min|clock|@15:09+0
+24 hours and 57 minutes + 9:25am - 70 min|clock|@09:12+1
+38:48 + 7:19 AM - 32 min|clock|@21:35+1
+33 hours and 42 minutes + 4:36pm - 68 min|auto|@01:10+2
+3 weeks 5 days 20 hours 28 minutes and 36 seconds|auto|=644:28:36
+3 weeks 4 days 4 hours 54 minutes and 9 seconds|auto|=604:54:09
+5 weeks 4 days 2 hours 52 minutes and 40 seconds|auto|=938:52:40
+3 weeks 2 days 1 hours 13 minutes and 42 seconds|auto|=553:13:42
+3 weeks 1 days 21 hours 19 minutes and 21 seconds|auto|=549:19:21
+6 weeks 5 days 10 hours 12 minutes and 39 seconds|auto|=1138:12:39
+3 weeks 4 days 13 hours 13 minutes and 24 seconds|auto|=613:13:24
+2 weeks 5 days 14 hours 57 minutes and 28 seconds|auto|=470:57:28
+7 weeks 6 days 13 hours 59 minutes and 48 seconds|auto|=1333:59:48
+4 weeks 6 days 9 hours 57 minutes and 28 seconds|auto|=825:57:28
+4 weeks 4 days 18 hours 11 minutes and 19 seconds|auto|=786:11:19
+6 weeks 1 days 1 hours 4 minutes and 59 seconds|auto|=1033:04:59
+6 weeks 2 days 7 hours 18 minutes and 14 seconds|auto|=1063:18:14
+7 weeks 5 days 14 hours 19 minutes and 58 seconds|auto|=1310:19:58
+8 weeks 6 days 16 hours 43 minutes and 6 seconds|auto|=1504:43:06
+1 week 1 days 11 hours 24 minutes and 25 seconds|auto|=203:24:25
+4 weeks 2 days 5 hours 51 minutes and 57 seconds|auto|=725:51:57
+2 weeks 4 days 8 hours 19 minutes and 16 seconds|auto|=440:19:16
+7 weeks 1 days 9 hours 45 minutes and 37 seconds|auto|=1209:45:37
+7 weeks 5 days 1 hours 27 minutes and 43 seconds|auto|=1297:27:43
+7 weeks 6 days 14 hours 19 minutes and 26 seconds|auto|=1334:19:26
+5 weeks 4 days 16 hours 51 minutes and 40 seconds|auto|=952:51:40
+2 weeks 6 days 20 hours 52 minutes and 49 seconds|auto|=500:52:49
+8 weeks 4 days 11 hours 5 minutes and 54 seconds|auto|=1451:05:54
+1 week 2 days 8 hours 34 minutes and 32 seconds|auto|=224:34:32
+6 weeks 3 days 6 hours 12 minutes and 23 seconds|auto|=1086:12:23
+7 weeks 2 days 14 hours 49 minutes and 45 seconds|auto|=1238:49:45
+3 weeks 6 days 3 hours 57 minutes and 48 seconds|auto|=651:57:48
+4 weeks 6 days 1 hours 36 minutes and 35 seconds|auto|=817:36:35
+2 weeks 5 days 14 hours 22 minutes and 27 seconds|auto|=470:22:27
+8 weeks 1 days 2 hours 40 minutes and 47 seconds|auto|=1370:40:47
+4 weeks 1 days 7 hours 21 minutes and 25 seconds|auto|=703:21:25
+4 weeks 3 days 10 hours 48 minutes and 18 seconds|auto|=754:48:18
+4 weeks 3 days 9 hours 23 minutes and 13 seconds|auto|=753:23:13
+3 weeks 4 days 11 hours 1 minutes and 45 seconds|auto|=611:01:45
+7 weeks 3 days 6 hours 58 minutes and 18 seconds|auto|=1254:58:18
+4 weeks 4 days 11 hours 46 minutes and 1 seconds|auto|=779:46:01
+2 weeks 2 days 2 hours 24 minutes and 39 seconds|auto|=386:24:39
+7 weeks 4 days 16 hours 36 minutes and 53 seconds|auto|=1288:36:53
+3 weeks 3 days 11 hours 7 minutes and 30 seconds|auto|=587:07:30
+7 weeks 6 days 4 hours 31 minutes and 18 seconds|auto|=1324:31:18
+2 weeks 3 days 4 hours 16 minutes and 17 seconds|auto|=412:16:17
+2 weeks 6 days 9 hours 28 minutes and 8 seconds|auto|=489:28:08
+3 weeks 1 days 1 hours 2 minutes and 2 seconds|auto|=529:02:02
+4 weeks 2 days 2 hours 15 minutes and 25 seconds|auto|=722:15:25
+5 weeks 5 days 7 hours 12 minutes and 25 seconds|auto|=967:12:25
+1 week 5 days 10 hours 29 minutes and 19 seconds|auto|=298:29:19
+3 weeks 5 days 20 hours 38 minutes and 58 seconds|auto|=644:38:58
+7 weeks 5 days 8 hours 29 minutes and 55 seconds|auto|=1304:29:55
+5 weeks 1 days 23 hours 48 minutes and 4 seconds|auto|=887:48:04

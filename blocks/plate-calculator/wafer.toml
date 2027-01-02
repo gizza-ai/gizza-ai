@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "plate-calculator"
+version = "0.1.0"
+abi = 1
+summary = "Find the barbell plates per side for a target weight in kg or lb, or add up a loaded bar"

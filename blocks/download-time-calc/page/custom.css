@@ -1,0 +1,5 @@
+/* In capitals MB/s and Mbit/s look wrong, and MB/S is refused. */
+.tool-widget label, .tool-widget .tool-field-label { text-transform: none; }
+/* The answer stands out, the explanation below it reads as text. */
+#tool-output:not(.error) { font-size: 14px; font-weight: 400; line-height: 1.5; }
+#tool-output .transfer-answer { font-size: 18px; font-weight: 700; }

@@ -1,0 +1,6 @@
+#tool-output:not(.error) { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "DejaVu Sans Mono", monospace; font-size: 14px; font-weight: 500; line-height: 1.5; }
+.tool-widget label { text-transform: none; }
+@media (max-width: 600px) {
+  #tool-output:not(.error) { font-size: 10.5px; }
+  .tool-content table { display: block; overflow-x: auto; }
+}
