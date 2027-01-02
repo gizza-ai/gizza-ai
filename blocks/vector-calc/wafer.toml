@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "vector-calc"
+version = "0.1.0"
+abi = 1
+summary = "Calculate dot and cross product, magnitude, angle, unit vector, projection and more, with exact results."
