@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "board-foot-calculator"
+version = "0.1.0"
+abi = 1
+summary = "Calculate board feet of lumber from thickness, width and length, for one board or a list, with cost and cubic metres."
