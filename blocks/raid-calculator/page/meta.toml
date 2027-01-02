@@ -1,0 +1,50 @@
+slug          = "raid-calculator"
+title         = "RAID Calculator: Usable Capacity and Fault Tolerance"
+description   = "Work out the usable capacity in TB and TiB, and how many disks may fail, for RAID 0, 1, 5, 6, 10, 50 and 60. Mixed disk sizes work too."
+tags          = ["raid calculator", "raid capacity", "raid 5", "raid 6", "raid 10", "raid 50", "raid 60", "fault tolerance", "disk array", "storage", "nas", "tb vs tib", "calculator", "developer"]
+h1            = "RAID Calculator"
+hero_subtitle = "Enter your disks to see the usable space in TB and TiB and how many disks may fail, for one RAID level or all of them."
+wasm          = "gizza_ai_raid_calculator_web"
+export        = "run"
+live          = false
+output_label  = "Result"
+format        = "text"
+
+[[input]]
+name        = "disks"
+label       = "Disks, such as 6x4TB or 4, 4, 8 TB"
+placeholder = "6x4TB"
+source      = "field"
+multiline   = true
+
+[[input]]
+name   = "level"
+label  = "RAID level"
+source = "field"
+[input.labels]
+all = "Compare all levels"
+0   = "RAID 0 (striping, no protection)"
+1   = "RAID 1 (the same data on every disk)"
+5   = "RAID 5 (single parity)"
+6   = "RAID 6 (double parity)"
+10  = "RAID 10 (striped mirrored pairs)"
+50  = "RAID 50 (striped RAID 5 groups)"
+60  = "RAID 60 (striped RAID 6 groups)"
+
+[[input]]
+name        = "groups"
+label       = "Number of groups, for RAID 50 and 60 only (optional)"
+placeholder = "2"
+source      = "field"
+
+[[example]]
+label  = "6 disks of 4 TB, all levels"
+params = { disks = "6x4TB", level = "all", groups = "" }
+
+[[example]]
+label  = "RAID 5 with 4, 4 and 8 TB"
+params = { disks = "4, 4, 8 TB", level = "5", groups = "" }
+
+[[example]]
+label  = "RAID 60, 12 disks in 3 groups"
+params = { disks = "12x8TB", level = "60", groups = "3" }
