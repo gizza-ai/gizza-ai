@@ -1,0 +1,32 @@
+{
+  "name": "gizza-ai/crosswind-calculator",
+  "version": "0.1.0",
+  "interface": "handler@v1",
+  "summary": "Split a wind, with gusts, into crosswind and headwind or tailwind for one or more runways",
+  "role": "skill",
+  "tool": {
+    "description": "Crosswind and headwind or tailwind for runways: angle = wind direction − runway heading, crosswind = speed × sin(angle), headwind = speed × cos(angle). Returns result (the answer in words), the wind as it was read, unit, and for each of the runways: heading_deg, angle_deg (positive if the wind comes from the right), crosswind (never negative), crosswind_from (right, left, none or either), headwind (negative is a tailwind), and gust_crosswind and gust_headwind if there is a gust. Speeds are in the unit of the wind, rounded to 0.1. With several runways, most_headwind lists the one with the most headwind, or the least tailwind if none has a headwind; runways that are equal after rounding are all listed. A variable wind (VRB) has no direction: variable_worst_case is true, and the full speed is given as crosswind from either side and as tailwind (negative headwind). Read the notes: they say how an unclear input was read. No correction for magnetic variation is made: runway numbers are magnetic, the wind in a METAR or TAF is true, the wind from a tower or ATIS is magnetic. Not included: aircraft limits, whether to land, takeoff distance, reading whole METARs.",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "heading": {
+          "description": "Exact heading of one runway in degrees, from 0 to 360, such as \"274\" or \"274.3\", instead of a runway number; then write \"none\" as the runway. At most two decimals, with a point. Use the same north, magnetic or true, as for the wind: no correction for magnetic variation is made.",
+          "type": "string"
+        },
+        "runway": {
+          "description": "Runway number from 1 to 36, with L, R or C if it has one, such as \"27\", \"9\" or \"09L\". Its heading is the number × 10 degrees. \"09/27\" gives both ends of one runway. Put commas between several, such as \"09/27, 18/36\", at most 20 (09/27 counts as two), to see which has the most headwind. A heading in degrees such as 270 is an error here: put it in heading and write \"none\" as the runway.",
+          "type": "string"
+        },
+        "wind": {
+          "description": "Direction the wind comes FROM, in degrees from 0 to 360, then the speed. Accepted forms: \"300 at 20\", \"300/20\" (three digits before the slash), \"30020KT\", \"30010MPS\", \"00000KT\" or \"calm\", \"VRB05KT\" for a variable direction. A gust is its full speed, above the steady one: \"300 at 20 gusting 30\", \"300/20G30\", \"30020G30KT\". Unit after the speed: kt, m/s (or mps), km/h (or kmh) or mph; without one it is read as knots, with a note, except that the form 30020KT needs its unit. Results are in the same unit. Limit for wind and gust: 100 kt, 51 m/s, 185 km/h or 115 mph. At most two decimals, with a point. Only the wind, not a whole METAR, no compass letters such as NW. At most 200 characters, as in all fields.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "wind",
+        "runway"
+      ],
+      "type": "object"
+    }
+  }
+}

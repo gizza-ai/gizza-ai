@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "crosswind-calculator"
+version = "0.1.0"
+abi = 1
+summary = "Split a wind, with gusts, into crosswind and headwind or tailwind for one or more runways"

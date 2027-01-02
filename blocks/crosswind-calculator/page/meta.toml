@@ -1,0 +1,42 @@
+slug          = "crosswind-calculator"
+title         = "Crosswind Calculator: Headwind, Tailwind and Gusts"
+description   = "Calculate the crosswind and the headwind or tailwind for a runway from the wind direction and speed, with gusts. Compares several runways at once."
+tags          = ["crosswind calculator", "crosswind component", "headwind", "tailwind", "runway wind", "gust", "aviation", "pilot", "wind angle", "physics"]
+h1            = "Crosswind Calculator"
+hero_subtitle = "Enter the wind and the runway to get the crosswind, its side, and the headwind or tailwind."
+wasm          = "gizza_ai_crosswind_calculator_web"
+export        = "run"
+live          = false
+output_label  = "Result"
+format        = "text"
+
+[[input]]
+name        = "wind"
+label       = "Wind: direction it comes from and speed (kt, m/s, km/h, mph)"
+placeholder = "300 at 20 gusting 30"
+source      = "field"
+wide        = true
+
+[[input]]
+name        = "runway"
+label       = "Runway, or several such as 09/27, 18/36"
+placeholder = "27"
+source      = "field"
+
+[[input]]
+name        = "heading"
+label       = "Or the exact runway heading (0 to 360°)"
+placeholder = "none"
+source      = "field"
+
+[[example]]
+label  = "Runway 27, wind 300 at 20"
+params = { wind = "300 at 20", runway = "27", heading = "" }
+
+[[example]]
+label  = "With gusts, from a METAR"
+params = { wind = "19018G27KT", runway = "22", heading = "" }
+
+[[example]]
+label  = "Compare two runways"
+params = { wind = "040 at 25 km/h", runway = "09/27, 18/36", heading = "" }
