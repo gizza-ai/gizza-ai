@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "screen-size-calculator"
+version = "0.1.0"
+abi = 1
+summary = "Calculate the width, height, area and PPI of a screen from its diagonal, and compare two screens."

@@ -1,0 +1,7 @@
+.tool-widget label, .tool-widget .tool-field-label { text-transform: none; }
+/* Room for a calculation on one line. */
+.tool-widget { max-width: 560px; }
+/* The answer stands out; the table below keeps its columns. */
+#tool-output:not(.error) { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "DejaVu Sans Mono", monospace; font-size: 13px; font-weight: 400; line-height: 1.5; overflow-wrap: anywhere; }
+#tool-output .screen-answer { font-family: system-ui, sans-serif; font-size: 18px; font-weight: 700; }
+@media (max-width: 600px) { #tool-output:not(.error) { font-size: 11.5px; } }
