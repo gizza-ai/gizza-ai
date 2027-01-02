@@ -297,3 +297,10 @@ fn limits() {
     calculate(&format!("P{n}Y{n}M{n}D\n").repeat(MAX_LINES)).unwrap();
     assert_eq!(iso("PT0.30000000000000004S"), "PT0.30000000000000004S");
 }
+
+/// 58770 h = 2448 d 18 h
+#[test]
+fn clock_without_separators() {
+    let r = calculate("PT58770H").unwrap();
+    assert!(format!("{r:?}").contains("2448:18:00:00"), "{r:?}");
+}

@@ -414,3 +414,16 @@ fn review_same_restrictions() {
         fails(text, "more than one way");
     }
 }
+
+/// 9:00 to 17:30 is 8:30. As decimal hours 9.00 - 17.30 would be -8:18.
+#[test]
+fn points_in_clock_times() {
+    for text in ["9.00-17.30", "9.00 - 17.30", "09.15-10.45"] {
+        let e = calculate(text, Mode::Auto, Format::HoursMinutes).unwrap_err();
+        assert!(e.contains("decimal hours") && e.contains(" to "), "{text}: {e}");
+    }
+    assert!(calculate("9.00-17.30", Mode::Auto, Format::HoursMinutes).unwrap_err().contains("\"09:00 to 17:30\" (8:30:00)"));
+    assert!(calculate("8.25 - 4.50", Mode::Auto, Format::HoursMinutes).is_ok());
+    assert!(calculate("4.50 - 8.75", Mode::Auto, Format::HoursMinutes).is_ok());
+    assert!(calculate("9.00-17.30", Mode::Durations, Format::HoursMinutes).is_ok());
+}

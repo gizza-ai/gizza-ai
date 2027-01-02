@@ -44,6 +44,9 @@ fn answer(text: &str, mode: Mode, format: Format) -> Result<Answer, String> {
         return Err("there is nothing to calculate. Write for example 1:30 + 2:45, 9:15 PM to 6:40 AM, or 22:30 + 3 h 45 min.".into());
     }
     find_ranges(&mut rows, mode, format, &mut notes)?;
+    for r in rows.iter().filter(|_| mode == Mode::Auto) {
+        points_as_range(r)?;
+    }
     let ms = format == Format::MinutesSeconds;
     let one = rows.len() == 1;
     let first = &rows[0];
@@ -184,6 +187,20 @@ fn between(a: &Value, b: &Value, notes: &mut Notes) -> Result<(Q, String), Strin
     }
     let next = if end < start { " the next day" } else { "" };
     Ok((int(length), format!("{} to {}{next}", show::clock(start * 1000), show::clock(end * 1000))))
+}
+
+/// `9.00-17.30`: as decimal hours the result would be negative, so clock times are meant
+fn points_as_range(r: &Row) -> Result<(), String> {
+    let ([a, b], [op]) = (&r.values[..], &r.ops[..]) else { return Ok(()) };
+    let points = |v: &Value| matches!(v.shape, Shape::Number { .. }) && v.text.split_once('.').is_some_and(|(_, m)| m.len() == 2);
+    if op.op != Op::Hyphen || op.range || r.sign.is_some() || !points(a) || !points(b) {
+        return Ok(());
+    }
+    match (a.loose_clock(), b.loose_clock()) {
+        (Some(x), Some(y)) if x < y => Err(format!("\"{}-{}\" can be the time between two clock times or a subtraction of decimal hours. Write {}, or choose the mode durations to subtract.",
+            a.text, b.text, as_range(&show::clock(x * 1000), &show::clock(y * 1000), x, y))),
+        _ => Ok(()),
+    }
 }
 
 /// `9:00 to 5 PM`, `9 to 17` and `9.00 to 17.30`: refused, with what to write instead

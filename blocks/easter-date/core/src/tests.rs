@@ -258,3 +258,10 @@ fn notes_on_old_years() {
     assert!(has("1922", "orthodox", "Russia") && !has("1923", "orthodox", "Russia") && !has("1900", "western", "Russia"));
     assert!(has("2027, 2027", "", "listed once: 2027"));
 }
+
+#[test]
+fn errors_name_the_problem() {
+    assert!(parse::years("to 2027").unwrap_err().contains("first year is missing"));
+    assert!(parse::years("-2027").unwrap_err().contains("negative"));
+    assert!(parse::years("02027").unwrap_err().contains("starts with a zero. Write the year with four digits, such as 2027"));
+}

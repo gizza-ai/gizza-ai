@@ -200,6 +200,9 @@ fn weight_per(text: &str, bag: &Bag, notes: &mut Vec<String>) -> Result<(Q, Stri
         if weight.name == "ton" && !unit.is_us {
             return Err("has a ton with a metric volume. Write t for 1000 kg, or US tons for 2,000 lb".into());
         }
+        if weight.name == "t" && unit.is_us {
+            notes.push("t was read as the metric tonne of 1000 kg (2,204.6 lb). For the US ton of 2,000 lb write US tons.".into());
+        }
         (unit.factor, unit.name.to_string())
     } else {
         r.leftover()?;

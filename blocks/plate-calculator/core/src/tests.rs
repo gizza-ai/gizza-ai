@@ -275,3 +275,12 @@ fn advice_works() {
     assert_eq!(answer("100 kg", "45 lb", "", "45, 35, 25, 10, 5, 2.5 lb"), "45+35+5+2.5 / 45+45");
     assert_eq!(answer("100 kg", "", "2.5 kg", ""), "25+10+2.5");
 }
+
+#[test]
+fn a_size_in_front_is_noted() {
+    let notes = |plates: &str| run("100 kg", "", "", plates).unwrap().notes.join("\n");
+    assert!(notes("20x2 kg").contains("20x2 kg was read as 20 times 2 kg. For 2 of 20 kg write 2x20 kg."), "{}", notes("20x2 kg"));
+    for plates in ["2x20 kg", "20 kg x 2", "2x20, 1x10 kg", "4x2.5, 2x20 kg"] {
+        assert!(!notes(plates).contains("was read as"), "{plates}: {}", notes(plates));
+    }
+}

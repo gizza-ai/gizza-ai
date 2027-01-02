@@ -327,3 +327,11 @@ fn report() {
     assert!(up("4h").unwrap().report().contains("Calculation: 100% − 14,400 s ÷ 2,592,000 s = 99.444444% (rounded down)\n"));
     assert!(down("99.9%").unwrap().report().ends_with("Calculation: (100% − 99.9%) × 2,592,000 s = 2,592 s"));
 }
+
+// 0.1% of 3600 s
+#[test]
+fn hour_as_a_word() {
+    for text in ["hour", "Hour", "hourly", "1 hour"] {
+        assert!(run("", "99.9%", text).unwrap().report().contains("3.6"), "{text}: {}", run("", "99.9%", text).unwrap().report());
+    }
+}

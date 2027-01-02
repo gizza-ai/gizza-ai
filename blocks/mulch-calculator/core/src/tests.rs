@@ -347,3 +347,13 @@ fn odd_text() {
         let _ = full("200 sq ft", "3 in", text, text, text);
     }
 }
+
+/// 200 sq ft at 3 in = 50 cu ft = 1.8519 cu yd; 1.4 t of 2204.62 lb each
+#[test]
+fn a_metric_tonne_per_cubic_yard_is_noted() {
+    for density in ["1.4 t/cu yd", "1.4 T per cu yd", "1.4 tonnes per cu yd"] {
+        let r = full("200 sq ft", "3 in", "", "", density).unwrap();
+        assert!(close(r.weight_lb.unwrap(), 5715.69, 0.1) && noted(&r, "metric tonne"), "{density}: {:?}", r.weight_lb);
+    }
+    assert!(!noted(&full("200 sq ft", "3 in", "", "", "1.6 t/m3").unwrap(), "metric tonne"));
+}
