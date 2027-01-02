@@ -1,0 +1,46 @@
+slug          = "fuel-mix-calculator"
+title         = "2-Stroke Fuel Mix Calculator: Oil for 50:1, 40:1, 32:1"
+description   = "Work out how much two-stroke oil to add to petrol at 50:1, 40:1, 32:1 or any ratio, in litres, mL, US or imperial gallons and fluid ounces."
+tags          = ["fuel mix calculator", "two-stroke oil", "2-stroke mix ratio", "2-cycle oil", "50:1 mix", "40:1 mix", "premix", "chainsaw fuel", "outboard oil", "math", "calculator"]
+h1            = "Two-Stroke Fuel Mix Calculator"
+hero_subtitle = "Enter the mix ratio from your engine's manual and the amount of petrol to see how much oil to add. Or start from the oil, or from the can you want to fill."
+wasm          = "gizza_ai_fuel_mix_calculator_web"
+export        = "run"
+live          = false
+output_label  = "Result"
+format        = "text"
+
+[[input]]
+name        = "ratio"
+label       = "Mix ratio, fuel to oil"
+placeholder = "50:1"
+source      = "field"
+
+[[input]]
+name        = "amount"
+label       = "Amount, with its unit"
+placeholder = "5 L"
+source      = "field"
+
+[[input]]
+name        = "amount_is"
+label       = "The amount is"
+source      = "field"
+default     = "fuel"
+
+[input.labels]
+fuel = "Fuel: find the oil to add"
+oil  = "Oil: find the fuel for it"
+mix  = "Finished mix: find both"
+
+[[example]]
+label  = "1 US gallon at 50:1"
+params = { ratio = "50:1", amount = "1 US gal", amount_is = "fuel" }
+
+[[example]]
+label  = "100 mL of oil at 40:1"
+params = { ratio = "40:1", amount = "100 mL", amount_is = "oil" }
+
+[[example]]
+label  = "Fill a 5 L can at 50:1"
+params = { ratio = "50:1", amount = "5 L", amount_is = "mix" }
