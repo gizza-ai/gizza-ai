@@ -553,3 +553,23 @@ fn order_in_other_capitals() {
     }
     refused(calculate("", text, "newest"), "is not a choice");
 }
+
+#[test]
+fn dates_in_front_of_differentials() {
+    for text in ["01.05 11.9\n08.05 14.2\n15.05 9.8", "1.05 11.9\n8.05 14.2\n15.05 9.8", "11.9 05.31\n14.2 06.12\n9.8 06.13"] {
+        refused(diffs(text), "look like dates");
+    }
+    // Two decimals everywhere are differentials.
+    assert_eq!(values(&diffs("11.05 12.08\n10.02 9.11").unwrap()).len(), 4);
+    refused(diffs("85 90 88"), "These look like scores");
+    assert_eq!(values(&diffs("75.95").unwrap()), [760]);
+}
+
+// 113 / 131 x (85 - 71.2) = 11.9
+#[test]
+fn slope_and_rating_as_headings_with_spaces() {
+    for text in ["Score Slope Rating\n85 131 71.2", "Slope Rating Score\n131 71.2 85", "Date Score Slope Rating\n2026-05-01 85 131 71.2", "Score Course Rating Slope Rating\n85 71.2 131"] {
+        assert_eq!(values(&rounds(text).unwrap()), [119], "{text}");
+    }
+    assert!(rounds("Score Slope Rating\n85 131").is_err());
+}

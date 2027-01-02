@@ -40,7 +40,7 @@ fn read(text: &str, notes: &mut Vec<String>) -> Result<Vec<i64>, String> {
         return Err(format!("There are no values. {EXAMPLE}"));
     }
     other_columns(&tokens, &widths)?;
-    if all.iter().all(|v| *v >= 550 && v % 10 == 0) {
+    if all.iter().all(|v| *v >= 550) && tokens.iter().all(|t| !t.contains(['.', ','])) {
         return Err("These look like scores: every value is a whole number of 55 or more. Enter score, Course Rating and Slope Rating in the field rounds.".into());
     }
     if rounded {
@@ -268,6 +268,15 @@ fn other_columns(tokens: &[&str], widths: &[usize]) -> Result<(), String> {
     let width = widths[0];
     if widths.len() > 1 && width > 1 && widths.iter().all(|n| *n == width) {
         let column = |c: usize| tokens.iter().skip(c).step_by(width);
+        // 01.05 or 12.31: day and month. A list of differentials with two decimals has them everywhere.
+        let date = |t: &&str| {
+            let parts = t.split_once('.').filter(|(a, b)| a.len() <= 2 && b.len() == 2);
+            let Some((Ok(a), Ok(b))) = parts.map(|(a, b)| (a.parse::<u32>(), b.parse::<u32>())) else { return false };
+            (1..=31).contains(&a) && (1..=12).contains(&b) || (1..=12).contains(&a) && (1..=31).contains(&b)
+        };
+        if (0..width).any(|c| column(c).all(date)) && (0..width).any(|c| !column(c).any(date)) {
+            return Err(format!("\"{}\" and the other values in that column look like dates. Remove the dates, so that only the differentials are left.", tokens[(0..width).find(|c| column(*c).all(date)).unwrap_or(0)]));
+        }
         if (0..width).any(|c| column(c).all(is_whole)) && (0..width).any(|c| column(c).all(|t| !is_whole(t))) {
             return Err("This looks like a table with other columns. Enter only the differentials, or put the scores, ratings and slopes in the field rounds.".into());
         }

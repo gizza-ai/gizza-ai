@@ -250,6 +250,9 @@ impl<'a> Reader<'a> {
         if self.decimal && (commas > 1 || cell.contains('.')) || commas > 0 && !self.decimal {
             return Err(format!("{at}: the comma is the decimal mark here. Write every number like 1234,5, without points or a thousands separator."));
         }
+        if cell.contains(['\'', '\u{2019}']) {
+            return Err(format!("{at} has an apostrophe. Write numbers like 1234.5, without a thousands separator."));
+        }
         // "1." is the number of a line in a list, or the end of a sentence.
         if cell.ends_with('.') {
             return Err(format!("{at} ends with a point. Leave out the numbers of the lines, and write 1 or 1.0 for a value."));
@@ -331,6 +334,9 @@ fn single(field: &str, text: &str, comma: Comma) -> Result<(Option<String>, Vec<
     let wide = t.rows.len() > 1 && t.rows.iter().all(|r| r.cells.len() == 2);
     if t.tight && wide {
         return Err(format!("In {field} every line looks like \"{},{}\": one number with a decimal comma, or two numbers? Write a decimal point, or set comma to decimal or separator.", t.rows[0].cells[0], t.rows[0].cells[1]));
+    }
+    if wide && comma != Comma::Separator && t.rows.iter().enumerate().all(|(i, r)| r.cells[0].parse() == Ok(i + 1)) {
+        return Err(format!("The first column of {field} is 1, 2, 3 and so on, like row numbers. Leave that column out. If these are values of the sample, write all values on one line."));
     }
     let mut reader = Reader::new(field, t.decimal);
     let mut values = Vec::new();
@@ -534,6 +540,10 @@ fn lines(t: &Table, rows: &[Row], comma: Comma) -> Result<Samples, String> {
     for row in rows {
         empty += row.cells.iter().filter(|c| c.is_empty()).count();
         values.push(reader.numbers(&row.cells[usize::from(named)..], row.line)?);
+    }
+    let year = |v: &f64| v.fract() == 0.0 && (1900.0..=2100.0).contains(v);
+    if !named && values.iter().all(|v| v.len() > 1 && year(&v[0]) && !v[1..].iter().any(year)) {
+        return Err(format!("Both lines of data begin with a year. If these are the names of the samples, put a colon after them, such as \"{}: {}\". If they are values, do not put them first.", values[0][0], values[0][1]));
     }
     let mut notes = reader.notes(comma);
     empty_note(empty, &mut notes);

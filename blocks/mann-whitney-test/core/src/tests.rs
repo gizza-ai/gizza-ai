@@ -337,3 +337,17 @@ fn report() {
          Evening: 20 (6), 11 (1), 17 (4), 12 (2)"
     );
 }
+
+#[test]
+fn labels_that_are_numbers_are_not_counted() {
+    let two = |data: &str, data2: &str| test(&Input { data, data2, ..Default::default() }).map(|o| o.samples).unwrap_err();
+    for data in ["1 19\n2 22\n3 16\n4 29", "1\t19\n2\t22"] {
+        assert!(two(data, "20 11 17").contains("like row numbers"));
+        assert!(two("20 11 17", data).contains("column of data2"));
+    }
+    assert!(error("2023 19 22 16 29 24\n2024 20 11 17 12").contains("\"2023: 19\""));
+    assert!(two("1'000 2'000", "4 5 6").contains("apostrophe"));
+    // Years that are measured values
+    run("1950 1987 2001\n1999 2004 2010", "");
+    run("1 2 3 4", "20 11 17");
+}

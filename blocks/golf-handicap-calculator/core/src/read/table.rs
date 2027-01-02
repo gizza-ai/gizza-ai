@@ -79,7 +79,14 @@ pub fn differential_header(line: &str) -> Result<Table, String> {
 }
 
 pub fn header(line: &str) -> Result<Table, String> {
-    let (names, mut cols, separator) = names(line)?;
+    let (mut names, mut cols, separator) = names(line)?;
+    // With only spaces, "Slope Rating" can be two headings. It is if there is no other Rating.
+    if separator.is_none() && !cols.contains(&Col::Rating) && !cols.contains(&Col::RatingSlope) {
+        if let Some(i) = names.iter().position(|n| n.eq_ignore_ascii_case("slope rating")) {
+            cols.splice(i..=i, [Col::Slope, Col::Rating]);
+            names.splice(i..=i, ["Slope".to_string(), "Rating".to_string()]);
+        }
+    }
     cols.iter_mut().filter(|c| **c == Col::Differential).for_each(|c| *c = Col::Ignored);
     let count = |c: Col| cols.iter().filter(|x| **x == c).count();
     let both = count(Col::RatingSlope);
