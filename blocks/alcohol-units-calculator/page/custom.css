@@ -1,0 +1,5 @@
+/* The units stand out; the tables keep their columns and scroll on a phone. */
+#tool-output:not(.error) { font-size: 14px; font-weight: 400; line-height: 1.5; }
+#tool-output .units-answer strong { font-size: 17px; font-weight: 700; }
+#tool-output .units-table { display: inline-block; max-width: 100%; overflow-x: auto; vertical-align: top; white-space: pre; word-break: normal; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+@media (max-width: 600px) { .tool-content table { display: block; overflow-x: auto; } }

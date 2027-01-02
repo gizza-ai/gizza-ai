@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "alcohol-units-calculator"
+version = "0.1.0"
+abi = 1
+summary = "Convert drinks into grams of pure alcohol, UK units, US and Australian standard drinks"

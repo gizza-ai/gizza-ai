@@ -1,0 +1,34 @@
+{
+  "name": "gizza-ai/alcohol-units-calculator",
+  "version": "0.1.0",
+  "interface": "handler@v1",
+  "summary": "Convert drinks into grams of pure alcohol, UK units, US and Australian standard drinks",
+  "role": "skill",
+  "tool": {
+    "description": "Convert one or more drinks (count, size, % ABV or US proof) into pure alcohol in ml and grams, UK units, US standard drinks, Australian standard drinks and the kcal from the alcohol, for each drink and in total. Returns text, results, notes and not_covered. results has one entry, or two if a pint is given without a country: then pints_read_as says UK or US (otherwise null), and you should give both or ask which it is. Each entry has drinks (drink: position from 1, name, read_as: how the line was read, count, volume_ml of one, abv_percent, each: the amounts of one drink, all: of the whole line) and total. Amounts: alcohol_ml, alcohol_g, uk_units, us_standard_drinks, australian_standard_drinks, kcal. One UK unit is 10 ml of pure alcohol, one US standard drink is 0.6 US fl oz (14 g), one Australian standard drink is 10 g; 0.789 g per ml, 7 kcal per g. Amounts have 2 decimals and kcal none, or two digits for very small values; totals are added before rounding. Sugar and mixers are not in the kcal. Read the notes: they say how unclear input was read. Not worked out: blood alcohol, whether someone is fit to drive, and what amount is safe.",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "country": {
+          "default": "not_given",
+          "description": "Which measures \"pint\", \"fl oz\", \"shot\" and \"proof\" mean when the line does not say it. not_given: two results for a pint, US fluid ounces, US proof, and \"shot\" alone is an error. uk: UK pint and fluid ounces; proof is an error. us: US pint, fluid ounces, 1.5 fl oz shot and proof; the UK names single, double and small, standard or large glass of wine are errors. australia: UK (imperial) fluid ounces; pint, shot, proof and the UK names are errors, so write ml. UK units and US and Australian standard drinks are in every result, whatever you choose.",
+          "enum": [
+            "not_given",
+            "uk",
+            "us",
+            "australia"
+          ],
+          "type": "string"
+        },
+        "drinks": {
+          "description": "1 to 30 lines, one kind of drink per line or separated by semicolons: \"3 x 330 ml at 4.5%; 175 ml wine, 13%\". Each has a size and a strength, and optionally a count in front (3 x, or 3 cans of) from 1 to 1000. Use x or a plural: \"20 pints\", because \"20 pint\" (20 fl oz is a pint) and \"750 bottle of wine\" are errors. Size: a number with ml, cl, dl, L or fl oz (1 ml to 100 litres for one drink), or a name: UK pint (568 ml), US pint (473 ml), half pint, single (25 ml) and double (50 ml), US shot (1.5 fl oz), small, standard or large glass of wine (125, 175, 250 ml), bottle of wine (750 ml). small, standard and large are only for a glass, single and double only for spirits: \"large bottle\" is an error. Common cans are 330, 440 and 500 ml: write the ml. \"a glass\", \"a can\" or \"a shot\" without a size is an error. Strength: % ABV with the % sign, 0 to 96 (\"5%\", not \"0.05\"; \"0.05%\" is read as 0.05%, with a note), or US proof, twice the ABV (\"80 proof\"). Without a country, a pint gives two results, for UK and US pints, and fl oz means US fluid ounces; so write \"UK pint\", \"US pint\", \"12 US fl oz\" or \"20 UK fl oz\", or set country. \"oz\" means fluid ounces. Words such as can, bottle, beer, lager, cider, wine, vodka, gin, whisky are accepted and do not change the result; any other name goes in front, best with a colon and at most 40 characters: \"Guinness: 568 ml at 4.2%\". A name with a number needs the colon (\"Heineken 0.0: 330 ml at 0%\") and the number is only shown; a name that looks like an amount (\"2 pints: ...\") is an error. Decimals with a point; a comma only in a strength (5,2%), in L or dl (1,5 L), with one digit after it in cl or ml (37,5 cl), or after a zero (0,33 L). A Markdown table with units in its cells, and a first line such as \"My drinks tonight:\", are accepted. Errors: 1,500 ml, 1.500 ml, 1 500 ml and 2,50 cl, fractions (1/2), ranges (4-5%), text in brackets, degrees (40°), strength by weight. At most 200 characters per line and 5000 in total. One wrong line fails the whole call, and the error names it.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "drinks"
+      ],
+      "type": "object"
+    }
+  }
+}
