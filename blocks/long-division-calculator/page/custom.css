@@ -1,0 +1,7 @@
+.tool-widget label, .tool-widget .tool-field-label { text-transform: none; }
+/* The answer stands out; the table and the written work keep their columns. */
+#tool-output:not(.error) { font-size: 14px; font-weight: 400; line-height: 1.5; overflow-wrap: anywhere; }
+#tool-output .ld-answer { font-size: 18px; font-weight: 700; }
+#tool-output .ld-table, #tool-output .ld-work { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "DejaVu Sans Mono", monospace; }
+#tool-output .ld-work { display: block; white-space: pre; overflow-x: auto; overflow-wrap: normal; font-size: 15px; line-height: 1.35; }
+@media (max-width: 600px) { #tool-output .ld-table { font-size: 12px; } }

@@ -1,0 +1,30 @@
+{
+  "name": "gizza-ai/long-division-calculator",
+  "version": "0.1.0",
+  "interface": "handler@v1",
+  "summary": "Divide two numbers by long division, with every step, the quotient and remainder, and the decimal with its repeating part.",
+  "role": "skill",
+  "tool": {
+    "description": "Long division of two numbers with the work written out: each divide, multiply, subtract and bring down step, and the usual layout as text (show it in a monospaced block). Also gives the quotient and remainder (only for two whole numbers), the exact decimal result with the repeating part in brackets, the fraction in lowest terms, the mixed number and a check. Example: problem=\"1234 / 5\" gives 246 remainder 4, or 246.8. Example: problem=\"7 / 12\" gives 0.58(3), so 0.58333... Example: problem=\"12.5 / 0.25\" becomes 1250 ÷ 25 = 50. With a negative number the quotient is rounded toward 0: -17 / 5 is -3 remainder -2, and a note gives the other convention, -4 remainder 3. Decimals are cut off after 200, not rounded, and period_length then says how long the repeating part is; it is left out above 1,000,000,000 digits. Show the notes: they say how unclear input such as 1,234 or 12:30 was read. Not for polynomials, other number bases or fractions as input (use fraction-calculator).",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "problem": {
+          "description": "Two numbers with one division sign. Dividend first: \"1234 / 5\", \"1234 ÷ 5\", \"1234 : 5\" or \"1234 divided by 5\". Divisor first: \"5)1234\", \"5 | 1234\" or \"5 into 1234\". \"|\", \"into\" and \":\" always get a note that says how they were read; \":\" is a division here, not a time or a ratio. Whole numbers or decimals, also negative (\"-17 / 5\"), of at most 30 digits each, including those after the decimal point. \"1,234\" is read as 1234, \"1.234\" as 1.234 and \"12,5\" as 12.5, each with a note. Refused: spaces inside a number (\"1 234 / 5\"), an unusual comma (\"2000,000\"), fractions (\"1/2 ÷ 3\", use fraction-calculator), units, sentences, more than two numbers, and 0 as the divisor. At most 200 characters.",
+          "type": "string"
+        },
+        "work_decimals": {
+          "default": 20,
+          "description": "How many decimals the written work (layout and steps) goes on to: a whole number from 0 to 100, default 20. It ends earlier when nothing is left or the digits start to repeat, and a note says so when it stops before that. 0 stops at the remainder, for example for 1234 / 5 at 246 remainder 4. The dividend's own decimals are always used. It does not round or change the decimal result, which always has up to 200 decimals.",
+          "maximum": 100,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "problem"
+      ],
+      "type": "object"
+    }
+  }
+}

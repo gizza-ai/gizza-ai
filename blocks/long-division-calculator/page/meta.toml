@@ -1,0 +1,37 @@
+slug          = "long-division-calculator"
+title         = "Long Division Calculator with Steps, Remainder and Decimals"
+description   = "Divide two numbers by long division and see every step, the quotient and remainder, and the decimal result with its repeating part marked."
+tags          = ["long division", "division", "remainder", "quotient", "repeating decimal", "division with steps", "divide decimals", "arithmetic", "math", "calculator"]
+h1            = "Long Division Calculator"
+hero_subtitle = "Enter a division such as 1234 ÷ 5 to see the work written out step by step, with the remainder, the decimal result and the fraction."
+wasm          = "gizza_ai_long_division_calculator_web"
+export        = "run"
+live          = false
+output_label  = "Result"
+format        = "text"
+
+[[input]]
+name        = "problem"
+label       = "Division"
+placeholder = "1234 / 5"
+source      = "field"
+wide        = true
+
+[[input]]
+name        = "work_decimals"
+label       = "Decimals in the written work (0 stops at the remainder)"
+placeholder = "20"
+source      = "field"
+default     = "20"
+
+[[example]]
+label  = "1234 ÷ 5, stop at the remainder"
+params = { problem = "1234 / 5", work_decimals = "0" }
+
+[[example]]
+label  = "7 ÷ 12, a repeating decimal"
+params = { problem = "7 / 12", work_decimals = "20" }
+
+[[example]]
+label  = "12.5 ÷ 0.25, two decimals"
+params = { problem = "12.5 / 0.25", work_decimals = "20" }

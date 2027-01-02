@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "long-division-calculator"
+version = "0.1.0"
+abi = 1
+summary = "Divide two numbers by long division, with every step, the quotient and remainder, and the decimal with its repeating part."
