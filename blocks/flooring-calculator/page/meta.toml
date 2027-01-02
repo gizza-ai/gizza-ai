@@ -1,0 +1,66 @@
+slug          = "flooring-calculator"
+title         = "Flooring Calculator: Tiles, Planks, Boxes and Cost"
+description   = "Work out how many tiles, planks and boxes of flooring a room needs, with a waste allowance and the cost. Feet, inches or metric, L-shaped rooms too."
+tags          = ["flooring calculator", "tile calculator", "how many tiles", "how many boxes of flooring", "laminate", "vinyl plank", "hardwood floor", "square footage", "waste allowance", "floor area", "home improvement", "math", "calculator"]
+h1            = "Flooring Calculator"
+hero_subtitle = "Enter the room and the tile, plank or box. You get the floor area, the pieces and full boxes to buy, and the cost."
+wasm          = "gizza_ai_flooring_calculator_web"
+export        = "run"
+live          = false
+output_label  = "Result"
+format        = "text"
+
+[[input]]
+name        = "room"
+label       = "Room, with units (one rectangle per line)"
+placeholder = "12 ft x 15 ft"
+source      = "field"
+multiline   = true
+
+[[input]]
+name        = "minus"
+label       = "Parts to leave out (optional)"
+placeholder = "3 ft x 6 ft"
+source      = "field"
+
+[[input]]
+name        = "tile_size"
+label       = "Tile or plank size, with units"
+placeholder = "12 x 24 in"
+source      = "field"
+
+[[input]]
+name        = "waste_percent"
+label       = "Waste (%)"
+placeholder = "10"
+source      = "field"
+
+[[input]]
+name        = "pieces_per_box"
+label       = "Pieces per box"
+placeholder = "8"
+source      = "field"
+
+[[input]]
+name        = "box_coverage"
+label       = "Or area per box, from the label"
+placeholder = "22.5 sq ft"
+source      = "field"
+
+[[input]]
+name        = "price"
+label       = "Price (optional): per box, piece, sq ft or m2"
+placeholder = "$45 per box"
+source      = "field"
+
+[[example]]
+label  = "12 × 15 ft room, 12 × 24 in tiles"
+params = { room = "12 ft x 15 ft", minus = "", tile_size = "12 x 24 in", waste_percent = "10", pieces_per_box = "8", box_coverage = "", price = "$45 per box" }
+
+[[example]]
+label  = "L-shaped room, planks by the box"
+params = { room = "12' 6\" x 15'; 4 ft x 6 ft", minus = "", tile_size = "", waste_percent = "10", pieces_per_box = "", box_coverage = "22.5 sq ft", price = "$3.49 per sq ft" }
+
+[[example]]
+label  = "4 × 3.5 m room, 60 × 60 cm tiles"
+params = { room = "4 m x 3.5 m", minus = "", tile_size = "60 x 60 cm", waste_percent = "10", pieces_per_box = "4", box_coverage = "", price = "€30 per m2" }

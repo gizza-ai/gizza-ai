@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "flooring-calculator"
+version = "0.1.0"
+abi = 1
+summary = "Calculate the floor area, tiles or planks, boxes and cost for a room, with a waste allowance"

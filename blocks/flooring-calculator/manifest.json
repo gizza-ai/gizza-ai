@@ -1,0 +1,52 @@
+{
+  "name": "gizza-ai/flooring-calculator",
+  "version": "0.1.0",
+  "interface": "handler@v1",
+  "summary": "Calculate the floor area, tiles or planks, boxes and cost for a room, with a waste allowance",
+  "role": "skill",
+  "tool": {
+    "description": "Calculate how much flooring (tiles, laminate, vinyl, wood planks) a room needs: the floor area, the area with waste, the number of pieces and full boxes, and the cost. Takes one or more rectangles or an area with units, parts to leave out, the waste in percent (10 unless you set it), the size of a tile or plank, the pieces per box or the area on the label of a box, and a price. Only room is required; pieces need tile_size (or pieces_per_box with box_coverage), and boxes need box_coverage, or tile_size with pieces_per_box. Returns summary, how room, minus and tile_size were read, net_area and area_with_waste in sq ft and m2, pieces, pieces_without_waste, pieces_per_box, box_coverage (the smaller one if the label and the pieces differ a little), boxes, boxes_cover, cost with currency and cost_is_for, and notes: read them, they say how unclear input was read. Fields that cannot be worked out are left out. Numbers are rounded up once, at the end. Pieces are counted by area (area with waste / area of a piece), not from a drawing. It does not count joints, grout, adhesive, underlay or trim.",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "box_coverage": {
+          "description": "The area that one box covers, from its label, with a unit: \"22.5 sq ft\" or \"1.44 m2\". Enough for the number of boxes without tile_size. Without a unit it is an error. \"1,44 m2\" and \"1,858 m2\" are read as 1.44 and 1.858, with a note. With tile_size, the pieces per box are worked out from it if that gives a whole number up to 40. From 0.01 to 50 m2 (0.11 to 538 sq ft); at most 200 characters.",
+          "type": "string"
+        },
+        "minus": {
+          "description": "Parts inside the room that get no flooring, such as a kitchen island or a fireplace, in the same forms as room: \"3 ft x 6 ft; 12 sq ft\". For an L-shape you can also give the full rectangle as room and the missing corner here. Each side from 1 cm. Together they must be smaller than the room. Default: none.",
+          "type": "string"
+        },
+        "pieces_per_box": {
+          "description": "How many tiles or planks are in one box, a whole number from 1 to 10000. Needs tile_size or box_coverage. Give this or box_coverage to get the number of boxes. If tile_size, pieces_per_box and box_coverage are all given and differ by more than 1%, it is an error.",
+          "maximum": 10000,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "price": {
+          "description": "The price and what it is for: \"45 per box\", \"2.10 per piece\", \"$3.49 per sq ft\" or \"30/m2\" (also per sq yd). Without \"per ...\" it is an error. If the number of boxes is known, the cost is for full boxes, also with a price per piece or per area. A price per box needs the number of boxes, and a price per piece needs tile_size or the pieces per box. A currency ($, €, £, ¥, ₹, USD, EUR, GBP, CAD, AUD, NZD, CHF, INR) is only repeated in the result. \"3,49\" is read as 3.49 with a note; \"1,500\" and \"3.495\" are errors (write 1500 and 3.4950). Above 0 and at most 10000; at most 200 characters.",
+          "type": "string"
+        },
+        "room": {
+          "description": "The floor as length x width with units: \"12 ft x 15 ft\", \"12' 6\\\" x 10'\", \"4 m x 3.5 m\", or an area you already know: \"180 sq ft\", \"14 m2\". For an L-shape or several rooms, put a semicolon between the rectangles: \"12 ft x 15 ft; 4 ft x 6 ft\". Units: ft or ', in or \", yd, m, cm, mm; areas in sq ft, sq yd or m2. Without a unit it is an error, because 12 x 15 could be feet or meters; in \"12 x 15 ft\" and \"12 ft x 15\" both are feet, but \"4 m x 350\" is an error because the numbers differ too much. Do not give a height or a count in front. 12 feet 6 inches is 12' 6\" or 12.5 ft, not 12.6 ft. \"1,500 sq ft\" is read as 1500 and \"3,5 m\" as 3.5, with a note; \"1,500 m2\" and \"1.500 m2\" are errors. Each side from 10 cm to 500 m, at most 100,000 m2 (1,076,391 sq ft) in total, 100 entries and 2000 characters.",
+          "type": "string"
+        },
+        "tile_size": {
+          "description": "Width x length of one tile or plank, with units: \"12 x 24 in\", \"60 x 60 cm\", \"7 1/4 in x 48 in\", \"192 x 1285 mm\". Needed for the number of pieces. Without a unit it is an error, because sizes are in inches in the US and in cm or mm elsewhere. Leave out the thickness. Use the exact size from the box: the size in the name of a tile is often rounded. One size only. Each side from 1 cm to 5 m, the shorter one at most 2 m; at most 200 characters. Joints are not counted.",
+          "type": "string"
+        },
+        "waste_percent": {
+          "default": 10.0,
+          "description": "Extra for cuts, broken pieces and mistakes, in percent from 0 to 50. Default 10. This is a trade habit, not a standard: sellers name about 10% for a straight lay and 15 to 20% for diagonal or herringbone. 10 means 10%; a value between 0 and 1 or between 1 and 2 is an error, because 0.1 or 1.1 could also mean 10%.",
+          "maximum": 50,
+          "minimum": 0,
+          "type": "number"
+        }
+      },
+      "required": [
+        "room"
+      ],
+      "type": "object"
+    }
+  }
+}
