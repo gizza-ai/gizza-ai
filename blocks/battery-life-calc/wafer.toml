@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "battery-life-calc"
+version = "0.1.0"
+abi = 1
+summary = "Estimate battery runtime from capacity and load, or the capacity for a runtime, and convert mAh to Wh"
