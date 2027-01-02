@@ -1,0 +1,34 @@
+{
+  "name": "gizza-ai/golf-handicap-calculator",
+  "version": "0.1.0",
+  "interface": "handler@v1",
+  "summary": "Calculate World Handicap System score differentials and a Handicap Index from 3 to 20 golf rounds.",
+  "role": "skill",
+  "tool": {
+    "description": "Calculate golf Score Differentials and an estimated Handicap Index under the World Handicap System (Rules of Handicapping 2024, Rules 5.1 to 5.3) from 18-hole rounds with score, Course Rating and Slope Rating, from ready differentials, or from both together. Example: rounds=\"85 71.2 131; 90 70.1 125; 88 71 120\" gives the differentials 11.9, 18.0 and 16.0 and the Handicap Index 9.9 (the lowest, minus 2.0). Example: differentials=\"11.9, 14.2, 9.8\" gives 7.8. At least 3 rounds are needed for an index; with 1 or 2 the result has only the differentials and handicap_index is null. Of more than 20 rounds only the latest 20 count, so then set order. handicap_index is written as golfers do: \"+1.2\" is a plus handicap, better than scratch, and handicap_index_value is then -1.2. The highest index is 54.0. The scores must be adjusted gross scores: ask if the user gives plain gross scores. Show the notes. It does not cover 9-hole scores, the soft and hard caps, exceptional score reductions, committee adjustments, or the Course and Playing Handicap, so the result is an estimate and not an official index.",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "differentials": {
+          "description": "Ready 18-hole Score Differentials, separated by commas, spaces, semicolons or line breaks: \"11.9, 14.2, 9.8\". From -20 to 100. Write -1.2 for a round better than the Course Rating; \"+1.2\" is an error because it can mean both. More than one decimal is first rounded to the nearest tenth, with a note. A comma between two digits is a decimal mark in \"11,9 14,2 9,8\", with a note; \"11,14,9\" and \"10,5 12.3 9.8\" are errors because they are unclear. A list with numbers 1., 2., 3. and one value behind each is accepted if at least one value has a decimal, and so are asterisks behind values, both with a note. A table with the headings Date and Differential works too: other known columns are skipped, with a note, and the dates are not used for the order. A remark at the end in brackets or behind # is skipped with a note, if it has no digit and no word such as holes, nine, not or net. At most 200 values and 20000 characters. With rounds as well, both are added up, with a note: enter each round in one of them only, and at most 20 together. The same differentials in both are an error.",
+          "type": "string"
+        },
+        "order": {
+          "default": "not-given",
+          "description": "The order of the list: oldest-first or newest-first. Needed only above 20 rounds, because only the latest 20 count; above 20 it is an error to leave it at not-given (the default). A column with dates is not used for this.",
+          "enum": [
+            "not-given",
+            "oldest-first",
+            "newest-first"
+          ],
+          "type": "string"
+        },
+        "rounds": {
+          "description": "The 18-hole rounds, one per line or separated by semicolons. Each round is the adjusted gross score, the Course Rating, the Slope Rating and, if known, the PCC, in this order: \"85 71.2 131; 90 70.1 125; 95 69.8 120 1\". Spaces, tabs or commas (\"85, 71.2, 131\") between the values; \"85 71.2/131\", \"85 71.2 131 pcc 1\" and \"Score 85, CR 71.2, Slope 131\" work too. A pair with a slash is always Course Rating/Slope Rating and must be behind the score. Limits: score 40 to 200, whole, and at most 20 below the Course Rating; Course Rating 40 to 90 with at most one decimal, above 80 with its decimal (\"81.0\"); Slope Rating 55 to 155, whole; PCC -1, 0, 1, 2 or 3 (default 0). The adjusted gross score counts every hole as at most net double bogey, or par + 5 before a first Handicap Index; a plain gross score can give an index that is too high. For another order, put a line with headings above: Score, Course Rating, Slope Rating, Rating/Slope, PCC; columns Date, Course, Tees, Par, Differential and # are skipped with a note, other headings are errors. Tables with | between the cells, as in Markdown, work too. Values that do not fit in this order are an error, not corrected. Two kinds of lists without headings also fit in another order and are read in this order, with a note: whole numbers (\"85 72 70\", \"113 72 85\"), and lists in which every score is higher than its Slope Rating (\"131 71.2 85\"). There is no note if another round in the list rules the other order out, or if a rating and slope in it has a slash (\"85 72/70\"). List numbers (\"1. 85 71.2 131\") are skipped. A remark at the end of a round, \"(home course)\" or \"# home course\", is skipped with a note; one with a digit or with a word such as holes, nine, not or net is an error. 9-hole scores are not supported. At most 200 rounds and 20000 characters. Required unless differentials is given. On the command line always write the key, rounds=\"85 71.2 131\": this tool has no required option that a value without a key could fill.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  }
+}
