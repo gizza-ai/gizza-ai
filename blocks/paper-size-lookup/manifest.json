@@ -1,0 +1,29 @@
+{
+  "name": "gizza-ai/paper-size-lookup",
+  "version": "0.1.0",
+  "interface": "handler@v1",
+  "summary": "Look up ISO A, B, C, DL and US paper sizes in mm, inches, points and pixels, or find the name of a size",
+  "role": "skill",
+  "tool": {
+    "description": "Paper sizes. Give a name (A4, B5, C4, DL, Letter, Legal, Tabloid) to get width and height in mm, inches, points and pixels at a DPI, the area and the aspect ratio. Or give two sides (\"210 x 297 mm\", \"8.5 x 11 in\", \"2480 x 3508 px\") to get the nearest named size and the difference. Returns summary, read_as, size (the named size, turned like the input; width first), match for sides (exact; rounded = equal after rounding if that is at most 0.5% off, or at most 1 px or 1 pt and 2% off; within_tolerance = within the 1.5 to 3 mm that ISO 216 allows, A and B only; nearest = not a named size), given (your own sides in all units, if they are not exactly the named size), nearest (three names, by the sum of both differences in mm; difference = yours minus the named size), and notes: read them, they say how unclear input was read. Pixels without dpi return readings, one per common DPI, instead of size. Pixels and points are rounded to whole numbers; width_pt_exact is not. Covers ISO 216 A and B, ISO 269 C and DL, and US Letter, Legal and Tabloid/Ledger; not JIS B, Executive, photo sizes, margins or bleed.",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "dpi": {
+          "description": "Pixels per inch for width_px and height_px, from 1 to 10000, for example 300 (print) or 96 (CSS). Without it, a name or a size in mm, cm, m, in or pt uses 300 and a note says so; pixels_by_dpi always has 72, 96, 150, 200, 300 and 600 too. For sides in px there is no default: without a DPI, the result lists what the pixels are at each of those six.",
+          "maximum": 10000,
+          "minimum": 1,
+          "type": "number"
+        },
+        "paper": {
+          "description": "One paper size, as a name or as two sides; at most 200 characters. Names: ISO A0 to A10, B0 to B10, C0 to C10, DL, Letter, Legal, Tabloid, Ledger (Tabloid and Ledger are the same sheet). \"a4\", \"DIN A4\", \"ISO A4\", \"US Letter\" and \"C5 envelope\" also work. Add landscape to turn it: \"A4 landscape\". Sides: width x height with a unit (mm, cm, m, in, pt = 1/72 in, or px): \"210 x 297 mm\", \"8.5 x 11 in\", \"8½ x 11\", \"2480 x 3508 px\". The result gives the nearest name and the difference; the order of the sides is kept, so \"11 x 8.5 in\" is Letter in landscape. Without a unit it works only if exactly one unit gives a named size (\"8.5x11\", \"210x297\"), with a note; otherwise it is an error. Each side from 10 mm to 5000 mm, or 10 to 200000 whole pixels. B sizes are ISO B: the larger JIS B sizes (Japan) are not included and \"JIS B5\" is an error. Also not included: Executive, photo sizes, RA/SRA, 2A0 and 4A0, margins and bleed.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "paper"
+      ],
+      "type": "object"
+    }
+  }
+}

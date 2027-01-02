@@ -1,0 +1,35 @@
+slug          = "paper-size-lookup"
+title         = "Paper Sizes: A4, Letter and More in mm, Inches, Pixels"
+description   = "Look up A, B and C paper sizes, DL, Letter, Legal and Tabloid in mm, inches, points and pixels at any DPI, or enter a size to find its name."
+tags          = ["paper size", "a4 size", "a4 in pixels", "letter size", "legal size", "tabloid", "envelope size", "iso 216", "dpi", "print", "unit conversion", "calculator"]
+h1            = "Paper Size Lookup"
+hero_subtitle = "Enter a name to get the size in mm, inches, points and pixels, or enter two sides to find the nearest named size."
+wasm          = "gizza_ai_paper_size_lookup_web"
+export        = "run"
+live          = false
+output_label  = "Result"
+format        = "text"
+
+[[input]]
+name        = "paper"
+label       = "Paper size: a name, or width x height with a unit"
+placeholder = "A4"
+source      = "field"
+
+[[input]]
+name        = "dpi"
+label       = "DPI (pixels per inch)"
+placeholder = "300"
+source      = "field"
+
+[[example]]
+label  = "A4 at 300 DPI"
+params = { paper = "A4", dpi = "300" }
+
+[[example]]
+label  = "8.5 x 11 in at 96 DPI"
+params = { paper = "8.5 x 11 in", dpi = "96" }
+
+[[example]]
+label  = "What paper is 2480 x 3508 px?"
+params = { paper = "2480 x 3508 px", dpi = "" }
