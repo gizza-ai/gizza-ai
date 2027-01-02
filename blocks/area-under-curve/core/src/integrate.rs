@@ -257,6 +257,13 @@ pub fn integrate(f: &Func, a: f64, b: f64, breaks: &[f64]) -> Result<Answer, Pro
         let wild: Vec<f64> = points.iter().copied().filter(|c| !f.at(*c).v.is_finite() && swings(f, *c, 1.0, close) && swings(f, *c, -1.0, close)).collect();
         points.retain(|x| breaks.contains(x) || wild.iter().all(|c| x == c || (x - c).abs() > close) || blur(f, *x) >= 1e-3);
     }
+    // Turning points of growing waves reach up to where f is too large to be stored: leave the way
+    // there to the infinite end
+    let room = |x: f64| [2.0, 4.0, 8.0].iter().all(|k| !f.at(x * k).v.is_infinite());
+    points.retain(|c| {
+        let open = *c > 0.0 && b.is_infinite() || *c < 0.0 && a.is_infinite();
+        !open || c.abs() < 2.0 || breaks.contains(c) || !f.at(*c).v.is_finite() || room(2.0 * c)
+    });
     // Finite ends of the part in the middle
     let (first, last) = (points.first().copied(), points.last().copied());
     let far = |x: Option<f64>, y: f64| (2.0 * x.map_or(0.0, f64::abs)).max(if y.is_finite() { 2.0 * y.abs() } else { 0.0 }).max(2.0);

@@ -58,6 +58,13 @@ pub fn edge(rule: &Rule, c: f64, dir: f64, h: f64, scale: f64) -> Result<Edge, T
         let done = first.and_then(|p| rule.refine(p, total, 20_000));
         let (ring, good) = match done {
             Ok(r) => r,
+            // Waves that grow: the sign of the last ring says nothing
+            Err(Trouble::TooLarge(_)) if k >= 2 && infinite && mixed > 0 => {
+                return Ok(match if tried { Edge::Unclear(true) } else { waves(rule, dir, h, scale)? } {
+                    Edge::Diverges(sign) => Edge::Diverges(sign),
+                    _ => Edge::Unclear(true),
+                });
+            }
             // e^x/(1+e^x)^2 is inf/inf far out, although it is long zero
             Err(Trouble::TooLarge(_)) if k >= 2 => {
                 let far = rings.last().copied().unwrap_or(0.0).abs();
@@ -241,6 +248,13 @@ fn shrinking(parts: &[f64], places: &[f64]) -> (f64, f64) {
     (slope, (left / (n - 2.0) / xx).sqrt())
 }
 
+/// Where the sums up to the zeros of f go when they do not converge. They are the highest and the
+/// lowest values of the integral, so it has a limit only if they all stay on one side.
+fn one_side(sums: &[f64]) -> f64 {
+    let first = sums[0].signum();
+    if sums.iter().all(|s| *s != 0.0 && s.signum() == first) { first } else { 0.0 }
+}
+
 /// An infinite end where f keeps changing its sign, such as sin(x)/x: sums from zero to zero.
 fn waves(rule: &Rule, dir: f64, h: f64, scale: f64) -> Result<Edge, Trouble> {
     const MOST: usize = 2048;
@@ -255,7 +269,10 @@ fn waves(rule: &Rule, dir: f64, h: f64, scale: f64) -> Result<Edge, Trouble> {
     let mut zeros: Vec<f64> = Vec::new();
     for k in 0..30 {
         let (x, y) = (dir * h * 1.25f64.powi(k), dir * h * 1.25f64.powi(k + 1));
-        let ring = region(x, y, 4, scale)?.0;
+        let ring = match region(x, y, 4, scale) {
+            Err(Trouble::TooLarge(_)) => return Ok(Edge::Unclear(true)),
+            ring => ring?.0,
+        };
         let mut z: Vec<f64> = ring.iter().filter(|p| p.mixed).flat_map(|p| rule.zeros(p)).collect();
         z.sort_by(|a, b| a.abs().total_cmp(&b.abs()));
         zeros.extend(z);
@@ -298,8 +315,17 @@ fn waves(rule: &Rule, dir: f64, h: f64, scale: f64) -> Result<Edge, Trouble> {
                 break None;
             }
         };
-        let Some(next) = next else { return Ok(Edge::Unclear(true)) };
-        let (p, _) = region(z, next, 1, base.size.max(scale))?;
+        let recent = sums.len().saturating_sub(8).max(1);
+        let Some(next) = next else {
+            // Too large to be stored from here on
+            let grown = parts.len() > 2 && parts[parts.len() - 1] > 1e8 * (base.size + parts[0]);
+            return Ok(if grown { Edge::Diverges(one_side(&sums[recent..])) } else { Edge::Unclear(true) });
+        };
+        let p = match region(z, next, 1, base.size.max(scale)) {
+            Err(Trouble::TooLarge(_)) if parts.len() > 2 && parts[parts.len() - 1] > parts[0] => return Ok(Edge::Diverges(one_side(&sums[recent..]))),
+            Err(Trouble::TooLarge(_)) => return Ok(Edge::Unclear(true)),
+            p => p?.0,
+        };
         let s = sum(&p);
         err += s.err + s.noise;
         parts.push(s.size);
@@ -309,6 +335,10 @@ fn waves(rule: &Rule, dir: f64, h: f64, scale: f64) -> Result<Edge, Trouble> {
         z = next;
         places.push(z.abs());
         panels.extend(p);
+        // Waves that grow like e^x sin(x) soon hide everything before them
+        if parts.len() >= 16 && s.size > 1e12 * (base.size + parts[0]) && parts[parts.len() - 8..].iter().all(|p| *p > 1e3 * (base.size + parts[0])) {
+            return Ok(Edge::Diverges(one_side(&sums[sums.len() - 8..])));
+        }
         if s.size < 1e-18 * (base.size + areas[areas.len() - 1]) && parts.len() > 2 {
             return Ok(Edge::Converges { panels, rest: 0.0, rest_area: 0.0, err, area_err: err });
         }
@@ -333,7 +363,10 @@ fn waves(rule: &Rule, dir: f64, h: f64, scale: f64) -> Result<Edge, Trouble> {
             return Ok(if power < 0.05 && unsure < 0.05 { Edge::Diverges(0.0) } else { Edge::Unclear(true) });
         }
     } else if (mean(&parts[q..h]) / mean(&parts[h..])).ln() < 0.02 * way {
-        return Ok(Edge::Diverges(0.0));
+        // sqrt(x) sin(x) + 0.1: the mean wins
+        let least = sums[n - n / 8..].iter().fold(f64::INFINITY, |m, s| m.min(s.abs()));
+        let most = sums[q..h].iter().fold(0.0f64, |m, s| m.max(s.abs()));
+        return Ok(Edge::Diverges(if least > most { one_side(&sums[h..]) } else { 0.0 }));
     }
     // What is left of a sum behind the last place, with its error. Infinite, or NaN if not clear.
     let tail = |v: &dyn Fn(usize) -> f64, exact: f64| -> (f64, f64) {
