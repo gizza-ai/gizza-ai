@@ -1,0 +1,44 @@
+{
+  "name": "gizza-ai/cidr-merge",
+  "version": "0.1.0",
+  "interface": "handler@v1",
+  "summary": "Merge IP addresses, CIDR blocks and ranges into the smallest list of CIDR blocks",
+  "role": "skill",
+  "tool": {
+    "description": "Merge (aggregate, summarize) a list of IPv4 and IPv6 addresses, CIDR blocks and ranges into the smallest list of CIDR blocks that covers exactly the same addresses, never more. Optionally subtract a second list, or expand the result to single addresses. For firewall rules, allowlists, blocklists and route tables. Returns text (a summary) and list, the result in the chosen format, IPv4 first and in order of address; an empty list means that subtract took everything away. Also entry_count and subtract_count (entries read), block_count, ipv4_blocks, ipv6_blocks, ipv4_addresses, ipv6_addresses, removed_ipv4_addresses and removed_ipv6_addresses (the IPv6 counts are strings of digits, because they can be as large as 2^128). duplicate_count, inside_count and partial_count say how many entries of networks repeat another one, lie inside another one, or overlap one partly; overlaps names them with line, network, relation, other_line and other. Entries that only touch are not overlaps. invalid_count and invalid (list, line, input, message) are the entries that could not be read: they are not in the result, so tell the user. reading_count and readings (same fields) say how unclear entries were read, such as host bits, ports or 10.0.0.5-20; notes say what was left out or skipped. text gives only the number of these, so check readings and notes too, and tell the user about a guess that matters. supernets is filled only with show_supernet. At most 500 invalid entries, readings and overlaps are listed each; the counts are exact. 192.168.1.0/24 and 192.168.2.0/24 stay two blocks, because a /23 must start at an even third number. IPv4 and IPv6 are never merged with each other, also not ::ffff:10.0.0.0/104. Not included: next hops, AS numbers, DNS and owner lookups. To test whether addresses are in a list use ip-in-cidr-checker, for addresses in free text extract-ip-addresses, for the properties of one network cidr-calculator, for a single range ip-range-to-cidr, and to count or list the addresses of a single block or range ip-range-expand.",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "format": {
+          "default": "cidr",
+          "description": "How the result is listed. cidr (default): 10.0.0.0/23. range: first and last address, 10.0.0.0-10.0.1.255, with neighbours joined, so never longer than the CIDR list. netmask: 10.0.0.0 255.255.254.0; IPv6 blocks keep their prefix length. addresses: expands the result to every single address, network and broadcast address included, at most 65536. cidr and netmask list at most 100000 blocks. A larger result is an error, not a cut list.",
+          "enum": [
+            "cidr",
+            "range",
+            "netmask",
+            "addresses"
+          ],
+          "type": "string"
+        },
+        "networks": {
+          "description": "The list to merge, IPv4 and IPv6 mixed, one entry per line, such as \"192.168.0.0/24\". Forms: CIDR block (10.0.0.0/8, 2001:db8::/32), single address (10.0.0.5, which is /32, or /128 for IPv6), start-end range (10.0.0.5-10.0.0.20, or 10.0.0.5-20 for the last number only; \"10.0.0.5 to 10.0.0.20\" only without other text, because in a firewall rule \"from A to B\" is a source and a destination), IPv4 address with netmask or wildcard mask (10.0.0.0 255.0.0.0, 10.0.0.0/255.0.0.0, 10.0.0.0 0.255.255.255, 10.0.0.0 netmask 0xff000000), and 10.0.0.* or 10.0.*.*. Commas, semicolons and spaces between entries also work, but a line with only two addresses in ascending order (\"10.0.0.1, 10.0.0.5\") is refused, because it can also be the start and end columns of a range: write 10.0.0.1-10.0.0.5, or one address per line, or [10.0.0.1, 10.0.0.5]. An arrow (A -> B) is not a range: both are entries, with a remark. Ports (10.0.0.1:80, 10.0.0.1:80-90) are left out, with a remark. At most 50000 entries on at most 50000 lines, and 4000000 bytes. Host bits are cleared: 10.0.0.5/24 is read as 10.0.0.0/24, with a remark. List marks, quotes, and firewall or route text around one network per line (\"deny from 10.0.0.0/8\", \"10.0.0.0/8 via 192.168.1.1\") are left out, with a note; a next hop behind via, gw or ip route is not merged. Comments behind # or //, and lines that start with #, ; or //, are skipped. Refused, with a reason: numbers with a leading zero (010.0.0.1, which some programs read as octal), short forms (10/8), a netmask with gaps, a range whose end is before its start, a loose number behind an entry (\"10.0.0.0 24\", \"10.0.0.0/2 4\", \"10.0.0.1-3,5\"), DNS names, an address directly after ! or -, or after except or minus (put it in subtract), and lines with several addresses and other text, except where the text only begins a list (\"allow from A B\", \"name: A, B\", \"name = A, B\", \"{ A, B }\"). A refused entry is missing from the result; the others are still merged.",
+          "type": "string"
+        },
+        "show_supernet": {
+          "default": false,
+          "description": "Whether to also name, for IPv4 and for IPv6, the smallest single block around the whole result (a loose summary route), with the number of addresses in it that are not in the result. It is given separately in supernets and never used in list. Default: false.",
+          "type": "boolean"
+        },
+        "subtract": {
+          "default": "",
+          "description": "Networks to take out of the merged list, in the same forms and with the same limits as networks, such as \"10.1.0.0/16\". Blocks that are hit are split, so the result covers exactly the rest. Default: empty. An entry that is not in networks takes nothing away, with a note. Check invalid: an entry of subtract that could not be read was not taken away.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "networks"
+      ],
+      "type": "object"
+    }
+  }
+}
