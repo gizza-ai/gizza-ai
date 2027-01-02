@@ -1,0 +1,43 @@
+{
+  "name": "gizza-ai/time-duration-calculator",
+  "version": "0.1.0",
+  "interface": "handler@v1",
+  "summary": "Add, subtract, multiply and divide durations, and get the time between clock times or a clock time plus a duration.",
+  "role": "skill",
+  "tool": {
+    "description": "Calculate with durations and clock times. Adds, subtracts, multiplies and divides durations (\"7:45 + 8:30 + 6:50\" gives 23:05:00 = 23.083333 hours), gives the time between two clock times, also over midnight (\"9:15 PM to 6:40 AM\" gives 9:25:00), and moves a clock time by a duration (\"22:30 + 3 h 45 min\" gives 02:15 the next day). A duration comes back as h:mm:ss in result, with decimal_hours, total_minutes and total_seconds (rounded to 6, 6 and 3 decimals); a negative one keeps its sign. A clock time comes back in 24-hour and 12-hour form with day_shift. items show how each part was read, and notes name the reading that was used where the text has two: check them, and show the user those that matter. It does not know dates, time zones, summer time (clock changes) or pay.",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "colon_format": {
+          "default": "h:mm",
+          "description": "What a duration with one colon means: h:mm (default), so 1:30 is 1 hour 30 minutes, or mm:ss, so 1:30 is 1 minute 30 seconds. 1:23:45 is always h:mm:ss. Clock times do not depend on it.",
+          "enum": [
+            "h:mm",
+            "mm:ss"
+          ],
+          "type": "string"
+        },
+        "expression": {
+          "description": "What to calculate. Three kinds: (1) durations with + - × ÷ (also * x /), such as \"7:45 + 8:30 - 0:30\" or \"2:30 × 3\", or a list to add up, separated by commas or one per line; × and ÷ go before + and -; multiply or divide only by a plain number. (2) The time between two clock times: \"9:15 PM to 6:40 AM\" or \"9:00-17:30\"; an end earlier than the start is on the next day; breaks can follow: \"9:00 to 17:30 - 30 min\". (3) A clock time plus or minus durations: \"22:30 + 3 h 45 min\" or \"2 h + 9 PM\" (one line). Durations: 1:30 (h:mm, see colon_format), 1:23:45, 2h 15m, 90 min, 1 h 30 min and 15 s, 1.5 h, 7h45, 1 day, 2 weeks (a day is 24 hours, a week 7 days); they can pass 24 hours. A number with a point and no unit is decimal hours: 1.30 is 1 h 18 min, not 1:30. A whole number without a unit is an error. Clock times: 17:30, 1730, 9 PM, 7.45pm, noon, midnight; 12 AM is midnight, 12 PM noon; 0:00 to 23:59, and 24:00 as the end of a range. Write \"to\" for a range and spaces around \"-\" to subtract a duration. \"5:30 PM - 9:00 AM\", \"1730 - 0900\" and \"22:00-06:00\" are errors, as they can be a range to the next day or a subtraction: write the start first, with \"to\" (\"9:00 AM to 5:30 PM\"). \"9:00 to 5:00\" is an error too (add AM/PM or write 17:00). A day name is accepted only at the start of a line (\"Mon 9:00-17:30\") and not used. Not accepted: brackets, decimal commas and thousands separators (1,5 h), dates, time zones, labels and other words. At most 20,000 characters, 1000 values, 50 signs × and ÷, 15 characters per number, and 1,000,000,000,000 seconds.",
+          "type": "string"
+        },
+        "mode": {
+          "default": "auto",
+          "description": "auto (default) finds out from the text what to calculate. durations: every value is a duration and every \"-\" subtracts. between: the time between clock times, so every row needs a range such as 9:00 - 17:30. clock: the first value, or the only one with am, pm, noon or midnight, is a clock time and the rest are durations. In auto, \"9:00-17:30\" (no spaces) is a range if the second time is later; with spaces it is one only if the second time is later and at least one such end is 12:00 or later, or the text has other ranges. Two times with am/pm or 4 digits (9am-5pm, 0900 - 1730) are a range if the second is later, and an error if it is earlier; in between, an earlier second time is on the next day. A first time of 12:00 or later with a colon, followed only by values with units (22:30 + 3 h), is a clock time; 22:30 + 3:45 is a sum of durations. Notes in the result say how it was read and give the other reading.",
+          "enum": [
+            "auto",
+            "durations",
+            "between",
+            "clock"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "expression"
+      ],
+      "type": "object"
+    }
+  }
+}
