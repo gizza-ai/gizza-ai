@@ -1,0 +1,68 @@
+{
+  "name": "gizza-ai/stair-calculator",
+  "version": "0.1.0",
+  "interface": "handler@v1",
+  "summary": "Calculate a straight staircase from the floor-to-floor height: risers, treads, going, run, stringer length, angle and the height of each step",
+  "role": "skill",
+  "tool": {
+    "description": "Calculate a straight flight of stairs from the total rise (finished floor to finished floor). Give rise, a way to get the number of risers (max_riser, risers, or run with going) and a way to get the going (going or run). With only rise the result is a list, options: each number of risers with its riser height and the going that suits it. Example: rise \"2700 mm\", max_riser \"180 mm\", going \"250 mm\" gives 15 risers of 180 mm, 14 treads, a run of 3500 mm, a stringer of 4420.4 mm and 35.75°. Lengths in the result are in unit (mm or in) with at most 3 decimals. All risers are equal. going is the tread depth without nosing. stringer_length is √(total_rise² + total_run²); pitch_line_length is treads × √(riser² + going²), along the step corners, which some guides call the stringer length. angle_degrees is the pitch, atan(riser ÷ going). steps has for each step the height from the lower floor, the same as a mark on a tape (nearest 1 mm or 1/16 in) and the distance from the first riser: use these heights and do not repeat one rounded riser. comfort_600_to_640_mm says if 2 × riser + going is within, below or above 600 to 640 mm, a rule of thumb and not a code. checks says if the limits you gave (max_riser, min_going, run) are met. No building code limits are built in; tell the user to check the local code. Show the notes: they say which reading was used if an input had two meanings. Not for winders, spirals, landings, headroom or structural sizing.",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "going": {
+          "default": "",
+          "description": "The tread depth without nosing, from the front of one step to the front of the next, such as \"250 mm\" or \"10 in\", from 10 mm to 1000 mm. Leave it empty to divide run over the treads.",
+          "type": "string"
+        },
+        "max_riser": {
+          "default": "",
+          "description": "The highest riser you allow, such as \"180 mm\" or \"7 3/4 in\", from 10 mm to 1000 mm. The number of risers is rise ÷ max_riser, rounded up. There is no built-in limit: take it from the local building code. With risers filled in, it is only checked. Give max_riser or risers, or both run and going (or min_going).",
+          "type": "string"
+        },
+        "min_going": {
+          "default": "",
+          "description": "The smallest going you allow, such as \"220 mm\" or \"10 in\", from 10 mm to 1000 mm. It is checked; it is used as the going if going and run are both empty. There is no built-in limit: take it from the local building code.",
+          "type": "string"
+        },
+        "rise": {
+          "description": "Total rise: the height from finished floor to finished floor, with its unit, from 20 mm to 200 m. Forms for this and every other length: \"2700 mm\", \"270 cm\", \"2.7 m\", \"2 m 70 cm\", \"108 in\", \"9 ft\", \"9' 2 1/2\\\"\", \"9 ft 2.5 in\", \"7-3/4 in\". A length without a unit is an error, and so are \"7,714 in\" and \"2.700 mm\", which can be read in two ways. With only rise the result is a list of possible numbers of risers, for riser heights of 150 to 200 mm. One length per field, no calculation or other words, at most 60 characters and 6 decimals.",
+          "type": "string"
+        },
+        "risers": {
+          "description": "The number of risers, if you want to set it: a whole number from 2 to 200. Count every step up, including the last one onto the upper floor. It is one more than the number of treads, unless top_step is level_tread.",
+          "maximum": 200,
+          "minimum": 2,
+          "type": "integer"
+        },
+        "run": {
+          "default": "",
+          "description": "The available horizontal length, such as \"3500 mm\" or \"11 ft 6 in\", from 20 mm to 200 m. Without going it is divided over the treads. With going it is a limit that is checked. If neither max_riser nor risers is given, the flight gets as many treads of going (or min_going) as fit in it.",
+          "type": "string"
+        },
+        "top_step": {
+          "default": "upper_floor",
+          "description": "upper_floor: the upper floor is the last step, so there is one tread fewer than risers (the usual case). level_tread: a top tread is level with the upper floor, so treads and risers are equal and the run is one going longer.",
+          "enum": [
+            "upper_floor",
+            "level_tread"
+          ],
+          "type": "string"
+        },
+        "units": {
+          "default": "auto",
+          "description": "Units of the result. auto: as in rise. metric: mm. imperial: inches, with marks to the nearest 1/16 in.",
+          "enum": [
+            "auto",
+            "metric",
+            "imperial"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "rise"
+      ],
+      "type": "object"
+    }
+  }
+}
