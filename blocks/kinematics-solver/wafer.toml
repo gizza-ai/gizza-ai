@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "kinematics-solver"
+version = "0.1.0"
+abi = 1
+summary = "Solve motion with constant acceleration (SUVAT): any three of displacement, velocities, acceleration and time give the other two"

@@ -1,0 +1,5 @@
+/* Units in capitals would be wrong: km/h is not KM/H. */
+.tool-widget label, .tool-widget .tool-field-label { text-transform: none; }
+#tool-output:not(.error) { font-size: 15px; font-weight: 400; line-height: 1.5; overflow-wrap: anywhere; }
+#tool-output .cw-answer { font-size: 19px; font-weight: 700; }
+@media (max-width: 600px) { .tool-content table { display: block; overflow-x: auto; } }

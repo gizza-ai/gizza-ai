@@ -1,0 +1,80 @@
+{
+  "name": "gizza-ai/mann-whitney-test",
+  "version": "0.1.0",
+  "interface": "handler@v1",
+  "summary": "Mann-Whitney U test (Wilcoxon rank-sum) for two independent samples, with exact p-values",
+  "role": "skill",
+  "tool": {
+    "description": "Mann-Whitney U test, also called the Wilcoxon rank-sum test: do the values of one of two independent samples tend to be larger? It uses ranks, so the data need not be normally distributed. Returns text (the full report), u1 (U of the first sample: SciPy's statistic, W in R), u2, u_min (the smaller one, for tables in textbooks), p_value, method (exact or asymptotic) and method_detail (with the corrections used), alternative, alpha, significant, conclusion, z and p_asymptotic (the normal approximation, given in every case; z is null if all values are equal), rank_biserial ((u1 - u2) / (n1 x n2), above 0 if the first sample tends to be larger), probability_larger (share of pairs in which the first sample has the larger value, ties count half), tied_values, samples (name, n, median, rank_sum, mean_rank, u: check that the numbers were read correctly), layout (how data was read), ranks (only for up to 50 values in total) and notes. Read the notes: they warn about paired data, unclear input and samples that are too small to be significant. A p-value above alpha does not prove that the samples are the same. Not for paired data (Wilcoxon signed-rank test) or for three or more groups (Kruskal-Wallis test); this tool has neither, and no confidence intervals. To compare means use t-test-calculator or anova; to compare whole distributions use kolmogorov-smirnov-test.",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "alpha": {
+          "default": 0.05,
+          "description": "Significance level for the conclusion, from 0.0001 to 0.5; default 0.05. The result is called significant if the p-value is at or below it. It does not change U or the p-value.",
+          "maximum": 0.5,
+          "minimum": 0.0001,
+          "type": "number"
+        },
+        "alternative": {
+          "default": "two_sided",
+          "description": "two_sided (default): one sample tends to have larger values, whichever it is. less: the first sample tends to have smaller values. greater: the first sample tends to have larger values. Same meaning as in SciPy and R. Choose a side before you look at the data.",
+          "enum": [
+            "two_sided",
+            "less",
+            "greater"
+          ],
+          "type": "string"
+        },
+        "comma": {
+          "default": "auto",
+          "description": "What a comma between two digits means. auto (default): a separator in 1,2,3; the decimal mark if semicolons or tabs separate the cells; an error if it is unclear, such as \"1,5 2,5\" or 1,500;2,300. decimal: 1,5 is 1.5, and a comma followed by a space separates. separator: 1,5 is 1 and 5.",
+          "enum": [
+            "auto",
+            "decimal",
+            "separator"
+          ],
+          "type": "string"
+        },
+        "continuity": {
+          "default": true,
+          "description": "Continuity correction of 0.5 in the normal approximation; default true, as in SciPy and R. It changes z and the asymptotic p-value, not an exact one.",
+          "type": "boolean"
+        },
+        "data": {
+          "description": "The first sample, with the second one in data2: \"5.1, 6.2, 4.8\". Or both samples here, in one of three forms. Two lines, with or without names: \"Control: 5.1, 6.2, 4.8\", new line, \"Treated: 7.3, 6.9\". Two columns, with or without a line of names, of equal or unequal length; an empty cell is left out, not counted as zero. Or a group and one value on each line: \"A,5.1\". The sample that comes first is the first sample. From 2 to 5000 raw numbers per sample, at most 200000 characters per field. Separate numbers with commas, semicolons, tabs, spaces or new lines. Write a decimal point and no thousands separators; decimal commas are read if semicolons or tabs separate the cells (5,1;6,2), otherwise see comma. Three or more groups, NA, percent signs and units are errors. The samples must be independent: before and after values of the same people need the Wilcoxon signed-rank test, which this tool does not have.",
+          "type": "string"
+        },
+        "data2": {
+          "description": "The second sample, if data has only the first: numbers in any of the separators above, on one or more lines, perhaps with a name in front (\"Treated: 7.3, 6.9\"). Same limits as data; the sizes can differ. Leave it empty, or write none, if data has both samples.",
+          "type": "string"
+        },
+        "layout": {
+          "default": "auto",
+          "description": "How to read two samples in data; not used with data2. auto (default): found from the text, with an error if two readings fit, such as two lines with two numbers, or a column of 1 and 2 that can be group codes. lines: one sample per line. columns: one sample per column. groups: a group and a value on each line, also if the groups are numbers (1,23 is the value 23 in group 1).",
+          "enum": [
+            "auto",
+            "lines",
+            "columns",
+            "groups"
+          ],
+          "type": "string"
+        },
+        "method": {
+          "default": "auto",
+          "description": "How the p-value is calculated. auto (default), as in SciPy: exact if there are no ties and at least one sample has 8 values or fewer, otherwise asymptotic. exact: the exact distribution of U, also with ties, which are then counted as in R 4.6 (twice the smaller tail if two-sided); only if one sample has at most 100 values and n1 x n2 is at most 40000. asymptotic: the normal approximation with tie correction. R chooses exact if both samples have fewer than 50 values, so set exact to compare with R.",
+          "enum": [
+            "auto",
+            "exact",
+            "asymptotic"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "data"
+      ],
+      "type": "object"
+    }
+  }
+}

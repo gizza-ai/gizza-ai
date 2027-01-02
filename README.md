@@ -19,6 +19,7 @@ public, MIT-licensed toolkit that powers it: the tool implementations
 - `blocks/<slug>/` — one WASM block per tool (`core/` pure logic, `web/` browser
   bindings, `page/` SEO copy + form metadata, `manifest.json` schema).
 - `block-utils/` — shared Rust helpers used across blocks.
+- `number-text/` — reads numbers as people write them and formats numbers; tools use it in their core.
 - `cli/` — the `gizza` binary: runs any block headlessly via the wasmi runtime.
 - `tools/generator/` — renders each block's `page/` into a static, standalone
   HTML page (`pkg/tools/<slug>/`).
@@ -156,6 +157,7 @@ without shelling out. Full reference: [`cli/README.md`](cli/README.md).
 npm install --no-audit --no-fund && npm test   # js/*.test.js unit suites
 cargo test --manifest-path cli/Cargo.toml
 cargo test --manifest-path block-utils/Cargo.toml
+cargo test --manifest-path number-text/Cargo.toml
 cargo test --manifest-path tools/generator/Cargo.toml
 
 # generated tool-page Playwright specs (after building the pages and a block's web/pkg)

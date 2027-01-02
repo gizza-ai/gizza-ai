@@ -1,0 +1,58 @@
+{
+  "name": "gizza-ai/feet-inches-calculator",
+  "version": "0.1.0",
+  "interface": "handler@v1",
+  "summary": "Add, subtract, multiply, divide and convert lengths in feet, inches and fractions, to and from metric",
+  "role": "skill",
+  "tool": {
+    "description": "Calculate with lengths in feet, inches and fractions as read from a tape measure: add, subtract, multiply or divide by a number, length × length (an area in sq ft, sq in, sq yd, m²), three lengths (a volume in cu ft, cu yd, cu in, m³), length ÷ length (how many pieces), and convert to and from mm, cm and m. The arithmetic uses exact fractions and 1 in = 25.4 mm exactly. Returns result (such as 8' 1 1/4\"), calculation (with ≈ if result is rounded), kind (length, area, volume or number), the values in all units, and inputs, which shows how each field was read; check it. For a length, feet_inches and inches are rounded to round_to, the other values are not; exact_inches is the exact fraction, which can be used as a in the next call; rounding_error_in and rounding_error_mm are positive if the rounded length is longer than the exact one. notes says which reading was used when an input had two meanings. Decimals have 6 or more significant digits. Not for the US survey foot, board feet or material estimates.",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "a": {
+          "description": "The first length, with its unit: \"5' 3 1/2\\\"\", \"5'3-1/2\\\"\", \"5 ft 3.5 in\", \"63 1/2 in\", \"5' 3½\\\"\", \"2 yd 1 ft\", \"1615 mm\", \"1.2 m\" or \"1 m 20 cm\". Units: ' or ft, \\\" or in, yd, mm, cm, m; curly marks work too. A hyphen inside is a separator, never a minus; one in front makes the whole length negative. \"5-3-1/2\" and \"5 3 1/2\" without marks are read as 5 ft 3 1/2 in, with a note. 5.5' is 5' 6\\\", not 5' 5\\\". A single number without a unit, such as \"5\" or \"63 1/2\", is an error, except as a plain factor with multiply. U+2212 (the minus sign) inside a length is an error, because it means a subtraction. One length per field, no calculation in it, largest unit first, feet and metric not mixed. At most 100 characters, numbers up to 1,000,000,000 with up to 12 decimals.",
+          "type": "string"
+        },
+        "b": {
+          "default": "",
+          "description": "The second value. For add and subtract a length with its unit, written as in a. For multiply and divide a length, or a plain number such as \"5\", \"2.5\" or \"1/2\". \"10\" is the number ten; for ten feet write \"10 ft\". Leave empty for convert.",
+          "type": "string"
+        },
+        "c": {
+          "default": "",
+          "description": "Optional third value for add, subtract (a length) or multiply (a length, such as the height or thickness for a volume, or a plain number, such as 2 equal walls). Not for divide or convert.",
+          "type": "string"
+        },
+        "operation": {
+          "default": "add",
+          "description": "add: a + b + c. subtract: a - b - c. multiply: a × b × c, where a number without a unit is a plain factor and the number of lengths decides the kind of result: one gives a length, two an area, three a volume (no factor of an area or a volume may be negative). divide: a ÷ b, where b is a number (gives a length) or a length (gives how many times it fits, with whole pieces and the rest). convert: only a, for example to or from metric. With add and an empty b, a is only converted, with a note.",
+          "enum": [
+            "add",
+            "subtract",
+            "multiply",
+            "divide",
+            "convert"
+          ],
+          "type": "string"
+        },
+        "round_to": {
+          "default": "1/16",
+          "description": "Feet-and-inches results are rounded to the nearest 1/2, 1/4, 1/8, 1/16, 1/32 or 1/64 inch; halfway goes away from zero. Decimal and metric values, areas and volumes come from the exact fraction, not from the rounded length.",
+          "enum": [
+            "1/2",
+            "1/4",
+            "1/8",
+            "1/16",
+            "1/32",
+            "1/64"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "a"
+      ],
+      "type": "object"
+    }
+  }
+}

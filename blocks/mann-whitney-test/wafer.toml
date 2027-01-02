@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "mann-whitney-test"
+version = "0.1.0"
+abi = 1
+summary = "Mann-Whitney U test (Wilcoxon rank-sum) for two independent samples, with exact p-values"

@@ -1,0 +1,5 @@
+[
+ { "wake_time": "11:59\u202fp. m.", "cycle_length": "1.98333333333333333333333333333333333 h", "fall_asleep": "0.98333333333333333333333333333333333 h" },
+ { "bedtime": "11:59", "cycle_length": "1 hour 59 minutes", "fall_asleep": "59.0000000000000000000000000000000000000" },
+ { "bedtime": "12 midnight", "cycle_length": "120", "fall_asleep": "60" }
+]

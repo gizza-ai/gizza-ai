@@ -1,0 +1,49 @@
+slug          = "sleep-cycle-calc"
+title         = "Sleep Cycle Calculator: Bedtimes and Wake-Up Times"
+description   = "Find when to go to bed or wake up around whole 90-minute sleep cycles. Change the cycle length and the time to fall asleep. 12-hour and 24-hour times."
+tags          = ["sleep calculator", "sleep cycle calculator", "bedtime calculator", "wake up time calculator", "sleep", "bedtime", "90 minute sleep cycles", "health", "time", "calculator"]
+h1            = "Sleep Cycle Calculator"
+hero_subtitle = "Enter when you want to wake up to see when to go to bed, or enter your bedtime to see when to wake up, with 3 to 6 whole sleep cycles."
+wasm          = "gizza_ai_sleep_cycle_calc_web"
+export        = "run"
+live          = false
+output_label  = "Result"
+format        = "text"
+
+[[input]]
+name        = "wake_time"
+label       = "Wake up at (6:30 AM or 06:30)"
+placeholder = "6:30 AM"
+source      = "field"
+
+[[input]]
+name        = "bedtime"
+placeholder = "11:00 PM"
+label       = "or go to bed at (11 PM or 23:00)"
+source      = "field"
+
+[[input]]
+name        = "cycle_length"
+label       = "Length of a sleep cycle (70 to 120 min)"
+placeholder = "90 min"
+default     = "90 min"
+source      = "field"
+
+[[input]]
+name        = "fall_asleep"
+label       = "Time to fall asleep (0 to 60 min)"
+placeholder = "15 min"
+default     = "15 min"
+source      = "field"
+
+[[example]]
+label  = "Wake up at 6:30 AM"
+params = { wake_time = "6:30 AM", bedtime = "", cycle_length = "90 min", fall_asleep = "15 min" }
+
+[[example]]
+label  = "Go to bed at 23:00"
+params = { wake_time = "", bedtime = "23:00", cycle_length = "90 min", fall_asleep = "15 min" }
+
+[[example]]
+label  = "Wake up at 7:00, cycles of 100 minutes"
+params = { wake_time = "07:00", bedtime = "", cycle_length = "100 min", fall_asleep = "20 min" }

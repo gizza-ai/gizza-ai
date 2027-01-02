@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "line-equation-calculator"
+version = "0.1.0"
+abi = 1
+summary = "Find the equation of a line from two points, a point and a slope, or another equation"

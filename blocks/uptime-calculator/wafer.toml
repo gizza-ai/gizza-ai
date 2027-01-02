@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "uptime-calculator"
+version = "0.1.0"
+abi = 1
+summary = "Convert an availability such as 99.9% to allowed downtime and back, and combine services in series or parallel."

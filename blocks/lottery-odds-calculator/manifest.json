@@ -1,0 +1,41 @@
+{
+  "name": "gizza-ai/lottery-odds-calculator",
+  "version": "0.1.0",
+  "interface": "handler@v1",
+  "summary": "Calculate the odds of the jackpot and every smaller prize tier of a lottery from its format",
+  "role": "skill",
+  "tool": {
+    "description": "Odds of the jackpot and of every other result of one lottery ticket in one draw, from the format of the lottery: pick k of n, without a bonus ball, with numbers from a second pool (5 of 69 plus 1 of 26), or with bonus balls drawn from the same pool (6 of 49 plus a bonus ball). Exact counts: C(k, m) × C(n − k, k − m), times the count for the bonus, over all tickets. Returns result (jackpot, and any prize if paying is given), format (how the input was read), possible_tickets, and tiers: every possible result, exactly main + bonus matches, with ways (the number of tickets with that result), probability (0 to 1) and one_in. main_only has the same for a count of main numbers with or without the bonus: use it for prizes that ignore the bonus ball, such as 3 of 6 in a 6/49 game. any_prize is the chance of any of the paying tiers. ways and possible_tickets are exact whole numbers as text; one_in is rounded to 2 decimals, or 4 below 10, unless it is whole. one_in is N in \"1 in N\"; the odds against are N − 1 to 1. Read the notes: they say how an unclear input was read. The format must be given, because game names are not known and formats change. Not included: prize amounts, expected value, taxes, several tickets or draws, multipliers, keno, choosing numbers.",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "bonus": {
+          "description": "Kind of bonus ball; the kinds give different odds, so there is no default. none: no bonus ball. second_pool: you also pick one or more numbers from a separate set, as in Powerball and EuroMillions. same_pool: you pick no bonus number; after the main numbers, one or more extra balls are drawn from the numbers that are left in the main pool, as in many 6/49 games.",
+          "enum": [
+            "none",
+            "second_pool",
+            "same_pool"
+          ],
+          "type": "string"
+        },
+        "extra": {
+          "description": "For second_pool (required there): how many you pick from it and how many there are, such as \"1 of 26\" or \"2/12\"; 1 to 10 numbers, from a pool of at most 100, and as many are drawn as you pick. A pool from 0 to 9 has ten numbers: \"1 of 10\". For same_pool: only how many bonus balls are drawn, 1 to 10, such as \"1\"; if empty, 1 is used, with a note. For none: leave empty, or write \"none\". At most 100 characters.",
+          "type": "string"
+        },
+        "main": {
+          "description": "How many main numbers you pick and how many there are, such as \"5 of 69\" or \"6/49\" (also \"5 from 69\", \"5 out of 69\"). The pick comes first: 1 to 20 numbers, from a pool of at most 100. The lottery draws as many main numbers as you pick, so this is not for keno. Only the main numbers: the bonus goes in bonus and extra. Game names are not known. At most 100 characters.",
+          "type": "string"
+        },
+        "paying": {
+          "description": "Optional: the tiers that pay, to get the chance of any prize. Main + bonus numbers that match, with commas, semicolons or new lines between the tiers: \"5+1, 5+0, 4+1\". Each tier is exact, not \"at least\": 0+1 is the bonus ball without any main number. A main count alone, such as 4, covers 4 with or without the bonus ball; a note says so unless every 4 with a bonus is listed too. Forms such as 3+ and 3-6 are errors: list every tier. At most 3000 characters.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "main",
+        "bonus"
+      ],
+      "type": "object"
+    }
+  }
+}

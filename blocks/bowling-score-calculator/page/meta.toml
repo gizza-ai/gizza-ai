@@ -1,0 +1,31 @@
+slug          = "bowling-score-calculator"
+title         = "Bowling Score Calculator: Frame by Frame, with Highest Possible Score"
+description   = "Score a ten-pin bowling game from its rolls, with strikes, spares and the tenth frame, and see the highest score an unfinished game can still reach."
+tags          = ["bowling score calculator", "bowling", "ten-pin bowling", "strike", "spare", "tenth frame", "score sheet", "maximum possible score", "sports", "math", "calculator"]
+h1            = "Bowling Score Calculator"
+hero_subtitle = "Enter the rolls as X, / and pin counts to see the points and running total of each frame, also while the game is still going on."
+wasm          = "gizza_ai_bowling_score_calculator_web"
+export        = "run"
+live          = false
+output_label  = "Result"
+format        = "text"
+
+[[input]]
+name        = "games"
+label       = "Rolls, one game on each line (X strike, / spare, - no pins, F foul, or the pins of each roll)"
+placeholder = "X 7/ 9- X -8 8/ -6 X X X81"
+source      = "field"
+multiline   = true
+wide        = true
+
+[[example]]
+label  = "Finished game"
+params = { games = "X 7/ 9- X -8 8/ -6 X X X81" }
+
+[[example]]
+label  = "Unfinished game, pins of each roll"
+params = { games = "10 7 3 9 0 10 10" }
+
+[[example]]
+label  = "Two players"
+params = { games = "Anna: 14 45 6/ 5/ X -1 7/ 6/ X 2/6\nBen: 9- 8/ X 72 X X" }

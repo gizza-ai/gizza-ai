@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "parallel-resistor-calc"
+version = "0.1.0"
+abi = 1
+summary = "Calculate resistors, capacitors or inductors in parallel or in series, or the part to add to reach a target value"

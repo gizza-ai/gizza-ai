@@ -1,0 +1,38 @@
+{
+  "name": "gizza-ai/fuel-mix-calculator",
+  "version": "0.1.0",
+  "interface": "handler@v1",
+  "summary": "Calculate how much two-stroke oil to add to petrol for a mix ratio such as 50:1 or 40:1.",
+  "role": "skill",
+  "tool": {
+    "description": "Calculate the oil and the petrol (gasoline) in a two-stroke (2-cycle) fuel mix, for a chainsaw, trimmer, outboard or moped. Give the ratio and one volume: the fuel, to get the oil to add; the oil, to get the fuel; or the finished mix, to get both. Every volume comes back in L, mL, US gal, US fl oz, imperial gal and imperial fl oz, rounded to 4 digits. Example: ratio=\"50:1\" amount=\"1 US gal\" gives 2.56 US fl oz (75.71 mL) of oil. Example: ratio=\"50:1\" amount=\"100 mL\" amount_is=\"oil\" gives 5 L of fuel. Example: ratio=\"50:1\" amount=\"5 L\" amount_is=\"mix\" gives 98.04 mL of oil and 4.902 L of fuel, because 50:1 is 50 parts of fuel plus 1 part of oil, so the oil is 1/51 of the mix. Show the notes: they say how 1:50, 2% or a gallon without a country was read. It does not say which ratio an engine needs: that is in the engine's manual. For other dilutions use dilution-calc, for other ratios ratio-calc.",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "amount": {
+          "description": "The known volume, one number with its unit: \"5 L\", \"100 mL\", \"1 US gal\", \"2.6 US fl oz\", \"1 imp gal\" or \"4 imp fl oz\". Also cc, and UK or imperial for imp. A unit is required. \"gal\" and \"fl oz\" without a country are read as US, with a note that gives the imperial result. \"oz\" is a fluid ounce, not a weight. \"1,500 mL\" is read as 1500 and \"1.500 L\" as 1.5, with a note if the other reading is possible; \"2000,000 L\" and \"3,7854 L\" are errors, so write a decimal point. No fractions (write 0.5 US gal), two amounts (1 gal 16 oz), quarts, pints or weights. \"of petrol\", \"of oil\" or \"of mix\" after it must agree with amount_is. From 1 mL to 10,000 L, at most 100 characters.",
+          "type": "string"
+        },
+        "amount_is": {
+          "default": "fuel",
+          "description": "What the amount is. \"fuel\" (default): the petrol without oil, to find the oil to add. \"oil\": the oil, to find how much fuel it is enough for. \"mix\": the finished mix, fuel and oil together, for example to fill a 5 L can exactly.",
+          "enum": [
+            "fuel",
+            "oil",
+            "mix"
+          ],
+          "type": "string"
+        },
+        "ratio": {
+          "description": "Mix ratio, parts of fuel to 1 part of oil: \"50:1\", \"40:1\", \"32:1\", \"25:1\" or \"50 to 1\". It must come from the engine's manual or the user; there is no default. \"1:50\" is read as 50:1, with a note. \"2%\" is read as oil as a share of the fuel, so 50:1, with a note. A whole number alone from 13 to 200 is read as that ratio (50 is 50:1), with a note; any other number alone is an error, because 10 could be 10:1 or 10%. One side must be 1. From 8:1 to 200:1, or 0.5% to 12.5%. One ratio, at most 100 characters.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "ratio",
+        "amount"
+      ],
+      "type": "object"
+    }
+  }
+}

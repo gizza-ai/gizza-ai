@@ -1,0 +1,43 @@
+{
+  "name": "gizza-ai/date-range-overlap",
+  "version": "0.1.0",
+  "interface": "handler@v1",
+  "summary": "Check whether date or time ranges overlap, with the shared part, gaps and merged ranges",
+  "role": "skill",
+  "tool": {
+    "description": "Check whether two or more date or date-time ranges overlap, for bookings, leave, projects or contracts. Returns text (the answer in a sentence), overlap (true if any two ranges overlap), overlapping_pairs (names a and b, the shared start, end and length, and Allen's interval relation of a to b: overlaps, overlapped_by, starts, started_by, during, contains, finishes, finished_by, equals, or meets and met_by if they share only one moment; at most 500 are listed, all are counted in overlapping_pair_count), shared_by_all (the part all ranges have in common, or null), merged (ranges that overlap or follow each other directly, joined), covered (length of the merged ranges together), gaps between the merged ranges, ranges as they were read, reading (which ends count and how UTC offsets were used) and notes. For exactly two ranges also relation (then also before or after, and meets or met_by if one starts right where the other ends) and relation_text. Lengths are in days for whole dates and in seconds for times. By default a whole end date counts and an end time does not; set end to change that. Read the notes: they say how unclear input was read and whether the answer depends on the end rule. For the length of one span use date-diff; for .ics calendars use calendar-freebusy-overlap.",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "date_order": {
+          "default": "auto",
+          "description": "How to read dates such as 03/04/2026 or 03-04-2026. auto: an error if day and month could be swapped; with dots (03.04.2026) the day comes first, with a note. day_first: 3 April. month_first: March 4. Dates that start with the year are not affected.",
+          "enum": [
+            "auto",
+            "day_first",
+            "month_first"
+          ],
+          "type": "string"
+        },
+        "end": {
+          "default": "auto",
+          "description": "Whether the end of each range counts. auto: whole dates include the end day (5 to 7 January is 3 days), times do not include the end time (until 10:00 and from 10:00 do not overlap). included: end times count as well, so such ranges share that one moment. excluded: end days do not count either, as for hotel nights and check-out days (5 to 7 January is 2 days). Ranges that only touch overlap under one rule and not under another; a note says so when it matters. Applies to all ranges.",
+          "enum": [
+            "auto",
+            "included",
+            "excluded"
+          ],
+          "type": "string"
+        },
+        "ranges": {
+          "description": "The ranges to compare, at least 2 and at most 200, as text with one range per line or separated by semicolons. Each is an optional name, a comma, the start and the end: \"Anna, 2026-01-05, 2026-01-10; Ben, 2026-01-08 to 2026-01-15\". Write dates as year-month-day and times as 2026-01-05 09:00 or 2026-01-05T09:00+01:00. An end time without a date (2026-01-05 09:00 to 12:00) is on the day of the start. Dates with a month name (5 Jan 2026, January 5, 2026) work too; for 03/04/2026 see date_order. Years from 1583 to 9999 with four digits. Write 24:00 for the end of a day, not 23:59. Use a UTC offset (Z, +01:00) on all times or on none: with offsets, times are compared as real moments and shown at the first offset; without, as written, without clock changes. Time zone names such as EST or Europe/Paris are errors. Put \" to \" before an end time, because 09:00-05:00 means a UTC offset. Without am or pm, times are read with 24 hours. Whole dates and times can be mixed. An end before the start is an error. At most 50000 characters, and 100 per name.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "ranges"
+      ],
+      "type": "object"
+    }
+  }
+}

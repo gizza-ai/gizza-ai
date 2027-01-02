@@ -1,0 +1,57 @@
+{
+  "name": "gizza-ai/sitemap-generate",
+  "version": "0.1.0",
+  "interface": "handler@v1",
+  "summary": "Build an XML sitemap from a list of URLs, split with an index when it is long",
+  "role": "skill",
+  "tool": {
+    "description": "Build a valid XML sitemap (sitemaps.org protocol 0.9) from a list of URLs, with optional lastmod, changefreq and priority per URL or for all. Returns files, each with name, kind (sitemap or index), entries, bytes and xml, the complete text to save; url_count; and notes: read them, they say how unclear input was read and what was left out. A list over 50,000 URLs becomes several sitemaps plus an index. Wrong lines are an error that names each line; nothing is dropped without a note. It does not visit the site: it finds no pages and does not check that the URLs work.",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "changefreq": {
+          "default": "none",
+          "description": "Optional. How often the pages change, for lines without their own value. none (default) leaves it out. Google ignores it.",
+          "enum": [
+            "none",
+            "always",
+            "hourly",
+            "daily",
+            "weekly",
+            "monthly",
+            "yearly",
+            "never"
+          ],
+          "type": "string"
+        },
+        "lastmod": {
+          "description": "Optional. The day the pages last changed, for lines without their own: 2026-01-31, or with time and zone 2026-01-31T14:30:00+01:00 (or Z). Not today's date unless the pages changed today: Google stops trusting wrong dates. Only a year, 01/31/2026 or a time without zone is an error.",
+          "type": "string"
+        },
+        "max_urls": {
+          "default": 50000,
+          "description": "Addresses per file, 1 to 50000 (default 50000, the limit of the protocol). A longer list is split into sitemap-1.xml, sitemap-2.xml and so on, plus sitemap.xml as the index; at most 1000 files. No file reaches the protocol's 52428800 bytes.",
+          "maximum": 50000,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "priority": {
+          "description": "Optional. From 0.0 to 1.0, such as 0.8, at most 4 decimals, for lines without their own value. It compares pages of the same site; without it search engines assume 0.5. Google ignores it.",
+          "type": "string"
+        },
+        "sitemap_url": {
+          "description": "Optional. The full address the sitemap will have, such as https://example.com/sitemap.xml (default: sitemap.xml in the root of the site), or a folder with / at the end. It gives the files their names and the index its addresses. Same scheme and domain as the pages. The name must end with .xml; files are not compressed.",
+          "type": "string"
+        },
+        "url_list": {
+          "description": "Full addresses, one per line, each with https:// or http://. After the address, a line can have its own lastmod, changefreq and priority in any order, separated by spaces, tabs, commas or semicolons: \"https://example.com/a 2026-01-31 weekly 0.8\". A CSV with the header url,lastmod,changefreq,priority works too. Put an address with a space, comma or semicolon in double quotes. All addresses must have the same scheme, domain and port (www.example.com and example.com differ), otherwise the lines are reported as an error. Non-ASCII letters are percent-encoded, existing escapes are kept, repeated addresses and # parts are left out, each with a note. Lines starting with # are skipped. Enter & as it is, not as &amp;. At most 100000 addresses, 5000000 bytes, fewer than 2048 characters per address after encoding, and 10000000 bytes for all files together.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "url_list"
+      ],
+      "type": "object"
+    }
+  }
+}

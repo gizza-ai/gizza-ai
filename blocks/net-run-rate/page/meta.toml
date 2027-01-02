@@ -1,0 +1,37 @@
+slug          = "net-run-rate"
+title         = "Net Run Rate Calculator: NRR per Match and Tournament"
+description   = "Calculate a cricket team's net run rate for each match and a whole tournament. With the all-out rule, overs such as 47.2, and T20, ODI or other overs."
+tags          = ["net run rate calculator", "nrr calculator", "cricket", "run rate", "t20", "odi", "tournament", "sports", "math"]
+h1            = "Net Run Rate Calculator"
+hero_subtitle = "Enter a cricket team's matches and get its NRR per match and for the tournament."
+wasm          = "gizza_ai_net_run_rate_web"
+export        = "run"
+live          = false
+output_label  = "Result"
+format        = "text"
+
+[[input]]
+name        = "matches"
+label       = "Matches, one per line: your team first, then the opponent"
+placeholder = "287/6 in 50, 243 all out in 47.2"
+source      = "field"
+multiline   = true
+wide        = true
+
+[[input]]
+name        = "overs_per_innings"
+label       = "Overs per innings (T20: 20, ODI: 50)"
+placeholder = "50"
+source      = "field"
+
+[[example]]
+label  = "Two one-day matches"
+params = { matches = "287/6 in 50, 243/8 in 50\n265/8 in 50, 267/5 in 47.2", overs_per_innings = "50" }
+
+[[example]]
+label  = "All out"
+params = { matches = "127 all out in 25.1, 128/3 in 30.5", overs_per_innings = "50" }
+
+[[example]]
+label  = "South Africa, World Cup 1999"
+params = { matches = "v India: 254/6 in 47.2, 253/5 in 50\nv Sri Lanka: 199/9 in 50, 110 all out in 35.2\nv England: 225/7 in 50, 103 all out in 41\nv Kenya: 153/3 in 41, 152 all out in 44.3\nv Zimbabwe: 185 all out in 47.2, 233/6 in 50", overs_per_innings = "50" }

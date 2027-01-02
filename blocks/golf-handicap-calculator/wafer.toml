@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "golf-handicap-calculator"
+version = "0.1.0"
+abi = 1
+summary = "Calculate World Handicap System score differentials and a Handicap Index from 3 to 20 golf rounds."

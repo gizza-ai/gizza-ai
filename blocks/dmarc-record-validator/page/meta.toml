@@ -1,0 +1,44 @@
+slug          = "dmarc-record-validator"
+title         = "DMARC Record Validator: Tags, Policy and Syntax Check"
+description   = "Paste a DMARC record to check its tags, policy, pct and report addresses by RFC 9989, and to see what receivers will do, before you publish it."
+tags          = ["dmarc validator", "dmarc record checker", "dmarc syntax check", "v=dmarc1", "dmarc policy", "dmarc pct", "rfc 9989", "dmarcbis", "rua", "email authentication", "txt record", "dns"]
+h1            = "DMARC Record Validator"
+hero_subtitle = "Paste the text of a DMARC record. It is checked in your browser, without DNS queries, so it also works for a record that is not published yet."
+wasm          = "gizza_ai_dmarc_record_validator_web"
+export        = "run"
+live          = false
+output_label  = "Result"
+format        = "text"
+
+[[input]]
+name        = "record"
+label       = "DMARC record"
+placeholder = "v=DMARC1; p=reject; rua=mailto:dmarc@example.com"
+source      = "field"
+multiline   = true
+
+[[input]]
+name        = "domain"
+label       = "Domain of the record (optional)"
+placeholder = "example.com"
+source      = "field"
+
+[[example]]
+label  = "Valid record"
+params = { record = "v=DMARC1; p=quarantine; sp=reject; rua=mailto:dmarc@example.com", domain = "example.com" }
+
+[[example]]
+label  = "Reports to another domain"
+params = { record = "v=DMARC1; p=reject; rua=mailto:dmarc@example.com,mailto:example@reports.example.net!10m", domain = "example.com" }
+
+[[example]]
+label  = "Old pct rollout"
+params = { record = "v=DMARC1; p=reject; pct=25; rua=mailto:dmarc@example.com", domain = "" }
+
+[[example]]
+label  = "Common mistakes"
+params = { record = "v=DMARC1; p=quarentine; pct=50%; rua=dmarc@example.com; fo=0,1", domain = "" }
+
+[[example]]
+label  = "Line from a zone file"
+params = { record = "_dmarc.example.com. 3600 IN TXT ( \"v=DMARC1; p=none; \" \"rua=mailto:dmarc@example.com\" )", domain = "" }

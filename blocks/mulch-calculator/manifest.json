@@ -1,0 +1,41 @@
+{
+  "name": "gizza-ai/mulch-calculator",
+  "version": "0.1.0",
+  "interface": "handler@v1",
+  "summary": "Calculate how much mulch, soil, compost or gravel garden beds need, in cubic yards, cubic meters, liters and bags",
+  "role": "skill",
+  "tool": {
+    "description": "Calculate how much loose material (mulch, topsoil, compost, gravel) one or more garden beds need, from their size and the depth of the layer. Beds are rectangles, squares, circles, triangles or known areas, each with units. Only bed and depth are required. Returns summary, beds_read_as, depth_read_as, area_sq_ft, area_sq_m, cubic_yards, cubic_feet, cubic_meters, liters, bags (rounded up) of bag_size (2 cu ft unless you set it), one_cubic_yard_covers_sq_ft and one_cubic_meter_covers_sq_m at this depth, cost with currency and cost_is_for if you give a price, weight_lb and weight_kg if you give a density, and notes: read them, they say how unclear input was read. Nothing is added for settling or spilling. For concrete use concrete-calculator.",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "bag_size": {
+          "default": "2 cu ft",
+          "description": "The volume of one bag from its label, in cubic feet or liters: \"2 cu ft\", \"1.5 cu ft\", \"50 L\". Cubic yards and m3 work for big bags. Default 2 cu ft, also for metric beds. Without a unit it is an error, and so are a weight (\"40 lb\") and quarts or gallons. From 1 L to 3 m3; at most 100 characters.",
+          "type": "string"
+        },
+        "bed": {
+          "description": "One or more beds with units. Rectangle: \"10 ft x 20 ft\", \"10' x 20'\", \"12 ft 6 in x 10 ft\" or \"5 m x 2 m\". Square: \"square 10 ft\". Circle: \"circle 6 ft diameter\" or \"circle 3 ft radius\"; \"circle 6 ft\" is an error, because it could be either. Triangle: \"triangle 6 ft x 8 ft\", which is base x height at a right angle to it. Area: \"200 sq ft\", \"20 sq yd\" or \"18 m2\". Put a semicolon between several beds: \"10 ft x 20 ft; circle 6 ft diameter\". Repeat a bed that occurs more than once; a count such as \"3 beds of\" is an error. Units: ft or ', in or \", yd, m, cm, mm. Without a unit it is an error, because 10x20 could be feet or meters; in \"10 x 20 ft\" and \"10 ft x 20\" both are feet, but \"4 m x 350\" is an error because the numbers differ too much. Do not put the depth here. \"1,500 sq ft\" is read as 1500 with a note, and \"1,500 m2\" is an error. Each length from 1 cm to 500 m; all beds together at most 100,000 m2 (1,076,391 sq ft), 100 beds and 2000 characters.",
+          "type": "string"
+        },
+        "density": {
+          "description": "How heavy the material is, if you want the weight: \"50 lb/cu ft\", \"1600 kg/m3\", \"1.6 t/m3\", \"1.4 tons per cu yd\" or \"40 lb per bag\" (with bag_size). Take it from the supplier, because it depends on the material and on how wet it is; there is no default, and without it the result has no weight. With cubic yards or cubic feet a ton is the US ton of 2,000 lb, with a note; with m3 write t for 1000 kg. From 10 to 5000 kg/m3 (0.62 to 312 lb/cu ft); at most 100 characters.",
+          "type": "string"
+        },
+        "depth": {
+          "description": "The depth of the layer, the same for all beds, with its unit: \"3 in\", \"2 1/2 in\", \"7.5 cm\", \"75 mm\" or \"0.25 ft\". Without a unit it is an error. 3' is 3 feet and 3\" is 3 inches. One value, not a range such as 2-3 in. For mulch, extension services name 2 to 4 inches (5 to 10 cm); that is advice, not a standard. From 1 mm to 2 m (6.56 ft); at most 100 characters.",
+          "type": "string"
+        },
+        "price": {
+          "description": "The price and what it is for, if you want the cost: \"$4.50 per bag\", \"35 per cu yd\", \"2 per cu ft\", \"60 per m3\" or \"0.10 per liter\". Without \"per ...\" it is an error. \"per yard\" is read as per cubic yard, with a note. A price per bag is for full bags; a price per volume is for the exact volume, not rounded up to what a supplier delivers. A price per ton is an error. A currency ($, €, £, ¥, ₹, USD, EUR, GBP, CAD, AUD, NZD, CHF, INR) is only repeated in the result. One price, from 0.001 to 100000; at most 100 characters.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "bed",
+        "depth"
+      ],
+      "type": "object"
+    }
+  }
+}

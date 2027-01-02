@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "feet-inches-calculator"
+version = "0.1.0"
+abi = 1
+summary = "Add, subtract, multiply, divide and convert lengths in feet, inches and fractions, to and from metric"

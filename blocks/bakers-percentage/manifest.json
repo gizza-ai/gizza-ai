@@ -1,0 +1,40 @@
+{
+  "name": "gizza-ai/bakers-percentage",
+  "version": "0.1.0",
+  "interface": "handler@v1",
+  "summary": "Convert a bread or pizza dough recipe to baker's percentages, or scale it to a dough weight, dough balls or flour weight",
+  "role": "skill",
+  "tool": {
+    "description": "Convert a bread or pizza dough recipe to baker's percentages (each ingredient as a percentage of the flour weight), or turn percentages or a recipe into ingredient weights for a wanted dough weight, number of dough balls or flour weight. Gives the true hydration with the flour and water in a sourdough starter. Returns text, ingredients (name, counted_as, percent, grams, weight rounded for the scale: 1 g, 0.1 g under 10 g, 0.01 g under 1 g; starter_hydration_percent), dough_grams, dough_percent, pieces, scale_factor, true_hydration_percent (all water divided by all flour), hydration_without_starter_percent, total_flour_grams and total_water_grams (with the starter), starter_method, other_method (the same input with the other way to count a starter; null without one or if it is not possible) and notes. Grams are null if only percentages are given. With starter_method included, the grams of flour and water are what to add next to the starter. Tell the user which starter_method was used, and the notes, which say how unclear input was read, which wet ingredients were not counted, and what was counted if the hydration is outside 30% to 150%. If a name is refused, mark it only if you know what it is. It does not give fermentation times or yeast amounts by temperature, and does not convert cups and spoons; cooking-convert does that.",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "make": {
+          "description": "The wanted size: a dough weight (\"1800 g\"), pieces (\"6 x 250 g\" or \"6 balls of 250 g\"), or a flour weight (\"500 g flour\"). Units g, kg, oz, lb. Empty: a recipe in weights keeps its size, and a recipe in percentages gives only percentages and the hydration. Always write the unit; a bare number from 50 is read as grams of dough with a note, unless the recipe is in oz or lb. With a starter, the flour weight is the flour you add (starter_method on-top) or all flour with that in the starter (included). 1 to 1000 pieces, and 1 g to 1000 kg. Nothing is added for dough that sticks to the bowl or weight lost in baking.",
+          "type": "string"
+        },
+        "recipe": {
+          "description": "The ingredients with their amounts, one per line or separated by commas or |: \"flour 1000 g, water 700 g, salt 20 g, starter 200 g\" or \"flour 100%, water 70%, salt 2%\". Use all weights, all percentages of the flour, or a weight for the flour and percentages for the rest. Units: g, kg, oz, lb, %, and ml or l for water only (1 g per ml). 70% is written 70, not 0.7. Cups, spoons and pieces are refused: convert them with cooking-convert first. Flour is needed; several flours together are 100%. Only common complete English names are known, in any case, singular or plural: flours (bread flour, all-purpose flour, whole wheat, rye, 00 flour), water (also warm or cold water), starters (starter, levain, sourdough, poolish, biga) and other ingredients (salt, instant yeast, olive oil, eggs, sesame seeds). Any other name, such as a brand, ice or almond flour, is refused until a mark behind it says how to count it: \"Caputo Blue (flour) 500 g\", \"ice (water) 50 g\", \"old dough (starter) 100 g at 60%\", \"tofu (other) 50 g\". A mark also changes a known name: milk, eggs, butter and oil are not counted in the hydration, but \"milk 200 g (water)\" counts the full weight as water. A starter can have its own hydration behind its amount: \"biga 200 g at 50%\" or \"starter 20% at 100%\". A percentage next to a weight, \"water 350 g (70%)\", must agree apart from rounding, and the weight is used. Numbers without any units are read as grams, or as percentages if the flour is 100, or as parts if it is 1, with a note. 1,500 g is 1500 g with a note; 1.500 g, 1 500 g, ranges, fractions, temperatures, titles, totals and flour for dusting are refused. At most 50 ingredients, 5000 characters, 60 characters per name, 1000% per ingredient and 1000 kg of dough.",
+          "type": "string"
+        },
+        "starter_hydration": {
+          "description": "Water in the starter as a percentage of its flour, 30 to 300: \"100\" for equal weights, \"50\" for 50 g water to 100 g flour. Default: 100 for a starter, levain, sourdough or poolish. It must be given for a biga, a sponge, a preferment or a stiff starter, here or in the recipe (\"biga 200 g at 50%\"), and a value in the recipe goes first. Ratios such as 1:1 are refused.",
+          "type": "string"
+        },
+        "starter_method": {
+          "default": "on-top",
+          "description": "What the percentages mean if there is a starter. Both ways are in use, and weights differ by some percent, so choose the one of your recipe. on-top (default): 100% is the flour you add, and water % is the water you add. included: 100% is all flour and water % is all water, both with what is in the starter, so 70% is the hydration of the whole dough; the flour and water to add are then lower. The starter % is its full weight in both. The result also shows the other way.",
+          "enum": [
+            "on-top",
+            "included"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "recipe"
+      ],
+      "type": "object"
+    }
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "name": "gizza-ai/dmarc-record-generator",
+  "version": "0.1.0",
+  "interface": "handler@v1",
+  "summary": "Build a DMARC TXT record from a policy, report addresses and alignment options, by RFC 9989",
+  "role": "skill",
+  "tool": {
+    "description": "Build the DMARC TXT record of a domain by RFC 9989 (May 2026), which replaced RFC 7489. Example: {\"domain\": \"example.com\", \"policy\": \"none\", \"aggregate_reports\": \"dmarc@example.com\"} gives v=DMARC1; p=none; rua=mailto:dmarc@example.com at _dmarc.example.com. Returns summary (policy for the domain and its subdomains after test mode); name, type, value and zone_line of the record (TTL 3600, long values split into quoted strings); where_to_publish; authorization_records (the TXT records that other organizations must publish before they get the reports, judged by the Public Suffix List, so one user of github.io is not the same owner as another); warnings and notes: read them; tags (each explained, with the defaults that are not written); and rollout (the records for none, quarantine and reject, with what to look for in the reports before each step). The older tag pct is only written if percentage is given; rf, ri and psd are never written. It does not query DNS: it does not see the current record, and does not check whether addresses work or whether SPF and DKIM are set up, without which DMARC does nothing.",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "aggregate_reports": {
+          "description": "Email addresses for aggregate reports (tag rua): daily statistics in XML about who sends mail as your domain. At most 10, with commas or line breaks between them, at most 5000 characters. With or without mailto:, which is added. Strongly recommended: without one you do not see what fails, and the policy none does nothing. An address at another organization needs a DNS record there, which is in authorization_records. Characters such as ! are percent-encoded. A comma inside an address must be written as %2C with mailto: in front (mailto:a%2Cb@example.com); a percent code without mailto: is an error, because it has two readings. Size limits such as !10m are an error, because RFC 9989 dropped them.",
+          "type": "string"
+        },
+        "dkim_alignment": {
+          "default": "relaxed",
+          "description": "How the DKIM domain (d=) must match the domain in the From address (tag adkim). relaxed (default): another subdomain of the same organization is enough. strict: exactly the same domain. The default is not written into the record.",
+          "enum": [
+            "relaxed",
+            "strict"
+          ],
+          "type": "string"
+        },
+        "domain": {
+          "description": "The domain of the email addresses, such as example.com for jane@example.com. One domain only, not an email or web address. The record goes to _dmarc.<domain>. Normally this is the main domain, whose record also covers its subdomains; enter a subdomain such as news.example.com (or www.example.com) only if it needs its own record, and a note then says what that covers. Capital letters, a dot at the end and a leading _dmarc. are fine. International names are changed to their xn-- form, with a note; for names with the letter ß the note also gives the other domain that old software reads. At most 253 characters, including _dmarc.",
+          "type": "string"
+        },
+        "failure_options": {
+          "default": "0",
+          "description": "When to send failure reports (tag fo). 0 (default): if neither SPF nor DKIM gives an aligned pass. 1: if one of them gives none. d: if a DKIM signature fails. s: if SPF fails. Combine them with colons, as in 1:d:s; 0 and 1 exclude each other. Left out, with a warning, if there is no address in failure_reports. The default is not written into the record.",
+          "enum": [
+            "0",
+            "1",
+            "d",
+            "s",
+            "d:s",
+            "0:d",
+            "0:s",
+            "0:d:s",
+            "1:d",
+            "1:s",
+            "1:d:s"
+          ],
+          "type": "string"
+        },
+        "failure_reports": {
+          "description": "Email addresses for failure reports about single messages (tag ruf), written like aggregate_reports, at most 10. Most receivers never send them, and they can contain private data. Usually left empty.",
+          "type": "string"
+        },
+        "nonexistent_subdomain_policy": {
+          "default": "inherit",
+          "description": "Policy for subdomains that do not exist in DNS (tag np, new in RFC 9989; older receivers ignore it). inherit (default) leaves the tag out, so that subdomain_policy counts, or else policy. reject is safe here once all your sending subdomains have DNS records. Ignored by receivers if domain is itself a subdomain, with a warning.",
+          "enum": [
+            "inherit",
+            "none",
+            "quarantine",
+            "reject"
+          ],
+          "type": "string"
+        },
+        "percentage": {
+          "description": "Only for older receivers: writes the pct tag of RFC 7489 with this whole number, 0 to 100. 1 is one percent. Leave it out normally: RFC 9989 dropped pct, and newer receivers ignore it and apply the policy to all mail that fails, so it is no safe way to start slowly. Useful with test_mode: 0 tells older receivers nearly the same.",
+          "maximum": 100,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "policy": {
+          "default": "none",
+          "description": "What receivers are asked to do with mail that fails DMARC. none (default): only monitor; the right first step. quarantine: put it in the spam folder. reject: refuse it. Move up one step at a time; see rollout in the result.",
+          "enum": [
+            "none",
+            "quarantine",
+            "reject"
+          ],
+          "type": "string"
+        },
+        "spf_alignment": {
+          "default": "relaxed",
+          "description": "How the SPF domain (the Return-Path) must match the domain in the From address (tag aspf). relaxed (default): another subdomain of the same organization is enough. strict: exactly the same domain, which often breaks newsletter services. The default is not written into the record.",
+          "enum": [
+            "relaxed",
+            "strict"
+          ],
+          "type": "string"
+        },
+        "subdomain_policy": {
+          "default": "inherit",
+          "description": "Policy for subdomains that exist (tag sp). inherit (default) leaves the tag out, so that policy counts for them too. Ignored by receivers if domain is itself a subdomain, with a warning.",
+          "enum": [
+            "inherit",
+            "none",
+            "quarantine",
+            "reject"
+          ],
+          "type": "string"
+        },
+        "test_mode": {
+          "default": false,
+          "description": "true writes t=y (new in RFC 9989): receivers are asked to act one level lower, so reject becomes quarantine and quarantine becomes none. Older receivers ignore it and apply the full policy, unless percentage is 0. Default false.",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "domain"
+      ],
+      "type": "object"
+    }
+  }
+}

@@ -1,0 +1,31 @@
+slug          = "expense-splitter"
+title         = "Expense Splitter: Who Pays Whom in a Group"
+description   = "Split shared costs equally in a group of up to 50 people. See what everyone paid, their share and balance, and the payments that settle it all."
+tags          = ["expense splitter", "split expenses", "who owes whom", "settle up", "group expenses", "shared costs", "split bill", "trip costs", "roommates", "math", "calculator"]
+h1            = "Expense Splitter"
+hero_subtitle = "Write who paid what, one line for each expense, and see everyone's balance and who pays whom."
+wasm          = "gizza_ai_expense_splitter_web"
+export        = "run"
+live          = false
+output_label  = "Result"
+format        = "text"
+
+[[input]]
+name        = "expenses"
+label       = "Expenses, one on each line (what was bought can follow in brackets)"
+placeholder = "Ann paid 90 for Ann, Bob, Cy"
+source      = "field"
+multiline   = true
+wide        = true
+
+[[example]]
+label  = "Shared by everyone"
+params = { expenses = "Ann paid 90\nBob paid 30\nCy paid 0" }
+
+[[example]]
+label  = "Trip with a repayment"
+params = { expenses = "Ann paid $100 (hotel)\nBob paid $60 for Bob and Cy (dinner)\nCy paid $21 for Ann, Cy, Dee\nDee gave Ann $10" }
+
+[[example]]
+label  = "CSV"
+params = { expenses = "payer,amount,for,note\nAnn,90,\"Ann, Bob, Cy\",Groceries\nBob,12.50,\"Bob, Cy\",Lunch\nCy,24,,Taxi" }

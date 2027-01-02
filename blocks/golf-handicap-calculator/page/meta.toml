@@ -1,0 +1,48 @@
+slug          = "golf-handicap-calculator"
+title         = "Golf Handicap Calculator: WHS Handicap Index and Differentials"
+description   = "Calculate your score differentials and estimated World Handicap System index from 3 to 20 rounds with score, course rating and slope rating."
+tags          = ["golf handicap calculator", "handicap index", "score differential", "world handicap system", "slope rating", "course rating", "golf", "sports", "math", "calculator"]
+h1            = "Golf Handicap Calculator"
+hero_subtitle = "Enter your scores with the course and slope rating to see each score differential, which rounds count, and your estimated Handicap Index."
+wasm          = "gizza_ai_golf_handicap_calculator_web"
+export        = "run"
+live          = false
+output_label  = "Result"
+format        = "text"
+
+[[input]]
+name        = "rounds"
+label       = "Rounds, one per line or with semicolons: adjusted gross score, course rating, slope rating, PCC (optional)"
+placeholder = "85 71.2 131; 90 70.1 125; 88 71 120"
+source      = "field"
+multiline   = true
+wide        = true
+
+[[input]]
+name        = "differentials"
+label       = "Ready differentials, if you have them (added to the rounds)"
+placeholder = "11.9, 14.2, 9.8"
+source      = "field"
+multiline   = true
+wide        = true
+
+[[input]]
+name   = "order"
+label  = "Order of the list (only needed above 20 rounds)"
+source = "field"
+[input.labels]
+not-given    = "Not given"
+oldest-first = "Oldest round first"
+newest-first = "Newest round first"
+
+[[example]]
+label  = "3 rounds"
+params = { rounds = "85 71.2 131\n90 70.1 125\n88 71 120", differentials = "", order = "not-given" }
+
+[[example]]
+label  = "6 rounds, one with PCC"
+params = { rounds = "85 71.2 131\n90 70.1 125\n88 71 120\n95 69.8 120 1\n84 70.1 125\n91 72.3 128", differentials = "", order = "not-given" }
+
+[[example]]
+label  = "20 differentials"
+params = { rounds = "", differentials = "12.4, 9.5, 14, 10.4, 11.2, 9.8, 16, 12, 18, 11.9, 13, 10.9, 20, 12.3, 15, 17, 19, 21, 22, 23", order = "not-given" }

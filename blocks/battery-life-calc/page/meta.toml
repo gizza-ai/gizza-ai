@@ -1,0 +1,81 @@
+slug          = "battery-life-calc"
+title         = "Battery Life Calculator: Runtime from mAh, Ah or Wh"
+description   = "Calculate how long a battery lasts from its mAh, Ah or Wh and the load in mA or W. Also the capacity for a runtime, mAh to Wh, and sleep current."
+tags          = ["battery life calculator", "battery runtime", "battery capacity", "mah to wh", "wh to mah", "how long will a battery last", "average current", "sleep current", "electronics", "power bank"]
+h1            = "Battery Life Calculator"
+hero_subtitle = "Enter the capacity and the load to get the runtime, or the load and a wanted runtime to get the capacity."
+wasm          = "gizza_ai_battery_life_calc_web"
+export        = "run"
+live          = false
+output_label  = "Result"
+format        = "text"
+
+[[input]]
+name        = "capacity"
+label       = "Battery capacity (mAh, Ah or Wh)"
+placeholder = "2000 mAh"
+source      = "field"
+
+[[input]]
+name        = "load"
+label       = "Load (µA, mA, A or W)"
+placeholder = "50 mA"
+source      = "field"
+
+[[input]]
+name        = "voltage"
+label       = "Battery voltage, for mAh with W, or mAh to Wh (V)"
+placeholder = "3.7 V"
+source      = "field"
+
+[[input]]
+name        = "runtime"
+label       = "Wanted runtime, such as 24 h, to get the capacity"
+placeholder = "none"
+source      = "field"
+
+[[input]]
+name        = "usable"
+label       = "Usable share of the capacity (%)"
+placeholder = "100%"
+default     = "100%"
+source      = "field"
+
+[[input]]
+name        = "efficiency"
+label       = "Efficiency of a converter or inverter (%)"
+placeholder = "100%"
+default     = "100%"
+source      = "field"
+
+[[input]]
+name        = "sleep_load"
+label       = "Load while asleep, if it sleeps, such as 10 µA"
+placeholder = "none"
+source      = "field"
+
+[[input]]
+name        = "active_share"
+label       = "Active part of the time, if it sleeps, such as 1%"
+placeholder = "none"
+source      = "field"
+
+[[example]]
+label  = "2000 mAh at 50 mA"
+params = { capacity = "2000 mAh", load = "50 mA", voltage = "", runtime = "", usable = "100%", efficiency = "100%", sleep_load = "", active_share = "" }
+
+[[example]]
+label  = "12 V battery with an inverter"
+params = { capacity = "100 Ah", load = "60 W", voltage = "12 V", runtime = "", usable = "50%", efficiency = "85%", sleep_load = "", active_share = "" }
+
+[[example]]
+label  = "Sensor that sleeps"
+params = { capacity = "2000 mAh", load = "80 mA", voltage = "", runtime = "", usable = "80%", efficiency = "100%", sleep_load = "10 µA", active_share = "1%" }
+
+[[example]]
+label  = "Capacity for 24 hours"
+params = { capacity = "", load = "50 mA", voltage = "", runtime = "24 h", usable = "80%", efficiency = "100%", sleep_load = "", active_share = "" }
+
+[[example]]
+label  = "Power bank: mAh to Wh"
+params = { capacity = "10000 mAh", load = "", voltage = "3.7 V", runtime = "", usable = "100%", efficiency = "100%", sleep_load = "", active_share = "" }

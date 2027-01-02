@@ -1,0 +1,42 @@
+{
+  "name": "gizza-ai/punycode-codec",
+  "version": "0.1.0",
+  "interface": "handler@v1",
+  "summary": "Convert internationalized domain names to and from Punycode (xn-- form)",
+  "role": "skill",
+  "tool": {
+    "description": "Convert internationalized domain names (IDN) between Unicode and the ASCII form with xn-- labels (Punycode), in both directions, one name or a list, and check whether they are valid. Returns text (a summary), mode, valid_count, invalid_count and names, with one entry per name in the order given: input, kind (domain, url or email), host (the part that was converted), valid (by UTS 46 as in browsers, and within the length limits of the DNS), result (the converted host, null if not valid), direction (to_ascii, to_unicode, or none if both forms are the same), unicode, ascii, full (the whole URL or address with the host replaced), error (code and message: why a name is refused), idna2008_valid and idna2008_reason (the stricter rules that most registries follow: no emoji, symbols or underscores, no hyphen at the ends or in positions 3 and 4; also false if valid is false), idna2003_ascii (the older reading if it is another name, as for ß), labels (input, form, unicode, ascii, scripts, error) and notes. An xn-- label that does not decode, or does not encode back to itself, is refused, because such labels can imitate other names. Scripts are reported per label; mixed scripts (Latin with a Cyrillic а) are noted as a fact, not as a verdict. Mode raw returns raw (direction, result, unicode, punycode) and notes instead of names. Read the notes: they say how unclear input was read. Not covered: whether a name is registered, the character tables of each registry, lookalikes within one script, and the part of an e-mail address before the @. For percent-encoding use url-encode.",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "direction": {
+          "default": "auto",
+          "description": "Which form goes into result; in mode idna the output always has both forms. auto: a name with xn-- labels goes to Unicode, any other name to ASCII; a name with both xn-- and Unicode labels goes to ASCII, with a note. to_ascii: always the ASCII form (xn--). to_unicode: always the Unicode form. In mode raw, auto decodes a string that is all ASCII and encodes any other; set to_ascii to encode an ASCII string.",
+          "enum": [
+            "auto",
+            "to_ascii",
+            "to_unicode"
+          ],
+          "type": "string"
+        },
+        "input": {
+          "description": "In mode idna: one domain name or a list, in Unicode or with xn-- labels, such as \"bücher.de\" or \"xn--bcher-kva.de, 例え.jp\". Separate names with new lines, commas or semicolons (also 、 ， ；); spaces separate names only if every part has a dot or starts with xn--. At most 1000 names, 10000 labels (parts between dots) and 200000 characters. In a URL (https://bücher.de/a) or e-mail address (info@bücher.de) only the host is converted; the path and the part before the @ stay as they are. Start a URL with https:// if it has a ? or # directly after the host. A comma or semicolon after the slash of a URL belongs to the URL. A name may have at most 253 bytes and a label at most 63 in ASCII form, as in the DNS. One wrong name does not stop the others: it gets valid false and a reason. In mode raw: exactly one string on one line, at most 2000 characters to encode or 10000 characters of Punycode to decode, without the xn-- prefix, such as \"bücher\" or \"bcher-kva\".",
+          "type": "string"
+        },
+        "mode": {
+          "default": "idna",
+          "description": "idna: domain names by UTS 46 with the tables of Unicode 18.0, non-transitional, as current browsers do; older software may refuse characters that were added recently. Each label is made lower case and normalised (NFC), and only labels with non-ASCII characters get xn--. ß, ς and zero-width joiners are kept (straße is xn--strae-oqa); idna2003_ascii has the older reading (strasse). raw: the Punycode of one string by RFC 3492, without the xn-- prefix, labels, lower case, normalisation or any check of domain rules.",
+          "enum": [
+            "idna",
+            "raw"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "input"
+      ],
+      "type": "object"
+    }
+  }
+}

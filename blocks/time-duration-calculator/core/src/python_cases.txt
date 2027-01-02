@@ -1,0 +1,300 @@
+3 hours 9 minutes 6 seconds + 22h34 + 20h03|durations|h:mm|164766000
+29h 5m\n9:12:08\n29h47\n12h38|auto|h:mm|290528000
+37 min / 44|auto|h:mm|50455
+12:33 to 18:53:00|auto|h:mm|22800000
+01:07 + 1 hours 33 minutes 27 seconds|clock|h:mm|02:40:27+0
+23h 33m + 2:44 - 25 min + 38:01:49 - 21.55 h + 9.25 h|durations|h:mm|185749000
+16.15 h\n25.35 h|auto|h:mm|149400000
+28:40:19 / 58|auto|h:mm|1779638
+1:02 AM to 12:26 AM|auto|h:mm|84240000
+12.17PM - 31.55 h|clock|h:mm|04:44:00-1
+30h40 - 38:53 + 20:47 + 1h21|durations|h:mm|50100000
+46 min, 5 min, 33.55 h, 4:22, 36h53|auto|h:mm|272340000
+12 hours 9 minutes 39 seconds × 38|auto|h:mm|1663602000
+23:44:00 to 05:16:00|auto|h:mm|19920000
+01:40 - 25:08:30|clock|h:mm|00:31:30-1
+7h 59m + 35:58|durations|h:mm|158220000
+1:30:11\n50 min\n28.45 h|auto|h:mm|110831000
+14 hours 38 minutes 12 seconds × 21|auto|h:mm|1106532000
+07:56:00 to 19:44:00|auto|h:mm|42480000
+9:29 AM - 34 min|clock|h:mm|08:55:00+0
+16 hours 50 minutes 4 seconds + 39:12:15 + 13 hours 57 minutes 29 seconds - 1:39|durations|h:mm|246048000
+7 hours 2 minutes 24 seconds\n59 min\n33:17:51|auto|h:mm|148755000
+44 min / 46|auto|h:mm|57391
+15:06:00 to 09:25:00|auto|h:mm|65940000
+19:57:00 + 42 hours 33 minutes 14 seconds|clock|h:mm|14:30:14+2
+6 hours 13 minutes 40 seconds + 22h 53m|durations|h:mm|104800000
+10h40\n38h 52m|auto|h:mm|178320000
+28:52 × 7|auto|h:mm|727440000
+11:17 PM to 10:54 AM|auto|h:mm|41820000
+19:02 + 38h 49m|clock|h:mm|09:51:00+2
+34.05 h - 7 hours 59 minutes 27 seconds + 6:57:19 - 31:58:21 + 39.15 h - 16.05 h|durations|h:mm|86911000
+17:21:15\n27:04:09|auto|h:mm|159924000
+25:12:31 × 24|auto|h:mm|2178024000
+11.14PM to 12.28PM|auto|h:mm|47640000
+12:09 + 18:50|clock|h:mm|06:59:00+1
+27h15 - 22h04 - 47 min + 6:27:48 + 32 hours 20 minutes 32 seconds|durations|h:mm|155540000
+9.05 h, 29.55 h, 32:20, 47 min, 26 min, 28.45 h|auto|h:mm|362160000
+28:07:57 × 46|auto|h:mm|4658742000
+01:40 to 08:00:00|auto|h:mm|22800000
+1.50PM + 37 min|clock|h:mm|14:27:00+0
+27.45 h + 11 hours 12 minutes 12 seconds - 8h 5m + 36:33|durations|h:mm|241632000
+30:33:58, 24:16|auto|h:mm|197398000
+34h 53m × 41|auto|h:mm|5148780000
+19:23:00 to 00:16|auto|h:mm|17580000
+9:23 AM + 44h33|clock|h:mm|05:56:00+2
+52 min - 49 min + 14h00 + 17h57 - 4h 44m - 37 min|durations|h:mm|95940000
+19.45 h, 54 min, 1:56, 2.45 h|auto|h:mm|89040000
+14 hours 5 minutes 14 seconds × 46|auto|h:mm|2332844000
+18:33 to 21:38:00|auto|h:mm|11100000
+2:04 PM + 41 min|clock|h:mm|14:45:00+0
+15 hours 44 minutes 14 seconds - 19h 8m + 1:11|durations|h:mm|-7966000
+9h 21m\n23h 49m\n40:56\n45 min|auto|h:mm|269460000
+4h20 / 34|auto|h:mm|458824
+22:11:00 to 02:01:00|auto|h:mm|13800000
+3:54 AM - 50h35|clock|h:mm|01:19:00-2
+30h46 + 4 hours 42 minutes 15 seconds - 14h 57m - 38 hours 27 minutes 36 seconds + 36:25|durations|h:mm|66519000
+29h 41m, 32:37, 40h 28m, 8.25 h|auto|h:mm|399660000
+15 min / 30|auto|h:mm|30000
+2.38AM to 1.52AM|auto|h:mm|83640000
+10:31 - 43h38|clock|h:mm|14:53:00-2
+30:23:32 + 11:20:45 + 29h 55m - 34:32:37 - 30h 49m|durations|h:mm|22660000
+12 hours 13 minutes 2 seconds, 3 hours 21 minutes 57 seconds, 35:32:31, 1h 28m, 22.45 h|auto|h:mm|270150000
+30h54 / 21|auto|h:mm|5297143
+12:40 AM to 4:32 PM|auto|h:mm|57120000
+7.52PM + 45:27|clock|h:mm|17:19:00+2
+34h33 + 40:17 + 26:43:38 + 10.35 h|durations|h:mm|402878000
+10:06:47, 0.15 h, 0:20, 16h 35m, 31:19|auto|h:mm|210587000
+24.25 h × 14|auto|h:mm|1222200000
+07:48 to 08:48|auto|h:mm|3600000
+22:18 + 36 min|clock|h:mm|22:54:00+0
+35h17 + 12h 2m - 39.15 h + 10 hours 52 minutes 35 seconds - 7 hours 50 minutes 38 seconds|durations|h:mm|40317000
+10:36, 34.35 h, 33h12, 56 min, 20.45 h|auto|h:mm|358320000
+3 min × 39|auto|h:mm|7020000
+9:48 PM to 1.38AM|auto|h:mm|13800000
+17:49 - 13:05|clock|h:mm|04:44:00+0
+12.25 h - 23.55 h|durations|h:mm|-40680000
+13:37:47, 19.05 h, 22 hours 31 minutes 32 seconds, 33:47, 36 min|auto|h:mm|322519000
+29h54 × 10|auto|h:mm|1076400000
+7:09 PM to 12:12 AM|auto|h:mm|18180000
+02:51:00 - 20h 23m|clock|h:mm|06:28:00-1
+40h10 + 25:12 - 58 min + 24:58:47 + 17h56 - 12.55 h|durations|h:mm|341147000
+7:48\n22h 13m\n26 min\n18 hours 57 minutes 31 seconds|auto|h:mm|177871000
+5h 1m × 25|auto|h:mm|451500000
+3:26 AM to 9.15AM|auto|h:mm|20940000
+02:17:00 + 33 hours 1 minutes 26 seconds|clock|h:mm|11:18:26+1
+18h25 + 51 min + 39 hours 56 minutes 4 seconds + 30:28 + 15.45 h|durations|h:mm|378424000
+11 min, 8h26, 9 hours 42 minutes 4 seconds, 14.45 h|auto|h:mm|117964000
+39h 59m / 28|auto|h:mm|5140714
+1:39 AM to 3:58 AM|auto|h:mm|8340000
+7.17AM - 47.15 h|clock|h:mm|08:08:00-2
+17:22:12 - 28 hours 21 minutes 0 seconds + 11.55 h - 15 hours 25 minutes 21 seconds|durations|h:mm|-53469000
+2.25 h, 25.25 h, 35.55 h|auto|h:mm|226980000
+21 min / 27|auto|h:mm|46667
+3.52AM to 3.15AM|auto|h:mm|84180000
+22:58 - 42 min|clock|h:mm|22:16:00+0
+2:00 - 15:11:03 - 19:32:12|durations|h:mm|-117795000
+32 min\n18.45 h\n39.35 h\n38 min\n19 hours 6 minutes 45 seconds\n3h 55m|auto|h:mm|295185000
+32 min / 34|auto|h:mm|56471
+12:29 AM to 1:42 PM|auto|h:mm|47580000
+9:30 AM - 59h58|clock|h:mm|21:32:00-3
+26 hours 44 minutes 28 seconds + 6h 13m - 28 hours 29 minutes 28 seconds + 32:05:16|durations|h:mm|131596000
+34.05 h, 48 min, 26h25|auto|h:mm|220560000
+21:55 × 43|auto|h:mm|3392700000
+09:35 to 14:10|auto|h:mm|16500000
+8:33 AM + 35:00|clock|h:mm|19:33:00+1
+25:37:07 + 36h 31m + 11.55 h - 24 min|durations|h:mm|263827000
+57 min\n0.45 h|auto|h:mm|5040000
+34:46:31 × 49|auto|h:mm|6134359000
+5:47 AM to 11.38PM|auto|h:mm|64260000
+13:35:00 - 17h 51m|clock|h:mm|19:44:00-1
+35h16 - 8:39:29 + 7:27|durations|h:mm|122611000
+13h18, 38h 38m, 16.35 h, 38 hours 34 minutes 26 seconds, 7:03:13, 3:43|auto|h:mm|423459000
+12.45 h × 36|auto|h:mm|1613520000
+11:57:00 to 23:29|auto|h:mm|41520000
+20:06:00 + 38 hours 36 minutes 15 seconds|clock|h:mm|10:42:15+2
+22h 23m + 25.35 h|durations|h:mm|171840000
+39h52, 32 min, 26.55 h, 18.15 h, 40.05 h|auto|h:mm|450540000
+4h42 × 44|auto|h:mm|744480000
+6.21AM to 2.10PM|auto|h:mm|28140000
+05:23:00 + 47:26:04|clock|h:mm|04:49:04+2
+26 min + 38:35:43 + 44 min + 16:10 - 47 min + 8:33:45|durations|h:mm|229348000
+36 hours 10 minutes 14 seconds\n37h 7m|auto|h:mm|263834000
+4 hours 56 minutes 28 seconds × 30|auto|h:mm|533640000
+11.57AM to 8:37 PM|auto|h:mm|31200000
+15:20 - 23:03:26|clock|h:mm|16:16:34-1
+22 min + 56 min|durations|h:mm|4680000
+6 min\n37:51\n32h39\n33.45 h|auto|h:mm|374580000
+24:10:46 × 29|auto|h:mm|2524334000
+12:35 PM to 4.33PM|auto|h:mm|14280000
+9:21 AM - 38 min|clock|h:mm|08:43:00+0
+31h 22m - 15h 11m|durations|h:mm|58260000
+29:48:28\n6.15 h\n18.25 h\n22:00:00\n19:09\n36:42:18|auto|h:mm|475426000
+5 hours 52 minutes 40 seconds / 54|auto|h:mm|391852
+01:22:00 to 05:04:00|auto|h:mm|13320000
+04:16 + 6:38|clock|h:mm|10:54:00+0
+40h57 + 10 hours 55 minutes 35 seconds + 5 min + 24:48:44 + 13h 42m + 40h49|durations|h:mm|472639000
+13 hours 19 minutes 23 seconds, 22:52, 20:54|auto|h:mm|205523000
+27h33 / 58|auto|h:mm|1710000
+09:54 to 18:01:00|auto|h:mm|29220000
+9.01PM - 36:26:09|clock|h:mm|08:34:51-1
+40:08:51 - 36h 27m + 4:47:53 + 4h11|durations|h:mm|45644000
+36:33:52\n2 hours 35 minutes 54 seconds\n40.25 h|auto|h:mm|285886000
+31 min × 47|auto|h:mm|87420000
+9.33PM to 9:31 AM|auto|h:mm|43080000
+08:07:00 + 32:50:45|clock|h:mm|16:57:45+1
+27 hours 38 minutes 18 seconds - 24:13 + 34:52 - 32h 24m + 5 min - 4:11|durations|h:mm|6438000
+10h 28m, 13:02:47|auto|h:mm|84647000
+16.55 h / 35|auto|h:mm|1702286
+9.39PM to 1:48 AM|auto|h:mm|14940000
+07:26:00 + 56 min|clock|h:mm|08:22:00+0
+39.45 h + 34 hours 18 minutes 56 seconds + 21:27:38|durations|h:mm|342814000
+23 min, 25 min, 11:52, 10.15 h|auto|h:mm|82140000
+16:57:02 / 3|auto|h:mm|20340667
+16:35:00 to 13:45|auto|h:mm|76200000
+7:43 PM - 9h44|clock|h:mm|09:59:00+0
+22.35 h + 10h 22m + 14 hours 38 minutes 42 seconds - 37:25 - 7 min - 21:58|durations|h:mm|-43698000
+35 hours 37 minutes 8 seconds, 11h29, 35 min|auto|h:mm|171668000
+33h07 / 6|auto|h:mm|19870000
+9:09 PM to 8.01AM|auto|h:mm|39120000
+20:21 + 42:54:48|clock|h:mm|15:15:48+2
+16h10 - 17.15 h - 1:01|durations|h:mm|-7200000
+17.25 h, 18h04, 10.55 h|auto|h:mm|165120000
+0:47 / 51|auto|h:mm|55294
+10:26 to 22:08|auto|h:mm|42120000
+12:35 + 11:13:27|clock|h:mm|23:48:27+0
+28.45 h + 19h 31m + 5 min - 15.35 h - 18 hours 23 minutes 17 seconds|durations|h:mm|51523000
+7.55 h\n10h 14m\n33:58:34|auto|h:mm|186334000
+15 min × 37|auto|h:mm|33300000
+9.47AM to 10:49 AM|auto|h:mm|3720000
+7.23PM + 54 hours 12 minutes 37 seconds|clock|h:mm|01:35:37+3
+36:52:37 + 9:59|durations|h:mm|168697000
+25:51, 20h 3m|auto|h:mm|165240000
+40h 43m × 34|auto|h:mm|4983720000
+11:30:00 to 12:32:00|auto|h:mm|3720000
+12:14 PM + 10 hours 33 minutes 10 seconds|clock|h:mm|22:47:10+0
+39h23 + 20h35 + 37 hours 11 minutes 58 seconds + 19:08:46|durations|h:mm|418724000
+20:37:40\n28h13\n33h51\n25:54|auto|h:mm|390940000
+9 hours 29 minutes 49 seconds × 38|auto|h:mm|1299182000
+6:15 AM to 3:52 PM|auto|h:mm|34620000
+02:50 - 36h 8m|clock|h:mm|14:42:00-2
+16h24 - 23 hours 25 minutes 39 seconds + 48 min|durations|h:mm|-22419000
+25h 5m, 11:08:10, 39.45 h, 4 hours 18 minutes 32 seconds, 4h 3m, 37 hours 23 minutes 39 seconds|auto|h:mm|437121000
+15 hours 48 minutes 10 seconds × 3|auto|h:mm|170670000
+2:38 AM to 11.53PM|auto|h:mm|76500000
+3:34 PM + 12 min|clock|h:mm|15:46:00+0
+33:43 + 1:05:25|durations|h:mm|125305000
+28h13\n37 min\n36:02\n25.35 h|auto|h:mm|324780000
+15 hours 23 minutes 48 seconds / 33|auto|h:mm|1679636
+11.24AM to 7:42 PM|auto|h:mm|29880000
+14:25:00 + 40 hours 23 minutes 38 seconds|clock|h:mm|06:48:38+2
+3h 20m - 24 hours 51 minutes 39 seconds - 9:58:29 - 7 hours 39 minutes 50 seconds|durations|h:mm|-140998000
+15h00, 0.25 h|auto|h:mm|54900000
+19h49 / 53|auto|h:mm|1346038
+12:47:00 to 19:55:00|auto|h:mm|25680000
+8:59 AM - 19 min|clock|h:mm|08:40:00+0
+32 min - 6 min - 29 hours 4 minutes 1 seconds + 13 hours 9 minutes 47 seconds - 39h 39m + 8h15|durations|h:mm|-168734000
+15:25, 1.05 h|auto|h:mm|59280000
+6:50:45 × 25|auto|h:mm|616125000
+10:18 AM to 5.50AM|auto|h:mm|70320000
+21:26 + 45h55|clock|h:mm|19:21:00+2
+5h01 - 17h 26m + 18 hours 27 minutes 21 seconds + 28:44 - 37 min|durations|h:mm|122961000
+28.15 h, 34:29, 30 min, 29h 13m, 38 min|auto|h:mm|334740000
+11 min × 37|auto|h:mm|24420000
+09:40:00 to 10:14:00|auto|h:mm|2040000
+10.34AM + 29:40:45|clock|h:mm|16:14:45+1
+39h 1m + 29 hours 45 minutes 41 seconds + 34:35|durations|h:mm|372101000
+11h38\n52 min\n49 min\n10 min\n6h 8m|auto|h:mm|70620000
+35:16 / 30|auto|h:mm|4232000
+07:06:00 to 18:40|auto|h:mm|41640000
+03:02:00 - 24 min|clock|h:mm|02:38:00+0
+18h 13m + 6 min + 18 hours 0 minutes 38 seconds|durations|h:mm|130778000
+47 min, 16h01, 24h 15m, 14h26, 32:18:27, 36.25 h|auto|h:mm|446547000
+16h30 / 25|auto|h:mm|2376000
+15:00:00 to 00:37|auto|h:mm|34620000
+23:03 + 38 hours 15 minutes 25 seconds|clock|h:mm|13:18:25+2
+31:27 - 17:17|durations|h:mm|51000000
+30 min, 10:09, 2 hours 8 minutes 1 seconds, 8:48:50, 14h 35m|auto|h:mm|130251000
+23 min / 57|auto|h:mm|24211
+19:01 to 21:07:00|auto|h:mm|7560000
+01:20:00 - 16h 19m|clock|h:mm|09:01:00-1
+16h 7m + 31:20:32 - 7h 52m - 15h05|durations|h:mm|88232000
+9h 46m, 20:27, 29:31:11, 22 hours 7 minutes 40 seconds, 14h41, 12h 22m|auto|h:mm|392091000
+1h 28m / 51|auto|h:mm|103529
+10.01PM to 8.29AM|auto|h:mm|37680000
+17:45 + 49h26|clock|h:mm|19:11:00+2
+15h 28m + 33:07:35 + 31h 13m + 30 min - 11h 40m|durations|h:mm|247115000
+2h18\n34 min\n24 hours 35 minutes 17 seconds\n18:33:29\n19:58:52|auto|h:mm|237578000
+16:33 / 57|auto|h:mm|1045263
+4:46 AM to 10.38PM|auto|h:mm|64320000
+15:54 + 36h33|clock|h:mm|04:27:00+2
+7.15 h - 5:13:20 + 14h20 + 17h34 + 55 min|durations|h:mm|125080000
+1h26, 39h 6m, 32h41, 40h 52m, 20:11:34|auto|h:mm|483394000
+0:39 × 50|auto|h:mm|117000000
+14:15:00 to 07:20|auto|h:mm|61500000
+13:50 - 19h04|clock|h:mm|18:46:00-1
+31:16 - 42 min + 34:01|durations|h:mm|232500000
+15 min, 17h37|auto|h:mm|64320000
+11 hours 2 minutes 14 seconds / 31|auto|h:mm|1281742
+4:01 AM to 8.48PM|auto|h:mm|60420000
+9:59 PM - 30:42:07|clock|h:mm|15:16:53-1
+39:39 - 37:54 - 18 hours 29 minutes 15 seconds|durations|h:mm|-60255000
+32.55 h\n47 min|auto|h:mm|120000000
+13h45 × 27|auto|h:mm|1336500000
+1:05 AM to 7.15PM|auto|h:mm|65400000
+7.10AM - 54 hours 50 minutes 48 seconds|clock|h:mm|00:19:12-2
+27.05 h + 33 hours 26 minutes 14 seconds - 19 min|durations|h:mm|216614000
+3 hours 38 minutes 42 seconds\n4 min\n11:08:13\n40h15\n11h20\n36h26|auto|h:mm|370315000
+26:42 × 52|auto|h:mm|4998240000
+3.50PM to 8.43PM|auto|h:mm|17580000
+1.06AM + 36.55 h|clock|h:mm|13:39:00+1
+11.25 h - 40:38 + 39h39|durations|h:mm|36960000
+18h14\n33h 4m\n6:43\n12h46\n6h 35m\n9h 43m|auto|h:mm|313500000
+22:15:12 / 28|auto|h:mm|2861143
+1.21PM to 7:33 AM|auto|h:mm|65520000
+19:17:00 - 3.05 h|clock|h:mm|16:14:00+0
+26 hours 49 minutes 24 seconds + 0h16 + 2.35 h + 37.35 h + 10.35 h|durations|h:mm|277704000
+27:34, 5:33, 39h31, 44 min, 10 hours 4 minutes 46 seconds|auto|h:mm|300406000
+1h53 / 43|auto|h:mm|157674
+00:59:00 to 02:38|auto|h:mm|5940000
+10.24PM - 16:42|clock|h:mm|05:42:00+0
+17 hours 16 minutes 27 seconds - 18.05 h + 7.35 h|durations|h:mm|23667000
+29:20\n5h22\n37.25 h\n6.55 h\n36:31:24|auto|h:mm|414084000
+29:43 × 20|auto|h:mm|2139600000
+4:42 AM to 5:04 AM|auto|h:mm|1320000
+10:15 PM - 7 min|clock|h:mm|22:08:00+0
+8 hours 14 minutes 23 seconds + 22 hours 59 minutes 47 seconds + 1:54 + 32h 16m|durations|h:mm|235450000
+16h 53m\n15 min|auto|h:mm|61680000
+2.05 h × 9|auto|h:mm|66420000
+9.22AM to 4:00 AM|auto|h:mm|67080000
+8:06 PM - 22:04:04|clock|h:mm|22:01:56-1
+19 hours 28 minutes 25 seconds + 3h10 + 34:56:05 - 12 min + 12h49|durations|h:mm|252690000
+55 min\n30 hours 46 minutes 35 seconds\n51 min\n40:39:17|auto|h:mm|263512000
+12.35 h / 45|auto|h:mm|988000
+4:25 AM to 4:35 AM|auto|h:mm|600000
+10:13 AM - 43:10|clock|h:mm|15:03:00-2
+20:34:04 - 37h 45m + 5:24:43 - 20.35 h + 32 min|durations|h:mm|-113713000
+34:56:34, 29:05:16, 20.05 h|auto|h:mm|302690000
+21:54 / 29|auto|h:mm|2718621
+9.23PM to 10.28PM|auto|h:mm|3900000
+20:41:00 - 55:45:17|clock|h:mm|12:55:43-2
+22h 38m - 36h02|durations|h:mm|-48240000
+32 min, 20 hours 22 minutes 33 seconds, 43 min, 52 min|auto|h:mm|80973000
+8:39 / 55|auto|h:mm|566182
+3.41PM to 10:42 AM|auto|h:mm|68460000
+15:24 - 51 hours 49 minutes 14 seconds|clock|h:mm|11:34:46-2
+34h18 + 6:36|durations|h:mm|147240000
+35 hours 29 minutes 44 seconds\n49 min\n22:47:14|auto|h:mm|212758000
+10 min / 35|auto|h:mm|17143
+8:59 AM to 11.41AM|auto|h:mm|9720000
+13:22 - 42.05 h|clock|h:mm|19:19:00-2
+39.45 h - 37:22 + 10h32|durations|h:mm|45420000
+8h35, 22 min, 36:53:36, 53 min|auto|h:mm|168216000
+22.35 h × 44|auto|h:mm|3540240000
+7:58 PM to 8:24 AM|auto|h:mm|44760000
+05:23 + 30 min|clock|h:mm|05:53:00+0
+20:41:35 + 25 hours 43 minutes 2 seconds + 3h 13m + 33.55 h + 39h 39m|durations|h:mm|442177000
+58 min, 9:14:31, 7 min, 40:00:03|auto|h:mm|181174000
+13 hours 15 minutes 4 seconds × 22|auto|h:mm|1049488000
+1.39AM to 7.21AM|auto|h:mm|20520000
+10:07 AM - 4h53|clock|h:mm|05:14:00+0

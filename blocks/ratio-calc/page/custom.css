@@ -1,0 +1,5 @@
+/* The result has several short sections, so the large default size is too big. Long numbers wrap. */
+#tool-output:not(.error) { font-size: 1rem; font-weight: 500; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+@media (max-width: 600px) { .tool-content table { display: block; overflow-x: auto; } }
+/* The unknown is typed as a small x. */
+.tool-widget label { text-transform: none; }

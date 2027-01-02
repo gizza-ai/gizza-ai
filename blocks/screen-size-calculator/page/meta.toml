@@ -1,0 +1,71 @@
+slug          = "screen-size-calculator"
+title         = "Screen Size Calculator: Width, Height, Area and PPI"
+description   = "Get the width, height and area of a TV, monitor or phone screen from its diagonal and aspect ratio, its PPI from the resolution, and compare two screens."
+tags          = ["screen size calculator", "tv dimensions", "monitor size", "ppi calculator", "pixel density", "dot pitch", "screen comparison", "aspect ratio", "geometry", "math", "calculator"]
+h1            = "Screen Size Calculator"
+hero_subtitle = "Enter a diagonal and an aspect ratio or resolution to see the real width, height and area of a screen. Add a second screen to compare them."
+wasm          = "gizza_ai_screen_size_calculator_web"
+export        = "run"
+live          = false
+output_label  = "Result"
+format        = "text"
+
+[[input]]
+name        = "diagonal"
+label       = "Diagonal, with in or cm"
+placeholder = "55 in"
+source      = "field"
+
+[[input]]
+name        = "aspect_ratio"
+label       = "Aspect ratio (empty: from the resolution, or 16:9)"
+placeholder = "16:9"
+source      = "field"
+
+[[input]]
+name        = "resolution"
+label       = "Resolution in pixels, for the PPI (optional)"
+placeholder = "3840x2160"
+source      = "field"
+
+[[input]]
+name        = "width"
+label       = "Width, if you do not know the diagonal"
+placeholder = "121.8 cm"
+source      = "field"
+
+[[input]]
+name        = "height"
+label       = "Height, if you do not know the diagonal"
+placeholder = "68.5 cm"
+source      = "field"
+
+[[input]]
+name        = "diagonal_2"
+label       = "Screen 2: diagonal (optional, to compare)"
+placeholder = "65 in"
+source      = "field"
+
+[[input]]
+name        = "aspect_ratio_2"
+label       = "Screen 2: aspect ratio"
+placeholder = "16:9"
+source      = "field"
+
+[[input]]
+name        = "resolution_2"
+label       = "Screen 2: resolution in pixels"
+placeholder = "3840x2160"
+source      = "field"
+
+[[example]]
+label  = "55 and 65 inch TV"
+params = { diagonal = "55 in", aspect_ratio = "16:9", resolution = "", width = "", height = "", diagonal_2 = "65 in", aspect_ratio_2 = "16:9", resolution_2 = "" }
+
+[[example]]
+label  = "PPI of a 27 inch monitor"
+params = { diagonal = "27 in", aspect_ratio = "", resolution = "2560x1440", width = "", height = "", diagonal_2 = "", aspect_ratio_2 = "", resolution_2 = "" }
+
+[[example]]
+label  = "Measured sides to diagonal"
+params = { diagonal = "", aspect_ratio = "", resolution = "", width = "122 cm", height = "69 cm", diagonal_2 = "", aspect_ratio_2 = "", resolution_2 = "" }

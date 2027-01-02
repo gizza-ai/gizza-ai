@@ -1,0 +1,41 @@
+{
+  "name": "gizza-ai/chmod-calculator",
+  "version": "0.1.0",
+  "interface": "handler@v1",
+  "summary": "Convert Unix file permissions between octal (754) and rwxr-xr--, explain each bit and apply changes such as u+x,go-w",
+  "role": "skill",
+  "tool": {
+    "description": "Convert Unix file permissions between octal (754) and letters (rwxr-xr--), including setuid, setgid and sticky, explain every bit, and calculate what a chmod change such as u+x,go-w makes of a starting mode. Follows POSIX and GNU coreutils; it calculates only and touches no files. Returns octal, octal_four_digits, symbolic, ls (ten characters as in ls -l), assignment (u=rwx,g=rx,o=r), command, file_type, change (from_octal, from_symbolic and one step per action, if change is set), classes (digit, sum and letters for owner, group, others), bits (all twelve, each with set and meaning) and notes. The main values are those after the change. Read the notes: they say how unclear input was read, which umask was assumed, and what is risky.",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "change": {
+          "description": "Optional change to apply to mode, as chmod takes it: \"u+x,go-w\", \"a=rX\", \"g=u\", \"+x\" or an octal mode \"755\". Clauses are separated by commas and applied in order: classes u (owner), g (group), o (others) or a (all), then +, - or =, then r, w, x, X (execute only for a directory or if some execute bit is set at that moment), s (setuid, setgid) or t (sticky). A clause without a class, such as \"+w\", is filtered by umask, so it is not the same as \"a+w\". \"g=r-x\" sets r and then removes x; write \"g=rx\". At most 200 characters.",
+          "type": "string"
+        },
+        "file_type": {
+          "default": "auto",
+          "description": "auto (default), file or directory. auto takes the type from an ls string or st_mode, and otherwise calculates for a file, with a note if a directory gives another result. It matters for X, for setuid and setgid (GNU chmod keeps them on a directory unless the change names them), and for what each bit means.",
+          "enum": [
+            "auto",
+            "file",
+            "directory"
+          ],
+          "type": "string"
+        },
+        "mode": {
+          "description": "The permissions, or the starting permissions if change is set. Send text. Octal: \"754\", \"0754\", \"4755\" or \"0o754\"; one or two digits get zeros in front as in chmod, so \"75\" is 075, not 750. Letters: \"rwxr-xr--\" (nine), or ten characters as in ls, \"-rwxr-xr--\", where the first one is the file type; one line of ls -l may be pasted. st_mode with the file type: \"100644\". Symbolic if it sets u, g and o completely: \"u=rwx,g=rx,o=r\". Always read as octal: a decimal number such as 493 (octal 755) is an error if it has an 8 or 9, and otherwise wrong, so convert it first. Errors: thousands separators, several modes, hexadecimal, binary. At most 1000 characters, or 200 in the symbolic form.",
+          "type": "string"
+        },
+        "umask": {
+          "description": "Umask in octal, \"000\" to \"777\", only used for clauses without u, g, o or a, such as \"+w\". If it is missing, 022 is assumed and a note says so.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "mode"
+      ],
+      "type": "object"
+    }
+  }
+}

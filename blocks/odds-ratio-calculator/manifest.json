@@ -1,0 +1,39 @@
+{
+  "name": "gizza-ai/odds-ratio-calculator",
+  "version": "0.1.0",
+  "interface": "handler@v1",
+  "summary": "Odds ratio, relative risk, risk difference and NNT of a 2x2 table, with confidence intervals",
+  "role": "skill",
+  "tool": {
+    "description": "Compare how often an event happens in two groups, from a 2x2 table of counts. Example: {\"table\": \"Treated: 20/100\\nControl: 10/100\"}. Returns odds_ratio (Woolf's logit interval), relative_risk (Katz's log interval), both group 1 ÷ group 2, risk_difference (group 1 − group 2 as a decimal, Wald's interval, cut off at -1 and 1), each with value, low and high; number_needed (to treat or to harm: 1 ÷ |difference|; events_in_group_1 says whether group 1 has more or fewer events); fisher_p_value, chi_square and chi_square_yates, all two-sided (a p-value of 0 means below 1e-300); agreement (one sentence on whether the p-values and intervals lead to the same conclusion; they can disagree, then report all of them); groups and read_as (check that the table was read as you meant it); notes; and report (everything as text). If a zero count makes a ratio infinite, 0 or without an interval, 0.5 is added to each cell (Haldane-Anscombe): corrected is true and reason gives the ratio without it. null means not estimable, with the reason: the number needed if the interval of the risk difference includes 0, and the odds ratio if nobody or everybody had the event. In a case-control study only the odds ratio has a meaning. Statistics only, no medical advice. Not possible here: percentages instead of counts, stratified tables (Mantel-Haenszel), matched pairs (McNemar), logistic regression, exact intervals. For larger tables use chi-square-test; for conversion rates of an A/B test use ab-test-significance.",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "confidence": {
+          "default": 95.0,
+          "description": "Confidence level of the intervals in percent, 50 to 99.99. Default 95. Write 95, not 0.95. The comparison of the results uses 1 minus this level, so 0.05 for 95.",
+          "maximum": 99.99,
+          "minimum": 50,
+          "type": "number"
+        },
+        "groups_in": {
+          "default": "rows",
+          "description": "Where the groups are in the table. rows (default): one line per group. columns: one column per group, and the first line of counts holds the events, the second the non-events (or the totals, if it is called Total), such as \",Treated,Control\\nEvent,20,10\\nNo event,80,90\". The relative risk of a table that is read the wrong way round is wrong, so names that show the other direction, such as a line called Event or Infected or a column called Treated, are an error, and so are most names that leave it open; otherwise a note says what was taken for the groups. Outcomes in the lines and groups in the columns need columns.",
+          "enum": [
+            "rows",
+            "columns"
+          ],
+          "type": "string"
+        },
+        "table": {
+          "description": "Counts of two groups, one group per line, group 1 first. All ratios are group 1 ÷ group 2, so put the reference or control group second. Clearest form: events/total with a name, \"Treated: 20/100\\nControl: 10/100\"; a semicolon instead of the line break works too. \"20/100\" and \"20 of 100\" are events of total. \"20 80\" (with a space, comma, tab, semicolon or | between) is events and non-events, and read_as says so. A third number that is the sum of the other two is read as the total, and a third line with the sums as the totals of the groups. A first line with headings is fine, if it says what the numbers are: \"group,events,total\" (also N, At risk, Number of patients) makes the second number the total; \"group,events,no events\", \"Died, Survived\" and \"Relapse, No relapse\" are events and non-events, in this order. Other pairs of headings are an error, and so is \"Y, N\". Names: put a colon after a name that ends with a number (\"Dose 50: 20 80\"). Whole counts from 0 to 1,000,000,000, best without separators; \"1,500\" is read as 1500 with a note if it is clear, otherwise it is an error. Percentages, proportions, averages and person-years are refused, and so are more than two groups; only a percentage in brackets that fits its fraction, \"20/100 (20%)\", is left out with a note. If the second number is the same in both lines without a heading (\"20 100\\n10 100\"), it is an error, because it looks like a total: write 20/100. At most 2000 characters.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "table"
+      ],
+      "type": "object"
+    }
+  }
+}

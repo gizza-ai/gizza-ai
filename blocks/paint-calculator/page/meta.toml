@@ -1,0 +1,87 @@
+slug          = "paint-calculator"
+title         = "Paint Calculator: Gallons, Liters and Cans for a Room"
+description   = "Work out how much paint a room needs from its length, width and height, minus doors and windows, times coats. In US gallons, liters and whole cans."
+tags          = ["paint calculator", "how much paint", "paint coverage", "wall area", "gallons of paint", "litres of paint", "ceiling paint", "home improvement", "math"]
+h1            = "Paint Calculator"
+hero_subtitle = "Enter the size of a room or of single walls. You get the area to paint, the amount of paint and the number of cans to buy."
+wasm          = "gizza_ai_paint_calculator_web"
+export        = "run"
+live          = false
+output_label  = "Result"
+format        = "text"
+
+[[input]]
+name        = "surface"
+label       = "What are you painting?"
+placeholder = "room"
+source      = "field"
+[input.labels]
+room  = "A whole room (all four walls)"
+walls = "Single walls, or an area I know"
+
+[[input]]
+name        = "size"
+label       = "Size, with units"
+placeholder = "12 ft x 15 ft x 8 ft"
+source      = "field"
+
+[[input]]
+name        = "doors"
+label       = "Doors: how many, or their sizes"
+placeholder = "1"
+source      = "field"
+
+[[input]]
+name        = "windows"
+label       = "Windows: how many, or their sizes"
+placeholder = "2 x 3 ft x 4 ft"
+source      = "field"
+
+[[input]]
+name        = "ceiling"
+label       = "Ceiling"
+source      = "field"
+[input.labels]
+none           = "Walls only"
+same_paint     = "Add the ceiling, same paint"
+separate_paint = "Add the ceiling, its own paint"
+
+[[input]]
+name        = "coats"
+label       = "Coats"
+placeholder = "2"
+source      = "field"
+
+[[input]]
+name        = "coverage"
+label       = "Coverage per coat, from the can (optional)"
+placeholder = "350 sq ft/gal"
+source      = "field"
+
+[[input]]
+name        = "can_size"
+label       = "Can size (optional)"
+placeholder = "1 gal"
+source      = "field"
+
+[[input]]
+name        = "extra_percent"
+label       = "Extra for touch-ups (%)"
+placeholder = "0"
+source      = "field"
+
+[[example]]
+label  = "12 × 15 ft room"
+params = { surface = "room", size = "12 ft x 15 ft x 8 ft", doors = "1", windows = "2", ceiling = "none", coats = "2", coverage = "", can_size = "", extra_percent = "0" }
+
+[[example]]
+label  = "4 × 5 m room with ceiling"
+params = { surface = "room", size = "4 m x 5 m x 2.5 m", doors = "80 cm x 200 cm", windows = "120 cm x 140 cm", ceiling = "separate_paint", coats = "2", coverage = "12 m2/L", can_size = "", extra_percent = "0" }
+
+[[example]]
+label  = "One accent wall"
+params = { surface = "walls", size = "14 ft x 8'6\"", doors = "", windows = "", ceiling = "none", coats = "2", coverage = "", can_size = "1 qt", extra_percent = "10" }
+
+[[example]]
+label  = "800 sq ft of new drywall, primer"
+params = { surface = "walls", size = "800 sq ft", doors = "", windows = "", ceiling = "none", coats = "1", coverage = "250 sq ft/gal", can_size = "", extra_percent = "0" }

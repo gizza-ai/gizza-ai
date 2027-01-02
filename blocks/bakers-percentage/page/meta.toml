@@ -1,0 +1,53 @@
+slug          = "bakers-percentage"
+title         = "Baker's Percentage Calculator with Sourdough Hydration"
+description   = "Turn a bread or pizza dough recipe into baker's percentages and back. Scale it to a dough weight or dough balls, with the true hydration of a sourdough."
+tags          = ["baker's percentage", "bakers percentage calculator", "baker's math", "dough calculator", "bread calculator", "pizza dough calculator", "hydration", "sourdough", "levain", "dough balls", "recipe scaling", "math", "percentage"]
+h1            = "Baker's Percentage Calculator"
+hero_subtitle = "Write a dough recipe in weights or percentages. You get the other one, scaled to the dough weight or number of dough balls you want, with the true hydration if you use a starter."
+wasm          = "gizza_ai_bakers_percentage_web"
+export        = "run"
+live          = false
+output_label  = "Result"
+format        = "text"
+
+[[input]]
+name        = "recipe"
+label       = "Recipe: one ingredient per line, in g, kg, oz, lb or %"
+placeholder = "flour 1000 g\nwater 700 g\nsalt 20 g\nstarter 200 g"
+source      = "field"
+multiline   = true
+wide        = true
+
+[[input]]
+name        = "make"
+label       = "Make (optional), such as 1800 g, 6 x 250 g or 500 g flour"
+placeholder = "6 x 250 g"
+source      = "field"
+
+[[input]]
+name        = "starter_hydration"
+label       = "Starter hydration in % (equal weights of flour and water: 100)"
+placeholder = "100"
+source      = "field"
+
+[[input]]
+name        = "starter_method"
+label       = "How the starter is counted"
+source      = "field"
+default     = "on-top"
+
+[input.labels]
+on-top   = "On top of the flour you add"
+included = "Included in 100% flour"
+
+[[example]]
+label  = "Sourdough recipe to percentages"
+params = { recipe = "flour 1000 g\nwater 700 g\nsalt 20 g\nstarter 200 g", make = "", starter_hydration = "100", starter_method = "on-top" }
+
+[[example]]
+label  = "6 pizza balls of 250 g"
+params = { recipe = "00 flour 100%\nwater 63%\nsalt 2.8%\ndry yeast 0.2%", make = "6 balls of 250 g", starter_hydration = "", starter_method = "on-top" }
+
+[[example]]
+label  = "1800 g sourdough at 70% overall"
+params = { recipe = "flour 100%\nwater 70%\nsalt 2%\nstarter 20%", make = "1800 g", starter_hydration = "100", starter_method = "included" }

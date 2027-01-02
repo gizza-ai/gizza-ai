@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "net-run-rate"
+version = "0.1.0"
+abi = 1
+summary = "Calculate a cricket team's net run rate (NRR) for each match and a whole tournament, with the all-out rule"

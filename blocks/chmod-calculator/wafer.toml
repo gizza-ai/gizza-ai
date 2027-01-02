@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "chmod-calculator"
+version = "0.1.0"
+abi = 1
+summary = "Convert Unix file permissions between octal (754) and rwxr-xr--, explain each bit and apply changes such as u+x,go-w"

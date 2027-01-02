@@ -1,0 +1,47 @@
+{
+  "name": "gizza-ai/parallel-resistor-calc",
+  "version": "0.1.0",
+  "interface": "handler@v1",
+  "summary": "Calculate resistors, capacitors or inductors in parallel or in series, or the part to add to reach a target value",
+  "role": "skill",
+  "tool": {
+    "description": "Calculates the total of 2 to 50 resistors, capacitors or inductors in parallel or in series, and how they share the current (parallel) or the voltage (series). With a target it calculates the part to add instead, such as 300 Ω in parallel with 100 Ω for 75 Ω. Returns result (the answer in words, rounded to 6 digits), total and needed (the part to add, only with a target) as numbers with 12 digits in the base unit that is in unit: Ω, F or H, so 6.875 µF is 0.000006875; total_before (the total without the added part), share_of (current or voltage), and parts with value and share_percent in the order of the input, the added part last. share_percent is null if several values of 0 are parallel or all are 0 in series. A resistor or inductor of 0 in parallel is a short circuit: the total is 0. Read the notes: they say how unclear values were read, such as a small m as milli. The calculation is for ideal parts: no tolerances, no magnetic coupling between inductors, no leakage in capacitors. Not included: mixed circuits, impedance at a frequency, power, and the nearest standard value. To decode the marking on a part use capacitor-code-decoder or resistor-color-code.",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "component": {
+          "default": "resistor",
+          "description": "What the values are: resistor (default), capacitor or inductor. Capacitors have the opposite rules: in parallel they add up. All values must be of this kind.",
+          "enum": [
+            "resistor",
+            "capacitor",
+            "inductor"
+          ],
+          "type": "string"
+        },
+        "connection": {
+          "default": "parallel",
+          "description": "How all values are connected: parallel (default) or series. For a mixed circuit, calculate one group first and enter its total as a value.",
+          "enum": [
+            "parallel",
+            "series"
+          ],
+          "type": "string"
+        },
+        "target": {
+          "default": "none",
+          "description": "The total that you want, such as \"75\" or \"6.875 µF\". Then the tool calculates the one part to add, in the same connection, to the values (to their total if there are several). One value in the same forms as in values, above 0. \"none\" (default) gives only the total. In parallel, a resistor or inductor can only make the total lower, and a capacitor only higher; in series it is the other way round. Another target is an error.",
+          "type": "string"
+        },
+        "values": {
+          "description": "The values, such as \"4.7k, 10k, 22k\": 2 to 50, or 1 to 49 together with a target. Separate them with a comma and a space, a semicolon or a new line; || (also // or ∥) is possible for parallel only and + for series only. A space alone is an error: \"1 100\". Resistors: 470, 470R, 470 Ω, 470 ohm, 4.7k, 4.7 kΩ, 4k7, 4R7, 2M2, 1 MΩ, 1G, 10 mΩ, 100 µΩ; without a unit it is Ω; k and K are kilo, M is mega, small m is milli. Capacitors: 100n, 4.7 µF, 4.7uF, 4u7, 220 pF, 10 mF, 1 F. Inductors: 10 mH, 4.7 µH, 4u7, 100n, 1 H. Capacitors and inductors always need a unit, because 104 is a code there. Use a point for decimals and no thousands separators: 1,500 and 4,7k are errors, and \"100,220\" without a space is read as two values, with a note. Also errors: 1e3, 4E7 and 100E (E is an exponent or ohm), R47 (write 0.47), names such as R1, tolerances, 3 x 100, and \"10, 22, 47 kΩ\" with a unit at the last value only. Range: resistors 0 or 1 µΩ to 1000 GΩ, capacitors 0.001 pF to 100000 F, inductors 0 or 1 pH to 1000000 H; at most 12 digits and 30 characters per value, 2000 characters in total.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "values"
+      ],
+      "type": "object"
+    }
+  }
+}

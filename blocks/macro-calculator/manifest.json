@@ -1,0 +1,57 @@
+{
+  "name": "gizza-ai/macro-calculator",
+  "version": "0.1.0",
+  "interface": "handler@v1",
+  "summary": "Turn calories into grams of carbohydrate, protein and fat by percentages or body weight, or grams into calories.",
+  "role": "skill",
+  "tool": {
+    "description": "Calculate macros: split a daily calorie target into grams of carbohydrate, protein and fat, per day and per meal, or turn grams into calories and percentages. Example: calories=\"2000\", carbs=\"40%\", protein=\"30%\", fat=\"30%\" gives 200 g, 150 g and 66.67 g. Example: mode=\"body-weight\", calories=\"2500\", weight=\"80 kg\", protein=\"2 g/kg\", fat=\"25%\" gives 160 g protein, 69.44 g fat and 308.75 g carbohydrate. Example: mode=\"grams\", carbs=\"200 g\", protein=\"150 g\", fat=\"70 g\" gives 2030 kcal and 39.41%, 29.56% and 31.03%. It uses 4 kcal per gram of protein and carbohydrate, 9 for fat and 7 for alcohol. Percentages are labelled because the order of a ratio such as 40/30/30 is not fixed: ask which is which if the user did not say. Amounts are rounded to 2 decimals. Each numeric field takes one value of at most 60 characters with at most 4 decimals. Show the notes: they say how an unclear input was read and whether a share is outside the range for adults (carbohydrate 45 to 65%, protein 10 to 35%, fat 20 to 35%). It does not choose the calorie target (tdee-calculator does) or a diet, and it is not for children, pregnancy or illness.",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "alcohol": {
+          "description": "Grams of pure alcohol, optional and only for mode grams: \"14 g\" or 14 (7 kcal per gram), at most 3000 g. Not a number of drinks.",
+          "type": "string"
+        },
+        "calories": {
+          "description": "The calories for a day, for the modes percentages and body-weight: \"2000\", \"2,000 kcal\" or \"8400 kJ\" (1 kcal = 4.184 kJ). Without a unit it is kcal, and \"cal\" is read as kcal. From 100 to 20000 kcal. This tool does not choose the calorie target. Leave it out in mode grams.",
+          "type": "string"
+        },
+        "carbs": {
+          "description": "Carbohydrate. Mode percentages: the share of the calories, such as \"40%\" or 40. Mode grams: such as \"200 g\" or 200, at most 3000 g. Mode body-weight: leave it out, it is the result. A ratio such as 40/30/30 is an error, because its order is not fixed: give each part its own argument. The three percentages must add up to 100; a sum from 99 to 101 is used as written, with a note. A number of 1 or less needs the percent sign (\"1%\"), because 0.4 could mean 40%.",
+          "type": "string"
+        },
+        "fat": {
+          "description": "Fat. Modes percentages and body-weight: the share of the calories, such as \"25%\" or 25; a number of 1 or less needs the percent sign. Mode grams: such as \"70 g\" or 70, at most 3000 g.",
+          "type": "string"
+        },
+        "meals": {
+          "default": 3,
+          "description": "Number of equal meals for the amounts per meal: a whole number from 1 to 12. The default is 3.",
+          "maximum": 12,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "mode": {
+          "default": "percentages",
+          "description": "What to calculate. percentages (the default): calories and a percentage for carbs, protein and fat give the grams of each. body-weight: calories, weight, protein per kg or lb of body weight and fat as a percentage; carbohydrate gets the calories that are left. grams: the grams of each give the calories and the percentages. An argument that the mode does not use must be left out.",
+          "enum": [
+            "percentages",
+            "body-weight",
+            "grams"
+          ],
+          "type": "string"
+        },
+        "protein": {
+          "description": "Protein. Mode percentages: the share of the calories, such as \"30%\" or 30. Mode body-weight: grams per kg or lb of body weight with the unit, such as \"2 g/kg\" or \"0.9 g/lb\" (0.1 to 10 g/kg); a number without a unit is an error, and so is protein that, with the fat, needs more than the calories. Mode grams: such as \"150 g\" or 150, at most 3000 g.",
+          "type": "string"
+        },
+        "weight": {
+          "description": "Body weight with its unit, only for mode body-weight: \"80 kg\" or \"176 lb\". A number without a unit is an error. From 25 to 400 kg.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  }
+}

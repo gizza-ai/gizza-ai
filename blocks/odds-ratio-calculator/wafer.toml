@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "odds-ratio-calculator"
+version = "0.1.0"
+abi = 1
+summary = "Odds ratio, relative risk, risk difference and NNT of a 2x2 table, with confidence intervals"

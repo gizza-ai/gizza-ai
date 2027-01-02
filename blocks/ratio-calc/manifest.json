@@ -1,0 +1,44 @@
+{
+  "name": "gizza-ai/ratio-calc",
+  "version": "0.1.0",
+  "interface": "handler@v1",
+  "summary": "Simplify ratios, solve proportions, and split or scale amounts by a ratio, exactly",
+  "role": "skill",
+  "tool": {
+    "description": "Simplify a ratio of 2 to 20 terms, solve a proportion such as 3:4 = 9:x, check whether two ratios are equal, split an amount by a ratio, or scale a ratio so that one term has a given value. Exact arithmetic without floating point. Returns kind (ratio, proportion or comparison), read_as (how the input was read; check it), simplified (lowest terms), steps, and notes on input that could be read in another way. A ratio also returns terms with percent of the total (6 significant digits), one_to_n and n_to_one (12 significant digits; missing if that term is 0), split.shares and scaled (ratio, terms, total) if asked. A proportion returns unknowns (name, side, term, value) and solved; a comparison returns equal and right_simplified. Each value has exact (a decimal that ends, or a fraction such as 7/3), decimal, and rounded (whether decimal is rounded). With decimals set, split.shares[].decimal are the rounded shares that add up to the amount. For screen sizes and named aspect ratios use aspect-ratio-calc.",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "decimals": {
+          "description": "Decimal places for the shares of split, 0 to 10, such as 2 for money. The rounded shares always add up to the amount: they are rounded down, and what is left goes to the largest remainders, first terms first if equal. The amount must not have more decimals than this. Leave out for exact shares. Not used without split.",
+          "maximum": 10,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "ratio": {
+          "description": "One ratio with 2 to 20 terms, such as \"1920:1080\", \"4:6:8\", \"1.5:2\", \"3/4:1/2\", \"1 1/4 to 2 3/8\", \"16x9\" or \"3/4\" (3 to 4), or a proportion to solve, such as \"3:4 = 9:x\", \"x/63 = 4/7\" or \"1:2:3 = x:8:y\". The unknown can be in any place: one letter or ?. Two known ratios, \"4:9 = 12:28\", are compared. “::” or “as” can replace “=” (3 is to 4 as 9 is to x). If a side has another ratio sign, / makes a fraction; otherwise one / is the ratio sign. Decimals need a point and are exact; 0.1(6) means 0.1666... Zero and negative terms are allowed, but not only zeros. Rejected with a hint: 1,500 (write 1500; 1,234,567 is accepted), 1/2/3, 1 in 4 (part of a whole, or 1:4?), 3-4, 2x, the same letter twice, units (convert to one unit first), percent and currency signs. At most 2000 characters; a number, also above and below a fraction bar, has at most 40 digits.",
+          "type": "string"
+        },
+        "scale_term": {
+          "default": 1,
+          "description": "Which term gets the value of scale_to: 1 for the first (default), 2 for the second, up to the number of terms. Not used without scale_to.",
+          "maximum": 20,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "scale_to": {
+          "description": "Scale the ratio so that one term gets this value, such as \"1080\": 16:9 with term 2 at 1080 is 1920:1080. Also for a split where one share is known; the result has the total. Not 0, no units; a currency sign is ignored. Not together with a proportion (=).",
+          "type": "string"
+        },
+        "split": {
+          "description": "Amount to split by the ratio, such as \"120\" (120 in 2:3 is 48 and 72), \"99.50\" or \"$100\". This is the whole amount; if you know one share, use scale_to. A currency sign ($ € £ and others) sets decimals to 2 (¥ ₩ ¢ to 0, ₿ to 8) unless decimals is given. No units, and no negative terms next to positive ones in the ratio. Not together with a proportion (=).",
+          "type": "string"
+        }
+      },
+      "required": [
+        "ratio"
+      ],
+      "type": "object"
+    }
+  }
+}

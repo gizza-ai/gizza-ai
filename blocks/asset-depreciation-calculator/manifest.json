@@ -1,0 +1,73 @@
+{
+  "name": "gizza-ai/asset-depreciation-calculator",
+  "version": "0.1.0",
+  "interface": "handler@v1",
+  "summary": "Build the year-by-year depreciation schedule of an asset: straight line, declining balance, MACRS and more",
+  "role": "skill",
+  "tool": {
+    "description": "Year-by-year depreciation schedule of one asset. Example: {\"cost\": \"30000\", \"salvage_value\": \"7500\", \"useful_life\": \"10\"} is straight line, 2250 a year. Double-declining balance: {\"cost\": \"2400\", \"salvage_value\": \"300\", \"useful_life\": \"10\", \"method\": \"declining_balance\", \"factor\": \"2\"}. US tax: {\"cost\": \"10000\", \"method\": \"macrs\", \"recovery_period\": \"7\"}. Returns summary; rate; years with depreciation, accumulated_depreciation, book_value (at the end of the year) and the rate of each year; total_depreciation; final_book_value; not_depreciated (what is left above the salvage value); and notes: read them, they say how unclear input was read, which year takes the rounding difference and what the method leaves out. The book value never falls below the salvage value. Amounts are rounded to cents, and the last depreciation makes the total exact. At most 100 years. For macrs the mid-quarter and mid-month conventions, Section 179 and bonus depreciation are not included, and for other methods no tax tables of any country. One asset only. Not tax advice. For loans use amortization-schedule.",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "cost": {
+          "description": "What the asset cost, above 0 and below 10^12, such as \"30000\". A currency sign or code is optional (\"$30,000\", \"EUR 1.234,50\"), and \"30k\" and \"1.2M\" work. \"30,000\" is read as 30000, with a note. The text \"1.500\" is an error, because it could be 1500 or 1.5. Rounded to cents. At most 100 characters, like every other field except units_per_year.",
+          "type": "string"
+        },
+        "factor": {
+          "description": "Only for declining_balance: the yearly rate is this factor divided by useful_life. 2 (default) is double-declining balance and 1.5 is 150%; \"200%\" and \"150%\" work too. Above 0, at most 10. If you know the yearly rate, multiply it by the life: 20% a year over 10 years is factor 2. The rate is limited to 100%.",
+          "type": "string"
+        },
+        "first_year_months": {
+          "description": "Months in use in the first year, a whole number from 1 to 12. Default 12. This is a number of months, not the month of purchase: in use from 1 July in a calendar year is 6. The rest of the last year moves to an extra year at the end. For straight_line, declining_balance, sum_of_years_digits and excel_db; macrs always counts half a year.",
+          "type": "string"
+        },
+        "method": {
+          "default": "straight_line",
+          "description": "straight_line (default): the same amount every year, as Excel's SLN. declining_balance: factor / useful_life of the book value, as Excel's DDB, or VDB with switch_to_straight_line; double-declining balance is this method with factor 2. sum_of_years_digits: as Excel's SYD. units_of_production: by use; needs units_per_year. macrs: US tax depreciation with the percentages of IRS Publication 946, Table A-1 (half-year convention); needs recovery_period. excel_db: Excel's fixed-declining balance function DB, whose rate is rounded to 3 decimals.",
+          "enum": [
+            "straight_line",
+            "declining_balance",
+            "sum_of_years_digits",
+            "units_of_production",
+            "macrs",
+            "excel_db"
+          ],
+          "type": "string"
+        },
+        "recovery_period": {
+          "description": "Only for macrs, and required there: 3, 5, 7, 10, 15 or 20 years. This is the property class of the tax rules, not the expected life: for example 5 for cars, trucks and computers, 7 for office furniture. Buildings (27.5 and 39 years) are not supported.",
+          "type": "string"
+        },
+        "salvage_value": {
+          "description": "What the asset is still worth after its useful life, from 0 to the cost. Default 0. An amount like cost, or a percentage of the cost such as \"10%\". A plain 0.1 is ten cents, not 10%. Ignored by macrs, as in the tax rules.",
+          "type": "string"
+        },
+        "start_year": {
+          "description": "Optional: the first year as four digits, from 1900 to 2200, such as 2026. Only adds calendar years to the schedule.",
+          "type": "string"
+        },
+        "switch_to_straight_line": {
+          "default": false,
+          "description": "Only for declining_balance: change to straight line in the first year in which that gives at least as much, as Excel's VDB does. Then the whole cost minus the salvage value is depreciated. Default false: as Excel's DDB, and a part may be left above the salvage value (not_depreciated).",
+          "type": "boolean"
+        },
+        "total_units": {
+          "description": "Only for units_of_production: all the units the asset can make in its life, such as \"100000\" miles, hours or pieces. Above 0 and below 10^12, at most 4 decimals. Without it the sum of the list in units_per_year is used, with a note. Required if units_per_year is one number.",
+          "type": "string"
+        },
+        "units_per_year": {
+          "description": "Only for units_of_production, and required there: the units of each year in order, such as \"1500; 1200; 1000\", one per line, or a JSON array. One single number counts for every year until total_units is reached. 0 is possible for a year without use. At most 100 years and 5000 characters. \"1,500\" is read as 1500, with a note, but \"100,200\" is an error, because it could be one number or two: use semicolons. Units above total_units do not count.",
+          "type": "string"
+        },
+        "useful_life": {
+          "description": "Useful life in years, such as \"10\" or \"7.5\", at most 100; or in months with the word: \"60 months\". Default 10, with a note; it decides the result, so always set it for straight_line, declining_balance (at least 1 year), sum_of_years_digits and excel_db (both whole years only). Not used by units_of_production and macrs. Rounded to 4 decimals.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "cost"
+      ],
+      "type": "object"
+    }
+  }
+}

@@ -1,0 +1,52 @@
+slug          = "lottery-odds-calculator"
+title         = "Lottery Odds Calculator: Jackpot and Every Prize Tier"
+description   = "Calculate the odds of the jackpot and every smaller prize tier of a lottery from its format, with a second pool or a bonus ball. Exact counts and 1 in N."
+tags          = ["lottery odds calculator", "lottery probability", "jackpot odds", "prize tiers", "bonus ball", "powerball odds", "euromillions odds", "6/49", "combinations", "statistics"]
+h1            = "Lottery Odds Calculator"
+hero_subtitle = "Enter the format of a lottery to get the odds of the jackpot and of every smaller prize tier."
+wasm          = "gizza_ai_lottery_odds_calculator_web"
+export        = "run"
+live          = false
+wide          = true
+output_label  = "Odds"
+format        = "text"
+
+[[input]]
+name        = "main"
+label       = "Main numbers: how many you pick, and from how many"
+placeholder = "5 of 69"
+source      = "field"
+
+[[input]]
+name   = "bonus"
+label  = "Bonus ball"
+source = "field"
+
+[input.labels]
+none        = "No bonus ball"
+second_pool = "Second pool: you pick the bonus too"
+same_pool   = "Same pool: an extra ball is drawn"
+
+[[input]]
+name        = "extra"
+label       = "Second pool, such as 1 of 26, or how many bonus balls from the same pool"
+placeholder = "none"
+source      = "field"
+
+[[input]]
+name        = "paying"
+label       = "Tiers that pay, as main + bonus (optional)"
+placeholder = "5, 4, 3"
+source      = "field"
+
+[[example]]
+label  = "Powerball: 5 of 69 and 1 of 26"
+params = { main = "5 of 69", bonus = "second_pool", extra = "1 of 26", paying = "5+1, 5+0, 4+1, 4+0, 3+1, 3+0, 2+1, 1+1, 0+1" }
+
+[[example]]
+label  = "EuroMillions: 5 of 50 and 2 of 12"
+params = { main = "5 of 50", bonus = "second_pool", extra = "2 of 12", paying = "5+2, 5+1, 5+0, 4+2, 4+1, 4+0, 3+2, 3+1, 3+0, 2+2, 2+1, 2+0, 1+2" }
+
+[[example]]
+label  = "6 of 49 with a bonus ball"
+params = { main = "6 of 49", bonus = "same_pool", extra = "1", paying = "" }

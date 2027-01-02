@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "spf-record-generator"
+version = "0.1.0"
+abi = 1
+summary = "Build an SPF TXT record from the servers and mail providers of a domain, or add senders to an existing one"

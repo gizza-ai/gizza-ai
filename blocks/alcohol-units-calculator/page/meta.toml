@@ -1,0 +1,42 @@
+slug          = "alcohol-units-calculator"
+title         = "Alcohol Units Calculator: UK Units & Standard Drinks"
+description   = "Turn drink sizes and % ABV into UK alcohol units, US and Australian standard drinks, grams of pure alcohol and calories, for one drink or a whole list."
+tags          = ["alcohol units", "alcohol units calculator", "standard drinks", "standard drink calculator", "abv", "units of alcohol", "grams of alcohol", "alcohol calories", "health", "math"]
+h1            = "Alcohol Units Calculator"
+hero_subtitle = "Enter the size and strength of each drink to get UK units, US and Australian standard drinks, grams of alcohol and calories. It runs in your browser."
+wasm          = "gizza_ai_alcohol_units_calculator_web"
+export        = "run"
+live          = false
+output_label  = "Result"
+format        = "text"
+wide          = true
+
+[[input]]
+name        = "drinks"
+label       = "Drinks, one kind per line (1 to 30)"
+placeholder = "3 x 330 ml at 4.5%\n175 ml wine, 13%"
+source      = "field"
+multiline   = true
+
+[[input]]
+name   = "country"
+label  = "Pints, fluid ounces and proof are from"
+source = "field"
+
+[input.labels]
+not_given = "Not given (shows both pints)"
+uk        = "UK"
+us        = "US"
+australia = "Australia"
+
+[[example]]
+label  = "UK pint at 5.2%"
+params = { drinks = "UK pint at 5.2%", country = "not_given" }
+
+[[example]]
+label  = "12 fl oz beer and a US shot"
+params = { drinks = "12 fl oz beer, 5%\nUS shot, 80 proof", country = "us" }
+
+[[example]]
+label  = "A list for the evening"
+params = { drinks = "2 x 440 ml at 4%\n175 ml wine, 13%\nGin: single at 40%", country = "uk" }

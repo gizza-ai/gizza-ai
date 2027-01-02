@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "asset-depreciation-calculator"
+version = "0.1.0"
+abi = 1
+summary = "Build the year-by-year depreciation schedule of an asset: straight line, declining balance, MACRS and more"

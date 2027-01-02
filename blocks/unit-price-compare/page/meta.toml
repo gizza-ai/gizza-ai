@@ -1,0 +1,54 @@
+slug          = "unit-price-compare"
+title         = "Unit Price Calculator: Compare Package Sizes"
+description   = "Compare the unit price of 2 to 20 offers per 100 g, kg, oz, lb, litre, fl oz or piece, and see which package size is the best deal and by how much."
+tags          = ["unit price", "unit price calculator", "price per ounce", "price per kg", "price per unit", "best deal", "grocery", "shopping", "price comparison", "math"]
+h1            = "Unit Price Calculator"
+hero_subtitle = "Enter the price and the size of each offer to see which one is cheapest per 100 g, ounce, litre or piece. It runs in your browser."
+wasm          = "gizza_ai_unit_price_compare_web"
+export        = "run"
+live          = false
+output_label  = "Result"
+format        = "text"
+wide          = true
+
+[[input]]
+name        = "offers"
+label       = "Offers, one per line (2 to 20)"
+placeholder = "500 g for 2.49\n750 g for 3.29"
+source      = "field"
+multiline   = true
+
+[[input]]
+name   = "weight_per"
+label  = "Weight: price per"
+source = "field"
+
+[input.labels]
+auto   = "Automatic (100 g or oz)"
+"100g" = "100 g"
+kg     = "kg"
+oz     = "oz"
+lb     = "lb"
+
+[[input]]
+name   = "volume_per"
+label  = "Volume: price per"
+source = "field"
+
+[input.labels]
+auto     = "Automatic (litre or US fl oz)"
+"100ml"  = "100 ml"
+litre    = "litre"
+us_fl_oz = "US fl oz"
+
+[[example]]
+label  = "500 g or 750 g"
+params = { offers = "500 g for 2.49\n750 g for 3.29", weight_per = "auto", volume_per = "auto" }
+
+[[example]]
+label  = "12 oz or 1 lb"
+params = { offers = "12 oz for $3.99\n1 lb for $4.99", weight_per = "oz", volume_per = "auto" }
+
+[[example]]
+label  = "Cans or a bottle"
+params = { offers = "Cans: 6 x 330 ml for 4.50\nBottle: 2 L for 2.80", weight_per = "auto", volume_per = "litre" }

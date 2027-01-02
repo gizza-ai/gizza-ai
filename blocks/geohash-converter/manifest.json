@@ -1,0 +1,62 @@
+{
+  "name": "gizza-ai/geohash-converter",
+  "version": "0.1.0",
+  "interface": "handler@v1",
+  "summary": "Convert latitude and longitude to a geohash and back, with the cell's bounds, neighbors, parent and children",
+  "role": "skill",
+  "tool": {
+    "description": "Encode latitude and longitude to a geohash of 1 to 12 characters, such as u4pruydqqvj, and decode a geohash to its cell, one or a list. Returns count, error_count, order (how plain pairs were read), notes and results, one entry per place: line, input, action (encoded or decoded), geohash, precision (characters), location (the coordinates as read, if encoded), center, south_west and north_east as latitude and longitude in decimal degrees, height_degrees, width_degrees, latitude_error and longitude_error (half the cell), height_m and width_m (meters on the WGS84 ellipsoid, three digits; the width is that at the center), parent (null for one character), and for one place or if asked neighbors (n, ne, e, se, s, sw, w, nw; null beyond a pole, wrapped at 180°) and children. An entry that could not be read has error instead. A geohash is a cell, not a point: center is rounded to the decimals the cell justifies, and the corners are exact up to 5 characters and rounded up to 10 decimals beyond. A point exactly on an edge belongs to the cell north and east of it. Places close together can have completely different geohashes, for example on both sides of the equator or of Greenwich, so search neighbors too. Read the notes: they say how unclear input was read. Calculates only; no names, addresses or maps. Not included: geohash-36, H3, S2, quadkeys, filling a polygon. For Google Plus Codes use plus-code.",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "locations": {
+          "description": "What to convert, one per line: coordinates are encoded, geohashes are decoded, and both can be in one list. At most 5000 places and 500000 bytes. Coordinates: latitude first, then longitude (see order), as decimal degrees \"57.64911, 10.40744\" (south and west negative, a point for decimals) or degrees, minutes and seconds \"57°38'57\\\"N 10°24'27\\\"E\"; with the letters N, S, E, W or the labels lat and lon the order does not matter. At most 200 characters per pair. Latitude must be from -90 to 90; a longitude beyond 180, up to 360, is taken around the globe, with a note. Geohash: 1 to 12 characters, upper or lower case, digits and letters without a, i, l and o, such as \"u4pruydqqvj\"; several on one line can be separated by spaces or commas. \"52 13\" is read as latitude 52 and longitude 13, and a single \"52\" or \"51n\" as a geohash, each with a note. Names and addresses are not looked up. A first line \"lat,lon\" or \"lon,lat\" sets the order. One wrong entry does not stop the others.",
+          "type": "string"
+        },
+        "order": {
+          "default": "lat_lon",
+          "description": "Order of two plain numbers in locations. \"lat_lon\" (default): latitude first, as on most maps. \"lon_lat\": longitude first (x, y), as in GeoJSON and WKT; enter only the numbers, not the whole GeoJSON. Letters (N, S, E, W), labels, a header line and geo: links decide for themselves. A wrong order is only noticed if the latitude is then outside -90 to 90, so check location in the result.",
+          "enum": [
+            "lat_lon",
+            "lon_lat"
+          ],
+          "type": "string"
+        },
+        "precision": {
+          "default": "9",
+          "description": "Characters of a geohash made from coordinates, \"1\" to \"12\". Cell size at the equator, width x height: \"1\" 5000 x 5000 km, \"2\" 1250 x 625 km, \"3\" 157 x 156 km, \"4\" 39 x 19 km, \"5\" 4.9 x 4.9 km, \"6\" 1.2 x 0.6 km, \"7\" 153 x 152 m, \"8\" 38 x 19 m, \"9\" 4.8 x 4.7 m (default), \"10\" 119 x 59 cm, \"11\" 15 x 15 cm, \"12\" 37 x 19 mm. Away from the equator cells are narrower. Not used for geohashes, which keep their length.",
+          "enum": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "11",
+            "12"
+          ],
+          "type": "string"
+        },
+        "related": {
+          "default": "auto",
+          "description": "Whether to add the 8 neighbors and the 32 children (the cells one character longer). \"auto\" (default): both for one place, neither for a list. \"neighbors\": only the neighbors. \"all\": both. \"none\": neither. With neighbors or all, a list can have at most 500 places. The parent is always included.",
+          "enum": [
+            "auto",
+            "neighbors",
+            "all",
+            "none"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "locations"
+      ],
+      "type": "object"
+    }
+  }
+}

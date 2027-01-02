@@ -1,0 +1,48 @@
+{
+  "name": "gizza-ai/screen-size-calculator",
+  "version": "0.1.0",
+  "interface": "handler@v1",
+  "summary": "Calculate the width, height, area and PPI of a screen from its diagonal, and compare two screens.",
+  "role": "skill",
+  "tool": {
+    "description": "Calculate the width, height and area of a TV, monitor, laptop or phone screen in inches and centimeters from its diagonal and aspect ratio or resolution; with a resolution also the pixel density (PPI) and dot pitch. Also the reverse: width or height to diagonal. Example: diagonal=\"55 in\" aspect_ratio=\"16:9\" gives 47.94 x 26.96 in (121.8 x 68.5 cm), 1292.6 sq in. Example: diagonal=\"27 in\" resolution=\"2560x1440\" gives 108.79 PPI and a dot pitch of 0.2335 mm. Compare two screens with diagonal_2: diagonal=\"55 in\" diagonal_2=\"65 in\" gives 39.7% more area; the percentages are screen 2 relative to screen 1. Give the resolution if it is known: it is more exact than a trade name such as 21:9. Show the notes: they say when 16:9 or inches were assumed. Makers round the diagonal, so the PPI in a data sheet can differ a little. It is the picture only, without bezel and stand, and gives no viewing distance. For a ratio or pixels without a physical size use aspect-ratio-calc.",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "aspect_ratio": {
+          "description": "Aspect ratio, width first: \"16:9\", \"16:10\", \"19.5:9\", \"2.39:1\", or \"9:16\" for an upright screen. One number such as 1.78 is an error: write 1.78:1. Left empty, the ratio comes from the resolution, or is 16:9 with a note if there is none. 21:9 is a trade name: most such monitors are 64:27 or 43:18, so give the resolution. With a resolution its own ratio is used, with a note; if the two differ by more than 3% it is an error. At most 10:1.",
+          "type": "string"
+        },
+        "aspect_ratio_2": {
+          "description": "Aspect ratio of the second screen, as in aspect_ratio. Needs diagonal_2. If this and resolution_2 are empty, 16:9 is used, with a note, if the first screen is 16:9 too; otherwise it is an error.",
+          "type": "string"
+        },
+        "diagonal": {
+          "description": "Diagonal of the picture, one number with its unit: \"55 in\", \"55\\\"\", \"55-inch\", \"139 cm\" or \"1397 mm\". Without a unit a number below 100 is read as inches, with a note; from 100 up, or if another size is in cm or mm, a number without a unit is an error. From 0.1 to 2000 inches. No fractions (write 15.5 in), feet or meters. Give the diagonal, or width and/or height. If a side is given as well, it must fit the diagonal within 1%, otherwise it is an error.",
+          "type": "string"
+        },
+        "diagonal_2": {
+          "description": "Diagonal of a second screen, to compare it with the first: \"65 in\". Same forms, units and limits as diagonal.",
+          "type": "string"
+        },
+        "height": {
+          "description": "Height of the picture, to find the diagonal: \"68.5 cm\" or \"26.96 in\", same forms, units and limits as diagonal. With aspect_ratio or resolution (or 16:9 if both are empty), or together with width and without those two.",
+          "type": "string"
+        },
+        "resolution": {
+          "description": "Resolution in pixels, width first: \"2560x1440\", or \"1179x2556\" for an upright phone. Adds PPI and dot pitch, assuming square pixels, and gives the aspect ratio. \"4K\" or \"UHD\" is read as 3840x2160, \"1080p\" or \"Full HD\" as 1920x1080 and \"8K\" as 7680x4320, with a note. 2K, 1440p, QHD, 720p, 2160p and 5K are errors because each is used for more than one resolution: write the pixels. 16 to 100000 per side, at most 10:1.",
+          "type": "string"
+        },
+        "resolution_2": {
+          "description": "Resolution of the second screen, as in resolution. Needs diagonal_2.",
+          "type": "string"
+        },
+        "width": {
+          "description": "Width of the picture, to find the diagonal: \"121.8 cm\" or \"47.94 in\", same forms, units and limits as diagonal. With aspect_ratio or resolution (or 16:9 if both are empty), or together with height and without those two.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  }
+}

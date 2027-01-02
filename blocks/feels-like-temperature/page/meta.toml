@@ -1,0 +1,47 @@
+slug          = "feels-like-temperature"
+title         = "Feels Like Temperature: Heat Index, Wind Chill, Humidex"
+description   = "Calculate heat index, wind chill, humidex and dew point in °F and °C from temperature, humidity and wind, with the official US and Canadian formulas."
+tags          = ["feels like temperature", "heat index calculator", "wind chill calculator", "humidex calculator", "dew point calculator", "relative humidity", "apparent temperature", "weather", "physics"]
+h1            = "Feels Like Temperature Calculator"
+hero_subtitle = "Heat index, humidex, wind chill and dew point from the numbers in a weather report, with the formulas of the US National Weather Service and Environment Canada. Each index is shown by name, and only where it is defined."
+wasm          = "gizza_ai_feels_like_temperature_web"
+export        = "run"
+live          = false
+output_label  = "Result"
+format        = "text"
+
+[[input]]
+name        = "temperature"
+label       = "Air temperature, with °F or °C"
+placeholder = "90 °F"
+source      = "field"
+
+[[input]]
+name        = "humidity"
+label       = "Relative humidity"
+placeholder = "70%"
+source      = "field"
+
+[[input]]
+name        = "dew_point"
+label       = "Or dew point with °F or °C, instead of humidity"
+placeholder = "79 °F"
+source      = "field"
+
+[[input]]
+name        = "wind"
+label       = "Wind speed with unit, for wind chill"
+placeholder = "15 mph"
+source      = "field"
+
+[[example]]
+label  = "Humid summer day: 90 °F, 70%"
+params = { temperature = "90 °F", humidity = "70%", dew_point = "", wind = "" }
+
+[[example]]
+label  = "Winter wind: -20 °C, 30 km/h"
+params = { temperature = "-20 °C", humidity = "", dew_point = "", wind = "30 km/h" }
+
+[[example]]
+label  = "From the dew point: 30 °C, 15 °C"
+params = { temperature = "30 °C", humidity = "", dew_point = "15 °C", wind = "" }

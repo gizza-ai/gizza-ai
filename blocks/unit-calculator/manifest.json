@@ -1,0 +1,42 @@
+{
+  "name": "gizza-ai/unit-calculator",
+  "version": "0.1.0",
+  "interface": "handler@v1",
+  "summary": "Calculate with units: add, multiply and convert km, mi, kWh, psi and more, with a dimension check",
+  "role": "skill",
+  "tool": {
+    "description": "Calculates expressions in which numbers have units, and converts the result: 5 km + 3 mi in m, 60 mph * 2.5 h, 1 kWh / 230 V in Ah, 30 mpg in L/100 km, 25 degC in degF. The dimensions are tracked on the SI base units, so adding km and kg is an error that names both. Factors are exact definitions (NIST SP 811, SI Brochure) and the arithmetic is done with fractions, so there is no rounding noise; roots and functions are calculated with several hundred digits. Returns result (number and unit), value (the number, null for a result in several units), unit, exact (false if result is rounded), read_as (the expression with the brackets that show how it was understood; check it), quantity (what is measured, with SI base units), si (the result in SI units, if different), units (each unit used, with its name and size) and notes (choices between two readings, such as the US gallon). Unclear input is refused with a message that says what to write instead. For a single value and a fixed list of units there is unit-converter, for numbers without units scientific-calculator, for money currency-converter.",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "digits": {
+          "description": "Significant digits of the result, a whole number from 1 to 30. Without it, 12 digits are shown, whole numbers up to 21 digits in full, and numbers below 1e15 are rounded to a whole number at most, never to tens or hundreds. Roots and functions such as ln are calculated with several hundred digits, so all shown digits are right; if large terms cancel and no digit is certain, there is an error.",
+          "maximum": 30,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "expression": {
+          "description": "Expression with units, such as \"5 km + 3 mi in m\", \"60 mph * 2.5 h\" or \"1 kWh / 230 V in Ah\". At most 2000 characters, and 40 levels of brackets, ^ and signs inside each other. Operators: + - * / ^ ( ), \"per\", and \"in\", \"to\" or \"->\" before the target unit at the end. Functions: sqrt, cbrt, abs, sin, cos, tan, asin, acos, atan, exp, ln, log10; angles need a unit, as in sin(30 deg). Units: symbols with SI prefixes, where case matters (mW is milliwatt, MW megawatt, m metre, min minute; a wrong case is accepted, with a note, only if one unit fits), or English names. A target can have several units: \"1.75 m in ft + in\". How it is read: a number and the units after it belong together, so 10 m / 2 s is 10 m / (2 s); 1/2 m is half a metre and 1/2 pi is half of pi, while \"1 / 2 m\" and \"1 / 2 pi\" with spaces are refused as unclear; 100 km / 50 km/h divides by the speed, and is refused if the spaces do not show that; J/kg*K is (J/kg)*K, so write J/(kg*K), but W/m^2 K is W/(m^2*K); 5 ft 3 in is a sum; 5 in cm is 5 inches in cm. lb, oz and kg are masses and lbf, ozf and kgf forces; ft lb is a product with a mass, ft-lb the energy ft*lbf; oz is a mass and fl oz a volume. Refused as ambiguous: ton (write short ton, long ton or tonne), cwt, kt, 1,5 (write 1.5). 1,500 is 1500. Temperatures: write degC and degF (C is coulomb, F farad). They are converted, but sums, differences and multiples of them are refused; write differences as delta_degC, delta_degF or K. In compound units such as J/(g*degC) they are differences. Taken as: year 365.25 days, month 30.4375 days, cal 4.184 J, Btu International Table, hp mechanical (metric: PS), therm US, foot international. Not supported: currencies, decibels, pH, gauge pressure, variables.",
+          "type": "string"
+        },
+        "measures": {
+          "default": "us",
+          "description": "Which gallon, quart, pint, gill, fluid ounce, bushel, peck, mpg and gpm are meant when the expression does not say: us (default; 1 gal = 3.785411784 L) or imperial (1 gal = 4.54609 L). A note names the size used. To mix them, write \"US gal\" or \"imp gal\". cup, tbsp and tsp are US sizes; with imperial they are an error, so write \"US cup\" or \"metric cup\".",
+          "enum": [
+            "us",
+            "imperial"
+          ],
+          "type": "string"
+        },
+        "to": {
+          "description": "Target unit, such as \"m\", \"km/h\", \"L/100 km\", \"ft + in\" or \"SI\", if the expression does not name one with \"in\" or \"to\"; giving both is an error. At most 200 characters. Without a target the result keeps the units used if they combine to one (60 mph * 2.5 h is 150 mi); if not, it is in N, Pa, J, W, C, V, F, ohm, S, Wb, T, H, lm or lx, or in an SI base unit such as A or kg, if one of them fits (100 W / 12 V is 8.33 A), and otherwise in the units used (50 km/h), or in SI base units if these are more than four.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "expression"
+      ],
+      "type": "object"
+    }
+  }
+}

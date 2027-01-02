@@ -1,0 +1,53 @@
+{
+  "name": "gizza-ai/ab-test-significance",
+  "version": "0.1.0",
+  "interface": "handler@v1",
+  "summary": "Test whether the difference between the variants of an A/B test is real",
+  "role": "skill",
+  "tool": {
+    "description": "Test whether the conversion rates of an A/B test (one control, 1 to 10 variants) really differ. Example: {\"groups\": \"control 10000 200; B 10000 250\"}. Returns summary; control; per variant rate_percent, verdict, significant, difference_points (variant minus control, in percentage points), relative_lift_percent (in percent of the control's rate; null if the control has no conversions), both with low and high ends of the confidence interval (the high end is null for a one-sided test), z (null for Fisher's test), p_value (uncorrected; 0 means below 1e-300), adjusted_p_value (several variants, Holm's correction), test and interval_method; traffic_split (sample ratio mismatch check); and notes: read them, they say how unclear input was read and when a result is not reliable. Method: two-proportion z-test with pooled standard error and without continuity correction, the same as a 2x2 chi-square test and R's prop.test with correct = FALSE; unpooled (Wald) interval of the difference; interval of the lift from the logarithm of the ratio. If a count below 5 would be expected in any cell: Fisher's exact test. Then, and for rates of 0% or 100%: Newcombe's interval. Valid for one look at a finished test, not for repeated looks at a running one. Significant does not mean that the real lift is the measured one: report the interval. No Bayesian probabilities and no sequential tests. For averages such as revenue per visitor use t-test-calculator; to plan a test use sample-size-calc.",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "confidence": {
+          "description": "Confidence level in percent, from 50 to 99.9999. Default 95. 0.95 is also read as 95%. This is not the significance level: for alpha 0.05 enter 95.",
+          "type": "string"
+        },
+        "control": {
+          "description": "The name of the group that the others are compared with. Without it: the group called control, control group, original or baseline, or else the first one.",
+          "type": "string"
+        },
+        "correction": {
+          "default": "holm",
+          "description": "Only for two or more variants: how p-values are corrected, because every extra comparison is another chance of a false positive. holm (default): Holm's correction; the verdicts use adjusted_p_value. none: the verdicts use the uncorrected p-values. The intervals are never corrected.",
+          "enum": [
+            "holm",
+            "none"
+          ],
+          "type": "string"
+        },
+        "groups": {
+          "description": "The control and 1 to 10 variants, one per line or separated by semicolons: a name, the visitors and the conversions, in that order, such as \"control 10000 200; B 10000 250\". Also works: \"control 200/10000\", \"control 200 of 10000\", or a table (commas, tabs, semicolons or |) whose first line has headings, such as group,conversions,visitors, for any order of columns. Count each visitor once, so conversions cannot be more than visitors. Whole numbers up to 10^12, best without separators: 10,000 is read as 10000, with a note, but where a comma or space could also separate two numbers the line is an error. A rate with a percent sign instead of the conversions (\"B 10000 2.5%\") is turned into the nearest whole count, with a note; it is an error if no whole count rounds to it. At most 5000 characters, and 60 per name. Without names the groups are called A, B, C.",
+          "type": "string"
+        },
+        "planned_split": {
+          "description": "How the traffic was meant to be divided, one share per group in the order of the groups, such as \"50/50\", \"90:10\" or \"50% 25% 25%\". Shares from 0.0001 to 10^12, at most 200 characters. Default: equal shares. Used to check for a sample ratio mismatch (chi-square test, mismatch if p is below 0.01), which usually means that something is wrong with the test.",
+          "type": "string"
+        },
+        "sides": {
+          "default": "two-sided",
+          "description": "two-sided (default): is the rate of the variant different, higher or lower? variant-better: one-sided, is it higher? It cannot find a drop, and gives only the lower end of the intervals. Choose it only if you decided so before you saw the result.",
+          "enum": [
+            "two-sided",
+            "variant-better"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "groups"
+      ],
+      "type": "object"
+    }
+  }
+}

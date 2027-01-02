@@ -1,0 +1,155 @@
+slug          = "htaccess-generate"
+title         = ".htaccess Generator: HTTPS, Redirects, Caching"
+description   = "Build an Apache 2.4 .htaccess: force HTTPS, www or non-www, 301 redirects, error pages, caching, gzip, IP rules and a login. Notes warn you about traps."
+tags          = ["htaccess", "apache", ".htaccess generator", "301 redirect", "force https", "http", "url", "mod_rewrite", "web server"]
+h1            = ".htaccess Generator"
+hero_subtitle = "Pick what your Apache site should do and get a finished .htaccess, with notes on what to check before you upload it. Nothing leaves your browser."
+wasm          = "gizza_ai_htaccess_generate_web"
+export        = "run"
+live          = false
+output_label  = "Your .htaccess"
+format        = "text"
+wide          = true
+
+[[input]]
+name   = "force_https"
+label  = "Force HTTPS"
+source = "field"
+
+[[input]]
+name   = "behind_proxy"
+label  = "HTTPS is handled by a proxy or CDN, such as Cloudflare"
+source = "field"
+
+[[input]]
+name   = "host"
+label  = "www in the address"
+source = "field"
+[input.labels]
+keep      = "Leave as it is"
+"www"     = "Always with www"
+"non-www" = "Always without www"
+
+[[input]]
+name        = "domain"
+label       = "Your domain (optional, keeps www away from subdomains)"
+placeholder = "example.com"
+source      = "field"
+
+[[input]]
+name        = "redirects"
+label       = "Redirects, one per line: old address, space, new address"
+placeholder = "/old-page /new-page\n/blog/* https://blog.example.com/*"
+source      = "field"
+multiline   = true
+
+[[input]]
+name   = "redirect_code"
+label  = "Kind of redirect"
+source = "field"
+[input.labels]
+"301" = "301, permanent"
+"302" = "302, temporary (for testing)"
+
+[[input]]
+name        = "error_pages"
+label       = "Error pages, one per line: code, space, page"
+placeholder = "404 /404.html\n500,503 /error.html"
+source      = "field"
+multiline   = true
+
+[[input]]
+name        = "spa_fallback"
+label       = "Single-page app: file that answers all missing addresses"
+placeholder = "/index.html"
+source      = "field"
+
+[[input]]
+name   = "cache_media"
+label  = "Browsers keep images, fonts, audio and video"
+source = "field"
+[input.labels]
+off        = "Not set"
+"1-hour"   = "1 hour"
+"1-day"    = "1 day"
+"1-week"   = "1 week"
+"1-month"  = "1 month"
+"6-months" = "6 months"
+"1-year"   = "1 year"
+
+[[input]]
+name   = "cache_code"
+label  = "Browsers keep CSS and JavaScript"
+source = "field"
+[input.labels]
+off        = "Not set"
+"1-hour"   = "1 hour"
+"1-day"    = "1 day"
+"1-week"   = "1 week"
+"1-month"  = "1 month"
+"6-months" = "6 months"
+"1-year"   = "1 year"
+
+[[input]]
+name   = "compress"
+label  = "Compress text files (gzip)"
+source = "field"
+
+[[input]]
+name        = "block_ips"
+label       = "Block these IP addresses"
+placeholder = "203.0.113.7\n198.51.100.0/24"
+source      = "field"
+multiline   = true
+
+[[input]]
+name        = "allow_ips"
+label       = "Let in only these IP addresses"
+placeholder = "192.0.2.10"
+source      = "field"
+multiline   = true
+
+[[input]]
+name        = "auth_file"
+label       = "Login: full path of your password file on the server"
+placeholder = "/home/user/.htpasswd"
+source      = "field"
+
+[[input]]
+name        = "auth_name"
+label       = "Login: name of the protected area"
+placeholder = "Restricted area"
+source      = "field"
+
+[[input]]
+name   = "hide_listings"
+label  = "Hide the file list of folders without an index page"
+source = "field"
+
+[[example]]
+label  = "HTTPS and www"
+params = { force_https = "true", behind_proxy = "false", host = "www", domain = "example.com", redirects = "", redirect_code = "301", error_pages = "", spa_fallback = "", cache_media = "off", cache_code = "off", compress = "false", block_ips = "", allow_ips = "", auth_file = "", auth_name = "", hide_listings = "false" }
+
+[[example]]
+label  = "Move pages and a folder"
+params = { force_https = "false", behind_proxy = "false", host = "keep", domain = "", redirects = "/old-page.html /new-page\n/blog/* https://blog.example.com/*\n/shop.php?id=5 /products/lamp", redirect_code = "301", error_pages = "", spa_fallback = "", cache_media = "off", cache_code = "off", compress = "false", block_ips = "", allow_ips = "", auth_file = "", auth_name = "", hide_listings = "false" }
+
+[[example]]
+label  = "Move to a new domain"
+params = { force_https = "false", behind_proxy = "false", host = "keep", domain = "", redirects = "/* https://new.example/*", redirect_code = "301", error_pages = "", spa_fallback = "", cache_media = "off", cache_code = "off", compress = "false", block_ips = "", allow_ips = "", auth_file = "", auth_name = "", hide_listings = "false" }
+
+[[example]]
+label  = "React or Vue app"
+params = { force_https = "true", behind_proxy = "false", host = "keep", domain = "", redirects = "", redirect_code = "301", error_pages = "", spa_fallback = "/index.html", cache_media = "1-month", cache_code = "1-year", compress = "true", block_ips = "", allow_ips = "", auth_file = "", auth_name = "", hide_listings = "false" }
+
+[[example]]
+label  = "Faster static site"
+params = { force_https = "false", behind_proxy = "false", host = "keep", domain = "", redirects = "", redirect_code = "301", error_pages = "404 /404.html", spa_fallback = "", cache_media = "1-month", cache_code = "1-week", compress = "true", block_ips = "", allow_ips = "", auth_file = "", auth_name = "", hide_listings = "false" }
+
+[[example]]
+label  = "Password for a folder"
+params = { force_https = "false", behind_proxy = "false", host = "keep", domain = "", redirects = "", redirect_code = "301", error_pages = "", spa_fallback = "", cache_media = "off", cache_code = "off", compress = "false", block_ips = "", allow_ips = "", auth_file = "/home/user/.htpasswd", auth_name = "Staff only", hide_listings = "false" }
+
+[[example]]
+label  = "Block visitors"
+params = { force_https = "false", behind_proxy = "false", host = "keep", domain = "", redirects = "", redirect_code = "301", error_pages = "403 /403.html", spa_fallback = "", cache_media = "off", cache_code = "off", compress = "false", block_ips = "203.0.113.7\n198.51.100.0/24", allow_ips = "", auth_file = "", auth_name = "", hide_listings = "false" }

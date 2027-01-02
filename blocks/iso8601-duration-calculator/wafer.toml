@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "iso8601-duration-calculator"
+version = "0.1.0"
+abi = 1
+summary = "Read ISO 8601 durations like PT36H in words and seconds, or write 1h 30m as one, and add them up"

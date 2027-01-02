@@ -1,0 +1,30 @@
+{
+  "name": "gizza-ai/net-run-rate",
+  "version": "0.1.0",
+  "interface": "handler@v1",
+  "summary": "Calculate a cricket team's net run rate (NRR) for each match and a whole tournament, with the all-out rule",
+  "role": "skill",
+  "tool": {
+    "description": "Calculates the net run rate (NRR) of one cricket team, per match and over a whole tournament: all runs scored ÷ all overs faced − all runs conceded ÷ all overs bowled. A side that was all out counts as having faced its full overs. The tournament figure comes from the sums; it is not the average of the matches. Returns result (the answer in words), net_run_rate, run_rate_for and run_rate_against with three decimals, runs_for, runs_against, overs_for and overs_against (the overs that count, as text in cricket notation: 97.2 is 97 overs and 2 balls), and the same per match in matches. Read the notes: they name the innings that were taken as a completed chase, shortened matches, and how 47.5 overs was read. Not included: DLS targets, what a team needs in its next match, The Hundred, and league tables of several teams (run it once per team).",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "matches": {
+          "description": "The matches of one team, one per line, your team first and then the opponent, whoever batted first: \"287/6 in 50, 243 all out in 47.2\". Between the sides a comma, semicolon, tab or v. One innings: \"287/6 in 50\", \"287/6 (50 ov)\", \"287 off 50\" or \"127 all out in 25.1\". Four columns are possible too: runs, overs, runs, overs, as in \"287/6, 50, 243/8, 50\", always in this order. Overs: 47.2 is 47 overs and 2 balls; the digit after the point is 0 to 5, so 47.6 and 47.33 are errors, and 47.5 is 47 overs and 5 balls. All out: write 243/10, \"243 all out\" or \"243 ao\"; that side counts as having faced its full overs (the overs themselves can be left out). A score without wickets is accepted only if the side faced its full overs: \"243 (47.2 ov)\" is an error, because scorecards mean all out by it and other people a chase; write \"243 all out\", the wickets, or \"243 not all out\". An innings that was short of the overs and not all out must be a chase that passed the other score by 1 to 6 runs. Wickets: 287/6, 287-6 and the Australian 6/287 are the same; if both numbers are 10 or less it is an error, so write the runs alone. Rain: for a revised target, enter for the side that batted first the revised target minus 1 and the revised overs, and put the overs a side after a slash: \"149 in 44/44, 150/4 in 26.2/44\". No DLS targets are calculated. A match without a result: \"no result\", or leave it out. Do not enter super overs. In front of a line, \"v India:\" (the opponent) or \"Match 3:\" is possible, but no other text. If you only have the sums of all matches, use one line: \"Total: 1016 in 238.2, 851 in 250\", with all-out innings already counted as full overs. At most 100 matches, 10000 characters, 200 characters per line and 999 runs per innings; no thousands separators.",
+          "type": "string"
+        },
+        "overs_per_innings": {
+          "description": "The full overs of one innings in this competition: 20 for a T20, 50 for a one-day international, or another whole number from 1 to 65. A side that was all out counts as having faced all of them, unless the line gives the overs a side of a shortened match (\"127 all out in 25.1/42\"). The Hundred (100 balls) is not supported. Not used for a \"Total:\" line.",
+          "maximum": 65,
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "matches",
+        "overs_per_innings"
+      ],
+      "type": "object"
+    }
+  }
+}

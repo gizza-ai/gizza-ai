@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "paint-calculator"
+version = "0.1.0"
+abi = 1
+summary = "Calculate how much paint a room or some walls need, in liters, US gallons and whole cans"

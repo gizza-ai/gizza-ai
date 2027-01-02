@@ -1,0 +1,111 @@
+slug          = "spf-record-generator"
+title         = "SPF Record Generator: Build or Extend an SPF Record"
+description   = "Create an SPF TXT record from your mail servers and providers, or add a sender to the record you have. Counts DNS lookups and explains every term."
+tags          = ["spf generator", "spf record generator", "create spf record", "spf record", "merge spf records", "add include to spf", "softfail", "spf lookup limit", "rfc 7208", "email authentication", "txt record", "dns"]
+h1            = "SPF Record Generator"
+hero_subtitle = "Choose what sends mail for your domain, or paste the record you have to add a sender. Get one TXT record to publish, with every term explained. Nothing leaves your browser."
+wasm          = "gizza_ai_spf_record_generator_web"
+export        = "run"
+live          = false
+output_label  = "Your SPF record"
+format        = "text"
+wide          = true
+
+[[input]]
+name   = "google_workspace"
+label  = "Google Workspace"
+source = "field"
+
+[[input]]
+name   = "microsoft_365"
+label  = "Microsoft 365"
+source = "field"
+
+[[input]]
+name        = "includes"
+label       = "Includes of other mail providers (see their documentation)"
+placeholder = "_spf.example.net"
+source      = "field"
+multiline   = true
+
+[[input]]
+name   = "use_mx"
+label  = "The mail servers of the domain (mx)"
+source = "field"
+
+[[input]]
+name   = "use_a"
+label  = "The server of the domain itself (a), often the website"
+source = "field"
+
+[[input]]
+name        = "ip_addresses"
+label       = "IP addresses that send (IPv4, IPv6, networks)"
+placeholder = "192.0.2.10, 198.51.100.0/24, 2001:db8::/32"
+source      = "field"
+multiline   = true
+
+[[input]]
+name        = "hosts"
+label       = "Names of other servers that send (a:)"
+placeholder = "mail.example.com"
+source      = "field"
+multiline   = true
+
+[[input]]
+name        = "domain"
+label       = "Domain of your email addresses (empty: the name is @)"
+placeholder = "example.com"
+source      = "field"
+
+[[input]]
+name   = "ending"
+label  = "All other senders"
+source = "field"
+[input.labels]
+auto           = "Automatic: as in the existing record, otherwise ~all"
+softfail       = "~all: suspicious (safe start)"
+fail           = "-all: may be refused"
+neutral        = "?all: no statement, no protection"
+allow_everyone = "+all: everybody may send (dangerous)"
+
+[[input]]
+name        = "existing_record"
+label       = "Existing SPF record, to add senders to it (optional)"
+placeholder = "v=spf1 mx redirect=_spf.example.org"
+source      = "field"
+multiline   = true
+
+[[input]]
+name        = "redirect"
+label       = "Redirect: domain whose record decides the rest (rarely needed)"
+placeholder = "_spf.example.org"
+source      = "field"
+
+[[input]]
+name   = "mode"
+label  = "Use of the domain"
+source = "field"
+[input.labels]
+sends_mail = "The domain sends mail"
+no_mail    = "The domain sends no mail"
+
+[[example]]
+label  = "Google Workspace"
+params = { domain = "example.com", use_mx = "false", use_a = "false", google_workspace = "true", microsoft_365 = "false", includes = "", ip_addresses = "", hosts = "", ending = "auto", existing_record = "", redirect = "", mode = "sends_mail" }
+
+[[example]]
+label  = "Microsoft 365 and a newsletter service"
+params = { domain = "example.com", use_mx = "false", use_a = "false", google_workspace = "false", microsoft_365 = "true", includes = "_spf.example.net", ip_addresses = "", hosts = "", ending = "auto", existing_record = "", redirect = "", mode = "sends_mail" }
+
+[[example]]
+label  = "Own mail servers"
+params = { domain = "example.com", use_mx = "true", use_a = "false", google_workspace = "false", microsoft_365 = "false", includes = "", ip_addresses = "192.0.2.10, 2001:db8::/48", hosts = "", ending = "fail", existing_record = "", redirect = "", mode = "sends_mail" }
+
+[[example]]
+label  = "Add a service to a record"
+params = { domain = "example.com", use_mx = "false", use_a = "false", google_workspace = "false", microsoft_365 = "false", includes = "_spf.example.net", ip_addresses = "", hosts = "", ending = "auto", existing_record = "v=spf1 mx include:_spf.google.com ~all", redirect = "", mode = "sends_mail" }
+
+[[example]]
+label  = "Domain that sends no mail"
+params = { domain = "example.org", use_mx = "false", use_a = "false", google_workspace = "false", microsoft_365 = "false", includes = "", ip_addresses = "", hosts = "", ending = "auto", existing_record = "", redirect = "", mode = "no_mail" }

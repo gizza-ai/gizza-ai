@@ -1,0 +1,23 @@
+{
+  "name": "gizza-ai/bowling-score-calculator",
+  "version": "0.1.0",
+  "interface": "handler@v1",
+  "summary": "Score ten-pin bowling games frame by frame from the rolls, with the highest score still possible for an unfinished game.",
+  "role": "skill",
+  "tool": {
+    "description": "Scores ten-pin bowling games from their rolls with the traditional rules (USBC): a strike is 10 plus the next two rolls, a spare 10 plus the next roll, and the tenth frame has up to three rolls without a further bonus. Gives the points, the working and the running total of each frame, and the final score. Example: games=\"X 7/ 9- X -8 8/ -6 X X X81\" gives 167. Example: games=\"10 7 3 9 0\" (pins of each roll) gives 48 so far and 258 as the highest possible score. For an unfinished game: score_so_far counts only the frames that have all their rolls, as on a score sheet; waiting_for_bonus lists strikes and spares that need more rolls; highest_possible is the final score if every further roll takes all standing pins, lowest_possible if none does. Show the notes: they say how unclear input was read. Not for candlepin, duckpin or five-pin bowling, current-frame scoring, handicaps or averages.",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "games": {
+          "description": "The rolls of one ten-pin game on each line, from the first frame on, in one of two notations. Symbols: X strike, / spare (the rest of the pins, never a first roll), - or G or 0 no pins, F foul (counts 0), 1 to 9 pins, for example \"X 7/ 9- X -8 8/ -6 X X X81\". Pin counts: each roll as a number from 0 to 10, for example \"10 7 3 9 0\"; 0 and then 10 is a spare. Split frames or rolls with spaces, commas or |, or write symbols without any separator. Write both rolls of a frame, also a miss: \"9-\", not \"9\". Groups must be whole frames: \"3 45\" is refused. Do not mix the notations: \"10\" next to symbols or groups such as 45 is refused, because it can be a strike or 1 and 0; write X or 1-. Stop anywhere for an unfinished game. The tenth frame has up to three rolls. A name of at most 40 characters with a colon can go in front: \"Anna: X 7/ 9-\". Put several games on several lines, not one frame on each line. At most 50 games and 10,000 characters. Refused: more pins than are standing, rolls after the end of the game, frame numbers, split marks and other text. Leave out total scores: 167 on its own is refused, and 45 after the rolls is read as two more rolls.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "games"
+      ],
+      "type": "object"
+    }
+  }
+}

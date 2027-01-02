@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "grade-calc"
+version = "0.1.0"
+abi = 1
+summary = "Find the final exam score you need, or your course grade from weighted categories"

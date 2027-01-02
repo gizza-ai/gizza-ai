@@ -1,0 +1,48 @@
+slug          = "time-duration-calculator"
+title         = "Time Duration Calculator: Add, Subtract and Time Between"
+description   = "Add, subtract, multiply or divide hours, minutes and seconds, get the time between two clock times, or add hours to a clock time."
+tags          = ["time duration calculator", "time calculator", "add time", "subtract time", "hours and minutes calculator", "time between two times", "elapsed time", "hours calculator", "duration", "time", "clock", "math", "calculator"]
+h1            = "Time Duration Calculator"
+hero_subtitle = "Add up hours and minutes, find the time between two clock times, or move a clock time forward or back. You see how every value was read."
+wasm          = "gizza_ai_time_duration_calculator_web"
+export        = "run"
+live          = false
+output_label  = "Result"
+format        = "text"
+
+[[input]]
+name        = "expression"
+label       = "Durations or clock times"
+placeholder = "7:45 + 8:30 + 6:50"
+source      = "field"
+multiline   = true
+
+[[input]]
+name   = "mode"
+label  = "Mode"
+source = "field"
+[input.labels]
+auto      = "Auto: find out from the text"
+durations = "Durations: add, subtract, multiply, divide"
+between   = "Between: time from one clock time to another"
+clock     = "Clock: clock time plus or minus a duration"
+
+[[input]]
+name   = "colon_format"
+label  = "Colon format: what 1:30 means as a duration"
+source = "field"
+[input.labels]
+"h:mm"  = "h:mm (1 hour 30 minutes)"
+"mm:ss" = "mm:ss (1 minute 30 seconds)"
+
+[[example]]
+label  = "Add up three days"
+params = { expression = "7:45\n8:30\n6:50", mode = "auto", colon_format = "h:mm" }
+
+[[example]]
+label  = "9:15 PM to 6:40 AM"
+params = { expression = "9:15 PM to 6:40 AM", mode = "auto", colon_format = "h:mm" }
+
+[[example]]
+label  = "22:30 plus 3 h 45 min"
+params = { expression = "22:30 + 3 h 45 min", mode = "auto", colon_format = "h:mm" }

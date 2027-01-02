@@ -1,0 +1,117 @@
+slug          = "csp-generate"
+title         = "CSP Generator: Content-Security-Policy Header"
+description   = "Build a Content-Security-Policy header from a strict or self-only preset and your own sources. Get nginx, Apache, Report-Only and meta tag versions."
+tags          = ["csp generator", "content security policy", "content-security-policy", "security", "http", "security headers", "xss protection", "csp nonce", "nginx", "apache"]
+h1            = "Content-Security-Policy Generator"
+hero_subtitle = "Pick a preset, add the sites that your pages use, and copy the finished header for your server. Notes explain what is weak or missing. Nothing leaves your browser."
+wasm          = "gizza_ai_csp_generate_web"
+export        = "run"
+live          = false
+output_label  = "Your policy"
+format        = "text"
+wide          = true
+
+[[input]]
+name        = "default_src"
+label       = "Everything without its own field (default-src)"
+placeholder = "'self'"
+source      = "field"
+
+[[input]]
+name   = "preset"
+label  = "Start from"
+source = "field"
+[input.labels]
+empty       = "Empty: only what I write below"
+strict      = "Strict: scripts need a nonce"
+"self-only" = "Self only: everything from my own site"
+
+[[input]]
+name        = "script_src"
+label       = "Scripts (script-src)"
+placeholder = "'self' https://cdn.example.com"
+source      = "field"
+
+[[input]]
+name        = "style_src"
+label       = "Styles (style-src)"
+placeholder = "'self' https://fonts.googleapis.com"
+source      = "field"
+
+[[input]]
+name        = "img_src"
+label       = "Images (img-src)"
+placeholder = "'self' data: https://images.example.com"
+source      = "field"
+
+[[input]]
+name        = "font_src"
+label       = "Fonts (font-src)"
+placeholder = "'self' https://fonts.gstatic.com"
+source      = "field"
+
+[[input]]
+name        = "connect_src"
+label       = "Connections of scripts: fetch, WebSocket (connect-src)"
+placeholder = "'self' https://api.example.com wss://live.example.com"
+source      = "field"
+
+[[input]]
+name        = "frame_src"
+label       = "Sites shown in an iframe (frame-src)"
+placeholder = "https://www.youtube.com"
+source      = "field"
+
+[[input]]
+name        = "frame_ancestors"
+label       = "Sites that may embed this page (frame-ancestors)"
+placeholder = "'none'"
+source      = "field"
+
+[[input]]
+name        = "form_action"
+label       = "Where forms may send data (form-action)"
+placeholder = "'self'"
+source      = "field"
+
+[[input]]
+name        = "directives"
+label       = "Other directives, one per line"
+placeholder = "object-src 'none'\nbase-uri 'self'\nupgrade-insecure-requests"
+source      = "field"
+multiline   = true
+
+[[input]]
+name        = "report_url"
+label       = "Send reports to (optional)"
+placeholder = "https://example.com/csp-reports"
+source      = "field"
+
+[[input]]
+name   = "report_only"
+label  = "Only report, block nothing (for testing)"
+source = "field"
+
+[[example]]
+label  = "Strict with nonce"
+params = { preset = "strict", default_src = "", script_src = "", style_src = "", img_src = "", font_src = "", connect_src = "", frame_src = "", frame_ancestors = "'self'", form_action = "'self'", directives = "", report_url = "", report_only = "false" }
+
+[[example]]
+label  = "Own site only"
+params = { preset = "self-only", default_src = "", script_src = "", style_src = "", img_src = "", font_src = "", connect_src = "", frame_src = "", frame_ancestors = "", form_action = "", directives = "object-src 'none'", report_url = "", report_only = "false" }
+
+[[example]]
+label  = "Google Fonts and YouTube"
+params = { preset = "self-only", default_src = "", script_src = "", style_src = "https://fonts.googleapis.com", img_src = "data:", font_src = "https://fonts.gstatic.com", connect_src = "", frame_src = "https://www.youtube.com https://www.youtube-nocookie.com", frame_ancestors = "", form_action = "", directives = "object-src 'none'", report_url = "", report_only = "false" }
+
+[[example]]
+label  = "App with API and WebSocket"
+params = { preset = "self-only", default_src = "", script_src = "", style_src = "", img_src = "data: blob:", font_src = "", connect_src = "https://api.example.com wss://live.example.com", frame_src = "", frame_ancestors = "'none'", form_action = "", directives = "object-src 'none'", report_url = "", report_only = "false" }
+
+[[example]]
+label  = "Nobody may embed the page"
+params = { preset = "empty", default_src = "", script_src = "", style_src = "", img_src = "", font_src = "", connect_src = "", frame_src = "", frame_ancestors = "'none'", form_action = "", directives = "", report_url = "", report_only = "false" }
+
+[[example]]
+label  = "Test with reports"
+params = { preset = "strict", default_src = "", script_src = "", style_src = "", img_src = "", font_src = "", connect_src = "", frame_src = "", frame_ancestors = "", form_action = "", directives = "", report_url = "https://example.com/csp-reports", report_only = "true" }

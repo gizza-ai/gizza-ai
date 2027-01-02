@@ -1,0 +1,42 @@
+slug          = "board-foot-calculator"
+title         = "Board Foot Calculator: Lumber Volume and Cost"
+description   = "Calculate board feet of lumber from thickness, width and length, for one board or a whole list, with the cost per board foot and cubic metres."
+tags          = ["board foot calculator", "board feet", "lumber calculator", "lumber cost", "linear feet to board feet", "nominal lumber size", "hardwood", "woodworking", "timber volume", "cubic metres", "math", "calculator"]
+h1            = "Board Foot Calculator"
+hero_subtitle = "Enter a board as thickness x width x length, or paste a list. You get the board feet, the cubic metres and the cost at your price."
+wasm          = "gizza_ai_board_foot_calculator_web"
+export        = "run"
+live          = false
+output_label  = "Result"
+format        = "text"
+
+[[input]]
+name        = "boards"
+label       = "Boards, one per line: thickness x width x length"
+placeholder = "10 pcs 2x4x8"
+source      = "field"
+multiline   = true
+
+[[input]]
+name        = "price"
+label       = "Price per board foot (optional)"
+placeholder = "$4.50"
+source      = "field"
+
+[[input]]
+name        = "waste_percent"
+label       = "Extra for waste, % (optional)"
+placeholder = "0"
+source      = "field"
+
+[[example]]
+label  = "Ten 2x4x8 at $4.50"
+params = { boards = "10 pcs 2x4x8", price = "$4.50", waste_percent = "" }
+
+[[example]]
+label  = "Hardwood list with 10% waste"
+params = { boards = "4/4 x 6 in x 8 ft\n3 pcs 5/4 x 8 in x 10 ft\n8/4 x 7 in x 96 in", price = "$9", waste_percent = "10" }
+
+[[example]]
+label  = "100 linear feet of 1x6"
+params = { boards = "100 lf of 1x6", price = "", waste_percent = "" }

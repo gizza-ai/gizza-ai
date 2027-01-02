@@ -1,0 +1,92 @@
+slug          = "mann-whitney-test"
+title         = "Mann-Whitney U Test Calculator with Exact P-Value"
+description   = "Compare two independent samples with the Mann-Whitney U test (Wilcoxon rank-sum). Get U for both samples, exact or asymptotic p, z, effect size and ranks."
+tags          = ["mann whitney u test", "mann whitney test", "wilcoxon rank sum test", "u statistic", "nonparametric test", "p value", "rank biserial correlation", "two sample test", "statistics"]
+h1            = "Mann-Whitney U Test Calculator"
+hero_subtitle = "Do the values of one independent sample tend to be larger than those of another? No normal distribution needed. It runs in your browser."
+wasm          = "gizza_ai_mann_whitney_test_web"
+export        = "run"
+live          = false
+output_label  = "Result"
+format        = "text"
+wide          = true
+
+[[input]]
+name        = "data"
+label       = "Both samples, or only sample 1"
+placeholder = "Control: 19, 22, 16, 29, 24\nTreated: 20, 11, 17, 12"
+source      = "field"
+multiline   = true
+
+[[input]]
+name        = "data2"
+label       = "Sample 2, if it is not in the first field"
+# The example link on the page is made of the placeholders, and both samples are in the first
+# field there. custom.js shows a hint instead.
+placeholder = "none"
+source      = "field"
+multiline   = true
+
+[[input]]
+name   = "alternative"
+label  = "Look for"
+source = "field"
+
+[input.labels]
+two_sided = "Any difference (two-sided)"
+less      = "Smaller values in sample 1 (less)"
+greater   = "Larger values in sample 1 (greater)"
+
+[[input]]
+name   = "method"
+label  = "P-value"
+source = "field"
+
+[input.labels]
+auto       = "Automatic, as in SciPy"
+exact      = "Exact"
+asymptotic = "Asymptotic (normal approximation)"
+
+[[input]]
+name   = "continuity"
+label  = "Continuity correction in the normal approximation"
+source = "field"
+
+[[input]]
+name        = "alpha"
+label       = "Significance level (alpha)"
+placeholder = "0.05"
+source      = "field"
+
+[[input]]
+name   = "layout"
+label  = "How both samples are arranged in the first field"
+source = "field"
+
+[input.labels]
+auto    = "Find out, ask if unclear"
+lines   = "One sample per line"
+columns = "One sample per column"
+groups  = "A group and a value on each line"
+
+[[input]]
+name   = "comma"
+label  = "A comma between digits, as in 1,5"
+source = "field"
+
+[input.labels]
+auto      = "Find out, ask if unclear"
+decimal   = "Is a decimal comma (1.5)"
+separator = "Separates two numbers (1 and 5)"
+
+[[example]]
+label  = "Two samples"
+params = { data = "19, 22, 16, 29, 24", data2 = "20, 11, 17, 12", alternative = "two_sided", method = "auto", continuity = "true", alpha = "0.05", layout = "auto", comma = "auto" }
+
+[[example]]
+label  = "Ratings with ties"
+params = { data = "Design A: 3, 4, 2, 6, 2, 5\nDesign B: 9, 7, 5, 10, 6, 8", data2 = "", alternative = "two_sided", method = "exact", continuity = "true", alpha = "0.05", layout = "auto", comma = "auto" }
+
+[[example]]
+label  = "Table with decimal commas"
+params = { data = "Control;Treated\n4,2;5,9\n3,8;6,4\n5,1;7,25\n4,7;6,8\n;5,5", data2 = "", alternative = "two_sided", method = "auto", continuity = "true", alpha = "0.05", layout = "auto", comma = "auto" }

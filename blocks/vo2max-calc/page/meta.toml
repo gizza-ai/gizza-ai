@@ -1,0 +1,75 @@
+slug          = "vo2max-calc"
+title         = "VO2 Max Calculator: Cooper, 1.5-Mile Run and Rockport Walk"
+description   = "Estimate your VO2 max from a Cooper 12-minute run, a 1.5-mile run or a Rockport walk test, with the typical error and your percentile for age and sex."
+tags          = ["vo2 max calculator", "cooper test calculator", "rockport walk test", "1.5 mile run test", "12 minute run test", "vo2 max percentile", "aerobic fitness", "cardio fitness", "running", "fitness", "health", "math"]
+h1            = "VO2 Max Calculator"
+hero_subtitle = "Enter the result of a run or walk test. The estimate is calculated in your browser, and nothing is uploaded."
+wasm          = "gizza_ai_vo2max_calc_web"
+export        = "run"
+live          = false
+output_label  = "Result"
+format        = "text"
+
+# Distance comes first because it is the one field that works alone in the generated
+# command; custom.js shows the test at the top and only the fields it needs.
+[[input]]
+name        = "distance"
+label       = "Distance covered in 12 minutes, with its unit"
+placeholder = "2400 m"
+source      = "field"
+
+[[input]]
+name   = "test"
+label  = "Test"
+source = "field"
+
+[input.labels]
+cooper       = "Cooper test: distance in 12 minutes"
+run_1_5_mile = "1.5-mile (2.4 km) run: time"
+rockport     = "Rockport test: one-mile (1.6 km) walk"
+
+[[input]]
+name        = "time"
+label       = "Time (minutes:seconds)"
+placeholder = "12:00"
+source      = "field"
+
+[[input]]
+name        = "heart_rate"
+label       = "Heart rate at the end of the walk (beats per minute)"
+placeholder = "140"
+source      = "field"
+
+[[input]]
+name        = "weight"
+label       = "Body weight, with kg or lb"
+placeholder = "70 kg"
+source      = "field"
+
+[[input]]
+name        = "age"
+label       = "Age (for the percentile and the Rockport formula)"
+placeholder = "45"
+source      = "field"
+
+[[input]]
+name   = "sex"
+label  = "Sex (for the percentile and the Rockport formula)"
+source = "field"
+
+[input.labels]
+unspecified = "Choose…"
+male        = "Male"
+female      = "Female"
+
+[[example]]
+label  = "Cooper, 2400 m"
+params = { distance = "2400 m", test = "cooper", time = "", heart_rate = "", weight = "", age = "45", sex = "male" }
+
+[[example]]
+label  = "1.5 miles in 13:00"
+params = { distance = "", test = "run_1_5_mile", time = "13:00", heart_rate = "", weight = "", age = "35", sex = "female" }
+
+[[example]]
+label  = "Rockport walk, 15:20"
+params = { distance = "", test = "rockport", time = "15:20", heart_rate = "135", weight = "155 lb", age = "52", sex = "female" }

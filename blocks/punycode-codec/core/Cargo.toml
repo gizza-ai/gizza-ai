@@ -1,0 +1,11 @@
+[package]
+name = "gizza-ai-punycode-codec-core"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.82"
+
+[dependencies]
+icu_normalizer = { version = "2.2", default-features = false, features = ["compiled_data"] }
+icu_properties = { version = "2.2", default-features = false, features = ["compiled_data"] }
+idna = "1"
+serde = { version = "1", features = ["derive"] }

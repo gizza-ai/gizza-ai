@@ -1,0 +1,35 @@
+{
+  "name": "gizza-ai/correlation-calculator",
+  "version": "0.1.0",
+  "interface": "handler@v1",
+  "summary": "Pearson, Spearman and Kendall correlation of two columns, with p-values and a scatter plot",
+  "role": "skill",
+  "tool": {
+    "description": "Calculate the correlation between two columns of numbers. Returns text and an SVG scatter plot: Pearson's r with r², its two-sided p-value (Student's t) and a confidence interval (Fisher z, 95% unless set), Spearman's rho and Kendall's tau-b with two-sided p-values, and the number of pairs. Give either data (two columns) or x and y (two lists). Equal values (ties) get average ranks for Spearman and the tau-b correction for Kendall. The text says which p is given: Spearman's comes from the t approximation, and up to 9 pairs, or if the ranks agree completely, an exact one is given too or instead; Kendall's is exact without ties up to 33 pairs (and with at most one pair out of order), otherwise a normal approximation, the same rule as in SciPy. If r changes by more than 0.1 without its most influential point, the text says so and gives r without that point: report it, because one outlier can make or break r. r measures only how close the points are to a straight line; a curve can have r near 0. A column in which all values are equal has no correlation, and this is an error and not 0. Read the notes at the end: they list the rows that were left out and how unclear commas were read. Correlation does not show a cause. Not possible here: a regression equation (use least-squares-regression), a matrix of many columns (use covariance-matrix-builder or correlation-heatmap), partial correlation, one-sided p-values, and intervals for rho and tau.",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "confidence": {
+          "default": 95.0,
+          "description": "Confidence level of the interval for Pearson's r in percent, 50 to 99.99. Default 95. Write 95, not 0.95. It does not change the coefficients or p-values.",
+          "maximum": 99.99,
+          "minimum": 50,
+          "type": "number"
+        },
+        "data": {
+          "description": "Two columns of numbers, one x,y pair per line, such as \"1,2\\n2,1\\n3,4\\n4,3\". Required unless x and y are given; do not give both. Columns are separated by a comma, semicolon, tab or space. Two rows (first all x, then all y), points such as (1, 2), (2, 1) and a Markdown table work too. Needs 3 to 20,000 pairs and at most 1,000,000 characters. More than two columns are an error, so keep only the two to compare. Heading lines are left out with a note, and the last one gives the names; a heading of plain numbers, such as the years 2019 and 2020, cannot be told from data, so delete it. Rows with an empty cell, NA or a cell that is not a number (\"<5\", \"5x\") are left out as pairs, counted and listed; if that is more than half of the rows because of unreadable cells, it is an error. A unit (\"5 kg\") is fine if the same one is at every value of the column. DECIMAL COMMAS: separate the columns with a semicolon or tab, \"1,5;2,5\"; \"1,5\" alone on a line is x = 1, y = 5. \"1,500\" in a cell is 1500 or 1.5, whichever the other numbers show; if they do not show it, it is an error unless it makes no difference or the other values make thousands likely, and a note says how it was read. Best is to write plain numbers such as 1234.5. Numbers from 1e-100 to 1e100.",
+          "type": "string"
+        },
+        "x": {
+          "description": "The x values as a list, such as \"1, 2, 3.5, 4\" or one per line. Needs y with the same number of values; the first x belongs to the first y. Use it instead of data. Separate by a comma, semicolon, space, tab or line break. Write NA for a missing value, so that the pairs stay together; an empty line between single values counts as missing too. With decimal commas put a semicolon or line break between the values: \"1,5; 2,5\". A name in front with a colon (\"Height 2020: 150, 160\") and a remark such as \" # second run\" at the end of a line are taken off. Other words or a unit only at the first or last of several values on a line (\"about 1, 2, 3\", \"1, 2, 3 cm\") are an error. Lists of unequal length are an error.",
+          "type": "string"
+        },
+        "y": {
+          "description": "The y values as a list, in the same order as x and with the same number of values, such as \"2, 1, 4.5, 3\".",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  }
+}

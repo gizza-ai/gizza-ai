@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "fuel-mix-calculator"
+version = "0.1.0"
+abi = 1
+summary = "Calculate how much two-stroke oil to add to petrol for a mix ratio such as 50:1 or 40:1."

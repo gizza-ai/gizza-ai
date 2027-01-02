@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "ip-in-cidr-checker"
+version = "0.1.0"
+abi = 1
+summary = "Test whether IP addresses fall inside CIDR blocks or ranges, and which one"
