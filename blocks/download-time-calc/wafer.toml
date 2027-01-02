@@ -1,0 +1,6 @@
+[package]
+org = "gizza-ai"
+name = "download-time-calc"
+version = "0.1.0"
+abi = 1
+summary = "Work out how long a download, upload or backup takes, or the speed or size from the other two."
