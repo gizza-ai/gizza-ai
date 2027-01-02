@@ -1,0 +1,56 @@
+slug          = "parallel-resistor-calc"
+title         = "Parallel Resistor Calculator: Parallel and Series Totals"
+description   = "Calculate resistors in parallel or in series, each branch's share of the current, and the resistor to add for a target. Also for capacitors and inductors."
+tags          = ["parallel resistor calculator", "resistors in parallel", "resistors in series", "equivalent resistance", "current divider", "capacitors in series", "capacitors in parallel", "inductors in parallel", "electronics", "physics"]
+h1            = "Parallel and Series Resistor Calculator"
+hero_subtitle = "The total of 2 to 50 resistors, capacitors or inductors, or the one to add to reach a target."
+wasm          = "gizza_ai_parallel_resistor_calc_web"
+export        = "run"
+live          = false
+output_label  = "Result"
+format        = "text"
+
+[[input]]
+name        = "values"
+label       = "Values, one per line or separated by commas"
+placeholder = "4.7k, 10k, 22k"
+source      = "field"
+multiline   = true
+wide        = true
+
+[[input]]
+name   = "component"
+label  = "Component"
+source = "field"
+
+[input.labels]
+resistor  = "Resistors (Ω)"
+capacitor = "Capacitors (F)"
+inductor  = "Inductors (H)"
+
+[[input]]
+name   = "connection"
+label  = "Connection"
+source = "field"
+
+[input.labels]
+parallel = "Parallel"
+series   = "Series"
+
+[[input]]
+name        = "target"
+label       = "Target total, to find the part to add (optional)"
+placeholder = "none"
+source      = "field"
+
+[[example]]
+label  = "Three resistors in parallel"
+params = { values = "4.7k, 10k, 22k", component = "resistor", connection = "parallel", target = "" }
+
+[[example]]
+label  = "Turn 100 Ω into 75 Ω"
+params = { values = "100 Ω", component = "resistor", connection = "parallel", target = "75 Ω" }
+
+[[example]]
+label  = "Two capacitors in series"
+params = { values = "10 µF, 22 µF", component = "capacitor", connection = "series", target = "" }

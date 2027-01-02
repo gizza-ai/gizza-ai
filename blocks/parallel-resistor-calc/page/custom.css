@@ -1,0 +1,5 @@
+/* Units in capitals would be wrong: m is not M. */
+.tool-widget label, .tool-widget .tool-field-label { text-transform: none; }
+#tool-output:not(.error) { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 14px; font-weight: 400; line-height: 1.5; overflow-wrap: anywhere; }
+#tool-output .prc-answer { font-family: system-ui, sans-serif; font-size: 17px; font-weight: 700; }
+@media (max-width: 600px) { .tool-content table { display: block; overflow-x: auto; } }
